@@ -39,6 +39,44 @@ function runCliError(cwd: string, args: string[]): string {
 }
 
 describe("zentauri-ui CLI", () => {
+  it("finds Tag Input for pasted email tasks and vendors the public entry", () => {
+    const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-tags-"));
+    try {
+      const { results } = JSON.parse(
+        runCli(dir, [
+          "search",
+          "paste a list of email addresses for a bulk invite",
+          "--json",
+        ]),
+      );
+      expect(results[0]).toMatchObject({
+        name: "tag-input",
+        packageImport: "@zentauri-ui/zentauri-components/ui/tag-input",
+        example: expect.stringContaining('inputMode="email"'),
+      });
+      const info = JSON.parse(runCli(dir, ["info", "tag-input", "--json"]));
+      const appearance = info.props.subcomponents[0].props.find(
+        (prop: { name: string }) => prop.name === "appearance",
+      );
+      expect(appearance.options).toHaveLength(26);
+
+      runCli(dir, ["init"]);
+      runCli(dir, ["add", "tag-input"]);
+      const ui = join(dir, "src", "components", "ui");
+      expect(existsSync(join(ui, "tag-input", "index.ts"))).toBe(true);
+      expect(
+        existsSync(
+          join(dir, "src", "hooks", "useControllableState", "index.ts"),
+        ),
+      ).toBe(true);
+      expect(
+        existsSync(join(dirname(ui), "design-system", "tag-input.ts")),
+      ).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("finds and vendors the Confirmation Dialog for async delete tasks", () => {
     const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-confirmation-"));
     try {

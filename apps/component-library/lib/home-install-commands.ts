@@ -128,6 +128,7 @@ export const CLI_ADD_COMPONENTS = [
   "split-button",
   "table",
   "tabs",
+  "tag-input",
   "terminal-emulator",
   "time-travel-inspector",
   "timeline",

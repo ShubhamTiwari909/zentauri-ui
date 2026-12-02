@@ -86,6 +86,7 @@ const uiComponentNames = [
   "table",
   "sortable-list",
   "tabs",
+  "tag-input",
   "terminal-emulator",
   "timezone-select",
   "time-travel-inspector",

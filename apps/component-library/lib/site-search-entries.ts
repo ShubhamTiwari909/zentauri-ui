@@ -21,6 +21,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/tag-input": [
+    "paste email addresses",
+    "bulk invite",
+    "token field",
+    "chips input",
+  ],
   "/preview/components/confirmation-dialog": [
     "alert dialog",
     "async delete",

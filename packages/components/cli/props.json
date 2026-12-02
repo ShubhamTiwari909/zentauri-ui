@@ -29333,6 +29333,133 @@
         }
       ]
     },
+    "tag-input": {
+      "slug": "tag-input",
+      "subcomponents": [
+        {
+          "name": "static:TagInput",
+          "displayName": "TagInput",
+          "propsType": "TagInputProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Initial tags in uncontrolled mode.",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((tags: readonly string[]) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Selected tags in controlled mode.",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "getTagKey",
+              "type": "((tag: string) => string) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Return a deduplication key. Defaults to the trimmed tag as entered.",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "description": "Visible label for the text editor.",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Submits each selected tag under this name.",
+              "deprecated": false
+            },
+            {
+              "name": "validateTag",
+              "type": "((tag: string) => string | undefined) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Return an error message to reject an individual tag.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "terminal-emulator": {
       "slug": "terminal-emulator",
       "subcomponents": [
