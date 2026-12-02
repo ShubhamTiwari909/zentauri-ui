@@ -21,6 +21,13 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/number-field": [
+    "quantity",
+    "spinbutton",
+    "number input",
+    "numeric field",
+    "stepper",
+  ],
   "/preview/recipes/filter-bar": [
     "filterable orders table",
     "date range and status filters",

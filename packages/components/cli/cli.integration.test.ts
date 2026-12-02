@@ -39,6 +39,60 @@ function runCliError(cwd: string, args: string[]): string {
 }
 
 describe("zentauri-ui CLI", () => {
+  it("finds the Number Field quantity example and vendors the component", () => {
+    const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-number-field-"));
+    try {
+      const { results } = JSON.parse(
+        runCli(dir, [
+          "search",
+          "build a quantity stepper with bounds",
+          "--json",
+        ]),
+      );
+      expect(results[0]).toMatchObject({
+        name: "number-field",
+        packageImport: "@zentauri-ui/zentauri-components/ui/number-field",
+        example: expect.stringContaining("max={12}"),
+      });
+      const info = JSON.parse(runCli(dir, ["info", "number-field", "--json"]));
+      const props = info.props.subcomponents[0].props;
+      expect(props).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ name: "min" }),
+          expect.objectContaining({ name: "max" }),
+          expect.objectContaining({ name: "step" }),
+          expect.objectContaining({
+            name: "appearance",
+            options: expect.arrayContaining([
+              "default",
+              "teal",
+              "gradient-purple",
+            ]),
+          }),
+        ]),
+      );
+      expect(
+        props.find((prop: { name: string }) => prop.name === "appearance")
+          .options,
+      ).toHaveLength(26);
+
+      runCli(dir, ["init"]);
+      runCli(dir, ["add", "number-field"]);
+      const ui = join(dir, "src", "components", "ui");
+      expect(existsSync(join(ui, "number-field", "index.ts"))).toBe(true);
+      expect(
+        existsSync(
+          join(dir, "src", "hooks", "useControllableState", "index.ts"),
+        ),
+      ).toBe(true);
+      expect(
+        existsSync(join(dirname(ui), "design-system", "number-field.ts")),
+      ).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("finds the Filter Bar recipe and returns the exact copyable source and dependencies", () => {
     const cwd = tmpdir();
     const source = readFileSync(

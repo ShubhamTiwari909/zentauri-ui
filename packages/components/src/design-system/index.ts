@@ -51,6 +51,7 @@ export * from "./marquee";
 export * from "./masked-heading";
 export * from "./modal";
 export * from "./network-status";
+export * from "./number-field";
 export * from "./neural-graph";
 export * from "./orbit-system";
 export * from "./otp-input";

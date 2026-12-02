@@ -379,6 +379,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/network-status",
       },
       {
+        title: "Number Field",
+        href: "/preview/components/number-field",
+      },
+      {
         title: "Neural Graph",
         href: "/preview/components/neural-graph",
       },

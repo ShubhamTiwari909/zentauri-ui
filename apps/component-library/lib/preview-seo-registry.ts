@@ -57,6 +57,7 @@ import kbd from "@/content/seo/preview/components/kbd.json";
 import marquee from "@/content/seo/preview/components/marquee.json";
 import maskedHeading from "@/content/seo/preview/components/masked-heading.json";
 import modal from "@/content/seo/preview/components/modal.json";
+import numberField from "@/content/seo/preview/components/number-field.json";
 import networkStatus from "@/content/seo/preview/components/network-status.json";
 import neuralGraph from "@/content/seo/preview/components/neural-graph.json";
 import orbitSystem from "@/content/seo/preview/components/orbit-system.json";
@@ -165,6 +166,7 @@ const previewSeoRegistry = {
   marquee: marquee as PreviewSeoDocument,
   "masked-heading": maskedHeading as PreviewSeoDocument,
   modal: modal as PreviewSeoDocument,
+  "number-field": numberField as PreviewSeoDocument,
   "network-status": networkStatus as PreviewSeoDocument,
   "neural-graph": neuralGraph as PreviewSeoDocument,
   "orbit-system": orbitSystem as PreviewSeoDocument,

@@ -55,6 +55,7 @@ const uiComponentNames = [
   "masked-heading",
   "modal",
   "network-status",
+  "number-field",
   "neural-graph",
   "orbit-system",
   "otp-input",

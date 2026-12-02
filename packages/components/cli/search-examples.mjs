@@ -1,5 +1,43 @@
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
+  "number-field": {
+    tasks: [
+      "number field",
+      "number input",
+      "numeric input",
+      "quantity input",
+      "quantity stepper",
+      "minimum maximum step",
+      "seat count",
+      "decimal input",
+      "order quantity",
+    ],
+    description:
+      "Enter or step through a numeric value with optional bounds. Use min, max, and step for order quantities, seat counts, or other numeric fields.",
+    code: `"use client";
+
+import { useState } from "react";
+import { NumberField, type NumberFieldValue } from "@zentauri-ui/zentauri-components/ui/number-field";
+
+export default function Quantity() {
+  const [quantity, setQuantity] = useState<NumberFieldValue>(2);
+
+  return (
+    <NumberField
+      appearance="teal"
+      label="Quantity"
+      description="Choose 1 to 12 whole boxes."
+      name="quantity"
+      inputMode="numeric"
+      value={quantity}
+      onValueChange={(next) => setQuantity(next === null ? null : Math.round(next))}
+      min={1}
+      max={12}
+      step={1}
+    />
+  );
+}`,
+  },
   "tag-input": {
     tasks: [
       "tag input",
