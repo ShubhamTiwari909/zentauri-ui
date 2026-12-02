@@ -12,7 +12,7 @@ const hookSidebarItems = [...HOOK_PREVIEW_REGISTRY]
     href: `/preview/hooks/${hook.slug}`,
   }));
 
-const sidebarRouteDataShared = [
+const sidebarGettingStartedData: SidebarNavGroup[] = [
   {
     title: "Getting Started",
     showCount: false,
@@ -47,11 +47,17 @@ const sidebarRouteDataShared = [
       },
     ],
   },
-  {
-    title: "Recipes",
-    showCount: false,
-    items: [{ title: "Filter Bar", href: "/preview/recipes/filter-bar" }],
-  },
+];
+
+const sidebarRecipeGroup: SidebarNavGroup = {
+  title: "Recipes",
+  showCount: false,
+  items: [{ title: "Filter Bar", href: "/preview/recipes/filter-bar" }],
+};
+
+const sidebarRouteDataShared = [
+  ...sidebarGettingStartedData,
+  sidebarRecipeGroup,
 ];
 
 const typographySidebarItems = [
@@ -94,12 +100,13 @@ const typographySidebarItems = [
 ];
 
 export const sidebarTypographyData: SidebarNavGroup[] = [
-  ...sidebarRouteDataShared,
+  ...sidebarGettingStartedData,
   {
     title: "Typography",
     items: [...typographySidebarItems],
     showCount: true,
   },
+  sidebarRecipeGroup,
 ];
 
 export const sidebarHooksData: SidebarNavGroup[] = [

@@ -3,7 +3,11 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { SiteSearchProvider } from "@/components/common/site-search/site-search-provider";
 import { SidebarLayout } from "./sidebar-layout";
-import { sidebarChartsData, sidebarComponentsData } from "./sidebar-data";
+import {
+  sidebarChartsData,
+  sidebarComponentsData,
+  sidebarTypographyData,
+} from "./sidebar-data";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/preview",
@@ -51,6 +55,20 @@ describe("SidebarLayout", () => {
     expect(screen.getByRole("link", { name: "Filter Bar" })).toHaveAttribute(
       "href",
       "/preview/recipes/filter-bar",
+    );
+  });
+
+  it("keeps Recipes after the primary Typography navigation", () => {
+    renderWithSearch(
+      <SidebarLayout sideBarContent={sidebarTypographyData}>
+        Typography
+      </SidebarLayout>,
+    );
+    const lastTypographyLink = screen.getByRole("link", { name: "Code Block" });
+    const recipe = screen.getByRole("link", { name: "Filter Bar" });
+    expect(recipe).toHaveAttribute("href", "/preview/recipes/filter-bar");
+    expect(lastTypographyLink.compareDocumentPosition(recipe)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
     );
   });
 
