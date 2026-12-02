@@ -194,6 +194,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Form",
   },
   {
+    id: "confirmation-dialog",
+    name: "Confirmation Dialog",
+    description:
+      "Confirm destructive actions, show async progress, and let users retry after a failure.",
+    href: "/preview/components/confirmation-dialog",
+    badge: "Feedback",
+  },
+  {
     id: "console-viewer",
     name: "Console Viewer",
     description:
@@ -426,6 +434,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Feedback",
   },
   {
+    id: "number-field",
+    name: "Number Field",
+    description:
+      "Edit bounded numeric values with keyboard and button stepping in 26 appearances.",
+    href: "/preview/components/number-field",
+    badge: "Forms",
+  },
+  {
     id: "otp-input",
     name: "OTP input",
     description:
@@ -634,6 +650,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Form",
   },
   {
+    id: "sidebar",
+    name: "Sidebar",
+    description:
+      "Group navigation links in a collapsible desktop panel and a mobile drawer.",
+    href: "/preview/components/sidebar",
+    badge: "Navigation",
+  },
+  {
     id: "spinner",
     name: "Spinner",
     description:
@@ -648,6 +672,14 @@ export const componentsData: ComponentHighlight[] = [
       "Structured data tables with striped, bordered, and sticky header treatments.",
     href: "/preview/components/table",
     badge: "Data",
+  },
+  {
+    id: "tag-input",
+    name: "Tag Input",
+    description:
+      "Add tags from typed or pasted text, remove them individually, and validate each value.",
+    href: "/preview/components/tag-input",
+    badge: "Forms",
   },
   {
     id: "tabs",
@@ -704,6 +736,14 @@ export const componentsData: ComponentHighlight[] = [
       "Switch controls with semantic appearances and spring thumb motion.",
     href: "/preview/components/toggle",
     badge: "Form",
+  },
+  {
+    id: "tool-run-card",
+    name: "Tool Run Card",
+    description:
+      "Inspect tool runs across four states with expandable JSON inputs and outputs.",
+    href: "/preview/components/tool-run-card",
+    badge: "Developer tools",
   },
   {
     id: "toolbar",

@@ -180,8 +180,7 @@ export const sidebarChartsData: SidebarNavGroup[] = [
   },
 ];
 
-export const sidebarComponentsData: SidebarNavGroup[] = [
-  ...sidebarRouteDataShared,
+export const sidebarComponentGroups: SidebarNavGroup[] = [
   {
     title: "Components",
     showCount: true,
@@ -585,4 +584,9 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
       },
     ],
   },
+];
+
+export const sidebarComponentsData: SidebarNavGroup[] = [
+  ...sidebarRouteDataShared,
+  ...sidebarComponentGroups,
 ];
