@@ -26,6 +26,7 @@ const uiComponentNames = [
   "code-diff",
   "combobox",
   "command",
+  "confirmation-dialog",
   "console-viewer",
   "context-menu",
   "copy-button",

@@ -21,6 +21,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/confirmation-dialog": [
+    "alert dialog",
+    "async delete",
+    "destructive action",
+    "confirm delete",
+  ],
   "/preview/components/sidebar": [
     "app shell",
     "dashboard navigation",

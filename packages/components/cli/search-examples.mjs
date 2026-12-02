@@ -1,5 +1,43 @@
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
+  "confirmation-dialog": {
+    tasks: [
+      "confirmation dialog",
+      "alert dialog",
+      "async delete",
+      "confirm delete",
+      "delete project",
+      "remove member",
+      "revoke api key",
+      "discard changes",
+      "destructive action",
+    ],
+    description:
+      "Ask for confirmation before a destructive action. Await the operation, close on success, and show a retryable error on failure.",
+    code: `"use client";
+
+import { ConfirmationDialog } from "@zentauri-ui/zentauri-components/ui/confirmation-dialog";
+
+export default function DeleteProject({ projectId }: { projectId: string }) {
+  return (
+    <ConfirmationDialog
+      appearance="teal"
+      triggerLabel="Delete project"
+      title="Delete this project?"
+      description="This permanently removes the project and its settings."
+      confirmLabel="Delete project"
+      pendingLabel="Deleting…"
+      errorMessage="The project could not be deleted. Try again."
+      onConfirm={async () => {
+        const response = await fetch("/api/projects/" + encodeURIComponent(projectId), {
+          method: "DELETE",
+        });
+        if (!response.ok) throw new Error("Delete failed");
+      }}
+    />
+  );
+}`,
+  },
   sidebar: {
     tasks: [
       "app shell",

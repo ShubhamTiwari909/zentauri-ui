@@ -1,0 +1,52 @@
+{
+  "category": "Feedback",
+  "title": "Confirmation Dialog for React and Next.js",
+  "description": "Confirm destructive actions with a keyboard-accessible alert dialog, async feedback, retry, and 26 light and dark appearances.",
+  "keywords": [
+    "React confirmation dialog",
+    "alert dialog",
+    "async delete",
+    "destructive action confirmation",
+    "modal"
+  ],
+  "og": {
+    "title": "Confirmation Dialog · Zentauri UI",
+    "description": "Confirm destructive actions with async feedback and retry.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Confirmation Dialog · Zentauri UI",
+    "description": "Confirm destructive actions with async feedback and retry.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/confirmation-dialog",
+  "headings": {
+    "h1": "Confirmation Dialog",
+    "h2": ["Async actions", "Keyboard and focus"]
+  },
+  "intro": "Give users a chance to review a destructive action. Choose an appearance and try the async delete flow with an optional failed request.",
+  "useCases": [
+    "Delete a project or remove a member.",
+    "Discard unsaved changes or revoke an API key."
+  ],
+  "faqs": [
+    {
+      "question": "What happens if the request fails?",
+      "answer": "When onConfirm throws or rejects, the dialog stays open, announces errorMessage, and re-enables both actions. A successful retry closes the dialog."
+    },
+    {
+      "question": "Can I open the dialog from a different control?",
+      "answer": "Omit triggerLabel and supply open and onOpenChange. The control that opened the dialog regains focus when it is still present."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Async actions",
+      "body": "Return a promise from onConfirm. While it is pending, both actions are unavailable and Escape leaves the dialog open. Reject the promise when the action fails."
+    },
+    {
+      "heading": "Keyboard and focus",
+      "body": "The alert dialog uses the title and description for its accessible name and message. Focus starts on Cancel, stays inside the dialog, and returns to the opener when the opener remains present."
+    }
+  ]
+}

@@ -9817,6 +9817,146 @@
         }
       ]
     },
+    "confirmation-dialog": {
+      "slug": "confirmation-dialog",
+      "subcomponents": [
+        {
+          "name": "static:ConfirmationDialog",
+          "displayName": "ConfirmationDialog",
+          "propsType": "ConfirmationDialogProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "open",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Controlled open state.",
+              "deprecated": false
+            },
+            {
+              "name": "cancelLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "confirmLabel",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "errorMessage",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "User-facing message shown if onConfirm throws or rejects.",
+              "deprecated": false
+            },
+            {
+              "name": "onConfirm",
+              "type": "() => void | Promise<void>",
+              "required": true,
+              "group": "behavior",
+              "description": "Successful completion closes the dialog. A rejection keeps it open for retry.",
+              "deprecated": false
+            },
+            {
+              "name": "pendingLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "triggerLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Adds a trigger button. Supply open and onOpenChange to use an external trigger.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Applied to the dialog panel.",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "console-viewer": {
       "slug": "console-viewer",
       "subcomponents": [
@@ -18151,6 +18291,14 @@
               "deprecated": false
             },
             {
+              "name": "role",
+              "type": "'dialog' | 'alertdialog' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Alert dialogs require an explicit response and ignore backdrop clicks.",
+              "deprecated": false
+            },
+            {
               "name": "children",
               "type": "ReactNode",
               "required": false,
@@ -18340,6 +18488,14 @@
               "type": "'center' | 'bottom' | 'top' | null | undefined",
               "required": false,
               "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "role",
+              "type": "'dialog' | 'alertdialog' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Alert dialogs require an explicit response and ignore backdrop clicks.",
               "deprecated": false
             },
             {

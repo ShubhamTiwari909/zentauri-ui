@@ -362,6 +362,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/masked-heading",
       },
       {
+        title: "Confirmation Dialog",
+        href: "/preview/components/confirmation-dialog",
+      },
+      {
         title: "Modal",
         href: "/preview/components/modal",
       },

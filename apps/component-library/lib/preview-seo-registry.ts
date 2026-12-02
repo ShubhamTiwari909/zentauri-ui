@@ -25,6 +25,7 @@ import codeBlock from "@/content/seo/preview/components/code-block.json";
 import codeDiff from "@/content/seo/preview/components/code-diff.json";
 import combobox from "@/content/seo/preview/components/combobox.json";
 import command from "@/content/seo/preview/components/command.json";
+import confirmationDialog from "@/content/seo/preview/components/confirmation-dialog.json";
 import contextMenu from "@/content/seo/preview/components/context-menu.json";
 import copyButton from "@/content/seo/preview/components/copy-button.json";
 import dataTable from "@/content/seo/preview/components/data-table.json";
@@ -131,6 +132,7 @@ const previewSeoRegistry = {
   "code-diff": codeDiff as PreviewSeoDocument,
   combobox: combobox as PreviewSeoDocument,
   command: command as PreviewSeoDocument,
+  "confirmation-dialog": confirmationDialog as PreviewSeoDocument,
   "context-menu": contextMenu as PreviewSeoDocument,
   "copy-button": copyButton as PreviewSeoDocument,
   "data-table": dataTable as PreviewSeoDocument,
