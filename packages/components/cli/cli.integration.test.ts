@@ -39,6 +39,62 @@ function runCliError(cwd: string, args: string[]): string {
 }
 
 describe("zentauri-ui CLI", () => {
+  it("ranks task matches and returns real usage examples in JSON", () => {
+    const cwd = tmpdir();
+    for (const [query, name, code] of [
+      ["build a responsive dashboard app shell", "sidebar", "<Sidebar"],
+      ["filter reports by date range", "date-picker", 'mode="range"'],
+      ["choose multiple statuses", "combobox", "<Combobox multiple>"],
+      ["multiline notes", "inputs", 'as="textarea"'],
+      ["searchable orders table", "data-table", "<DataTable"],
+    ]) {
+      const response = JSON.parse(runCli(cwd, ["search", query, "--json"]));
+      expect(response).toMatchObject({
+        schemaVersion: 1,
+        query,
+      });
+      expect(response.results[0]).toMatchObject({
+        name,
+        example: expect.stringContaining(code),
+      });
+    }
+
+    expect(
+      JSON.parse(runCli(cwd, ["search", "no-match-zzzz", "--json"])).results,
+    ).toEqual([]);
+    expect(
+      JSON.parse(runCli(cwd, ["info", "sidebar", "--json"])),
+    ).toMatchObject({
+      packageImport: "@zentauri-ui/zentauri-components/ui/sidebar",
+      componentDependencies: ["drawer"],
+      props: { slug: "sidebar" },
+    });
+  });
+
+  it("vendors Sidebar with Drawer, hooks, and design tokens", () => {
+    const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-sidebar-"));
+    try {
+      runCli(dir, ["init"]);
+      runCli(dir, ["add", "sidebar"]);
+      const uiRoot = join(dir, "src", "components", "ui");
+      const sidebar = readFileSync(
+        join(uiRoot, "sidebar", "sidebar-base.tsx"),
+        "utf8",
+      );
+      expect(sidebar).toContain('from "@/components/ui/drawer"');
+      expect(sidebar).toContain('from "@/hooks/useMediaQuery"');
+      expect(existsSync(join(uiRoot, "drawer", "index.ts"))).toBe(true);
+      expect(
+        existsSync(join(dirname(uiRoot), "design-system", "sidebar.ts")),
+      ).toBe(true);
+      expect(
+        existsSync(join(dir, "src", "hooks", "useFocusManagement", "index.ts")),
+      ).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("vendors debounced callbacks with their lifecycle hook dependency", () => {
     const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-debounce-"));
     try {

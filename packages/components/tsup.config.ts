@@ -74,6 +74,7 @@ const uiComponentNames = [
   "scroll-expand",
   "search",
   "secret-reveal",
+  "sidebar",
   "select",
   "skeleton",
   "slider",

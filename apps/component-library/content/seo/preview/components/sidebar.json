@@ -1,0 +1,61 @@
+{
+  "category": "Navigation",
+  "title": "Responsive Sidebar and App Shell for React",
+  "description": "Build grouped app navigation with a collapsible desktop sidebar, a mobile drawer, and active links.",
+  "keywords": [
+    "React sidebar",
+    "app shell",
+    "dashboard navigation",
+    "mobile drawer",
+    "collapsible sidebar",
+    "sidebar appearance variants"
+  ],
+  "og": {
+    "title": "Sidebar · Zentauri UI",
+    "description": "Responsive navigation for dashboards and workspaces.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Sidebar · Zentauri UI",
+    "description": "Responsive navigation for dashboards and workspaces.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/sidebar",
+  "headings": {
+    "h1": "Responsive Sidebar",
+    "h2": ["Layout", "Routing", "Keyboard navigation"]
+  },
+  "intro": "Compose an app shell with grouped links, a collapsible desktop panel, and navigation that opens in a drawer on smaller screens.",
+  "useCases": [
+    "Dashboard and admin navigation.",
+    "Workspace settings and documentation."
+  ],
+  "faqs": [
+    {
+      "question": "Can I use a framework link?",
+      "answer": "Use renderLink to render your routing component. Forward the supplied props to its anchor and pass the current route through activeHref."
+    },
+    {
+      "question": "How do I change the sidebar colors?",
+      "answer": "Set appearance to a preset such as teal, contrast, glass, or gradient-blue. The desktop panel, mobile trigger bar, and drawer use the same appearance in both color modes."
+    },
+    {
+      "question": "Can I control collapse state?",
+      "answer": "Use collapsed and onCollapsedChange to control desktop collapse. Use defaultCollapsed to set the initial state when Sidebar owns it."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Layout",
+      "body": "Place Sidebar alongside a flexible content region. Use a column layout below 48rem and switch to a row at 48rem to align with the Sidebar breakpoint."
+    },
+    {
+      "heading": "Routing",
+      "body": "Provide the full active href for the current route. For in-place navigation, prevent the anchor’s default action in onNavigate and update activeHref."
+    },
+    {
+      "heading": "Keyboard navigation",
+      "body": "Tab follows the native link order. On mobile, focus enters the drawer, stays inside while open, and returns to the opener on Escape."
+    }
+  ]
+}

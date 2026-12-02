@@ -25021,6 +25021,191 @@
         }
       ]
     },
+    "sidebar": {
+      "slug": "sidebar",
+      "subcomponents": [
+        {
+          "name": "static:Sidebar",
+          "displayName": "Sidebar",
+          "propsType": "SidebarProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "activeHref",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "The current route, matched against the exact href of an item.",
+              "deprecated": false
+            },
+            {
+              "name": "collapsed",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Controlled desktop collapsed state.",
+              "deprecated": false
+            },
+            {
+              "name": "defaultCollapsed",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Initial desktop collapsed state when uncontrolled.",
+              "deprecated": false
+            },
+            {
+              "name": "groups",
+              "type": "readonly SidebarGroup[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Accessible name of the navigation landmark.",
+              "deprecated": false
+            },
+            {
+              "name": "onCollapsedChange",
+              "type": "((collapsed: boolean) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onNavigate",
+              "type": "((href: string, event: MouseEvent<HTMLAnchorElement>) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Called for an ordinary link activation. Prevent default for in-place navigation.",
+              "deprecated": false
+            },
+            {
+              "name": "renderLink",
+              "type": "((props: SidebarLinkProps) => ReactNode) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Render a routing link. Forward the supplied props to its anchor.",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "description": "Visible workspace name.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:SidebarLink",
+          "displayName": "SidebarLink",
+          "propsType": "SidebarLinkProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "href",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLAnchorElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "skeleton": {
       "slug": "skeleton",
       "subcomponents": [
