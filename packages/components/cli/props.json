@@ -19143,6 +19143,138 @@
         }
       ]
     },
+    "number-field": {
+      "slug": "number-field",
+      "subcomponents": [
+        {
+          "name": "static:NumberField",
+          "displayName": "NumberField",
+          "propsType": "NumberFieldProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "NumberFieldValue | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: NumberFieldValue) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Called when a typed value is committed or the value is stepped.",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "NumberFieldValue | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Controlled value. Use null for an empty field.",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "max",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "min",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Submits the committed numeric value under this name.",
+              "deprecated": false
+            },
+            {
+              "name": "step",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Increment used by the buttons and arrow keys. Defaults to 1.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "orbit-system": {
       "slug": "orbit-system",
       "subcomponents": [

@@ -1,0 +1,52 @@
+{
+  "category": "Forms",
+  "title": "Number Field for React and Next.js",
+  "description": "Edit quantities and bounded numbers with min, max, step, keyboard controls, and 26 light and dark appearances.",
+  "keywords": [
+    "React number field",
+    "number input",
+    "quantity stepper",
+    "numeric spinbutton",
+    "controlled number input"
+  ],
+  "og": {
+    "title": "Number Field · Zentauri UI",
+    "description": "Enter and adjust numeric values with optional bounds.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Number Field · Zentauri UI",
+    "description": "A keyboard-accessible number input and quantity stepper for React.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/number-field",
+  "headings": {
+    "h1": "Number Field",
+    "h2": ["Bounds and stepping", "Forms", "FAQ"]
+  },
+  "intro": "Type a number or use the stepper to adjust it. Set minimum and maximum values for quantities, seat counts, and other bounded numbers.",
+  "useCases": [
+    "Change the number of items in an order.",
+    "Edit a seat count or a numeric setting."
+  ],
+  "faqs": [
+    {
+      "question": "When does onValueChange run?",
+      "answer": "Typing edits a draft. The callback runs when you commit a changed value with Enter or blur, or adjust it with a step button or arrow key. Clearing the field and committing returns null."
+    },
+    {
+      "question": "Can users enter decimals?",
+      "answer": "Yes. Typed numbers are clamped to min and max. The step prop sets the amount used by the buttons and arrow keys."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Bounds and stepping",
+      "body": "Arrow Up and Arrow Down change the value by step. Home and End jump to an available bound when the draft is clean. Escape discards an edit."
+    },
+    {
+      "heading": "Forms",
+      "body": "Set name to include the committed number in a native form. Use value and onValueChange for controlled state or defaultValue for local state."
+    }
+  ]
+}
