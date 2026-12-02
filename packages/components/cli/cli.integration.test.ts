@@ -39,6 +39,38 @@ function runCliError(cwd: string, args: string[]): string {
 }
 
 describe("zentauri-ui CLI", () => {
+  it("finds and vendors Tool Run Card for agent run inspection", () => {
+    const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-tool-run-"));
+    try {
+      const { results } = JSON.parse(
+        runCli(dir, ["search", "build an agent run inspector", "--json"]),
+      );
+      expect(results[0]).toMatchObject({
+        name: "tool-run-card",
+        packageImport: "@zentauri-ui/zentauri-components/ui/tool-run-card",
+        componentDependencies: expect.arrayContaining([
+          "buttons",
+          "json-viewer",
+        ]),
+        example: expect.stringContaining("AgentRunInspector"),
+      });
+      const info = JSON.parse(runCli(dir, ["info", "tool-run-card", "--json"]));
+      const appearance = info.props.subcomponents[0].props.find(
+        (prop: { name: string }) => prop.name === "appearance",
+      );
+      expect(appearance.options).toHaveLength(26);
+
+      runCli(dir, ["init"]);
+      runCli(dir, ["add", "tool-run-card"]);
+      const ui = join(dir, "src", "components", "ui");
+      for (const name of ["tool-run-card", "buttons", "json-viewer"]) {
+        expect(existsSync(join(ui, name, "index.ts"))).toBe(true);
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("finds the Number Field quantity example and vendors the component", () => {
     const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-number-field-"));
     try {

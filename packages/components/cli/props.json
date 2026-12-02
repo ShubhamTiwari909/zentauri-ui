@@ -31248,6 +31248,118 @@
         }
       ]
     },
+    "tool-run-card": {
+      "slug": "tool-run-card",
+      "subcomponents": [
+        {
+          "name": "static:ToolRunCard",
+          "displayName": "ToolRunCard",
+          "propsType": "ToolRunCardProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "errorMessage",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "A user-facing message for a failed run.",
+              "deprecated": false
+            },
+            {
+              "name": "input",
+              "type": "unknown",
+              "required": false,
+              "group": "behavior",
+              "description": "JSON-serializable tool input.",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "description": "Display name of the tool or step.",
+              "deprecated": false
+            },
+            {
+              "name": "onRetry",
+              "type": "(() => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Shows a retry button on a failed run. The parent owns retry state.",
+              "deprecated": false
+            },
+            {
+              "name": "output",
+              "type": "unknown",
+              "required": false,
+              "group": "behavior",
+              "description": "JSON-serializable tool output.",
+              "deprecated": false
+            },
+            {
+              "name": "status",
+              "type": "'pending' | 'running' | 'succeeded' | 'failed'",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "toolbar": {
       "slug": "toolbar",
       "subcomponents": [

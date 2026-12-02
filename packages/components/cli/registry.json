@@ -93,6 +93,7 @@
     "timezone-select",
     "toast",
     "toggle",
+    "tool-run-card",
     "toolbar",
     "tooltip",
     "tree-view",
@@ -309,6 +310,7 @@
     "timezone-select",
     "toast",
     "toggle",
+    "tool-run-card",
     "toolbar",
     "tooltip",
     "tree-view",
@@ -443,6 +445,10 @@
     "split-button": [
       "buttons",
       "dropdown"
+    ],
+    "tool-run-card": [
+      "buttons",
+      "json-viewer"
     ]
   },
   "peerHints": {
