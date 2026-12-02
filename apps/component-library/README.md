@@ -35,7 +35,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Metric     | Result           |
 | ---------- | ---------------- |
 | Test files | 178 passed (178)   |
-| Tests      | 2230 passed (2230) |
+| Tests      | 2231 passed (2231) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
@@ -43,7 +43,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Standalone animations          | 1          | 45    |
 | React hooks                    | 51         | 292   |
 | Design system facade           | 1          | 28    |
-| CLI and import rewriting       | 4          | 52    |
+| CLI and import rewriting       | 4          | 53    |
 | Accessibility (axe + keyboard) | 2          | 52    |
 | Permission system              | 1          | 47    |
 

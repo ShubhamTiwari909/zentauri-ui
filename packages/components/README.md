@@ -36,7 +36,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Metric     | Result           |
 | ---------- | ---------------- |
 | Test files | 178 passed (178)   |
-| Tests      | 2230 passed (2230) |
+| Tests      | 2231 passed (2231) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
@@ -44,7 +44,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Standalone animations          | 1          | 45    |
 | React hooks                    | 51         | 292   |
 | Design system facade           | 1          | 28    |
-| CLI and import rewriting       | 4          | 52    |
+| CLI and import rewriting       | 4          | 53    |
 | Accessibility (axe + keyboard) | 2          | 52    |
 | Permission system              | 1          | 47    |
 
@@ -69,7 +69,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/accessibility/axe-core.test.tsx`                                   |    34 |
 | `src/ui/audio-player/audio-player.test.tsx`                             |    34 |
 | `src/ui/grid/grid-layout.test.ts`                                       |    34 |
-| `cli/cli.integration.test.ts`                                           |    31 |
+| `cli/cli.integration.test.ts`                                           |    32 |
 | `src/ui/glass-card/glass-card.test.tsx`                                 |    31 |
 | `src/ui/masked-heading/masked-heading.test.tsx`                         |    31 |
 | `src/ui/orbit-system/orbit-system.test.tsx`                             |    29 |
@@ -946,6 +946,17 @@ Examples use package imports. After vendoring, substitute the import from your
 configured UI alias, such as `@/components/ui/sidebar`, and ensure Tailwind scans
 the vendored sources.
 
+### Copy the Filter Bar recipe
+
+```sh
+pnpm dlx @zentauri-ui/zentauri-components search "filterable orders table" --json
+pnpm dlx @zentauri-ui/zentauri-components info filter-bar --json
+```
+
+The recipe result includes the full TSX example, its preview path, and a command
+to vendor the components it uses. Copy the example into your app. If you vendor
+the dependencies, update the example imports to your configured local aliases.
+
 ### Registry (`cli/registry.json`)
 
 - **`components`**: sorted list of folder names under **`src/ui/`**, plus chart entries from **`src/charts/<type>`**, that `add` may copy. The file is **generated**; the canonical build lists live in **`tsup.config.ts`** as `uiComponentNames`, `uiAnimatedComponentNames`, and `chartEntryNames`, so animated-only entries such as **`spinner`** stay aligned with the CLI.
@@ -1053,7 +1064,7 @@ From this package directory in the monorepo:
 
 - `pnpm build` (or `npm run build`) — production bundle via `tsup` (Rollup treeshake + `scripts/prepend-use-client.mjs` via `onSuccess` so each UI entry under `dist/ui/`, animation entry under `dist/animations/`, chart entry under `dist/charts/`, and `dist/ui/<name>/animated.*` starts with `"use client"` where needed)
 - `pnpm dev` — `tsup` watch mode (same `onSuccess` hook after each rebuild)
-- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2230 test cases in total
+- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2231 test cases in total
 - `pnpm test:a11y` — focused accessibility coverage for package-level UI primitives and compound components: **axe-core** audits for every interactive component plus **keyboard-interaction** tests (focus order, arrow-key nav, Home/End, Escape/Enter) for the compound components
 - `pnpm check:tokens` — enforce the `--zui-*` token contract across design-system, variant, and local custom-property usage without generating a large checked-in token catalog
 - **`pnpm run generate:registry`** — runs `scripts/generate-registry.mjs`, which reads **`uiComponentNames`**, **`uiAnimatedComponentNames`**, **`animationEntryNames`**, **`chartEntryNames`**, and **`hooksEntryNames`** from `tsup.config.ts`, applies fixed **`nameAliases`**, scans each component/chart source to build **`peerHints`**, and writes **`cli/registry.json`** (`components` + `animations` + `hooks` + `peerHints`). Run this after adding or renaming UI, animation, chart, or hook entries so the CLI stays in sync (the script prints counts).

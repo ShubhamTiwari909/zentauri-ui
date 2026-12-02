@@ -106,6 +106,11 @@ import { searchExamples } from "./search-examples.mjs";
 /** Directory containing this script (`…/packages/components/cli`). */
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
+const recipes = JSON.parse(
+  readFileSync(join(__dirname, "recipes.json"), "utf8"),
+);
+const searchableExamples = { ...searchExamples, ...recipes };
+
 /**
  * Root of the components package (`…/packages/components`), i.e. parent of `cli/`.
  * All reads from `src/ui`, `src/charts`, `src/hooks`, `registry.json`, and `package.json` are
@@ -149,8 +154,8 @@ Usage:
   zentauri-components add <component> [...]       Copy UI components (and their hooks)
   zentauri-components add --animated <component>  Copy and validate an animated UI entry
   zentauri-components add hook <hook> [...]       Copy hook source only (plus transitive hook deps)
-  zentauri-components list                        Show addable components, charts, animations, and hooks
-  zentauri-components search <task> [--json]      Find components by task or name
+  zentauri-components list                        List components, charts, animations, hooks, and recipes
+  zentauri-components search <task> [--json]      Find components and recipes by task or name
   zentauri-components info <name> [--json]         Show install/import details for one entry
   zentauri-components theme <hex>                 Generate compact global --zui-* theme tokens
 
@@ -536,6 +541,8 @@ function resolveHookName(input, registry) {
 }
 
 function resolveAnyRegistryName(input, registry) {
+  const slug = input.trim().toLowerCase();
+  if (Object.hasOwn(recipes, slug)) return { kind: "recipe", name: slug };
   try {
     return { kind: "component", name: resolveComponentName(input, registry) };
   } catch {
@@ -593,6 +600,8 @@ function printList(registry) {
   console.log(animations.join("\n"));
   console.log("\nHooks:");
   console.log(hooks.join("\n"));
+  console.log("\nRecipes:");
+  console.log(Object.keys(recipes).join("\n"));
 }
 
 function importPathFor(name, kind, registry) {
@@ -614,9 +623,27 @@ function importPathFor(name, kind, registry) {
 }
 
 function describeEntry(name, kind, registry) {
-  const usage = Object.hasOwn(searchExamples, name)
-    ? searchExamples[name]
+  const usage = Object.hasOwn(searchableExamples, name)
+    ? searchableExamples[name]
     : null;
+  const infoCommand = `pnpm dlx @zentauri-ui/zentauri-components info ${name} --json`;
+  if (kind === "recipe") {
+    return {
+      name,
+      kind,
+      description: usage.description,
+      tasks: usage.tasks,
+      packageImport: null,
+      animatedImport: null,
+      addCommand: null,
+      infoCommand,
+      componentDependencies: usage.componentDependencies,
+      vendorDependenciesCommand: `pnpm dlx @zentauri-ui/zentauri-components add ${usage.componentDependencies.join(" ")}`,
+      docsPath: usage.docsPath,
+      example: usage.code,
+    };
+  }
+
   const packageImport = importPathFor(name, kind, registry);
   const addTarget = kind === "hook" ? `hook ${name}` : name;
   const animated = kind === "component" && isAnimatedComponent(name, registry);
@@ -631,7 +658,7 @@ function describeEntry(name, kind, registry) {
       ? `@zentauri-ui/zentauri-components/ui/${name}/animated`
       : null,
     addCommand: `pnpm dlx @zentauri-ui/zentauri-components add ${addTarget}`,
-    infoCommand: `pnpm dlx @zentauri-ui/zentauri-components info ${name} --json`,
+    infoCommand,
     componentDependencies:
       kind === "component"
         ? expandComponentDependencies([name], registry).slice(1)
@@ -662,6 +689,7 @@ function searchEntries(query, registry) {
   const names = [
     ...registry.components.map((name) => ({ name, kind: "component" })),
     ...registry.hooks.map((name) => ({ name, kind: "hook" })),
+    ...Object.keys(recipes).map((name) => ({ name, kind: "recipe" })),
   ];
   const aliases = Object.entries(registry.nameAliases ?? {});
 
@@ -670,8 +698,8 @@ function searchEntries(query, registry) {
       const entryAliases = aliases
         .filter(([, target]) => target === name)
         .map(([alias]) => alias);
-      const usage = Object.hasOwn(searchExamples, name)
-        ? searchExamples[name]
+      const usage = Object.hasOwn(searchableExamples, name)
+        ? searchableExamples[name]
         : null;
       const score = Math.max(
         ...[name, ...entryAliases, ...(usage?.tasks ?? [])].map((term) => {
@@ -700,14 +728,15 @@ function printSearch(query, registry, json) {
     printJson({ query, results });
   } else if (results.length === 0) {
     console.log(
-      `No components or hooks matched "${query}". Try zentauri-ui list.`,
+      `No components, hooks, or recipes matched "${query}". Try zentauri-ui list.`,
     );
   } else {
     for (const entry of results) {
       console.log(
         entry.name + (entry.description ? ` — ${entry.description}` : ""),
       );
-      console.log(`  Import: ${entry.packageImport}`);
+      if (entry.kind === "recipe") console.log(`  Recipe: ${entry.docsPath}`);
+      else console.log(`  Import: ${entry.packageImport}`);
       console.log(`  Usage: zentauri-ui info ${entry.name}`);
     }
   }
@@ -715,6 +744,15 @@ function printSearch(query, registry, json) {
 
 function printInfo(input, registry) {
   const { kind, name } = resolveAnyRegistryName(input, registry);
+  if (kind === "recipe") {
+    const entry = describeEntry(name, kind, registry);
+    console.log(`Name: ${name}`);
+    console.log("Type: recipe");
+    console.log(`Preview: ${entry.docsPath}`);
+    console.log(`Vendor dependencies: ${entry.vendorDependenciesCommand}`);
+    console.log(`\n${entry.description}\n\n${entry.example}`);
+    return;
+  }
   const peers = kind === "component" ? (registry.peerHints?.[name] ?? []) : [];
 
   console.log(`Name: ${name}`);
@@ -1591,7 +1629,7 @@ async function main() {
   }
   if (cmd === "info") {
     if (rest.length === 0) {
-      console.error("Usage: zentauri-components info <component|hook>");
+      console.error("Usage: zentauri-components info <component|hook|recipe>");
       process.exitCode = 1;
       return;
     }

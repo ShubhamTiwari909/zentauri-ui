@@ -39,6 +39,44 @@ function runCliError(cwd: string, args: string[]): string {
 }
 
 describe("zentauri-ui CLI", () => {
+  it("finds the Filter Bar recipe and returns the exact copyable source and dependencies", () => {
+    const cwd = tmpdir();
+    const source = readFileSync(
+      join(packageRoot, "cli", "recipes", "filter-bar.tsx"),
+      "utf8",
+    );
+    const { results } = JSON.parse(
+      runCli(cwd, [
+        "search",
+        "filter orders by date range and multiple statuses",
+        "--json",
+      ]),
+    );
+    expect(results[0]).toMatchObject({
+      name: "filter-bar",
+      kind: "recipe",
+      packageImport: null,
+      docsPath: "/preview/recipes/filter-bar",
+      componentDependencies: [
+        "buttons",
+        "combobox",
+        "data-table",
+        "date-picker",
+      ],
+      vendorDependenciesCommand: expect.stringContaining(
+        "add buttons combobox data-table date-picker",
+      ),
+      example: source,
+    });
+    expect(
+      JSON.parse(runCli(cwd, ["info", "FILTER-BAR", "--json"])),
+    ).toMatchObject({
+      kind: "recipe",
+      example: source,
+      props: null,
+    });
+  });
+
   it("finds Tag Input for pasted email tasks and vendors the public entry", () => {
     const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-tags-"));
     try {

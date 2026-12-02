@@ -171,6 +171,11 @@ export const sidebarChartsData: SidebarNavGroup[] = [
 export const sidebarComponentsData: SidebarNavGroup[] = [
   ...sidebarRouteDataShared,
   {
+    title: "Recipes",
+    showCount: false,
+    items: [{ title: "Filter Bar", href: "/preview/recipes/filter-bar" }],
+  },
+  {
     title: "Components",
     showCount: true,
     items: [
@@ -261,6 +266,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
       {
         title: "Command palette",
         href: "/preview/components/command",
+      },
+      {
+        title: "Confirmation Dialog",
+        href: "/preview/components/confirmation-dialog",
       },
       {
         title: "Console Viewer",
@@ -360,10 +369,6 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
       {
         title: "Masked Heading",
         href: "/preview/components/masked-heading",
-      },
-      {
-        title: "Confirmation Dialog",
-        href: "/preview/components/confirmation-dialog",
       },
       {
         title: "Modal",

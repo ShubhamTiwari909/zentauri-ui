@@ -30,6 +30,7 @@ describe("ConfirmationDialog", () => {
     );
 
     const opener = screen.getByRole("button", { name: labels.triggerLabel });
+    expect(opener).toHaveClass("min-h-10", "px-3", "py-2");
     await user.click(opener);
     const dialog = openDialog();
     expect(dialog).toHaveAccessibleDescription(labels.description);
