@@ -133,6 +133,7 @@ export const CLI_ADD_COMPONENTS = [
   "timezone-select",
   "toast",
   "toggle",
+  "sidebar",
   "toolbar",
   "tooltip",
   "tree-view",

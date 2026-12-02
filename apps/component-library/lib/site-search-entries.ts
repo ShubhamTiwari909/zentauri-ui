@@ -21,6 +21,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/sidebar": [
+    "app shell",
+    "dashboard navigation",
+    "mobile navigation",
+    "collapsible sidebar",
+  ],
   "/preview/typography/editorial": [
     "Footnotes",
     "backlink",
@@ -173,7 +179,7 @@ function buildSiteSearchEntries(): SiteSearchEntryRecord[] {
       const hookMeta = hookMetaForHref(item.href);
       const keywords = hookMeta
         ? [hookMeta.name, hookMeta.module, hookMeta.slug]
-        : pathKeywordTokens(item.href);
+        : [...pathKeywordTokens(item.href), ...(navKeywords[item.href] ?? [])];
       byHref.set(item.href, {
         id: item.href,
         label: item.title,

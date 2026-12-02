@@ -68,6 +68,7 @@ export * from "./request-timeline-viewer";
 export * from "./scroll-area";
 export * from "./scroll-expand";
 export * from "./secret-reveal";
+export * from "./sidebar";
 export * from "./select";
 export * from "./skeleton";
 export * from "./sortable-list";

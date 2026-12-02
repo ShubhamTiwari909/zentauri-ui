@@ -101,6 +101,8 @@ import {
   rewriteImports,
 } from "./rewrite-imports.mjs";
 
+import { searchExamples } from "./search-examples.mjs";
+
 /** Directory containing this script (`…/packages/components/cli`). */
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -148,7 +150,8 @@ Usage:
   zentauri-components add --animated <component>  Copy and validate an animated UI entry
   zentauri-components add hook <hook> [...]       Copy hook source only (plus transitive hook deps)
   zentauri-components list                        Show addable components, charts, animations, and hooks
-  zentauri-components info <name>                 Show install/import details for one entry
+  zentauri-components search <task> [--json]      Find components by task or name
+  zentauri-components info <name> [--json]         Show install/import details for one entry
   zentauri-components theme <hex>                 Generate compact global --zui-* theme tokens
 
 List of components:
@@ -610,6 +613,106 @@ function importPathFor(name, kind, registry) {
   return `@zentauri-ui/zentauri-components/ui/${name}`;
 }
 
+function describeEntry(name, kind, registry) {
+  const usage = Object.hasOwn(searchExamples, name)
+    ? searchExamples[name]
+    : null;
+  const packageImport = importPathFor(name, kind, registry);
+  const addTarget = kind === "hook" ? `hook ${name}` : name;
+  const animated = kind === "component" && isAnimatedComponent(name, registry);
+
+  return {
+    name,
+    kind,
+    description: usage?.description ?? null,
+    tasks: usage?.tasks ?? [],
+    packageImport,
+    animatedImport: animated
+      ? `@zentauri-ui/zentauri-components/ui/${name}/animated`
+      : null,
+    addCommand: `pnpm dlx @zentauri-ui/zentauri-components add ${addTarget}`,
+    infoCommand: `pnpm dlx @zentauri-ui/zentauri-components info ${name} --json`,
+    componentDependencies:
+      kind === "component"
+        ? expandComponentDependencies([name], registry).slice(1)
+        : [],
+    peerHints: kind === "component" ? (registry.peerHints?.[name] ?? []) : [],
+    example: usage?.code ?? null,
+  };
+}
+
+function printJson(result) {
+  console.log(JSON.stringify({ schemaVersion: 1, ...result }, null, 2));
+}
+
+function searchWords(value) {
+  return (
+    value
+      .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+      .toLowerCase()
+      .match(/[a-z0-9]+/g) ?? []
+  );
+}
+
+function searchEntries(query, registry) {
+  const tokens = searchWords(query);
+  const words = new Set(tokens);
+  const phrase = ` ${tokens.join(" ")} `;
+  const exactQuery = query.toLowerCase();
+  const names = [
+    ...registry.components.map((name) => ({ name, kind: "component" })),
+    ...registry.hooks.map((name) => ({ name, kind: "hook" })),
+  ];
+  const aliases = Object.entries(registry.nameAliases ?? {});
+
+  return names
+    .map(({ name, kind }) => {
+      const entryAliases = aliases
+        .filter(([, target]) => target === name)
+        .map(([alias]) => alias);
+      const usage = Object.hasOwn(searchExamples, name)
+        ? searchExamples[name]
+        : null;
+      const score = Math.max(
+        ...[name, ...entryAliases, ...(usage?.tasks ?? [])].map((term) => {
+          const termTokens = searchWords(term);
+          const termPhrase = ` ${termTokens.join(" ")} `;
+          if (exactQuery === term.toLowerCase() || phrase === termPhrase)
+            return 100;
+          const matching = termTokens.filter((token) =>
+            words.has(token),
+          ).length;
+          if (phrase.includes(termPhrase)) return 20 + matching;
+          return matching;
+        }),
+      );
+      return { name, kind, score };
+    })
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
+    .slice(0, 10)
+    .map(({ name, kind }) => describeEntry(name, kind, registry));
+}
+
+function printSearch(query, registry, json) {
+  const results = searchEntries(query, registry);
+  if (json) {
+    printJson({ query, results });
+  } else if (results.length === 0) {
+    console.log(
+      `No components or hooks matched "${query}". Try zentauri-ui list.`,
+    );
+  } else {
+    for (const entry of results) {
+      console.log(
+        entry.name + (entry.description ? ` — ${entry.description}` : ""),
+      );
+      console.log(`  Import: ${entry.packageImport}`);
+      console.log(`  Usage: zentauri-ui info ${entry.name}`);
+    }
+  }
+}
+
 function printInfo(input, registry) {
   const { kind, name } = resolveAnyRegistryName(input, registry);
   const peers = kind === "component" ? (registry.peerHints?.[name] ?? []) : [];
@@ -629,6 +732,10 @@ function printInfo(input, registry) {
   }
   if (peers.length > 0) {
     console.log(`Peer hints: ${peers.join(", ")}`);
+  }
+  if (Object.hasOwn(searchExamples, name)) {
+    const usage = searchExamples[name];
+    console.log(`\n${usage.description}\n\n${usage.code}`);
   }
 }
 
@@ -1440,6 +1547,7 @@ async function main() {
       selector: { type: "string" },
       dark: { type: "string" },
       animated: { type: "boolean" },
+      json: { type: "boolean" },
     },
   });
 
@@ -1473,13 +1581,34 @@ async function main() {
     printList(loadRegistry());
     return;
   }
+  if (cmd === "search") {
+    const query = rest.join(" ").trim();
+    if (!query) {
+      throw new Error('Usage: zentauri-ui search "<task>" [--json]');
+    }
+    printSearch(query, loadRegistry(), values.json);
+    return;
+  }
   if (cmd === "info") {
     if (rest.length === 0) {
       console.error("Usage: zentauri-components info <component|hook>");
       process.exitCode = 1;
       return;
     }
-    printInfo(rest[0], loadRegistry());
+    const registry = loadRegistry();
+    if (values.json) {
+      const { name, kind } = resolveAnyRegistryName(rest[0], registry);
+      const catalog = JSON.parse(
+        readFileSync(join(__dirname, "props.json"), "utf8"),
+      );
+      const props =
+        kind === "component" && Object.hasOwn(catalog.components, name)
+          ? catalog.components[name]
+          : null;
+      printJson({ ...describeEntry(name, kind, registry), props });
+    } else {
+      printInfo(rest[0], registry);
+    }
     return;
   }
   if (cmd === "add") {

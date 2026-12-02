@@ -74,6 +74,7 @@
     "search",
     "secret-reveal",
     "select",
+    "sidebar",
     "skeleton",
     "slide-to-complete",
     "slider",
@@ -285,6 +286,7 @@
     "search",
     "secret-reveal",
     "select",
+    "sidebar",
     "skeleton",
     "slide-to-complete",
     "slider",
@@ -425,6 +427,9 @@
     ],
     "search": [
       "inputs"
+    ],
+    "sidebar": [
+      "drawer"
     ],
     "split-button": [
       "buttons",

@@ -482,6 +482,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/slider",
       },
       {
+        title: "Sidebar",
+        href: "/preview/components/sidebar",
+      },
+      {
         title: "Spinner",
         href: "/preview/components/spinner",
       },
