@@ -1,5 +1,43 @@
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
+  "tag-input": {
+    tasks: [
+      "tag input",
+      "token field",
+      "chips input",
+      "paste email addresses",
+      "paste to add",
+      "multiple email addresses",
+      "invite recipients",
+      "bulk invite",
+      "project labels",
+      "add keywords",
+    ],
+    description:
+      "Create removable tags from typed text or pasted values. Validate each entry independently and keep rejected values in the editor for correction.",
+    code: `"use client";
+
+import { TagInput } from "@zentauri-ui/zentauri-components/ui/tag-input";
+
+const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+export default function InviteRecipients() {
+  return (
+    <TagInput
+      appearance="teal"
+      label="Email addresses"
+      name="recipients"
+      inputMode="email"
+      autoComplete="off"
+      placeholder="Paste or type emails"
+      getTagKey={(email) => email.toLowerCase()}
+      validateTag={(email) =>
+        emailPattern.test(email) ? undefined : "Enter a valid email address."
+      }
+    />
+  );
+}`,
+  },
   "confirmation-dialog": {
     tasks: [
       "confirmation dialog",

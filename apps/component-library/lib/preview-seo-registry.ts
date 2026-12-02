@@ -84,6 +84,7 @@ import splitButton from "@/content/seo/preview/components/split-button.json";
 import slider from "@/content/seo/preview/components/slider.json";
 import spinner from "@/content/seo/preview/components/spinner.json";
 import table from "@/content/seo/preview/components/table.json";
+import tagInput from "@/content/seo/preview/components/tag-input.json";
 import tabs from "@/content/seo/preview/components/tabs.json";
 import timezoneSelect from "@/content/seo/preview/components/timezone-select.json";
 import timeTravelInspector from "@/content/seo/preview/components/time-travel-inspector.json";
@@ -191,6 +192,7 @@ const previewSeoRegistry = {
   slider: slider as PreviewSeoDocument,
   spinner: spinner as PreviewSeoDocument,
   table: table as PreviewSeoDocument,
+  "tag-input": tagInput as PreviewSeoDocument,
   tabs: tabs as PreviewSeoDocument,
   "time-travel-inspector": timeTravelInspector as PreviewSeoDocument,
   timeline: timeline as PreviewSeoDocument,

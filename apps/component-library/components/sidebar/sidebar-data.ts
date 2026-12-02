@@ -498,6 +498,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/table",
       },
       {
+        title: "Tag Input",
+        href: "/preview/components/tag-input",
+      },
+      {
         title: "Tabs",
         href: "/preview/components/tabs",
       },

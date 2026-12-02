@@ -21,7 +21,7 @@ Counted from the entry lists in `tsup.config.ts`. Refresh with `pnpm --filter @z
 
 | Surface             | Count | Import shape                                          |
 | ------------------- | ----: | ----------------------------------------------------- |
-| Static UI entries   |    96 | `@zentauri-ui/zentauri-components/ui/<name>`          |
+| Static UI entries   |    97 | `@zentauri-ui/zentauri-components/ui/<name>`          |
 | Animated UI entries |    52 | `@zentauri-ui/zentauri-components/ui/<name>/animated` |
 | Animation entries   |    41 | `@zentauri-ui/zentauri-components/animations/<name>`  |
 | Chart entries       |     9 | `@zentauri-ui/zentauri-components/charts/<type>`      |
@@ -35,16 +35,16 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 
 | Metric     | Result           |
 | ---------- | ---------------- |
-| Test files | 177 passed (177)   |
-| Tests      | 2225 passed (2225) |
+| Test files | 178 passed (178)   |
+| Tests      | 2230 passed (2230) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
-| Components and UI utilities    | 117        | 1710  |
+| Components and UI utilities    | 118        | 1714  |
 | Standalone animations          | 1          | 45    |
 | React hooks                    | 51         | 292   |
 | Design system facade           | 1          | 28    |
-| CLI and import rewriting       | 4          | 51    |
+| CLI and import rewriting       | 4          | 52    |
 | Accessibility (axe + keyboard) | 2          | 52    |
 | Permission system              | 1          | 47    |
 
@@ -69,9 +69,9 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/accessibility/axe-core.test.tsx`                                   |    34 |
 | `src/ui/audio-player/audio-player.test.tsx`                             |    34 |
 | `src/ui/grid/grid-layout.test.ts`                                       |    34 |
+| `cli/cli.integration.test.ts`                                           |    31 |
 | `src/ui/glass-card/glass-card.test.tsx`                                 |    31 |
 | `src/ui/masked-heading/masked-heading.test.tsx`                         |    31 |
-| `cli/cli.integration.test.ts`                                           |    30 |
 | `src/ui/orbit-system/orbit-system.test.tsx`                             |    29 |
 | `src/lib/facade.test.ts`                                                |    28 |
 | `src/ui/calendar/date-utils.test.ts`                                    |    28 |
@@ -203,6 +203,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/confirmation-dialog/confirmation-dialog.test.tsx`               |     4 |
 | `src/ui/file-upload/file-upload.test.tsx`                               |     4 |
 | `src/ui/tabs/tabs.test.tsx`                                             |     4 |
+| `src/ui/tag-input/tag-input.test.tsx`                                   |     4 |
 | `src/ui/tooltip/tooltip.test.tsx`                                       |     4 |
 | `src/ui/typography/typography.types.test.tsx`                           |     4 |
 | `src/hooks/useClickOutside/useClickOutside.test.tsx`                    |     3 |
@@ -938,7 +939,8 @@ Search ranks component and hook names, aliases, and curated task phrases. The JS
 output includes package imports, source-copy commands, dependency hints, and
 usage examples where available. Use `info <name> --json` for the component’s prop
 metadata. The initial examples cover the app shell, date ranges, searchable
-multi-select, multiline input, sortable tables, and confirmation dialogs with async deletes.
+multi-select, multiline input, sortable tables, async delete confirmations, and
+pasting multiple email addresses into a tag field.
 
 Examples use package imports. After vendoring, substitute the import from your
 configured UI alias, such as `@/components/ui/sidebar`, and ensure Tailwind scans
@@ -1051,7 +1053,7 @@ From this package directory in the monorepo:
 
 - `pnpm build` (or `npm run build`) — production bundle via `tsup` (Rollup treeshake + `scripts/prepend-use-client.mjs` via `onSuccess` so each UI entry under `dist/ui/`, animation entry under `dist/animations/`, chart entry under `dist/charts/`, and `dist/ui/<name>/animated.*` starts with `"use client"` where needed)
 - `pnpm dev` — `tsup` watch mode (same `onSuccess` hook after each rebuild)
-- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2225 test cases in total
+- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2230 test cases in total
 - `pnpm test:a11y` — focused accessibility coverage for package-level UI primitives and compound components: **axe-core** audits for every interactive component plus **keyboard-interaction** tests (focus order, arrow-key nav, Home/End, Escape/Enter) for the compound components
 - `pnpm check:tokens` — enforce the `--zui-*` token contract across design-system, variant, and local custom-property usage without generating a large checked-in token catalog
 - **`pnpm run generate:registry`** — runs `scripts/generate-registry.mjs`, which reads **`uiComponentNames`**, **`uiAnimatedComponentNames`**, **`animationEntryNames`**, **`chartEntryNames`**, and **`hooksEntryNames`** from `tsup.config.ts`, applies fixed **`nameAliases`**, scans each component/chart source to build **`peerHints`**, and writes **`cli/registry.json`** (`components` + `animations` + `hooks` + `peerHints`). Run this after adding or renaming UI, animation, chart, or hook entries so the CLI stays in sync (the script prints counts).

@@ -81,6 +81,7 @@ export * from "./slider";
 export * from "./spinner";
 export * from "./table";
 export * from "./tabs";
+export * from "./tag-input";
 export * from "./terminal-emulator";
 export * from "./timeline";
 export * from "./toast";
