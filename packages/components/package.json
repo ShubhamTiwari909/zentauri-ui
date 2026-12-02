@@ -61,6 +61,7 @@
       "require": "./dist/design-system/facade.js"
     },
     "./props.json": "./cli/props.json",
+    "./recipes.json": "./cli/recipes.json",
     "./ui/time-travel-inspector/history": {
       "types": "./dist/ui/time-travel-inspector/history.d.ts",
       "import": "./dist/ui/time-travel-inspector/history.mjs",
@@ -118,6 +119,7 @@
     "build:types": "tsc -p tsconfig.emit-types.json",
     "build": "npm run build:js && npm run build:types",
     "generate:registry": "node scripts/generate-registry.mjs",
+    "generate:recipes": "node scripts/generate-recipes.mjs",
     "generate:props": "node scripts/generate-props.mjs",
     "generate:surface": "node scripts/generate-package-surface.mjs",
     "update:test-health": "node scripts/update-test-health.mjs",
@@ -125,7 +127,7 @@
     "check:props": "node scripts/check-props.mjs",
     "check:exports": "node scripts/check-exports.mjs",
     "check:surface": "node scripts/check-package-surface.mjs",
-    "prepack": "npm run build && node scripts/generate-registry.mjs && node scripts/generate-props.mjs && node scripts/generate-package-surface.mjs && node scripts/check-design-tokens.mjs && node scripts/check-props.mjs && node scripts/check-package-surface.mjs && node scripts/check-exports.mjs",
+    "prepack": "npm run build && node scripts/generate-registry.mjs && node scripts/generate-recipes.mjs && node scripts/generate-props.mjs && node scripts/generate-package-surface.mjs && node scripts/check-design-tokens.mjs && node scripts/check-props.mjs && node scripts/check-package-surface.mjs && node scripts/check-exports.mjs",
     "lint": "eslint .",
     "check-types": "tsc -p tsconfig.check-types.json --noEmit",
     "test": "vitest run",

@@ -8,6 +8,7 @@ function shouldShowThemeToggle(pathname: string | null) {
   if (!pathname) return false;
   return (
     pathname.startsWith("/preview/components/") ||
+    pathname.startsWith("/preview/recipes/") ||
     pathname === "/preview/installation" ||
     pathname === "/preview/tokens" ||
     pathname.startsWith("/preview/typography/") ||

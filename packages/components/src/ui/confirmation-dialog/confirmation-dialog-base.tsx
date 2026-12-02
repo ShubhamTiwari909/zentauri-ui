@@ -79,7 +79,11 @@ export function ConfirmationDialogBase({
   return (
     <Modal open={open} onOpenChange={requestOpen}>
       {triggerLabel && (
-        <ModalTrigger aria-haspopup="dialog" aria-expanded={open}>
+        <ModalTrigger
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          className={confirmationDialogActionVariants()}
+        >
           {triggerLabel}
         </ModalTrigger>
       )}
