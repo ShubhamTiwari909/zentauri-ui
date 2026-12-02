@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { SiteSearchProvider } from "@/components/common/site-search/site-search-provider";
 import { SidebarLayout } from "./sidebar-layout";
-import { sidebarComponentsData } from "./sidebar-data";
+import { sidebarChartsData, sidebarComponentsData } from "./sidebar-data";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/preview",
@@ -42,6 +42,16 @@ describe("SidebarLayout", () => {
     );
 
     expect(screen.getByTestId("test-child")).toBeInTheDocument();
+  });
+
+  it("shows Filter Bar in non-component preview navigation", () => {
+    renderWithSearch(
+      <SidebarLayout sideBarContent={sidebarChartsData}>Charts</SidebarLayout>,
+    );
+    expect(screen.getByRole("link", { name: "Filter Bar" })).toHaveAttribute(
+      "href",
+      "/preview/recipes/filter-bar",
+    );
   });
 
   it("has mobile menu closed by default", () => {

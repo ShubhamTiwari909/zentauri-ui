@@ -137,6 +137,7 @@ export const CLI_ADD_COMPONENTS = [
   "toast",
   "toggle",
   "sidebar",
+  "tool-run-card",
   "toolbar",
   "tooltip",
   "tree-view",

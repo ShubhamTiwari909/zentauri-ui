@@ -95,6 +95,7 @@ import toggle from "@/content/seo/preview/components/toggle.json";
 import tokens from "@/content/seo/preview/components/tokens.json";
 import changeImpactExplorer from "@/content/seo/preview/components/change-impact-explorer.json";
 import sidebar from "@/content/seo/preview/components/sidebar.json";
+import toolRunCard from "@/content/seo/preview/components/tool-run-card.json";
 import toolbar from "@/content/seo/preview/components/toolbar.json";
 import tooltip from "@/content/seo/preview/components/tooltip.json";
 import treeView from "@/content/seo/preview/components/tree-view.json";
@@ -203,6 +204,7 @@ const previewSeoRegistry = {
   tokens: tokens as PreviewSeoDocument,
   "change-impact-explorer": changeImpactExplorer as PreviewSeoDocument,
   sidebar: sidebar as PreviewSeoDocument,
+  "tool-run-card": toolRunCard as PreviewSeoDocument,
   toolbar: toolbar as PreviewSeoDocument,
   tooltip: tooltip as PreviewSeoDocument,
   "tree-view": treeView as PreviewSeoDocument,

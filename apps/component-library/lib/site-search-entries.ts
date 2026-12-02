@@ -21,6 +21,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/tool-run-card": [
+    "agent run inspector",
+    "tool status",
+    "execution trace",
+    "tool inputs and outputs",
+  ],
   "/preview/components/number-field": [
     "quantity",
     "spinbutton",

@@ -189,8 +189,8 @@ export default function FilterableOrders() {
 
   return (
     <section aria-label="Filterable orders" className="min-w-0">
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="min-w-0 space-y-1.5">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-end">
+        <div className="w-full min-w-0 space-y-1.5 sm:w-auto">
           <p className="text-sm font-medium">Order date</p>
           <DatePicker
             ref={dateTrigger}
@@ -206,10 +206,11 @@ export default function FilterableOrders() {
             locale="en-US"
             placeholder="Any date"
             aria-label="Filter by order date"
+            className="w-full sm:w-auto"
             size="sm"
           />
         </div>
-        <div className="min-w-0 space-y-1.5">
+        <div className="w-full min-w-0 space-y-1.5 sm:w-56">
           <p className="text-sm font-medium">Status</p>
           <Combobox
             multiple
@@ -223,11 +224,24 @@ export default function FilterableOrders() {
               variant="outline"
               aria-label="Filter by status"
               ref={statusTrigger}
-              className="min-w-32 justify-between"
+              className="w-full justify-between"
             >
               {selectedStatuses.length
                 ? `${selectedStatuses.length} selected`
                 : "Any status"}
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m4 6 4 4 4-4" />
+              </svg>
             </ComboboxTrigger>
             <ComboboxContent>
               <ComboboxSearch

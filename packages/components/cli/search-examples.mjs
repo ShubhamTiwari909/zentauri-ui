@@ -1,5 +1,57 @@
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
+  "tool-run-card": {
+    tasks: [
+      "tool run card",
+      "agent run inspector",
+      "agent tool call status",
+      "tool execution timeline",
+      "show tool input and output",
+      "pending running succeeded failed",
+      "debug agent runs",
+    ],
+    description:
+      "Inspect agent tool runs with pending, running, succeeded, and failed states. Show JSON inputs and outputs, a failure message, or a retry action.",
+    code: `import {
+  ToolRunCard,
+  type ToolRunCardProps,
+} from "@zentauri-ui/zentauri-components/ui/tool-run-card";
+
+const runs: ToolRunCardProps[] = [
+  {
+    name: "Load order",
+    status: "succeeded",
+    input: { orderId: "ORD-1047" },
+    output: { quantity: 4 },
+  },
+  {
+    name: "Check inventory",
+    status: "running",
+    input: { item: "Packing boxes" },
+  },
+  {
+    name: "Estimate shipping",
+    status: "failed",
+    errorMessage: "The shipping estimate timed out.",
+  },
+  {
+    name: "Prepare fulfillment summary",
+    status: "pending",
+  },
+];
+
+export default function AgentRunInspector() {
+  return (
+    <ol aria-label="Order fulfillment tool runs" className="grid gap-3">
+      {runs.map((run) => (
+        <li key={run.name}>
+          <ToolRunCard {...run} appearance="teal" />
+        </li>
+      ))}
+    </ol>
+  );
+}`,
+  },
   "number-field": {
     tasks: [
       "number field",

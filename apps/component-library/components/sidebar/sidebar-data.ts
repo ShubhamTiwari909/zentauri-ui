@@ -47,6 +47,11 @@ const sidebarRouteDataShared = [
       },
     ],
   },
+  {
+    title: "Recipes",
+    showCount: false,
+    items: [{ title: "Filter Bar", href: "/preview/recipes/filter-bar" }],
+  },
 ];
 
 const typographySidebarItems = [
@@ -170,11 +175,6 @@ export const sidebarChartsData: SidebarNavGroup[] = [
 
 export const sidebarComponentsData: SidebarNavGroup[] = [
   ...sidebarRouteDataShared,
-  {
-    title: "Recipes",
-    showCount: false,
-    items: [{ title: "Filter Bar", href: "/preview/recipes/filter-bar" }],
-  },
   {
     title: "Components",
     showCount: true,
@@ -533,6 +533,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
       {
         title: "Toggle",
         href: "/preview/components/toggle",
+      },
+      {
+        title: "Tool Run Card",
+        href: "/preview/components/tool-run-card",
       },
       {
         title: "Toolbar",

@@ -95,6 +95,7 @@ const uiComponentNames = [
   "toast",
   "wizard",
   "toggle",
+  "tool-run-card",
   "toolbar",
   "tooltip",
   "tree-view",
