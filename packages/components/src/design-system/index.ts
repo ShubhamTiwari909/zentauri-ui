@@ -20,6 +20,7 @@ export * from "./code-block";
 export * from "./code-diff";
 export * from "./combobox";
 export * from "./command";
+export * from "./confirmation-dialog";
 export * from "./console-viewer";
 export * from "./context-menu";
 export * from "./copy-button";

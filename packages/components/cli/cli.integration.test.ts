@@ -39,6 +39,48 @@ function runCliError(cwd: string, args: string[]): string {
 }
 
 describe("zentauri-ui CLI", () => {
+  it("finds and vendors the Confirmation Dialog for async delete tasks", () => {
+    const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-confirmation-"));
+    try {
+      const response = JSON.parse(
+        runCli(dir, ["search", "confirm an async delete", "--json"]),
+      );
+      expect(response).toMatchObject({ schemaVersion: 1 });
+      expect(response.results[0]).toMatchObject({
+        name: "confirmation-dialog",
+        packageImport:
+          "@zentauri-ui/zentauri-components/ui/confirmation-dialog",
+        componentDependencies: ["modal"],
+        example: expect.stringContaining('method: "DELETE"'),
+      });
+      const info = JSON.parse(
+        runCli(dir, ["info", "confirmation-dialog", "--json"]),
+      );
+      const appearance = info.props.subcomponents[0].props.find(
+        (prop: { name: string }) => prop.name === "appearance",
+      );
+      expect(appearance.options).toHaveLength(26);
+
+      runCli(dir, ["init"]);
+      runCli(dir, ["add", "confirmation-dialog"]);
+      const ui = join(dir, "src", "components", "ui");
+      expect(existsSync(join(ui, "confirmation-dialog", "index.ts"))).toBe(
+        true,
+      );
+      expect(existsSync(join(ui, "modal", "index.ts"))).toBe(true);
+      expect(
+        existsSync(join(dir, "src", "hooks", "useFocusManagement", "index.ts")),
+      ).toBe(true);
+      expect(
+        existsSync(
+          join(dirname(ui), "design-system", "confirmation-dialog.ts"),
+        ),
+      ).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("ranks task matches and returns real usage examples in JSON", () => {
     const cwd = tmpdir();
     for (const [query, name, code] of [

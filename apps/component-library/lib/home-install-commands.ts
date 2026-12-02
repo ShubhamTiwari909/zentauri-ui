@@ -71,6 +71,7 @@ export const CLI_ADD_COMPONENTS = [
   "combobox",
   "command",
   "console-viewer",
+  "confirmation-dialog",
   "context-menu",
   "copy-button",
   "data-table",
