@@ -1,5 +1,8 @@
+import { catalogSearchExamples } from "./catalog-search-examples.mjs";
+
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
+  ...catalogSearchExamples,
   "tool-run-card": {
     tasks: [
       "tool run card",
