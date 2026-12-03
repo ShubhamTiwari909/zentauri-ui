@@ -314,7 +314,49 @@ describe("zentauri-ui CLI", () => {
       packageImport: "@zentauri-ui/zentauri-components/permission",
       addCommand: null,
       example: expect.stringContaining("<Can permission="),
+      props: {
+        slug: "permission",
+        subcomponents: [
+          {
+            displayName: "Can",
+            propsType: "CanProps",
+            props: expect.arrayContaining([
+              expect.objectContaining({ name: "permission", required: false }),
+            ]),
+          },
+          { displayName: "Cannot", propsType: "CanProps" },
+          {
+            displayName: "PermissionBoundary",
+            propsType: "PermissionBoundaryProps",
+          },
+          {
+            displayName: "PermissionProvider",
+            props: expect.arrayContaining([
+              expect.objectContaining({ name: "children", required: true }),
+              expect.objectContaining({
+                name: "loadPermissions",
+                required: false,
+              }),
+            ]),
+          },
+          {
+            displayName: "Role",
+            props: expect.arrayContaining([
+              expect.objectContaining({ name: "name", required: true }),
+            ]),
+          },
+          {
+            displayName: "RouteGuard",
+            props: expect.arrayContaining([
+              expect.objectContaining({ name: "redirectTo", required: false }),
+            ]),
+          },
+        ],
+      },
     });
+    expect(info.props.subcomponents[1].props).toEqual(
+      info.props.subcomponents[0].props,
+    );
     expect(results[0]).toMatchObject({
       name: info.name,
       example: info.example,

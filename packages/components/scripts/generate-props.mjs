@@ -772,12 +772,69 @@ function readPropsFile({ program, checker, componentName, sourceKind }) {
 }
 
 /**
+ * Read props from the standalone Permission System entry. Resolve each public
+ * component's own parameter so Can and Cannot both appear with their shared type.
+ * @param {ts.Program} program
+ * @param {ts.TypeChecker} checker
+ */
+function readPermissionProps(program, checker) {
+  const entry = program.getSourceFile(join(srcDir, "permission", "index.ts"));
+  const entrySymbol = entry && checker.getSymbolAtLocation(entry);
+  if (!entrySymbol) {
+    throw new Error(
+      "Could not load the Permission System entry for props metadata.",
+    );
+  }
+
+  const subcomponents = [];
+  for (const exported of checker.getExportsOfModule(entrySymbol)) {
+    const name = exported.getName();
+    if (!/^[A-Z]/.test(name)) continue;
+
+    const symbol =
+      exported.flags & ts.SymbolFlags.Alias
+        ? checker.getAliasedSymbol(exported)
+        : exported;
+    const component = symbol.valueDeclaration;
+    if (!component || !ts.isFunctionDeclaration(component)) continue;
+
+    const annotation = component.parameters[0]?.type;
+    if (!annotation) continue;
+
+    const type = checker.getTypeAtLocation(annotation);
+    const propsDeclaration = (type.aliasSymbol ?? type.symbol)
+      ?.getDeclarations()
+      ?.find(
+        (node) =>
+          ts.isTypeAliasDeclaration(node) || ts.isInterfaceDeclaration(node),
+      );
+    if (!propsDeclaration) continue;
+
+    const props = readPropsForNode(
+      propsDeclaration,
+      checker,
+      undefined,
+      "permission",
+    );
+    if (props.length === 0) continue;
+
+    subcomponents.push({
+      name: `static:${name}`,
+      displayName: name,
+      propsType: propsDeclaration.name.text,
+      source: "static",
+      props,
+    });
+  }
+  return subcomponents.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
  * Build the complete props documentation manifest in memory.
  *
  * This is exported so `check-props.mjs` can regenerate the expected manifest
- * without writing to disk. The component universe is the union of static UI
- * entries and animated UI entries from `tsup.config.ts`, which includes
- * animated-only components such as `spinner`.
+ * without writing to disk. It covers static and animated UI entries from
+ * `tsup.config.ts` and the standalone Permission System entry.
  *
  * @returns {{
  *   $schema: string,
@@ -792,7 +849,11 @@ export function buildPropsManifest() {
     readTsupList("uiAnimatedComponentNames"),
   );
   const componentNames = [
-    ...new Set([...uiComponentNames, ...uiAnimatedComponentNames]),
+    ...new Set([
+      ...uiComponentNames,
+      ...uiAnimatedComponentNames,
+      "permission",
+    ]),
   ].sort();
   const { options, fileNames } = readCompilerOptions();
   const program = ts.createProgram(fileNames, options);
@@ -800,22 +861,25 @@ export function buildPropsManifest() {
   const components = {};
 
   for (const componentName of componentNames) {
-    const subcomponents = [
-      ...readPropsFile({
-        program,
-        checker,
-        componentName,
-        sourceKind: "static",
-      }),
-      ...(uiAnimatedComponentNames.has(componentName)
-        ? readPropsFile({
-            program,
-            checker,
-            componentName,
-            sourceKind: "animated",
-          })
-        : []),
-    ];
+    const subcomponents =
+      componentName === "permission"
+        ? readPermissionProps(program, checker)
+        : [
+            ...readPropsFile({
+              program,
+              checker,
+              componentName,
+              sourceKind: "static",
+            }),
+            ...(uiAnimatedComponentNames.has(componentName)
+              ? readPropsFile({
+                  program,
+                  checker,
+                  componentName,
+                  sourceKind: "animated",
+                })
+              : []),
+          ];
 
     if (subcomponents.length === 0) {
       continue;
@@ -831,7 +895,7 @@ export function buildPropsManifest() {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     version: 1,
     generatedFrom:
-      "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames",
+      "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames and packages/components/src/permission/index.ts",
     components,
   };
 }

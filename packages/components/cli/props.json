@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "version": 1,
-  "generatedFrom": "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames",
+  "generatedFrom": "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames and packages/components/src/permission/index.ts",
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -20676,6 +20676,325 @@
               "type": "'md' | 'sm' | 'lg' | 'xl' | 'xs' | null | undefined",
               "required": false,
               "group": "behavior",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "permission": {
+      "slug": "permission",
+      "subcomponents": [
+        {
+          "name": "static:Can",
+          "displayName": "Can",
+          "propsType": "CanProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "mode",
+              "type": "PermissionMode | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permission",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permissions",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "role",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "roles",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:Cannot",
+          "displayName": "Cannot",
+          "propsType": "CanProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "mode",
+              "type": "PermissionMode | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permission",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permissions",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "role",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "roles",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:PermissionBoundary",
+          "displayName": "PermissionBoundary",
+          "propsType": "PermissionBoundaryProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:PermissionProvider",
+          "displayName": "PermissionProvider",
+          "propsType": "PermissionProviderProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "attributes",
+              "type": "Record<string, unknown> | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "loadPermissions",
+              "type": "(() => Promise<string[]>) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "loadRoles",
+              "type": "(() => Promise<string[]>) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "mode",
+              "type": "'all' | 'any' | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onPermissionDenied",
+              "type": "((details: PermissionCheckEvent) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onPermissionGranted",
+              "type": "((details: PermissionCheckEvent) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onPermissionLoaded",
+              "type": "((permissions: string[]) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permissions",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "roles",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:Role",
+          "displayName": "Role",
+          "propsType": "RoleProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:RouteGuard",
+          "displayName": "RouteGuard",
+          "propsType": "RouteGuardProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "mode",
+              "type": "PermissionMode | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permission",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permissions",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "redirectTo",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "role",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "roles",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
               "deprecated": false
             }
           ]
