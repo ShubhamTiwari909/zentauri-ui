@@ -5,6 +5,95 @@ function example(description, tasks, imports, jsx, options = {}) {
 }
 
 const examples = {
+  "prompt-composer": example(
+    "Compose a prompt with multiline text, attachments, and send and stop controls.",
+    [
+      "chat input with attachments",
+      "write and send a prompt",
+      "stop streaming a response",
+    ],
+    "PromptComposer, type PromptComposerDraft, type PromptComposerStatus",
+    `<PromptComposer label="Message" files={files} onFilesChange={setFiles}
+  status={status} onSend={send} onStop={stop} />`,
+    {
+      react: "useState",
+      state: "const [files, setFiles] = useState<readonly File[]>([]);",
+      params:
+        "{ status, send, stop }: { status: PromptComposerStatus; send: (draft: PromptComposerDraft) => void; stop: () => void }",
+    },
+  ),
+  "conversation-thread": example(
+    "Render a conversation with rich messages and scroll following for streaming replies.",
+    [
+      "stream chat messages",
+      "render assistant transcript",
+      "follow streaming replies",
+    ],
+    "ConversationThread, type ConversationMessage",
+    `<ConversationThread label="Support conversation" messages={messages} streaming={streaming} />`,
+    {
+      params:
+        "{ messages, streaming }: { messages: ConversationMessage[]; streaming: boolean }",
+    },
+  ),
+  "tool-approval-card": example(
+    "Review proposed tool calls with structured input and explicit approve or deny actions.",
+    [
+      "review agent tool call",
+      "approve or deny a tool action",
+      "human in the loop approval",
+    ],
+    "ToolApprovalCard, type ToolApprovalDecision, type ToolApprovalStatus",
+    `<ToolApprovalCard action="Send delivery update" input={{ orderId: "ORD-1047" }}
+  status={status} onDecision={recordDecision} />`,
+    {
+      params:
+        "{ status, recordDecision }: { status: ToolApprovalStatus; recordDecision: (decision: ToolApprovalDecision) => void }",
+    },
+  ),
+  "source-citation": example(
+    "Link assertions to numbered citations and render a matching list of sources.",
+    [
+      "inline source citation",
+      "show references for an answer",
+      "numbered citations",
+    ],
+    "SourceCitation, SourceCitationList",
+    `<>
+  <p>Move focus into the dialog when it opens <SourceCitation source={source} number={1} />.</p>
+  <SourceCitationList sources={[source]} />
+</>`,
+    {
+      state:
+        'const source = { id: "dialog", title: "WAI-ARIA Dialog Pattern", href: "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" };',
+    },
+  ),
+  "time-field": example(
+    "Collect a local time with native form validation and seconds-based stepping.",
+    [
+      "pick an appointment time",
+      "time input with min max",
+      "book a pickup time",
+    ],
+    "TimeField",
+    `<TimeField label="Pickup time" name="pickup" defaultValue="09:30"
+  min="09:00" max="17:00" step={900} required />`,
+  ),
+  "color-picker": example(
+    "Pick a hex color with a native picker, editable text, and reusable swatches.",
+    [
+      "pick a theme color",
+      "hex color input with swatches",
+      "preview a design token",
+    ],
+    "ColorPicker",
+    `<ColorPicker label="Accent color" value={color} onValueChange={setColor}
+  swatches={["#2563eb", "#7c3aed", "#047857"]} />`,
+    {
+      react: "useState",
+      state: 'const [color, setColor] = useState("#2563eb");',
+    },
+  ),
   accordion: example(
     "Organize frequently asked questions into expandable sections.",
     ["expandable faq", "collapse sections", "show and hide answers"],

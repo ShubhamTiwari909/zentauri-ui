@@ -266,6 +266,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         href: "/preview/components/code-diff",
       },
       {
+        title: "Color Picker",
+        href: "/preview/components/color-picker",
+      },
+      {
         title: "Combobox",
         href: "/preview/components/combobox",
       },
@@ -284,6 +288,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
       {
         title: "Context menu",
         href: "/preview/components/context-menu",
+      },
+      {
+        title: "Conversation Thread",
+        href: "/preview/components/conversation-thread",
       },
       {
         title: "Copy button",
@@ -437,6 +445,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         href: "/preview/components/qr-scanner",
       },
       {
+        title: "Prompt Composer",
+        href: "/preview/components/prompt-composer",
+      },
+      {
         title: "Radio group",
         href: "/preview/components/radio-group",
       },
@@ -505,6 +517,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         href: "/preview/components/sidebar",
       },
       {
+        title: "Source Citation",
+        href: "/preview/components/source-citation",
+      },
+      {
         title: "Spinner",
         href: "/preview/components/spinner",
       },
@@ -525,6 +541,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         href: "/preview/components/terminal-emulator",
       },
       {
+        title: "Time Field",
+        href: "/preview/components/time-field",
+      },
+      {
         title: "Time Travel Inspector",
         href: "/preview/components/time-travel-inspector",
       },
@@ -539,6 +559,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
       {
         title: "Toggle",
         href: "/preview/components/toggle",
+      },
+      {
+        title: "Tool Approval Card",
+        href: "/preview/components/tool-approval-card",
       },
       {
         title: "Tool Run Card",

@@ -57,6 +57,12 @@ import kbd from "@/content/seo/preview/components/kbd.json";
 import marquee from "@/content/seo/preview/components/marquee.json";
 import maskedHeading from "@/content/seo/preview/components/masked-heading.json";
 import modal from "@/content/seo/preview/components/modal.json";
+import promptComposer from "@/content/seo/preview/components/prompt-composer.json";
+import conversationThread from "@/content/seo/preview/components/conversation-thread.json";
+import toolApprovalCard from "@/content/seo/preview/components/tool-approval-card.json";
+import sourceCitation from "@/content/seo/preview/components/source-citation.json";
+import timeField from "@/content/seo/preview/components/time-field.json";
+import colorPicker from "@/content/seo/preview/components/color-picker.json";
 import numberField from "@/content/seo/preview/components/number-field.json";
 import networkStatus from "@/content/seo/preview/components/network-status.json";
 import neuralGraph from "@/content/seo/preview/components/neural-graph.json";
@@ -167,6 +173,12 @@ const previewSeoRegistry = {
   marquee: marquee as PreviewSeoDocument,
   "masked-heading": maskedHeading as PreviewSeoDocument,
   modal: modal as PreviewSeoDocument,
+  "prompt-composer": promptComposer as PreviewSeoDocument,
+  "conversation-thread": conversationThread as PreviewSeoDocument,
+  "tool-approval-card": toolApprovalCard as PreviewSeoDocument,
+  "source-citation": sourceCitation as PreviewSeoDocument,
+  "time-field": timeField as PreviewSeoDocument,
+  "color-picker": colorPicker as PreviewSeoDocument,
   "number-field": numberField as PreviewSeoDocument,
   "network-status": networkStatus as PreviewSeoDocument,
   "neural-graph": neuralGraph as PreviewSeoDocument,

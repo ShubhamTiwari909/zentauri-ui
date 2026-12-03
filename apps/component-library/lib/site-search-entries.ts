@@ -27,6 +27,36 @@ const navKeywords: Record<string, readonly string[]> = {
     "execution trace",
     "tool inputs and outputs",
   ],
+  "/preview/components/prompt-composer": [
+    "chat input with attachments",
+    "write and send a prompt",
+    "stop streaming a response",
+  ],
+  "/preview/components/conversation-thread": [
+    "stream chat messages",
+    "render assistant transcript",
+    "follow streaming replies",
+  ],
+  "/preview/components/tool-approval-card": [
+    "review agent tool call",
+    "approve or deny a tool action",
+    "human in the loop approval",
+  ],
+  "/preview/components/source-citation": [
+    "inline source citation",
+    "show references for an answer",
+    "numbered citations",
+  ],
+  "/preview/components/time-field": [
+    "pick an appointment time",
+    "time input with min max",
+    "book a pickup time",
+  ],
+  "/preview/components/color-picker": [
+    "pick a theme color",
+    "hex color input with swatches",
+    "preview a design token",
+  ],
   "/preview/components/number-field": [
     "quantity",
     "spinbutton",

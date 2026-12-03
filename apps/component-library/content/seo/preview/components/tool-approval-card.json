@@ -1,0 +1,40 @@
+{
+  "category": "Developer tools",
+  "title": "Tool Approval Card for React and Next.js",
+  "description": "Review proposed tool calls with structured input and explicit approve or deny actions.",
+  "keywords": [
+    "React tool approval card",
+    "review agent tool call",
+    "approve or deny a tool action",
+    "human in the loop approval"
+  ],
+  "og": {
+    "title": "Tool Approval Card · Zentauri UI",
+    "description": "Review proposed tool calls with structured input and explicit approve or deny actions.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Tool Approval Card · Zentauri UI",
+    "description": "Review proposed tool calls with structured input and explicit approve or deny actions.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/tool-approval-card",
+  "headings": {
+    "h1": "Tool Approval Card",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Review proposed tool calls with structured input and explicit approve or deny actions.",
+  "useCases": ["Review agent tool call.", "Approve or deny a tool action."],
+  "faqs": [
+    {
+      "question": "What happens when approval is selected?",
+      "answer": "The card reports the decision through onDecision. Your application saves the decision, updates status, and authorizes any subsequent tool execution."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Inspect the tool input, then approve or deny the request. Reset the demo to try the other decision."
+    }
+  ]
+}

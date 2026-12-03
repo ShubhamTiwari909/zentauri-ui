@@ -1,0 +1,40 @@
+{
+  "category": "Developer tools",
+  "title": "Conversation Thread for React and Next.js",
+  "description": "Render a conversation with rich messages and scroll following for streaming replies.",
+  "keywords": [
+    "React conversation thread",
+    "stream chat messages",
+    "render assistant transcript",
+    "follow streaming replies"
+  ],
+  "og": {
+    "title": "Conversation Thread · Zentauri UI",
+    "description": "Render a conversation with rich messages and scroll following for streaming replies.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Conversation Thread · Zentauri UI",
+    "description": "Render a conversation with rich messages and scroll following for streaming replies.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/conversation-thread",
+  "headings": {
+    "h1": "Conversation Thread",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Render a conversation with rich messages and scroll following for streaming replies.",
+  "useCases": ["Stream chat messages.", "Render assistant transcript."],
+  "faqs": [
+    {
+      "question": "How does scroll following work?",
+      "answer": "The thread follows updates near the end of the viewport. Scrolling up keeps your place until you return to the end or select Jump to latest."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Start a reply or scroll up while it streams. Jump to latest returns you to the newest content."
+    }
+  ]
+}
