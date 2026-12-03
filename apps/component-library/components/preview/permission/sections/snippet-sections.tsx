@@ -1,3 +1,4 @@
+import CodeHighlight from "@/components/CodeHighlight";
 import { Section } from "@/components/common/Section";
 
 export function PermissionCodeExamplesSection() {
@@ -10,25 +11,24 @@ export function PermissionCodeExamplesSection() {
         Wrap your application with PermissionProvider to enable permission and
         role checking throughout the component tree.
       </p>
-      <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs text-slate-50">
-        <code className="block whitespace-pre">{`import { PermissionProvider } from "@zentauri-ui/zentauri-components/permission";
+      <div className="mt-4 overflow-hidden rounded-lg">
+        <CodeHighlight
+          language="tsx"
+          codeString={`"use client";
 
-function App() {
+import { Can, PermissionProvider } from "@zentauri-ui/zentauri-components/permission";
+
+export default function UserActions({ permissions }: { permissions: string[] }) {
   return (
-    <PermissionProvider
-      roles={["admin"]}
-      permissions={[
-        "users.read",
-        "users.create",
-        "users.delete",
-        "billing.view",
-      ]}
-    >
-      <YourApp />
+    <PermissionProvider permissions={permissions}>
+      <Can permission="users.read" fallback={<p>You cannot view users.</p>}>
+        <a href="/users">View users</a>
+      </Can>
     </PermissionProvider>
   );
-}`}</code>
-      </pre>
+}`}
+        />
+      </div>
 
       <h2 className="mt-10 text-2xl font-semibold text-slate-900 dark:text-white">
         Declarative components
@@ -36,25 +36,33 @@ function App() {
       <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
         Use Can, Cannot, and Role to conditionally render UI elements.
       </p>
-      <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs text-slate-50">
-        <code className="block whitespace-pre">{`import { Can, Cannot, Role } from "@zentauri-ui/zentauri-components/permission";
+      <div className="mt-4 overflow-hidden rounded-lg">
+        <CodeHighlight
+          language="tsx"
+          codeString={`"use client";
 
-<Can permission="users.delete">
-  <button>Delete User</button>
-</Can>
+import { Can, Cannot, Role } from "@zentauri-ui/zentauri-components/permission";
 
-<Can permissions={["users.create", "users.update"]} mode="all">
-  <button>Edit</button>
-</Can>
-
-<Cannot permission="billing.edit">
-  <Alert>You cannot edit billing.</Alert>
-</Cannot>
-
-<Role name="admin">
-  <AdminPanel />
-</Role>`}</code>
-      </pre>
+export default function AccountActions() {
+  return (
+    <>
+      <Can permission="users.delete">
+        <button type="button">Delete user</button>
+      </Can>
+      <Can permissions={["users.create", "users.update"]} mode="all">
+        <a href="/users/edit">Edit users</a>
+      </Can>
+      <Cannot permission="billing.edit">
+        <p>You cannot edit billing.</p>
+      </Cannot>
+      <Role name="admin">
+        <a href="/admin">Admin panel</a>
+      </Role>
+    </>
+  );
+}`}
+        />
+      </div>
 
       <h2 className="mt-10 text-2xl font-semibold text-slate-900 dark:text-white">
         Hooks
@@ -62,39 +70,54 @@ function App() {
       <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
         Programmatic permission and role checking with hooks.
       </p>
-      <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs text-slate-50">
-        <code className="block whitespace-pre">{`import { usePermission, useRole, useCan } from "@zentauri-ui/zentauri-components/permission";
+      <div className="mt-4 overflow-hidden rounded-lg">
+        <CodeHighlight
+          language="tsx"
+          codeString={`"use client";
 
-function DeleteButton() {
+import { usePermission, useRole, useCan } from "@zentauri-ui/zentauri-components/permission";
+
+export default function UserControls() {
   const canDelete = usePermission("users.delete");
   const isAdmin = useRole("admin");
-
   const { allowed, missingPermissions } = useCan({
-    permissions: ["users.delete", "users.create"],
-    mode: "any",
+    permissions: ["users.create", "users.update"],
+    mode: "all",
   });
 
-  return canDelete ? <button>Delete</button> : null;
-}`}</code>
-      </pre>
+  return (
+    <>
+      {canDelete && <button type="button">Delete user</button>}
+      {isAdmin && <a href="/admin">Admin panel</a>}
+      {allowed ? <a href="/users/edit">Edit users</a> : <p>Missing: {missingPermissions.join(", ")}</p>}
+    </>
+  );
+}`}
+        />
+      </div>
 
       <h2 className="mt-10 text-2xl font-semibold text-slate-900 dark:text-white">
         Route guard
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-        Protect entire route segments with RouteGuard.
+        Render protected UI, show a fallback, or redirect with RouteGuard.
       </p>
-      <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs text-slate-50">
-        <code className="block whitespace-pre">{`import { RouteGuard } from "@zentauri-ui/zentauri-components/permission";
+      <div className="mt-4 overflow-hidden rounded-lg">
+        <CodeHighlight
+          language="tsx"
+          codeString={`"use client";
 
-<RouteGuard
-  permission="users.read"
-  fallback={<div>Access denied</div>}
-  redirectTo="/403"
->
-  <UsersPage />
-</RouteGuard>`}</code>
-      </pre>
+import { RouteGuard } from "@zentauri-ui/zentauri-components/permission";
+
+export default function GuardedUsers() {
+  return (
+    <RouteGuard permission="users.read" fallback={<p>Access denied</p>} redirectTo="/403">
+      <a href="/users">View users</a>
+    </RouteGuard>
+  );
+}`}
+        />
+      </div>
 
       <h2 className="mt-10 text-2xl font-semibold text-slate-900 dark:text-white">
         Async permissions
@@ -102,10 +125,14 @@ function DeleteButton() {
       <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
         Load permissions from an API asynchronously.
       </p>
-      <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs text-slate-50">
-        <code className="block whitespace-pre">{`import { PermissionProvider, PermissionBoundary } from "@zentauri-ui/zentauri-components/permission";
+      <div className="mt-4 overflow-hidden rounded-lg">
+        <CodeHighlight
+          language="tsx"
+          codeString={`"use client";
 
-function App() {
+import { PermissionProvider, PermissionBoundary } from "@zentauri-ui/zentauri-components/permission";
+
+export default function AsyncPermissions() {
   return (
     <PermissionProvider
       loadPermissions={async () => {
@@ -117,16 +144,14 @@ function App() {
         return res.json();
       }}
     >
-      <PermissionBoundary
-        loading={<Spinner />}
-        fallback={<NoAccess />}
-      >
-        <Dashboard />
+      <PermissionBoundary fallback={<p>No permissions loaded.</p>}>
+        <a href="/dashboard">Open dashboard</a>
       </PermissionBoundary>
     </PermissionProvider>
   );
-}`}</code>
-      </pre>
+}`}
+        />
+      </div>
     </Section>
   );
 }

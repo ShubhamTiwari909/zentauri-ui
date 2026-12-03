@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 
 import CodeHighlight from "@/components/CodeHighlight";
 import { Section } from "@/components/common/Section";
@@ -13,10 +13,10 @@ function ScannerPlayground() {
   const [error, setError] = useState<string | null>(null);
   const [cameraStarted, setCameraStarted] = useState(false);
   const scannerRef = useRef<QrScannerRef>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFileScan = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleFileScan = async (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
     if (!file) return;
     setError(null);
     setResult(null);
@@ -30,10 +30,12 @@ function ScannerPlayground() {
     } catch {
       setError("Failed to process the image.");
     }
-    e.target.value = "";
+    input.value = "";
   };
 
-  const BASIC_SOURCE = `import { useRef } from "react";
+  const BASIC_SOURCE = `"use client";
+
+import { useRef, useState } from "react";
 import { QrScanner } from "@zentauri-ui/zentauri-components/ui/qr-scanner";
 import type { QrScannerRef } from "@zentauri-ui/zentauri-components/ui/qr-scanner";
 
@@ -45,10 +47,11 @@ function ScannerDemo() {
     <div>
       <QrScanner
         ref={ref}
+        autoStart={false}
         onResult={(data) => setResult(data)}
         continuous={false}
       />
-      <button onClick={() => ref.current?.start()}>
+      <button type="button" onClick={() => ref.current?.start()}>
         Start camera
       </button>
       {result && <p>Scanned: {result}</p>}
@@ -56,24 +59,33 @@ function ScannerDemo() {
   );
 }`;
 
-  const FILE_SOURCE = `import { useRef } from "react";
+  const FILE_SOURCE = `"use client";
+
+import { useRef, useState, type ChangeEvent } from "react";
 import { QrScanner } from "@zentauri-ui/zentauri-components/ui/qr-scanner";
 import type { QrScannerRef } from "@zentauri-ui/zentauri-components/ui/qr-scanner";
 
 function FileScanner() {
   const ref = useRef<QrScannerRef>(null);
 
-  const handleFile = async (e) => {
-    const file = e.target.files?.[0];
+  const [result, setResult] = useState("");
+
+  const handleFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
     if (!file) return;
     const data = await ref.current?.scanImage(file);
-    console.log("Scanned:", data);
+    setResult(data ?? "No QR code found in the image.");
+    input.value = "";
   };
 
   return (
     <>
-      <QrScanner ref={ref} onResult={console.log} />
-      <input type="file" accept="image/*" onChange={handleFile} />
+      <div hidden>
+        <QrScanner ref={ref} autoStart={false} onResult={setResult} />
+      </div>
+      <input type="file" accept="image/*" onChange={handleFile} aria-label="QR image" />
+      <p role="status">{result}</p>
     </>
   );
 }`;
@@ -91,7 +103,7 @@ function FileScanner() {
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="overflow-hidden rounded-2xl border border-white/10">
-            {!cameraStarted ? (
+            {!cameraStarted && (
               <button
                 type="button"
                 onClick={() => {
@@ -120,16 +132,18 @@ function FileScanner() {
                 </svg>
                 <span className="text-sm font-medium">Start camera</span>
               </button>
-            ) : (
+            )}
+            <div hidden={!cameraStarted}>
               <QrScanner
                 ref={scannerRef}
+                autoStart={false}
                 onResult={(data) => {
                   setResult(data);
                   setError(null);
                 }}
                 continuous={false}
               />
-            )}
+            </div>
           </div>
 
           <div className="flex flex-col gap-4">
@@ -155,10 +169,10 @@ function FileScanner() {
                 Or scan from an image
               </p>
               <input
-                ref={fileInputRef}
                 type="file"
                 accept="image/*"
                 onChange={handleFileScan}
+                aria-label="Scan a QR image"
                 className="block w-full text-sm text-slate-400 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-1.5 file:text-sm file:text-slate-200 hover:file:bg-slate-700"
               />
             </div>
