@@ -18,7 +18,7 @@ export default function NumberFieldPreviewPage({
       <Section variant="hero">
         <PreviewHeroSeoBlock seo={seo} />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Order quantity</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Use the buttons or arrow keys to adjust the quantity. Type a value and
@@ -26,7 +26,7 @@ export default function NumberFieldPreviewPage({
         </p>
         <QuantityDemo />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Installation</h2>
         <CodeHighlight
           language="bash"

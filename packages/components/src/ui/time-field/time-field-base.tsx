@@ -56,7 +56,7 @@ export function TimeFieldBase({
         aria-describedby={description ? descriptionId : undefined}
         onChange={(event) => setTime(event.currentTarget.value)}
         className={cn(
-          "block min-h-10 w-full min-w-0 rounded-md border border-current/25 bg-transparent px-3 py-2 text-base disabled:opacity-60",
+          "block min-h-10 w-full min-w-0 rounded-md border border-current/65 bg-transparent dark:border-current/25 px-3 py-2 text-base disabled:opacity-60",
           appearance === "contrast"
             ? "scheme-dark dark:scheme-light"
             : "scheme-light dark:scheme-dark",

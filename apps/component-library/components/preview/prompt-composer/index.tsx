@@ -18,7 +18,7 @@ export default function PromptComposerPreviewPage({
       <Section variant="hero">
         <PreviewHeroSeoBlock seo={seo} />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Message with attachments</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Attach a file, write a message, and press Enter to send. Use
@@ -26,7 +26,7 @@ export default function PromptComposerPreviewPage({
         </p>
         <PromptComposerDemo />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Installation</h2>
         <CodeHighlight
           language="bash"

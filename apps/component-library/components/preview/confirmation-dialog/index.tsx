@@ -18,7 +18,7 @@ export default function ConfirmationDialogPreviewPage({
       <Section variant="hero">
         <PreviewHeroSeoBlock seo={seo} />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Async delete</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Delete the example project or enable a simulated failure to try the
@@ -26,7 +26,7 @@ export default function ConfirmationDialogPreviewPage({
         </p>
         <AsyncDeleteDemo />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Installation</h2>
         <CodeHighlight
           language="bash"

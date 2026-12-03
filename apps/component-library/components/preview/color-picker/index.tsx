@@ -18,7 +18,7 @@ export default function ColorPickerPreviewPage({
       <Section variant="hero">
         <PreviewHeroSeoBlock seo={seo} />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Preview a theme color</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Choose a swatch, open the color input, or enter a six-digit hex color
@@ -26,7 +26,7 @@ export default function ColorPickerPreviewPage({
         </p>
         <ColorPickerDemo />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Installation</h2>
         <CodeHighlight
           language="bash"

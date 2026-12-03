@@ -11,10 +11,11 @@ export const PREVIEW_HERO_SECTION_CLASS =
 export const PREVIEW_SECTION_CARD_CLASS =
   "rounded-3xl border border-slate-900/10 bg-white p-5 shadow-2xl shadow-slate-950/40 backdrop-blur-xl dark:border-white/10 dark:bg-white/5";
 
-export type SectionVariant = "panel" | "hero" | "plain";
+export type SectionVariant = "panel" | "themed-panel" | "hero" | "plain";
 
 const sectionVariants: Record<SectionVariant, string> = {
   panel: PREVIEW_SECTION_CLASS,
+  "themed-panel": `${PREVIEW_SECTION_CLASS} text-slate-900 scheme-light [--preview-divider-color:var(--color-slate-300)] dark:text-slate-50 dark:scheme-dark`,
   hero: PREVIEW_HERO_SECTION_CLASS,
   plain: "",
 };

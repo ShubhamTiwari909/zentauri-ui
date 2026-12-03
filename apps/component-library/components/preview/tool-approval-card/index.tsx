@@ -18,7 +18,7 @@ export default function ToolApprovalCardPreviewPage({
       <Section variant="hero">
         <PreviewHeroSeoBlock seo={seo} />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Review a proposed tool call</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Inspect the tool input, then approve or deny the request. Reset the
@@ -26,7 +26,7 @@ export default function ToolApprovalCardPreviewPage({
         </p>
         <ToolApprovalCardDemo />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Installation</h2>
         <CodeHighlight
           language="bash"
