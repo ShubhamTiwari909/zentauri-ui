@@ -110,6 +110,9 @@ const recipes = JSON.parse(
   readFileSync(join(__dirname, "recipes.json"), "utf8"),
 );
 const searchableExamples = { ...searchExamples, ...recipes };
+const packageEntries = Object.keys(searchExamples).filter(
+  (name) => searchExamples[name].packageImport,
+);
 
 /**
  * Root of the components package (`…/packages/components`), i.e. parent of `cli/`.
@@ -543,6 +546,7 @@ function resolveHookName(input, registry) {
 function resolveAnyRegistryName(input, registry) {
   const slug = input.trim().toLowerCase();
   if (Object.hasOwn(recipes, slug)) return { kind: "recipe", name: slug };
+  if (packageEntries.includes(slug)) return { kind: "component", name: slug };
   try {
     return { kind: "component", name: resolveComponentName(input, registry) };
   } catch {
@@ -644,7 +648,8 @@ function describeEntry(name, kind, registry) {
     };
   }
 
-  const packageImport = importPathFor(name, kind, registry);
+  const packageImport =
+    usage?.packageImport ?? importPathFor(name, kind, registry);
   const addTarget = kind === "hook" ? `hook ${name}` : name;
   const animated = kind === "component" && isAnimatedComponent(name, registry);
 
@@ -657,7 +662,9 @@ function describeEntry(name, kind, registry) {
     animatedImport: animated
       ? `@zentauri-ui/zentauri-components/ui/${name}/animated`
       : null,
-    addCommand: `pnpm dlx @zentauri-ui/zentauri-components add ${addTarget}`,
+    addCommand: usage?.packageImport
+      ? null
+      : `pnpm dlx @zentauri-ui/zentauri-components add ${addTarget}`,
     infoCommand,
     componentDependencies:
       kind === "component"
@@ -687,7 +694,10 @@ function searchEntries(query, registry) {
   const phrase = ` ${tokens.join(" ")} `;
   const exactQuery = query.toLowerCase();
   const names = [
-    ...registry.components.map((name) => ({ name, kind: "component" })),
+    ...[...registry.components, ...packageEntries].map((name) => ({
+      name,
+      kind: "component",
+    })),
     ...registry.hooks.map((name) => ({ name, kind: "hook" })),
     ...Object.keys(recipes).map((name) => ({ name, kind: "recipe" })),
   ];
@@ -695,6 +705,8 @@ function searchEntries(query, registry) {
 
   return names
     .map(({ name, kind }) => {
+      if (name.toLowerCase() === exactQuery) return { name, kind, score: 101 };
+
       const entryAliases = aliases
         .filter(([, target]) => target === name)
         .map(([alias]) => alias);
@@ -744,8 +756,8 @@ function printSearch(query, registry, json) {
 
 function printInfo(input, registry) {
   const { kind, name } = resolveAnyRegistryName(input, registry);
+  const entry = describeEntry(name, kind, registry);
   if (kind === "recipe") {
-    const entry = describeEntry(name, kind, registry);
     console.log(`Name: ${name}`);
     console.log("Type: recipe");
     console.log(`Preview: ${entry.docsPath}`);
@@ -753,15 +765,17 @@ function printInfo(input, registry) {
     console.log(`\n${entry.description}\n\n${entry.example}`);
     return;
   }
-  const peers = kind === "component" ? (registry.peerHints?.[name] ?? []) : [];
+  const peers = entry.peerHints;
 
   console.log(`Name: ${name}`);
-  console.log(`Type: ${kind === "hook" ? "hook" : "addable entry"}`);
-  console.log(`Add command: npx zentauri-ui add ${input}`);
+  const componentType = entry.addCommand ? "addable entry" : "package entry";
+  console.log(`Type: ${kind === "hook" ? "hook" : componentType}`);
+  if (entry.addCommand)
+    console.log(`Add command: npx zentauri-ui add ${input}`);
   if (kind === "hook") {
     console.log(`Hook-only command: npx zentauri-ui add hook ${name}`);
   }
-  console.log(`Import: ${importPathFor(name, kind, registry)}`);
+  console.log(`Import: ${entry.packageImport}`);
   if (kind === "component" && isAnimatedComponent(name, registry)) {
     console.log(
       `Animated import: @zentauri-ui/zentauri-components/ui/${name}/animated`,
@@ -771,9 +785,8 @@ function printInfo(input, registry) {
   if (peers.length > 0) {
     console.log(`Peer hints: ${peers.join(", ")}`);
   }
-  if (Object.hasOwn(searchExamples, name)) {
-    const usage = searchExamples[name];
-    console.log(`\n${usage.description}\n\n${usage.code}`);
+  if (entry.example) {
+    console.log(`\n${entry.description}\n\n${entry.example}`);
   }
 }
 
@@ -1693,6 +1706,7 @@ export {
   printList,
   resolveComponentName,
   resolveHookName,
+  searchEntries,
   validateConfig,
   walkFiles,
 };

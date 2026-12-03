@@ -36,7 +36,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Metric     | Result           |
 | ---------- | ---------------- |
 | Test files | 180 passed (180)   |
-| Tests      | 2240 passed (2240) |
+| Tests      | 2241 passed (2241) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
@@ -44,7 +44,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Standalone animations          | 1          | 45    |
 | React hooks                    | 51         | 292   |
 | Design system facade           | 1          | 28    |
-| CLI and import rewriting       | 4          | 55    |
+| CLI and import rewriting       | 4          | 56    |
 | Accessibility (axe + keyboard) | 2          | 52    |
 | Permission system              | 1          | 47    |
 
@@ -65,8 +65,8 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/grid/grid.test.tsx`                                             |    41 |
 | `src/ui/carousel/carousel.test.tsx`                                     |    40 |
 | `src/ui/inputs/input.test.tsx`                                          |    40 |
+| `cli/cli.integration.test.ts`                                           |    35 |
 | `src/ui/circular-menu/circular-menu.test.tsx`                           |    35 |
-| `cli/cli.integration.test.ts`                                           |    34 |
 | `src/accessibility/axe-core.test.tsx`                                   |    34 |
 | `src/ui/audio-player/audio-player.test.tsx`                             |    34 |
 | `src/ui/grid/grid-layout.test.ts`                                       |    34 |
@@ -937,13 +937,12 @@ pnpm dlx @zentauri-ui/zentauri-components search "report date range" --json
 pnpm dlx @zentauri-ui/zentauri-components info sidebar --json
 ```
 
-Search ranks component and hook names, aliases, and curated task phrases. The JSON
-output includes package imports, source-copy commands, dependency hints, and
-usage examples where available. Use `info <name> --json` for the component’s prop
-metadata. The initial examples cover the app shell, date ranges, searchable
-multi-select, multiline input, sortable tables, async delete confirmations, and
-pasting multiple email addresses into a tag field, a bounded quantity stepper,
-and an agent run inspector.
+Search ranks names, aliases, and task phrases for components, hooks, and recipes.
+Every component in the preview catalog has a usage example. Search JSON includes
+the example, package import, dependency hints, and a source-copy command when
+the entry supports vendoring. The Permission System uses the package import
+`@zentauri-ui/zentauri-components/permission`. Use `info <name> --json` for the
+example and prop metadata, or `info <name>` to read the example in the terminal.
 
 Examples use package imports. After vendoring, substitute the import from your
 configured UI alias, such as `@/components/ui/sidebar`, and ensure Tailwind scans
@@ -1067,7 +1066,7 @@ From this package directory in the monorepo:
 
 - `pnpm build` (or `npm run build`) — production bundle via `tsup` (Rollup treeshake + `scripts/prepend-use-client.mjs` via `onSuccess` so each UI entry under `dist/ui/`, animation entry under `dist/animations/`, chart entry under `dist/charts/`, and `dist/ui/<name>/animated.*` starts with `"use client"` where needed)
 - `pnpm dev` — `tsup` watch mode (same `onSuccess` hook after each rebuild)
-- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2240 test cases in total
+- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2241 test cases in total
 - `pnpm test:a11y` — focused accessibility coverage for package-level UI primitives and compound components: **axe-core** audits for every interactive component plus **keyboard-interaction** tests (focus order, arrow-key nav, Home/End, Escape/Enter) for the compound components
 - `pnpm check:tokens` — enforce the `--zui-*` token contract across design-system, variant, and local custom-property usage without generating a large checked-in token catalog
 - **`pnpm run generate:registry`** — runs `scripts/generate-registry.mjs`, which reads **`uiComponentNames`**, **`uiAnimatedComponentNames`**, **`animationEntryNames`**, **`chartEntryNames`**, and **`hooksEntryNames`** from `tsup.config.ts`, applies fixed **`nameAliases`**, scans each component/chart source to build **`peerHints`**, and writes **`cli/registry.json`** (`components` + `animations` + `hooks` + `peerHints`). Run this after adding or renaming UI, animation, chart, or hook entries so the CLI stays in sync (the script prints counts).

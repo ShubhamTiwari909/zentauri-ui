@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { loadRegistry, searchEntries } from "./index.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const packageRoot = join(__dirname, "..");
@@ -273,6 +274,52 @@ describe("zentauri-ui CLI", () => {
       componentDependencies: ["drawer"],
       props: { slug: "sidebar" },
     });
+  });
+
+  it("finds every catalog entry by its name and returns a matching usage example", () => {
+    const catalog = readFileSync(
+      join(
+        packageRoot,
+        "../../apps/component-library/components/introduction/data.ts",
+      ),
+      "utf8",
+    );
+    const entries = Array.from(
+      catalog.matchAll(
+        /name:\s*"([^"]+)",[\s\S]*?href:\s*"\/preview\/components\/([^"]+)"/g,
+      ),
+      ([, title, slug]) => ({ title, slug }),
+    );
+    expect(entries.length).toBeGreaterThan(0);
+
+    const registry = loadRegistry();
+    for (const { title, slug } of entries) {
+      const results = searchEntries(title, registry);
+      expect(results[0], title).toMatchObject({
+        name: slug,
+        kind: "component",
+        description: expect.any(String),
+        tasks: expect.arrayContaining([expect.any(String)]),
+        example: expect.any(String),
+      });
+      expect(results[0]?.example, title).toContain(results[0]?.packageImport);
+    }
+
+    const cwd = tmpdir();
+    const query = "gate an admin action";
+    const { results } = JSON.parse(runCli(cwd, ["search", query, "--json"]));
+    const info = JSON.parse(runCli(cwd, ["info", "permission", "--json"]));
+    expect(info).toMatchObject({
+      name: "permission",
+      packageImport: "@zentauri-ui/zentauri-components/permission",
+      addCommand: null,
+      example: expect.stringContaining("<Can permission="),
+    });
+    expect(results[0]).toMatchObject({
+      name: info.name,
+      example: info.example,
+    });
+    expect(runCli(cwd, ["info", "permission"])).toContain(info.example);
   });
 
   it("vendors Sidebar with Drawer, hooks, and design tokens", () => {
