@@ -22,11 +22,13 @@
     "circular-menu",
     "code-block",
     "code-diff",
+    "color-picker",
     "combobox",
     "command",
     "confirmation-dialog",
     "console-viewer",
     "context-menu",
+    "conversation-thread",
     "copy-button",
     "data-table",
     "date-picker",
@@ -64,6 +66,7 @@
     "popover",
     "product-3d",
     "progress",
+    "prompt-composer",
     "qr-code",
     "qr-scanner",
     "radio-group",
@@ -81,6 +84,7 @@
     "slide-to-complete",
     "slider",
     "sortable-list",
+    "source-citation",
     "speech-recognition",
     "speech-synthesizer",
     "split-button",
@@ -88,11 +92,13 @@
     "tabs",
     "tag-input",
     "terminal-emulator",
+    "time-field",
     "time-travel-inspector",
     "timeline",
     "timezone-select",
     "toast",
     "toggle",
+    "tool-approval-card",
     "tool-run-card",
     "toolbar",
     "tooltip",
@@ -238,11 +244,13 @@
     "circular-menu",
     "code-block",
     "code-diff",
+    "color-picker",
     "combobox",
     "command",
     "confirmation-dialog",
     "console-viewer",
     "context-menu",
+    "conversation-thread",
     "copy-button",
     "data-table",
     "date-picker",
@@ -280,6 +288,7 @@
     "popover",
     "product-3d",
     "progress",
+    "prompt-composer",
     "qr-code",
     "qr-scanner",
     "radio-group",
@@ -297,6 +306,7 @@
     "slide-to-complete",
     "slider",
     "sortable-list",
+    "source-citation",
     "speech-recognition",
     "speech-synthesizer",
     "spinner",
@@ -305,11 +315,13 @@
     "tabs",
     "tag-input",
     "terminal-emulator",
+    "time-field",
     "time-travel-inspector",
     "timeline",
     "timezone-select",
     "toast",
     "toggle",
+    "tool-approval-card",
     "tool-run-card",
     "toolbar",
     "tooltip",
@@ -419,6 +431,9 @@
     "confirmation-dialog": [
       "modal"
     ],
+    "conversation-thread": [
+      "buttons"
+    ],
     "data-table": [
       "buttons",
       "checkbox",
@@ -436,6 +451,9 @@
     "pagination": [
       "buttons"
     ],
+    "prompt-composer": [
+      "buttons"
+    ],
     "search": [
       "inputs"
     ],
@@ -445,6 +463,10 @@
     "split-button": [
       "buttons",
       "dropdown"
+    ],
+    "tool-approval-card": [
+      "buttons",
+      "json-viewer"
     ],
     "tool-run-card": [
       "buttons",

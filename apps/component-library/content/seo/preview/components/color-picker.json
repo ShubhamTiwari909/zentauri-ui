@@ -1,0 +1,40 @@
+{
+  "category": "Forms",
+  "title": "Color Picker for React and Next.js",
+  "description": "Pick a hex color with a native picker, editable text, and reusable swatches.",
+  "keywords": [
+    "React color picker",
+    "pick a theme color",
+    "hex color input with swatches",
+    "preview a design token"
+  ],
+  "og": {
+    "title": "Color Picker · Zentauri UI",
+    "description": "Pick a hex color with a native picker, editable text, and reusable swatches.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Color Picker · Zentauri UI",
+    "description": "Pick a hex color with a native picker, editable text, and reusable swatches.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/color-picker",
+  "headings": {
+    "h1": "Color Picker",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Pick a hex color with a native picker, editable text, and reusable swatches.",
+  "useCases": ["Pick a theme color.", "Hex color input with swatches."],
+  "faqs": [
+    {
+      "question": "What values does the picker return?",
+      "answer": "Valid six-digit hex values are normalized to lowercase. Incomplete or invalid text stays in the editor until corrected, and Escape restores the selected value."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Choose a swatch, open the color input, or enter a six-digit hex color to update the preview."
+    }
+  ]
+}

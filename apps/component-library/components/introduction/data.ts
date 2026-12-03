@@ -186,6 +186,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Utility",
   },
   {
+    id: "color-picker",
+    name: "Color Picker",
+    description:
+      "Pick a hex color with a native picker, editable text, and reusable swatches.",
+    href: "/preview/components/color-picker",
+    badge: "Forms",
+  },
+  {
     id: "combobox",
     name: "Combobox",
     description:
@@ -224,6 +232,14 @@ export const componentsData: ComponentHighlight[] = [
       "Right-click action menus with labels, separators, disabled items, nested submenus, and dropdown-aligned variants.",
     href: "/preview/components/context-menu",
     badge: "Overlay",
+  },
+  {
+    id: "conversation-thread",
+    name: "Conversation Thread",
+    description:
+      "Render a conversation with rich messages and scroll following for streaming replies.",
+    href: "/preview/components/conversation-thread",
+    badge: "Developer tools",
   },
   {
     id: "copy-button",
@@ -522,6 +538,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Overlay",
   },
   {
+    id: "prompt-composer",
+    name: "Prompt Composer",
+    description:
+      "Compose a prompt with multiline text, attachments, and send and stop controls.",
+    href: "/preview/components/prompt-composer",
+    badge: "Forms",
+  },
+  {
     id: "radio-group",
     name: "Radio group",
     description:
@@ -658,6 +682,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Navigation",
   },
   {
+    id: "source-citation",
+    name: "Source Citation",
+    description:
+      "Link assertions to numbered citations and render a matching list of sources.",
+    href: "/preview/components/source-citation",
+    badge: "Developer tools",
+  },
+  {
     id: "spinner",
     name: "Spinner",
     description:
@@ -698,6 +730,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Data",
   },
   {
+    id: "time-field",
+    name: "Time Field",
+    description:
+      "Collect a local time with optional bounds, native form validation, and configurable seconds-based stepping.",
+    href: "/preview/components/time-field",
+    badge: "Forms",
+  },
+  {
     id: "time-travel-inspector",
     name: "Time Travel Inspector",
     description:
@@ -736,6 +776,14 @@ export const componentsData: ComponentHighlight[] = [
       "Switch controls with semantic appearances and spring thumb motion.",
     href: "/preview/components/toggle",
     badge: "Form",
+  },
+  {
+    id: "tool-approval-card",
+    name: "Tool Approval Card",
+    description:
+      "Review proposed tool calls with structured input and explicit approve or deny actions.",
+    href: "/preview/components/tool-approval-card",
+    badge: "Developer tools",
   },
   {
     id: "tool-run-card",

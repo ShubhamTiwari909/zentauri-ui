@@ -1,0 +1,40 @@
+{
+  "category": "Forms",
+  "title": "Time Field for React and Next.js",
+  "description": "Collect a local time with optional bounds, native form validation, and configurable seconds-based stepping.",
+  "keywords": [
+    "React time field",
+    "pick an appointment time",
+    "time input with min max",
+    "book a pickup time"
+  ],
+  "og": {
+    "title": "Time Field · Zentauri UI",
+    "description": "Collect a local time with optional bounds, native form validation, and configurable seconds-based stepping.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Time Field · Zentauri UI",
+    "description": "Collect a local time with optional bounds, native form validation, and configurable seconds-based stepping.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/time-field",
+  "headings": {
+    "h1": "Time Field",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Collect a local time with optional bounds, native form validation, and configurable seconds-based stepping.",
+  "useCases": ["Pick an appointment time.", "Time input with min max."],
+  "faqs": [
+    {
+      "question": "What format does the value use?",
+      "answer": "Use a 24-hour string such as 09:30, or include seconds when finer precision is enabled. The browser displays the time according to the user's locale."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Choose a time between 9 AM and 5 PM in 15-minute steps, then submit the booking."
+    }
+  ]
+}

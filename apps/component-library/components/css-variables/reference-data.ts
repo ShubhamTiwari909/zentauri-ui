@@ -186,6 +186,30 @@ export const cssVariableReferences = {
   modal: modalCssVariables,
   "network-status": networkStatusCssVariables,
   "neural-graph": neuralGraphCssVariables,
+  "prompt-composer": referenceFromDesignSystem(
+    "prompt-composer",
+    "Theme the prompt composer surface, focus, and appearance palettes.",
+  ),
+  "conversation-thread": referenceFromDesignSystem(
+    "conversation-thread",
+    "Theme the conversation thread surface, focus, and appearance palettes.",
+  ),
+  "tool-approval-card": referenceFromDesignSystem(
+    "tool-approval-card",
+    "Theme the tool approval card surface, focus, and appearance palettes.",
+  ),
+  "source-citation": referenceFromDesignSystem(
+    "source-citation",
+    "Theme the source citation surface, focus, and appearance palettes.",
+  ),
+  "time-field": referenceFromDesignSystem(
+    "time-field",
+    "Theme the time field surface, focus, and appearance palettes.",
+  ),
+  "color-picker": referenceFromDesignSystem(
+    "color-picker",
+    "Theme the color picker surface, focus, and appearance palettes.",
+  ),
   "number-field": referenceFromDesignSystem(
     "number-field",
     "Theme the number editor, increment and decrement controls, and validation messages.",
