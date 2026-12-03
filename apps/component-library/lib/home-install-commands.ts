@@ -1,3 +1,8 @@
+import {
+  animatedComponents,
+  uiComponents,
+} from "../../../packages/components/cli/registry.json";
+
 /** Shared install/CLI strings for home + installation preview (single source of truth). */
 
 export const INSTALL_COMMANDS = {
@@ -36,116 +41,10 @@ export const CLI_INIT_COMMANDS = {
   yarn: "yarn dlx @zentauri-ui/zentauri-components init",
 } as const;
 
-/**
- * Every UI component the CLI can vendor.
- *
- * This is registry.json's `uiComponents` plus `spinner`, which is animated-only
- * and so appears in `animatedComponents` rather than `uiComponents` — it is
- * still `add`-able, so it belongs here.
- *
- * One list feeds all three package-manager commands below so they cannot drift
- * apart. `animations/*` and `charts/*` are documented separately on the
- * installation page, and hooks have their own command.
- */
+// Include animated-only UI entries such as spinner.
 export const CLI_ADD_COMPONENTS = [
-  "accordion",
-  "activity-feed",
-  "alert",
-  "animated-number",
-  "api-endpoint-card",
-  "api-response-viewer",
-  "audio-player",
-  "avatar",
-  "badge",
-  "bento-grid",
-  "breadcrumb",
-  "buttons",
-  "calendar",
-  "card",
-  "carousel",
-  "change-impact-explorer",
-  "checkbox",
-  "circular-menu",
-  "code-block",
-  "code-diff",
-  "combobox",
-  "command",
-  "console-viewer",
-  "confirmation-dialog",
-  "context-menu",
-  "copy-button",
-  "data-table",
-  "date-picker",
-  "divider",
-  "drawer",
-  "dropdown",
-  "dynamic-stepper",
-  "electric-border",
-  "empty-state",
-  "field",
-  "file-upload",
-  "gauge",
-  "glass-card",
-  "grid",
-  "hash-generator",
-  "http-request-viewer",
-  "http-status-badge",
-  "image-compare",
-  "inputs",
-  "json-viewer",
-  "kbd",
-  "log-viewer",
-  "marquee",
-  "masked-heading",
-  "modal",
-  "network-status",
-  "number-field",
-  "neural-graph",
-  "orbit-system",
-  "otp-input",
-  "package-install-command",
-  "pagination",
-  "password-strength-meter",
-  "popover",
-  "product-3d",
-  "progress",
-  "qr-code",
-  "qr-scanner",
-  "radio-group",
-  "rating",
-  "relative-time",
-  "request-timeline-viewer",
-  "resizable-panels",
-  "scroll-area",
-  "search",
-  "secret-reveal",
-  "select",
-  "skeleton",
-  "slide-to-complete",
-  "slider",
-  "speech-recognition",
-  "speech-synthesizer",
-  "spinner",
-  "split-button",
-  "table",
-  "tabs",
-  "tag-input",
-  "terminal-emulator",
-  "time-travel-inspector",
-  "timeline",
-  "timezone-select",
-  "toast",
-  "toggle",
-  "sidebar",
-  "tool-run-card",
-  "toolbar",
-  "tooltip",
-  "tree-view",
-  "typing-indicator",
-  "typography",
-  "wizard",
-  "world-clock",
-] as const;
+  ...new Set([...uiComponents, ...animatedComponents]),
+];
 
 const cliAddArguments = CLI_ADD_COMPONENTS.join(" ");
 
