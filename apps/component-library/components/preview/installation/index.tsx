@@ -774,7 +774,10 @@ export default function InstallationPreviewPage({
             </Tabs>
           </div>
 
-          <h3 className="mt-6 text-sm font-medium dark:text-slate-200 text-slate-900">
+          <h3
+            id="add-components"
+            className="mt-6 scroll-mt-24 text-sm font-medium dark:text-slate-200 text-slate-900"
+          >
             Add components (registry-driven)
           </h3>
           <p className="mt-2 text-sm leading-6 dark:text-slate-400 text-slate-900">

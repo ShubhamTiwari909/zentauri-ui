@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import CodeHighlight from "@/components/CodeHighlight";
@@ -100,6 +101,12 @@ export function HomeInstallSection() {
               </TabsContentAnimated>
             </Tabs>
           </div>
+          <Link
+            href="/preview/installation#add-components"
+            className="mt-3 inline-block text-sm font-medium text-cyan-200 underline underline-offset-4 hover:text-white"
+          >
+            View component add commands
+          </Link>
         </div>
       </div>
     </SectionShell>
