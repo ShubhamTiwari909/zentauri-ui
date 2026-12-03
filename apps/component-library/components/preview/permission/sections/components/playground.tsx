@@ -193,7 +193,10 @@ export function PermissionPlayground() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-white/5">
+      <div
+        data-preview-demo=""
+        className="mt-6 rounded-xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-white/5"
+      >
         <PermissionProvider
           permissions={[...selectedPermissions]}
           roles={[...selectedRoles]}

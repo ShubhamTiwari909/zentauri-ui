@@ -102,7 +102,10 @@ function FileScanner() {
         </p>
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl border border-white/10">
+          <div
+            data-preview-demo=""
+            className="overflow-hidden rounded-2xl border border-white/10"
+          >
             {!cameraStarted && (
               <button
                 type="button"
