@@ -52,7 +52,7 @@ jobs:
             apps/component-library/components/home/marketing/package-health-data.ts \
             || (echo "::error::Package health data is stale. Run 'pnpm update:test-health' and commit." && exit 1)
 
-      - name: Docs app tests
+      - name: Docs app tests and component rollout
         run: pnpm --filter component-library test
 
       - name: Build
