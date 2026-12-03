@@ -1,4 +1,5 @@
 import { PreviewPageShell } from "@/components/common/preview-page-shell";
+import { PreviewApiSection } from "@/components/preview/api-section";
 import { PreviewSeoDoc } from "@/components/preview/seo/seo-doc";
 import type { PreviewSeoDocument } from "@/lib/preview-seo";
 import { PermissionHeroSection } from "./sections/hero";
@@ -15,6 +16,7 @@ export default function PermissionPreviewPage({
       <PermissionHeroSection seo={seo} />
       <PermissionPlayground />
       <PermissionCodeExamplesSection />
+      <PreviewApiSection slug="permission" />
       <PreviewSeoDoc doc={seo} />
     </PreviewPageShell>
   );
