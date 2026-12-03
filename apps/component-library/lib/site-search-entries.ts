@@ -64,6 +64,12 @@ const navKeywords: Record<string, readonly string[]> = {
     "numeric field",
     "stepper",
   ],
+  "/preview/recipes/agent-workspace": [
+    "AI support workspace",
+    "streaming chat",
+    "tool approvals",
+    "cited sources",
+  ],
   "/preview/recipes/filter-bar": [
     "filterable orders table",
     "date range and status filters",

@@ -52,7 +52,10 @@ const sidebarGettingStartedData: SidebarNavGroup[] = [
 const sidebarRecipeGroup: SidebarNavGroup = {
   title: "Recipes",
   showCount: false,
-  items: [{ title: "Filter Bar", href: "/preview/recipes/filter-bar" }],
+  items: [
+    { title: "Agent Workspace", href: "/preview/recipes/agent-workspace" },
+    { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
+  ],
 };
 
 const sidebarRouteDataShared = [
