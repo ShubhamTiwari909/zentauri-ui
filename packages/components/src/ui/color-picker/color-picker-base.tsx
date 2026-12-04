@@ -72,7 +72,7 @@ export function ColorPickerBase({
           value={selected}
           onChange={(event) => choose(event.currentTarget.value)}
           className={cn(
-            "size-10 shrink-0 cursor-pointer rounded-md border border-current/25 bg-transparent p-1",
+            "size-10 shrink-0 cursor-pointer rounded-md border border-current/65 bg-transparent dark:border-current/25 p-1",
             zuiColorPickerFocus,
           )}
         />
@@ -100,7 +100,7 @@ export function ColorPickerBase({
             }
           }}
           className={cn(
-            "min-h-10 min-w-0 flex-1 rounded-md border border-current/25 bg-transparent px-3 py-2 font-mono text-base",
+            "min-h-10 min-w-0 flex-1 rounded-md border border-current/65 bg-transparent dark:border-current/25 px-3 py-2 font-mono text-base",
             zuiColorPickerFocus,
           )}
         />

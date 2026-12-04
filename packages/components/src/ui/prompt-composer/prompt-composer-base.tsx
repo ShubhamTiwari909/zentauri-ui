@@ -75,7 +75,7 @@ export function PromptComposerBase({
         onChange={(event) => setText(event.currentTarget.value)}
         onKeyDown={handleEditorKey}
         className={cn(
-          "block max-h-48 min-h-16 w-full resize-y field-sizing-content rounded-md border border-current/25 bg-transparent px-3 py-2 text-base placeholder:opacity-65",
+          "block max-h-48 min-h-16 w-full resize-y field-sizing-content rounded-md border border-current/65 bg-transparent dark:border-current/25 px-3 py-2 text-base placeholder:text-current placeholder:opacity-90",
           zuiPromptComposerFocus,
         )}
       />

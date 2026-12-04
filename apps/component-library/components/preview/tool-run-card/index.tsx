@@ -18,7 +18,7 @@ export default function ToolRunCardPreviewPage({
       <Section variant="hero">
         <PreviewHeroSeoBlock seo={seo} />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Agent Run Inspector</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Inspect a sample order fulfillment run. Open Run details to see each
@@ -26,7 +26,7 @@ export default function ToolRunCardPreviewPage({
         </p>
         <AgentRunInspector />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Installation</h2>
         <CodeHighlight
           language="bash"

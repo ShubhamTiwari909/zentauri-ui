@@ -41,7 +41,7 @@ export default function AgentWorkspaceRecipePage() {
             conversation, human approval for tool calls, and cited sources.
           </p>
         </Section>
-        <Section className="min-w-0 space-y-4">
+        <Section variant="themed-panel" className="min-w-0 space-y-4">
           <h2 className="text-2xl font-semibold">Order support</h2>
           <p className="max-w-2xl text-sm">
             Send a message about order ORD-1047. Follow the citation to the
@@ -52,7 +52,7 @@ export default function AgentWorkspaceRecipePage() {
             <AgentWorkspace />
           </PreviewCodeShowcase>
         </Section>
-        <Section className="space-y-4">
+        <Section variant="themed-panel" className="space-y-4">
           <h2 className="text-2xl font-semibold">Use this recipe</h2>
           <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {components.map(([name, slug]) => (

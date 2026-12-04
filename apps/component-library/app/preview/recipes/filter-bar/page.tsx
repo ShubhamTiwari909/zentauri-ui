@@ -34,13 +34,13 @@ export default function FilterBarRecipePage() {
             clear them all.
           </p>
         </Section>
-        <Section className="min-w-0 space-y-4">
+        <Section variant="themed-panel" className="min-w-0 space-y-4">
           <h2 className="text-2xl font-semibold">Orders</h2>
           <PreviewCodeShowcase code={recipe.code}>
             <FilterableOrders />
           </PreviewCodeShowcase>
         </Section>
-        <Section className="space-y-4">
+        <Section variant="themed-panel" className="space-y-4">
           <h2 className="text-2xl font-semibold">Use this recipe</h2>
           <p className="text-sm">
             The example imports{" "}

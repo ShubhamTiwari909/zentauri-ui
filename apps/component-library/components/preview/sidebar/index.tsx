@@ -18,7 +18,7 @@ export default function SidebarPreviewPage({
       <Section variant="hero">
         <PreviewHeroSeoBlock seo={seo} />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">App Shell</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Choose a destination to update the workspace. Collapse the sidebar on
@@ -26,7 +26,7 @@ export default function SidebarPreviewPage({
         </p>
         <AppShellDemo />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Installation</h2>
         <CodeHighlight
           language="bash"

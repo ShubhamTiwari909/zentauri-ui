@@ -46,7 +46,7 @@ export default function PreviewCodeShowcase({
           Show code
         </Button>
       </div>
-      <hr className="my-5 border-slate-900 dark:border-white/10" />
+      <hr className="my-5 border-[color:var(--preview-divider-color,var(--color-slate-900))] dark:border-white/10" />
       {showCode ? (
         <div className="relative text-xs md:text-base">
           <CodeHighlight codeString={code} />

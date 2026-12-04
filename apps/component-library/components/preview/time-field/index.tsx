@@ -18,7 +18,7 @@ export default function TimeFieldPreviewPage({
       <Section variant="hero">
         <PreviewHeroSeoBlock seo={seo} />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Book a pickup</h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Choose a time between 9 AM and 5 PM in 15-minute steps, then submit
@@ -26,7 +26,7 @@ export default function TimeFieldPreviewPage({
         </p>
         <TimeFieldDemo />
       </Section>
-      <Section className="space-y-4">
+      <Section variant="themed-panel" className="space-y-4">
         <h2 className="text-2xl font-semibold">Installation</h2>
         <CodeHighlight
           language="bash"
