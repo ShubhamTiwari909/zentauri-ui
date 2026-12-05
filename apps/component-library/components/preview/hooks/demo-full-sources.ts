@@ -1,4 +1,5 @@
 import type { HookPreviewSlug } from "@/lib/hook-preview-registry";
+import { workflowExampleSources } from "../workflow-example-sources";
 import { DEBOUNCED_CALLBACK_DEMO_SOURCE } from "./debounced-callback-demo-source";
 
 const PANEL_IMPORT =
@@ -1656,6 +1657,10 @@ const fullscreenFullSource = [
 ].join("\n");
 
 const HOOK_DEMO_FULL_SOURCES: Record<HookPreviewSlug, string> = {
+  "use-scroll-anchor": workflowExampleSources["use-scroll-anchor"],
+  "use-abortable-task": workflowExampleSources["use-abortable-task"],
+  "use-autosave": workflowExampleSources["use-autosave"],
+  "use-event-source": workflowExampleSources["use-event-source"],
   "use-debounced-callback": DEBOUNCED_CALLBACK_DEMO_SOURCE,
   "use-body-scroll-lock": bodyScrollLockFullSource,
   "use-click-outside": clickOutsideFullSource,

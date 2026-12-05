@@ -34,14 +34,14 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 
 | Metric     | Result           |
 | ---------- | ---------------- |
-| Test files | 186 passed (186)   |
-| Tests      | 2251 passed (2251) |
+| Test files | 191 passed (191)   |
+| Tests      | 2263 passed (2263) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
 | Components and UI utilities    | 126        | 1731  |
-| Standalone animations          | 1          | 45    |
-| React hooks                    | 51         | 292   |
+| Standalone animations          | 2          | 49    |
+| React hooks                    | 55         | 300   |
 | Design system facade           | 1          | 28    |
 | CLI and import rewriting       | 4          | 56    |
 | Accessibility (axe + keyboard) | 2          | 52    |

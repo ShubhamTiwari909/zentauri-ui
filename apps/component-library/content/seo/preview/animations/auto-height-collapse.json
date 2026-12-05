@@ -1,0 +1,40 @@
+{
+  "category": "Animations",
+  "title": "Auto-height Collapse for React",
+  "description": "Expand and collapse a panel that adjusts to changes in its content height.",
+  "keywords": [
+    "Auto-height Collapse",
+    "React animation",
+    "Framer Motion",
+    "reduced motion"
+  ],
+  "og": {
+    "title": "Auto-height Collapse · Zentauri UI",
+    "description": "Expand and collapse a panel that adjusts to changes in its content height.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Auto-height Collapse · Zentauri UI",
+    "description": "Expand and collapse a panel that adjusts to changes in its content height.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/animations/auto-height-collapse",
+  "headings": {
+    "h1": "Auto-height Collapse",
+    "h2": ["Example", "Usage", "FAQ"]
+  },
+  "intro": "Expand and collapse a panel that adjusts to changes in its content height.",
+  "useCases": ["Tool output and expandable details."],
+  "faqs": [
+    {
+      "question": "Does this respect reduced motion?",
+      "answer": "Yes. The interaction and content remain available when the reduced-motion preference disables motion."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Control the panel with open, a button with aria-expanded, and a matching aria-controls reference. Apply padding to content inside the animated container."
+    }
+  ]
+}

@@ -1,10 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import { zuiConversationThreadFocus } from "../../design-system/conversation-thread";
-import { useIsomorphicLayoutEffect } from "../../hooks/useIsomorphicLayoutEffect";
-import { useResizeObserver } from "../../hooks/useResizeObserver";
+import { useScrollAnchor } from "../../hooks/useScrollAnchor";
 import { cn } from "../../lib/utils";
 import { Button } from "../buttons";
 import type { ConversationMessage, ConversationThreadProps } from "./types";
@@ -26,19 +23,8 @@ export function ConversationThreadBase({
   appearance,
   className,
 }: ConversationThreadProps) {
-  const viewport = useRef<HTMLDivElement>(null);
-  const atEnd = useRef(true);
-  const [showJump, setShowJump] = useState(false);
-  const [setContent, contentSize] = useResizeObserver<HTMLDivElement>({
-    enabled: autoFollow,
-  });
-
-  useIsomorphicLayoutEffect(() => {
-    const container = viewport.current;
-    if (container && autoFollow && atEnd.current) {
-      container.scrollTop = container.scrollHeight;
-    }
-  }, [messages, streaming, contentSize?.height, autoFollow]);
+  const { viewportRef, contentRef, onScroll, isAtBottom, scrollToBottom } =
+    useScrollAnchor({ follow: autoFollow, changeKey: messages });
 
   return (
     <section
@@ -47,7 +33,7 @@ export function ConversationThreadBase({
       className={cn(conversationThreadVariants({ appearance }), className)}
     >
       <div
-        ref={viewport}
+        ref={viewportRef}
         data-slot="conversation-viewport"
         role="log"
         aria-label="Messages"
@@ -58,13 +44,9 @@ export function ConversationThreadBase({
           zuiConversationThreadFocus,
           viewportClassName,
         )}
-        onScroll={(event) => {
-          const { scrollHeight, scrollTop, clientHeight } = event.currentTarget;
-          atEnd.current = scrollHeight - scrollTop - clientHeight <= 32;
-          setShowJump(!atEnd.current);
-        }}
+        onScroll={onScroll}
       >
-        <div ref={setContent}>
+        <div ref={contentRef}>
           {messages.length ? (
             <ol className="space-y-3 p-1">
               {messages.map((message) => (
@@ -90,18 +72,13 @@ export function ConversationThreadBase({
       <p role="status" className={streaming ? "mt-2 text-sm" : "sr-only"}>
         {streaming ? "Assistant is responding…" : ""}
       </p>
-      {showJump && (
+      {!isAtBottom && (
         <Button
           type="button"
           size="sm"
           appearance="outline"
           className="mt-3"
-          onClick={() => {
-            const container = viewport.current;
-            if (container) container.scrollTop = container.scrollHeight;
-            atEnd.current = true;
-            setShowJump(false);
-          }}
+          onClick={scrollToBottom}
         >
           Jump to latest
         </Button>

@@ -1,8 +1,8 @@
-import type { AnimationPreviewSlug } from "@/lib/animations-preview-registry";
+import type { PresetAnimationPreviewSlug } from "@/lib/animations-preview-registry";
 import { animationPreviewLabels } from "@/lib/animations-preview-registry";
 import type { AnimationPreviewMotionProps } from "./by-slug";
 
-const componentNames: Record<AnimationPreviewSlug, string> = {
+const componentNames: Record<PresetAnimationPreviewSlug, string> = {
   "fade-in": "FadeIn",
   "fade-out": "FadeOut",
   "fade-up": "FadeUp",
@@ -46,7 +46,7 @@ const componentNames: Record<AnimationPreviewSlug, string> = {
   parallax: "Parallax",
 };
 
-const infiniteTransitionSlugs = new Set<AnimationPreviewSlug>([
+const infiniteTransitionSlugs = new Set<PresetAnimationPreviewSlug>([
   "fade-out",
   "scale-out",
   "blur-out",
@@ -58,7 +58,7 @@ type AnimationOverrideExample = Pick<
 >;
 
 export const animationOverrideExamples: Record<
-  AnimationPreviewSlug,
+  PresetAnimationPreviewSlug,
   AnimationOverrideExample
 > = {
   "fade-in": {
@@ -299,7 +299,7 @@ function formatOverrideProp(
   return `\n      ${name}={${formatOverrideObject(values)}}`;
 }
 
-export function getAnimationSnippet(slug: AnimationPreviewSlug) {
+export function getAnimationSnippet(slug: PresetAnimationPreviewSlug) {
   const componentName = componentNames[slug];
   const label = animationPreviewLabels[slug];
   const transitionProp = infiniteTransitionSlugs.has(slug)
@@ -429,7 +429,7 @@ export function Example() {
 }`;
 }
 
-export function getAnimationInViewSnippet(slug: AnimationPreviewSlug) {
+export function getAnimationInViewSnippet(slug: PresetAnimationPreviewSlug) {
   const componentName = componentNames[slug];
   const label = animationPreviewLabels[slug];
   const transitionProp = infiniteTransitionSlugs.has(slug)
@@ -451,7 +451,7 @@ export function InViewExample() {
 }`;
 }
 
-export function getAnimationOverrideSnippet(slug: AnimationPreviewSlug) {
+export function getAnimationOverrideSnippet(slug: PresetAnimationPreviewSlug) {
   const componentName = componentNames[slug];
   const label = animationPreviewLabels[slug];
   const override = animationOverrideExamples[slug];

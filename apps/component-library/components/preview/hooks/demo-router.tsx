@@ -1,5 +1,10 @@
 "use client";
 
+import ScrollAnchorExample from "./examples/use-scroll-anchor";
+import AbortableTaskExample from "./examples/use-abortable-task";
+import AutosaveExample from "./examples/use-autosave";
+import EventSourceExample from "./examples/use-event-source";
+
 import { NumberFormatDemo } from "./number-format-demo";
 import { DebouncedCallbackDemo } from "./debounced-callback-demo";
 import { TextOverflowDemo } from "./text-overflow-demo";
@@ -76,6 +81,14 @@ type HookDemoRouterProps = {
 
 export function HookDemoRouter({ slug }: HookDemoRouterProps) {
   switch (slug) {
+    case "use-scroll-anchor":
+      return <ScrollAnchorExample />;
+    case "use-abortable-task":
+      return <AbortableTaskExample />;
+    case "use-autosave":
+      return <AutosaveExample />;
+    case "use-event-source":
+      return <EventSourceExample />;
     case "use-debounced-callback":
       return <DebouncedCallbackDemo />;
     case "use-number-format":

@@ -70,6 +70,42 @@ const navKeywords: Record<string, readonly string[]> = {
     "tool approvals",
     "cited sources",
   ],
+  "/preview/hooks/use-scroll-anchor": [
+    "scroll to bottom",
+    "follow chat messages",
+    "pin build logs",
+  ],
+  "/preview/hooks/use-abortable-task": [
+    "cancel an async request",
+    "retry a failed task",
+    "abort fetch",
+  ],
+  "/preview/hooks/use-autosave": [
+    "autosave draft",
+    "debounced draft saving",
+    "retry a failed save",
+  ],
+  "/preview/hooks/use-event-source": [
+    "server sent events",
+    "stream job progress",
+    "subscribe to SSE",
+  ],
+  "/preview/animations/list-presence": [
+    "animate filter chips",
+    "animate list insertion and removal",
+  ],
+  "/preview/animations/shared-layout-transition": [
+    "animate active tab indicator",
+    "shared layout id",
+  ],
+  "/preview/animations/auto-height-collapse": [
+    "animate dynamic content height",
+    "expand tool output",
+  ],
+  "/preview/animations/status-transition": [
+    "animate save status",
+    "swap loading and success indicators",
+  ],
   "/preview/recipes/filter-bar": [
     "filterable orders table",
     "date range and status filters",

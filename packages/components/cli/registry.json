@@ -178,6 +178,7 @@
     "activity-feed",
     "alert",
     "animated-number",
+    "animations/auto-height-collapse",
     "animations/blur-in",
     "animations/blur-out",
     "animations/bounce",
@@ -192,6 +193,7 @@
     "animations/float",
     "animations/hover-lift",
     "animations/hover-scale",
+    "animations/list-presence",
     "animations/magnetic",
     "animations/parallax",
     "animations/ping",
@@ -209,12 +211,14 @@
     "animations/scale-in",
     "animations/scale-out",
     "animations/shake",
+    "animations/shared-layout-transition",
     "animations/skeleton-shimmer",
     "animations/slide-down",
     "animations/slide-left",
     "animations/slide-right",
     "animations/slide-up",
     "animations/spin",
+    "animations/status-transition",
     "animations/text-reveal",
     "animations/text-shimmer",
     "animations/tilt",
@@ -332,6 +336,7 @@
     "world-clock"
   ],
   "animations": [
+    "animations/auto-height-collapse",
     "animations/blur-in",
     "animations/blur-out",
     "animations/bounce",
@@ -346,6 +351,7 @@
     "animations/float",
     "animations/hover-lift",
     "animations/hover-scale",
+    "animations/list-presence",
     "animations/magnetic",
     "animations/parallax",
     "animations/ping",
@@ -363,18 +369,22 @@
     "animations/scale-in",
     "animations/scale-out",
     "animations/shake",
+    "animations/shared-layout-transition",
     "animations/skeleton-shimmer",
     "animations/slide-down",
     "animations/slide-left",
     "animations/slide-right",
     "animations/slide-up",
     "animations/spin",
+    "animations/status-transition",
     "animations/text-reveal",
     "animations/text-shimmer",
     "animations/tilt",
     "animations/wiggle"
   ],
   "hooks": [
+    "useAbortableTask",
+    "useAutosave",
     "useBodyScrollLock",
     "useClickOutside",
     "useClipboard",
@@ -389,6 +399,7 @@
     "useDurationFormat",
     "useDynamicStepper",
     "useEventListener",
+    "useEventSource",
     "useFocusManagement",
     "useFullscreen",
     "useGeolocation",
@@ -414,6 +425,7 @@
     "usePrevious",
     "useRelativeTime",
     "useResizeObserver",
+    "useScrollAnchor",
     "useScrollPosition",
     "useSessionStorage",
     "useTableFilter",
@@ -650,6 +662,9 @@
     "spinner": [
       "framer-motion"
     ],
+    "animations/auto-height-collapse": [
+      "framer-motion"
+    ],
     "animations/blur-in": [
       "framer-motion"
     ],
@@ -690,6 +705,9 @@
       "framer-motion"
     ],
     "animations/hover-scale": [
+      "framer-motion"
+    ],
+    "animations/list-presence": [
       "framer-motion"
     ],
     "animations/magnetic": [
@@ -743,6 +761,9 @@
     "animations/shake": [
       "framer-motion"
     ],
+    "animations/shared-layout-transition": [
+      "framer-motion"
+    ],
     "animations/skeleton-shimmer": [
       "framer-motion"
     ],
@@ -759,6 +780,9 @@
       "framer-motion"
     ],
     "animations/spin": [
+      "framer-motion"
+    ],
+    "animations/status-transition": [
       "framer-motion"
     ],
     "animations/text-reveal": [
