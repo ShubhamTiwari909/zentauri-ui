@@ -2,6 +2,84 @@ import { ComponentHighlight } from "./types";
 
 export const componentsData: ComponentHighlight[] = [
   {
+    id: "glass-shatter",
+    name: "Glass Shatter",
+    description:
+      "Fragment a surface into glass shards and restore it with a button.",
+    href: "/preview/components/glass-shatter",
+    badge: "Motion",
+  },
+  {
+    id: "silk-page",
+    name: "Silk Page",
+    description:
+      "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
+    href: "/preview/components/silk-page",
+    badge: "Motion",
+  },
+  {
+    id: "flashlight-mode",
+    name: "Flashlight Mode",
+    description: "Move a spotlight across a scene to reveal its contents.",
+    href: "/preview/components/flashlight-mode",
+    badge: "Motion",
+  },
+  {
+    id: "pour-scroll",
+    name: "Pour Scroll",
+    description: "Fill a vessel as a scroll container advances.",
+    href: "/preview/components/pour-scroll",
+    badge: "Motion",
+  },
+  {
+    id: "pond-ripple",
+    name: "Pond Ripple",
+    description:
+      "Send concentric ripples across a surface from a tap or click.",
+    href: "/preview/components/pond-ripple",
+    badge: "Motion",
+  },
+  {
+    id: "photo-trail",
+    name: "Photo Trail",
+    description:
+      "Stamp a short trail from caller-supplied images as a pointer moves.",
+    href: "/preview/components/photo-trail",
+    badge: "Motion",
+  },
+  {
+    id: "sunset-scroll",
+    name: "Sunset Scroll",
+    description:
+      "Crossfade a dusk scene into night as a scroll container advances.",
+    href: "/preview/components/sunset-scroll",
+    badge: "Motion",
+  },
+  {
+    id: "follow-text",
+    name: "Follow Text",
+    description:
+      "Turn lettering toward the pointer with a short per-letter stagger.",
+    href: "/preview/components/follow-text",
+    badge: "Motion",
+  },
+  {
+    id: "book-flip",
+    name: "Book Flip",
+    description:
+      "Navigate React content with a page turn and accessible previous and next controls.",
+    href: "/preview/components/book-flip",
+    badge: "Motion",
+  },
+  {
+    id: "liquid-glass",
+    name: "Liquid Glass",
+    description:
+      "Place a translucent glass surface over a backdrop that moves with scroll progress.",
+    href: "/preview/components/liquid-glass",
+    badge: "Motion",
+  },
+  {
     id: "change-impact-explorer",
     name: "Change Impact Explorer",
     description:

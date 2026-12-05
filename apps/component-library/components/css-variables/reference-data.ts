@@ -1,3 +1,4 @@
+import { referenceFromDesignSystem } from "./reference-from-design-system";
 import { decryptedTextCssVariables } from "./data/decrypted-text";
 import { scrollExpandCssVariables } from "./data/scroll-expand";
 import { electricBorderCssVariables } from "./data/electric-border";
@@ -90,6 +91,56 @@ import { typographyCssVariables } from "./data/typography";
 import type { CssVariableReference } from "./reference-types";
 
 export const cssVariableReferences = {
+  "glass-shatter": referenceFromDesignSystem(
+    "glass-shatter",
+    "Glass Shatter",
+    "Fragment a surface into glass shards and restore it with a button.",
+  ),
+  "silk-page": referenceFromDesignSystem(
+    "silk-page",
+    "Silk Page",
+    "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
+  ),
+  "flashlight-mode": referenceFromDesignSystem(
+    "flashlight-mode",
+    "Flashlight Mode",
+    "Move a spotlight across a scene to reveal its contents.",
+  ),
+  "pour-scroll": referenceFromDesignSystem(
+    "pour-scroll",
+    "Pour Scroll",
+    "Fill a vessel as a scroll container advances.",
+  ),
+  "pond-ripple": referenceFromDesignSystem(
+    "pond-ripple",
+    "Pond Ripple",
+    "Send concentric ripples across a surface from a tap or click.",
+  ),
+  "photo-trail": referenceFromDesignSystem(
+    "photo-trail",
+    "Photo Trail",
+    "Stamp a short trail from caller-supplied images as a pointer moves.",
+  ),
+  "sunset-scroll": referenceFromDesignSystem(
+    "sunset-scroll",
+    "Sunset Scroll",
+    "Crossfade a dusk scene into night as a scroll container advances.",
+  ),
+  "follow-text": referenceFromDesignSystem(
+    "follow-text",
+    "Follow Text",
+    "Turn lettering toward the pointer with a short per-letter stagger.",
+  ),
+  "book-flip": referenceFromDesignSystem(
+    "book-flip",
+    "Book Flip",
+    "Navigate React content with a page turn and accessible previous and next controls.",
+  ),
+  "liquid-glass": referenceFromDesignSystem(
+    "liquid-glass",
+    "Liquid Glass",
+    "Place a translucent glass surface over a backdrop that moves with scroll progress.",
+  ),
   accordion: accordionCssVariables,
   "activity-feed": activityFeedCssVariables,
   alert: alertCssVariables,

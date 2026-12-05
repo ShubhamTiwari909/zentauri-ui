@@ -1,0 +1,43 @@
+{
+  "category": "Motion Lab",
+  "title": "Photo Trail component for React",
+  "description": "Stamp a short trail from caller-supplied images as a pointer moves.",
+  "keywords": [
+    "photo trail",
+    "cursor image trail",
+    "pointer photo trail",
+    "pictures follow mouse",
+    "React",
+    "Tailwind CSS"
+  ],
+  "og": {
+    "title": "Photo Trail · Zentauri UI",
+    "description": "Stamp a short trail from caller-supplied images as a pointer moves.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Photo Trail · Zentauri UI",
+    "description": "Stamp a short trail from caller-supplied images as a pointer moves.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/photo-trail",
+  "cssVariableReference": "photo-trail",
+  "headings": {
+    "h1": "Photo Trail",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Stamp a short trail from caller-supplied images as a pointer moves.",
+  "useCases": [],
+  "faqs": [
+    {
+      "question": "How do I try the effect without a mouse?",
+      "answer": "Sweep across the surface, or activate Show trail to stamp four images with a keyboard or touch."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Supply image URLs in display order. Replace the example paths with files from your own public directory. Stamps are decorative, expire automatically and stay within maxPhotos. Reduced motion shows stationary photos briefly."
+    }
+  ]
+}

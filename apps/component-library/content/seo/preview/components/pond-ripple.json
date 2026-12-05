@@ -1,0 +1,43 @@
+{
+  "category": "Motion Lab",
+  "title": "Pond Ripple component for React",
+  "description": "Send concentric ripples across a surface from a tap or click.",
+  "keywords": [
+    "pond ripple",
+    "tap ripple origin",
+    "concentric water rings",
+    "pond click effect",
+    "React",
+    "Tailwind CSS"
+  ],
+  "og": {
+    "title": "Pond Ripple · Zentauri UI",
+    "description": "Send concentric ripples across a surface from a tap or click.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Pond Ripple · Zentauri UI",
+    "description": "Send concentric ripples across a surface from a tap or click.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/pond-ripple",
+  "cssVariableReference": "pond-ripple",
+  "headings": {
+    "h1": "Pond Ripple",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Send concentric ripples across a surface from a tap or click.",
+  "useCases": [],
+  "faqs": [
+    {
+      "question": "How do I try the effect without a mouse?",
+      "answer": "Tap or click anywhere on the surface, or activate Make a ripple from the keyboard."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "The ripple stays within the surface. Pass a new origin object in percent units to trigger a ripple from another control. Reduced motion keeps the rings stationary."
+    }
+  ]
+}

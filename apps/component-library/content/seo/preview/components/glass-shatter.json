@@ -1,0 +1,43 @@
+{
+  "category": "Motion Lab",
+  "title": "Glass Shatter component for React",
+  "description": "Fragment a surface into glass shards and restore it with a button.",
+  "keywords": [
+    "glass shatter",
+    "fragment surface",
+    "break glass",
+    "restore shards",
+    "React",
+    "Tailwind CSS"
+  ],
+  "og": {
+    "title": "Glass Shatter · Zentauri UI",
+    "description": "Fragment a surface into glass shards and restore it with a button.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Glass Shatter · Zentauri UI",
+    "description": "Fragment a surface into glass shards and restore it with a button.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/glass-shatter",
+  "cssVariableReference": "glass-shatter",
+  "headings": {
+    "h1": "Glass Shatter",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Fragment a surface into glass shards and restore it with a button.",
+  "useCases": [],
+  "faqs": [
+    {
+      "question": "How do I try the effect without a mouse?",
+      "answer": "Use Shatter glass and Restore glass to toggle the effect."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Provide renderFragment for surfaces with controls, fixed IDs or side effects. Return inert visual artwork and give any IDs in it unique values. The original content stays mounted while the glass is broken."
+    }
+  ]
+}

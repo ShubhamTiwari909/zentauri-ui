@@ -21,6 +21,57 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/glass-shatter": [
+    "fragment surface",
+    "break glass",
+    "restore shards",
+  ],
+  "/preview/components/silk-page": [
+    "pointer fabric deformation",
+    "tilt silk",
+    "fabric hover",
+  ],
+  "/preview/components/flashlight-mode": [
+    "movable spotlight",
+    "flashlight reveal",
+    "cursor spotlight",
+  ],
+  "/preview/components/pour-scroll": [
+    "scroll fill vessel",
+    "scroll-driven liquid fill",
+    "pour animation",
+  ],
+  "/preview/components/pond-ripple": [
+    "tap ripple origin",
+    "concentric water rings",
+    "pond click effect",
+  ],
+  "/preview/components/photo-trail": [
+    "cursor image trail",
+    "pointer photo trail",
+    "pictures follow mouse",
+  ],
+  "/preview/components/sunset-scroll": [
+    "day to night scroll",
+    "scroll sunset transition",
+    "sun moon scroll",
+  ],
+  "/preview/components/follow-text": [
+    "pointer reactive lettering",
+    "letters follow cursor",
+    "text tilt",
+  ],
+  "/preview/components/book-flip": [
+    "accessible book navigation",
+    "flip book pages",
+    "page turn effect",
+  ],
+  "/preview/components/liquid-glass": [
+    "translucent surface moving backdrop",
+    "glass scroll overlay",
+    "moving artwork blur",
+  ],
+
   "/preview/components/sidebar": [
     "app shell",
     "dashboard navigation",

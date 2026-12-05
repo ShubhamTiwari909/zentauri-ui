@@ -1,4 +1,14 @@
 import electricBorder from "@/content/seo/preview/components/electric-border.json";
+import glassShatter from "@/content/seo/preview/components/glass-shatter.json";
+import silkPage from "@/content/seo/preview/components/silk-page.json";
+import flashlightMode from "@/content/seo/preview/components/flashlight-mode.json";
+import pourScroll from "@/content/seo/preview/components/pour-scroll.json";
+import pondRipple from "@/content/seo/preview/components/pond-ripple.json";
+import photoTrail from "@/content/seo/preview/components/photo-trail.json";
+import sunsetScroll from "@/content/seo/preview/components/sunset-scroll.json";
+import followText from "@/content/seo/preview/components/follow-text.json";
+import bookFlip from "@/content/seo/preview/components/book-flip.json";
+import liquidGlass from "@/content/seo/preview/components/liquid-glass.json";
 import glassCard from "@/content/seo/preview/components/glass-card.json";
 import type { PreviewSeoDocument } from "@/lib/preview-seo";
 import accordion from "@/content/seo/preview/components/accordion.json";
@@ -123,6 +133,16 @@ const previewSeoRegistry = {
   calendar: calendar as PreviewSeoDocument,
   card: card as PreviewSeoDocument,
   "electric-border": electricBorder as PreviewSeoDocument,
+  "glass-shatter": glassShatter as PreviewSeoDocument,
+  "silk-page": silkPage as PreviewSeoDocument,
+  "flashlight-mode": flashlightMode as PreviewSeoDocument,
+  "pour-scroll": pourScroll as PreviewSeoDocument,
+  "pond-ripple": pondRipple as PreviewSeoDocument,
+  "photo-trail": photoTrail as PreviewSeoDocument,
+  "sunset-scroll": sunsetScroll as PreviewSeoDocument,
+  "follow-text": followText as PreviewSeoDocument,
+  "book-flip": bookFlip as PreviewSeoDocument,
+  "liquid-glass": liquidGlass as PreviewSeoDocument,
   "glass-card": glassCard as PreviewSeoDocument,
   checkbox: checkbox as PreviewSeoDocument,
   carousel: carousel as PreviewSeoDocument,

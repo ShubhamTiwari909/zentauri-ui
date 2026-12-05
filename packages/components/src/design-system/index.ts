@@ -95,3 +95,13 @@ export * from "./wizard";
 export * from "./world-clock";
 
 export * from "./time-travel-inspector";
+export * from "./glass-shatter";
+export * from "./silk-page";
+export * from "./flashlight-mode";
+export * from "./pour-scroll";
+export * from "./pond-ripple";
+export * from "./photo-trail";
+export * from "./sunset-scroll";
+export * from "./follow-text";
+export * from "./book-flip";
+export * from "./liquid-glass";

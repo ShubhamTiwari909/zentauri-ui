@@ -1,0 +1,43 @@
+{
+  "category": "Motion Lab",
+  "title": "Silk Page component for React",
+  "description": "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
+  "keywords": [
+    "silk page",
+    "pointer fabric deformation",
+    "tilt silk",
+    "fabric hover",
+    "React",
+    "Tailwind CSS"
+  ],
+  "og": {
+    "title": "Silk Page · Zentauri UI",
+    "description": "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Silk Page · Zentauri UI",
+    "description": "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/silk-page",
+  "cssVariableReference": "silk-page",
+  "headings": {
+    "h1": "Silk Page",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
+  "useCases": [],
+  "faqs": [
+    {
+      "question": "How do I try the effect without a mouse?",
+      "answer": "Move across the fabric, drag on touch, or focus it and use the arrow keys. Home centers the interaction."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Pass content as children and use surfaceClassName to style the fabric. A new point can move the fabric from an external control. The sheet remains still when reduced motion is enabled."
+    }
+  ]
+}
