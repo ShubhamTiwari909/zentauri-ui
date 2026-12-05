@@ -98,6 +98,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Layout",
   },
   {
+    id: "bottom-navigation",
+    name: "Bottom Navigation",
+    description:
+      "Show primary mobile destinations with an active link and safe-area padding.",
+    href: "/preview/components/bottom-navigation",
+    badge: "Navigation",
+  },
+  {
     id: "breadcrumb",
     name: "Breadcrumb",
     description:
@@ -386,6 +394,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Media",
   },
   {
+    id: "input-group",
+    name: "Input Group",
+    description:
+      "Compose input prefixes, suffixes, and actions inside a single themed field.",
+    href: "/preview/components/input-group",
+    badge: "Forms",
+  },
+  {
     id: "inputs",
     name: "Inputs",
     description:
@@ -434,6 +450,22 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Display",
   },
   {
+    id: "mention-input",
+    name: "Mention Input",
+    description:
+      "Insert mentions with stable IDs using keyboard-accessible static or async suggestions.",
+    href: "/preview/components/mention-input",
+    badge: "Forms",
+  },
+  {
+    id: "menubar",
+    name: "Menubar",
+    description:
+      "Show persistent application menus with keyboard navigation and commands.",
+    href: "/preview/components/menubar",
+    badge: "Navigation",
+  },
+  {
     id: "modal",
     name: "Modal",
     description:
@@ -448,6 +480,14 @@ export const componentsData: ComponentHighlight[] = [
       "Live online/offline indicator using navigator.onLine and the Network Information API, with connection-quality detection and a pulsing status dot.",
     href: "/preview/components/network-status",
     badge: "Feedback",
+  },
+  {
+    id: "month-picker",
+    name: "Month Picker",
+    description:
+      "Choose a calendar month or range of months for billing, reporting, and filters.",
+    href: "/preview/components/month-picker",
+    badge: "Forms",
   },
   {
     id: "number-field",
@@ -768,6 +808,14 @@ export const componentsData: ComponentHighlight[] = [
       "Transient notifications via a provider hook with stacked viewports and timers.",
     href: "/preview/components/toast",
     badge: "Feedback",
+  },
+  {
+    id: "toggle-group",
+    name: "Toggle Group",
+    description:
+      "Select one or more pressed buttons with shared state and arrow-key navigation.",
+    href: "/preview/components/toggle-group",
+    badge: "Forms",
   },
   {
     id: "toggle",

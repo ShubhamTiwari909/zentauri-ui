@@ -1,0 +1,45 @@
+{
+  "category": "Forms",
+  "title": "Mention Input for React and Next.js",
+  "description": "Insert mentions with stable IDs using keyboard-accessible static or async suggestions.",
+  "keywords": [
+    "React mention input",
+    "mention teammate",
+    "autocomplete @",
+    "async mentions",
+    "tag users in a comment"
+  ],
+  "og": {
+    "title": "Mention Input · Zentauri UI",
+    "description": "Insert mentions with stable IDs using keyboard-accessible static or async suggestions.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Mention Input · Zentauri UI",
+    "description": "Insert mentions with stable IDs using keyboard-accessible static or async suggestions.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/mention-input",
+  "headings": {
+    "h1": "Mention Input",
+    "h2": ["Common use cases", "Usage", "FAQ"]
+  },
+  "intro": "Insert mentions with stable IDs using keyboard-accessible static or async suggestions.",
+  "useCases": ["Mention a teammate."],
+  "sections": [
+    {
+      "heading": "Common use cases",
+      "body": ""
+    },
+    {
+      "heading": "Usage",
+      "body": "Use the returned mentions array when submitting a draft. Each token includes its ID and the start and end offsets in the textarea."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How are stale search results handled?",
+      "answer": "The control aborts a lookup when the query changes or closes. Pass the supplied AbortSignal to fetch and use the IDs in the mentions array on submit."
+    }
+  ]
+}

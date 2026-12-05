@@ -21,7 +21,7 @@ Counted from the entry lists in `tsup.config.ts`. Refresh with `pnpm --filter @z
 
 | Surface             | Count | Import shape                                          |
 | ------------------- | ----: | ----------------------------------------------------- |
-| Static UI entries   |   105 | `@zentauri-ui/zentauri-components/ui/<name>`          |
+| Static UI entries   |   111 | `@zentauri-ui/zentauri-components/ui/<name>`          |
 | Animated UI entries |    52 | `@zentauri-ui/zentauri-components/ui/<name>/animated` |
 | Animation entries   |    45 | `@zentauri-ui/zentauri-components/animations/<name>`  |
 | Chart entries       |     9 | `@zentauri-ui/zentauri-components/charts/<type>`      |
@@ -35,12 +35,12 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 
 | Metric     | Result           |
 | ---------- | ---------------- |
-| Test files | 191 passed (191)   |
-| Tests      | 2263 passed (2263) |
+| Test files | 197 passed (197)   |
+| Tests      | 2274 passed (2274) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
-| Components and UI utilities    | 126        | 1731  |
+| Components and UI utilities    | 132        | 1742  |
 | Standalone animations          | 2          | 49    |
 | React hooks                    | 55         | 300   |
 | Design system facade           | 1          | 28    |
@@ -229,7 +229,12 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/circular-menu/circular-menu.reduced-motion.test.tsx`            |     2 |
 | `src/ui/color-picker/color-picker.test.tsx`                             |     2 |
 | `src/ui/conversation-thread/conversation-thread.test.tsx`               |     2 |
+| `src/ui/input-group/input-group.test.tsx`                               |     2 |
+| `src/ui/mention-input/mention-input.test.tsx`                           |     2 |
+| `src/ui/menubar/menubar.test.tsx`                                       |     2 |
+| `src/ui/month-picker/month-picker.test.tsx`                             |     2 |
 | `src/ui/prompt-composer/prompt-composer.test.tsx`                       |     2 |
+| `src/ui/toggle-group/toggle-group.test.tsx`                             |     2 |
 | `src/ui/tool-approval-card/tool-approval-card.test.tsx`                 |     2 |
 | `src/hooks/useInView/useInView.test.ts`                                 |     1 |
 | `src/hooks/useIsomorphicLayoutEffect/useIsomorphicLayoutEffect.test.ts` |     1 |
@@ -237,6 +242,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/hooks/usePrefersColorScheme/usePrefersColorScheme.test.ts`         |     1 |
 | `src/hooks/usePrefersReducedMotion/usePrefersReducedMotion.test.ts`     |     1 |
 | `src/hooks/useWindowSize/useWindowSize.test.ts`                         |     1 |
+| `src/ui/bottom-navigation/bottom-navigation.test.tsx`                   |     1 |
 | `src/ui/electric-border/electric-border.ssr.test.tsx`                   |     1 |
 | `src/ui/glass-card/glass-card.ssr.test.tsx`                             |     1 |
 | `src/ui/search/search-suggestion-utils.test.ts`                         |     1 |
@@ -1077,7 +1083,7 @@ From this package directory in the monorepo:
 
 - `pnpm build` (or `npm run build`) — production bundle via `tsup` (Rollup treeshake + `scripts/prepend-use-client.mjs` via `onSuccess` so each UI entry under `dist/ui/`, animation entry under `dist/animations/`, chart entry under `dist/charts/`, and `dist/ui/<name>/animated.*` starts with `"use client"` where needed)
 - `pnpm dev` — `tsup` watch mode (same `onSuccess` hook after each rebuild)
-- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2263 test cases in total
+- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2274 test cases in total
 - `pnpm test:a11y` — focused accessibility coverage for package-level UI primitives and compound components: **axe-core** audits for every interactive component plus **keyboard-interaction** tests (focus order, arrow-key nav, Home/End, Escape/Enter) for the compound components
 - `pnpm check:tokens` — enforce the `--zui-*` token contract across design-system, variant, and local custom-property usage without generating a large checked-in token catalog
 - **`pnpm run generate:registry`** — runs `scripts/generate-registry.mjs`, which reads **`uiComponentNames`**, **`uiAnimatedComponentNames`**, **`animationEntryNames`**, **`chartEntryNames`**, and **`hooksEntryNames`** from `tsup.config.ts`, applies fixed **`nameAliases`**, scans each component/chart source to build **`peerHints`**, and writes **`cli/registry.json`** (`components` + `animations` + `hooks` + `peerHints`). Run this after adding or renaming UI, animation, chart, or hook entries so the CLI stays in sync (the script prints counts).

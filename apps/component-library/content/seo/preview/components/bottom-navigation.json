@@ -1,0 +1,45 @@
+{
+  "category": "Navigation",
+  "title": "Bottom Navigation for React and Next.js",
+  "description": "Show primary mobile destinations with an active link and safe-area padding.",
+  "keywords": [
+    "React bottom navigation",
+    "mobile bottom nav",
+    "bottom tabs",
+    "app dock",
+    "safe area navigation"
+  ],
+  "og": {
+    "title": "Bottom Navigation · Zentauri UI",
+    "description": "Show primary mobile destinations with an active link and safe-area padding.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Bottom Navigation · Zentauri UI",
+    "description": "Show primary mobile destinations with an active link and safe-area padding.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/bottom-navigation",
+  "headings": {
+    "h1": "Bottom Navigation",
+    "h2": ["Common use cases", "Usage", "FAQ"]
+  },
+  "intro": "Show primary mobile destinations with an active link and safe-area padding.",
+  "useCases": ["Browse a mobile workspace."],
+  "sections": [
+    {
+      "heading": "Common use cases",
+      "body": ""
+    },
+    {
+      "heading": "Usage",
+      "body": "Pass the active route ID and use direct links for each destination. For fixed positioning, reserve space beneath the page content for the navigation and device safe area."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I mark the active link?",
+      "answer": "Set activeId to the ID of the current destination. The matching link gets aria-current=\"page\"."
+    }
+  ]
+}

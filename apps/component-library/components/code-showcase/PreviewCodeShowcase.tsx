@@ -9,20 +9,7 @@ export default function PreviewCodeShowcase({
   code,
   children,
 }: PreviewCodeShowcaseProps) {
-  const [isCopied, setIsCopied] = useState(false);
   const [showCode, setShowCode] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setIsCopied(true);
-      setTimeout(() => {
-        setIsCopied(false);
-      }, 2000);
-    } catch {
-      setIsCopied(false);
-    }
-  };
 
   return (
     <div className="relative">
@@ -50,15 +37,6 @@ export default function PreviewCodeShowcase({
       {showCode ? (
         <div className="relative text-xs md:text-base">
           <CodeHighlight codeString={code} />
-          <Button
-            appearance="emerald"
-            size="sm"
-            type="button"
-            className="absolute bottom-2 right-2 md:top-2"
-            onClick={handleCopy}
-          >
-            {isCopied ? "Copied" : "Copy"}
-          </Button>
         </div>
       ) : (
         <div className="min-h-px">{children}</div>

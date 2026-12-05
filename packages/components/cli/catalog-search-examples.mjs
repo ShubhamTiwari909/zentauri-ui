@@ -5,6 +5,123 @@ function example(description, tasks, imports, jsx, options = {}) {
 }
 
 const examples = {
+  "input-group": example(
+    "Place a prefix, suffix, or action inside a field that shares an outline.",
+    [
+      "add a prefix or suffix to an input",
+      "copy an API endpoint",
+      "put an action inside a text field",
+    ],
+    "InputGroup, InputGroupInput, InputGroupAddon, InputGroupButton",
+    `<InputGroup>
+  <InputGroupInput aria-label="Orders endpoint" value={endpoint} readOnly />
+  <InputGroupAddon align="inline-start">GET</InputGroupAddon>
+  <InputGroupButton onClick={() => void navigator.clipboard.writeText(endpoint)}>Copy URL</InputGroupButton>
+</InputGroup>`,
+    { state: 'const endpoint = "https://api.example.com/v1/orders";' },
+  ),
+  "mention-input": example(
+    "Insert @mentions or #topics in a textarea and capture their stable IDs.",
+    [
+      "mention teammates in a comment",
+      "async @mentions",
+      "suggest users when typing @",
+      "insert a topic with #",
+    ],
+    "MentionInput, type MentionInputValue",
+    `<MentionInput
+  aria-label="Follow-up"
+  placeholder="Type @ to mention a teammate"
+  value={draft}
+  onValueChange={setDraft}
+  loadOptions={async (query, signal) => {
+    const response = await fetch("/api/people?q=" + encodeURIComponent(query), { signal });
+    if (!response.ok) throw new Error("Lookup failed");
+    return response.json();
+  }}
+/>`,
+    {
+      react: "useState",
+      state:
+        'const [draft, setDraft] = useState<MentionInputValue>({ text: "", mentions: [] });',
+    },
+  ),
+  "toggle-group": example(
+    "Choose one view or several independent toggles with shared pressed state.",
+    [
+      "make a segmented control",
+      "select multiple toolbar toggles",
+      "switch table and grid views",
+      "group pressed buttons",
+    ],
+    "ToggleGroup",
+    `<ToggleGroup
+  aria-label="Report view"
+  selectionMode="single"
+  requireSelection
+  defaultValue={["table"]}
+  options={[{ value: "table", label: "Table" }, { value: "grid", label: "Grid" }]}
+  onValueChange={(values) => console.log(values[0])}
+/>`,
+  ),
+  "month-picker": example(
+    "Choose a single month or a whole-month range for reports and billing.",
+    [
+      "pick a billing month",
+      "filter a report by month range",
+      "select a month without a day",
+      "month year picker",
+    ],
+    "MonthPicker, type MonthRange",
+    `<MonthPicker
+  mode="range"
+  value={range}
+  onValueChange={setRange}
+  min="2026-01"
+  max="2027-12"
+  name="billing"
+/>`,
+    {
+      react: "useState",
+      state: "const [range, setRange] = useState<MonthRange | null>(null);",
+    },
+  ),
+  menubar: example(
+    "Build a persistent keyboard-navigable application menu for commands.",
+    [
+      "make a File Edit View menu",
+      "add a desktop application menubar",
+      "application menu commands with keyboard navigation",
+    ],
+    "Menubar",
+    `<Menubar
+  aria-label="Editor commands"
+  menus={[
+    { id: "file", label: "File", items: [{ id: "save", label: "Save" }] },
+    { id: "view", label: "View", items: [{ id: "outline", label: "Show outline" }] },
+  ]}
+  onAction={(command) => console.log(command)}
+/>`,
+  ),
+  "bottom-navigation": example(
+    "Place primary app links at the bottom of a mobile layout and mark the current page.",
+    [
+      "add mobile bottom tabs",
+      "create bottom navigation for a mobile app",
+      "safe area bottom nav",
+      "add a navigation dock",
+    ],
+    "BottomNavigation",
+    `<BottomNavigation
+  aria-label="Workspace"
+  activeId="inbox"
+  items={[
+    { id: "home", href: "/home", label: "Home" },
+    { id: "inbox", href: "/inbox", label: "Inbox" },
+    { id: "settings", href: "/settings", label: "Settings" },
+  ]}
+/>`,
+  ),
   useScrollAnchor: example(
     "Follow a growing chat or log while the reader is near the bottom.",
     [

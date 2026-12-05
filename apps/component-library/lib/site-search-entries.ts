@@ -21,6 +21,42 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/bottom-navigation": [
+    "mobile bottom nav",
+    "bottom tabs",
+    "app dock",
+    "safe area navigation",
+  ],
+  "/preview/components/menubar": [
+    "application menu",
+    "file edit view",
+    "desktop menus",
+    "keyboard menu commands",
+  ],
+  "/preview/components/month-picker": [
+    "billing month",
+    "month range",
+    "reporting period",
+    "month only date picker",
+  ],
+  "/preview/components/toggle-group": [
+    "segmented control",
+    "select view",
+    "single select buttons",
+    "multiple toggle buttons",
+  ],
+  "/preview/components/mention-input": [
+    "mention teammate",
+    "autocomplete @",
+    "async mentions",
+    "tag users in a comment",
+  ],
+  "/preview/components/input-group": [
+    "input prefix",
+    "input suffix",
+    "inline action",
+    "copy api endpoint",
+  ],
   "/preview/components/tool-run-card": [
     "agent run inspector",
     "tool status",

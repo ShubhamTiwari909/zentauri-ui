@@ -63,6 +63,12 @@ import toolApprovalCard from "@/content/seo/preview/components/tool-approval-car
 import sourceCitation from "@/content/seo/preview/components/source-citation.json";
 import timeField from "@/content/seo/preview/components/time-field.json";
 import colorPicker from "@/content/seo/preview/components/color-picker.json";
+import inputGroup from "@/content/seo/preview/components/input-group.json";
+import mentionInput from "@/content/seo/preview/components/mention-input.json";
+import toggleGroup from "@/content/seo/preview/components/toggle-group.json";
+import monthPicker from "@/content/seo/preview/components/month-picker.json";
+import menubar from "@/content/seo/preview/components/menubar.json";
+import bottomNavigation from "@/content/seo/preview/components/bottom-navigation.json";
 import numberField from "@/content/seo/preview/components/number-field.json";
 import networkStatus from "@/content/seo/preview/components/network-status.json";
 import neuralGraph from "@/content/seo/preview/components/neural-graph.json";
@@ -179,6 +185,12 @@ const previewSeoRegistry = {
   "source-citation": sourceCitation as PreviewSeoDocument,
   "time-field": timeField as PreviewSeoDocument,
   "color-picker": colorPicker as PreviewSeoDocument,
+  "input-group": inputGroup as PreviewSeoDocument,
+  "mention-input": mentionInput as PreviewSeoDocument,
+  "toggle-group": toggleGroup as PreviewSeoDocument,
+  "month-picker": monthPicker as PreviewSeoDocument,
+  menubar: menubar as PreviewSeoDocument,
+  "bottom-navigation": bottomNavigation as PreviewSeoDocument,
   "number-field": numberField as PreviewSeoDocument,
   "network-status": networkStatus as PreviewSeoDocument,
   "neural-graph": neuralGraph as PreviewSeoDocument,

@@ -210,6 +210,30 @@ export const cssVariableReferences = {
     "color-picker",
     "Theme the color picker surface, focus, and appearance palettes.",
   ),
+  "input-group": referenceFromDesignSystem(
+    "input-group",
+    "Theme the input group surface, interactive states, and appearance palettes.",
+  ),
+  "mention-input": referenceFromDesignSystem(
+    "mention-input",
+    "Theme the mention input surface, interactive states, and appearance palettes.",
+  ),
+  "toggle-group": referenceFromDesignSystem(
+    "toggle-group",
+    "Theme the toggle group surface, interactive states, and appearance palettes.",
+  ),
+  "month-picker": referenceFromDesignSystem(
+    "month-picker",
+    "Theme the month picker surface, interactive states, and appearance palettes.",
+  ),
+  menubar: referenceFromDesignSystem(
+    "menubar",
+    "Theme the menubar surface, interactive states, and appearance palettes.",
+  ),
+  "bottom-navigation": referenceFromDesignSystem(
+    "bottom-navigation",
+    "Theme the bottom navigation surface, interactive states, and appearance palettes.",
+  ),
   "number-field": referenceFromDesignSystem(
     "number-field",
     "Theme the number editor, increment and decrement controls, and validation messages.",

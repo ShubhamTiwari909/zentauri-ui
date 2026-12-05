@@ -12,6 +12,7 @@
     "avatar",
     "badge",
     "bento-grid",
+    "bottom-navigation",
     "breadcrumb",
     "buttons",
     "calendar",
@@ -48,13 +49,17 @@
     "http-request-viewer",
     "http-status-badge",
     "image-compare",
+    "input-group",
     "inputs",
     "json-viewer",
     "kbd",
     "log-viewer",
     "marquee",
     "masked-heading",
+    "mention-input",
+    "menubar",
     "modal",
+    "month-picker",
     "network-status",
     "neural-graph",
     "number-field",
@@ -98,6 +103,7 @@
     "timezone-select",
     "toast",
     "toggle",
+    "toggle-group",
     "tool-approval-card",
     "tool-run-card",
     "toolbar",
@@ -229,6 +235,7 @@
     "avatar",
     "badge",
     "bento-grid",
+    "bottom-navigation",
     "breadcrumb",
     "buttons",
     "calendar",
@@ -274,13 +281,17 @@
     "http-request-viewer",
     "http-status-badge",
     "image-compare",
+    "input-group",
     "inputs",
     "json-viewer",
     "kbd",
     "log-viewer",
     "marquee",
     "masked-heading",
+    "mention-input",
+    "menubar",
     "modal",
+    "month-picker",
     "network-status",
     "neural-graph",
     "number-field",
@@ -325,6 +336,7 @@
     "timezone-select",
     "toast",
     "toggle",
+    "toggle-group",
     "tool-approval-card",
     "tool-run-card",
     "toolbar",
@@ -460,6 +472,9 @@
     "dynamic-stepper": [
       "buttons"
     ],
+    "month-picker": [
+      "popover"
+    ],
     "pagination": [
       "buttons"
     ],
@@ -475,6 +490,9 @@
     "split-button": [
       "buttons",
       "dropdown"
+    ],
+    "toggle-group": [
+      "toolbar"
     ],
     "tool-approval-card": [
       "buttons",
