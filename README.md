@@ -84,12 +84,9 @@ This links `component-library` to `@zentauri-ui/zentauri-components` via `worksp
 
 The docs app does **not** require a `.env` file for local work. For accurate canonical URLs and Open Graph metadata in production-like setups, you can set:
 
-| Variable               | Required locally?   | Purpose                                                                                                                                                               |
-| ---------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | No                  | Public origin with scheme (e.g. `https://zentauri-ui.vercel.app`). Used as `metadataBase` and for canonical / OG URLs in `apps/component-library/lib/preview-seo.ts`. |
-| `VERCEL_URL`           | Automatic on Vercel | Fallback hostname when `NEXT_PUBLIC_SITE_URL` is unset.                                                                                                               |
-
-If neither is set, metadata falls back to **`http://localhost:3000`**.
+| Variable               | Required locally? | Purpose                                                                                                                                                                    |
+| ---------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | No                | Public origin for canonical URLs, Open Graph URLs, and the sitemap. Defaults to `https://zentauri-ui.vercel.app` in production and `http://localhost:3000` in development. |
 
 Create `apps/component-library/.env.local` only if you want to override defaults:
 

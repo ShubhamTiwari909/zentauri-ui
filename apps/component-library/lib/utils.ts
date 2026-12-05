@@ -9,8 +9,9 @@ export function getPreviewSiteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return process.env.NEXT_PUBLIC_SITE_URL;
   }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return "http://localhost:3000";
+  // Next.js sets NODE_ENV for its build and dev commands.
+  // eslint-disable-next-line turbo/no-undeclared-env-vars
+  return process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : "https://zentauri-ui.vercel.app";
 }

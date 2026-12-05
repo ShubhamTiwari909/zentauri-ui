@@ -4,6 +4,21 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/preview",
+        destination: "/preview/components",
+        permanent: true,
+      },
+      {
+        source: "/preview/components/installation",
+        destination: "/preview/installation",
+        permanent: true,
+      },
+      {
+        source: "/preview/hooks/hooks",
+        destination: "/preview/hooks",
+        permanent: true,
+      },
+      {
         source: "/toolbar",
         destination: "/preview/components/toolbar",
         permanent: false,

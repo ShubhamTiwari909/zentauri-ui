@@ -1,7 +1,7 @@
 {
   "category": "Component library",
-  "title": "Zentauri UI component previews",
-  "description": "Browse interactive React component previews for Zentauri UI. Built with Tailwind CSS, designed for Next.js apps, and structured for design-system workflows.",
+  "title": "React Components with Tailwind CSS Examples | Zentauri UI",
+  "description": "Browse React and Tailwind CSS components for forms, navigation, overlays, and data display. Try live previews and copy TypeScript examples for your app.",
   "keywords": [
     "Zentauri UI",
     "React components",
@@ -13,28 +13,28 @@
     "preview"
   ],
   "og": {
-    "title": "Zentauri UI · Component previews",
-    "description": "Interactive previews for Zentauri UI—React components with Tailwind CSS for Next.js projects.",
+    "title": "React Components with Tailwind CSS Examples | Zentauri UI",
+    "description": "Browse React and Tailwind CSS components for forms, navigation, overlays, and data display. Try live previews and copy TypeScript examples for your app.",
     "type": "website"
   },
   "twitter": {
-    "title": "Zentauri UI · Component previews",
-    "description": "Interactive previews for Zentauri UI—React components with Tailwind CSS for Next.js projects.",
+    "title": "React Components with Tailwind CSS Examples | Zentauri UI",
+    "description": "Browse React and Tailwind CSS components for forms, navigation, overlays, and data display. Try live previews and copy TypeScript examples for your app.",
     "card": "summary_large_image"
   },
-  "canonicalPath": "/preview",
+  "canonicalPath": "/preview/components",
   "headings": {
-    "h1": "Available components",
+    "h1": "React component examples",
     "h2": [
-      "What it does",
-      "Composition and API",
+      "What this library covers",
+      "How previews are organized",
       "Common use cases",
-      "Accessibility",
-      "Next.js integration notes",
+      "Accessibility expectations",
+      "Next.js and deployment tips",
       "FAQ"
     ]
   },
-  "intro": "Explore the UI components currently available in Zentauri UI. Each preview shows live examples you can adapt in React and Next.js applications.",
+  "intro": "Try buttons, inputs, modals, data tables, and other React components styled with Tailwind CSS v4. Each preview shows how to use the component in a React or Next.js app.",
   "useCases": [
     "Kickstart a dashboard layout with cards, tables, and navigation primitives.",
     "Prototype forms with inputs, selects, toggles, and validation-friendly patterns.",
@@ -48,8 +48,8 @@
       "answer": "Yes. They are React components; Next.js examples here illustrate common App Router patterns but are not mandatory."
     },
     {
-      "question": "Where do I install the package?",
-      "answer": "Follow the Installation preview for workspace and npm setup, then import published paths from @zentauri-ui/zentauri-components."
+      "question": "How do I use these Tailwind CSS components in my React app?",
+      "answer": "Install @zentauri-ui/zentauri-components, configure Tailwind CSS v4 to scan the package, and copy the import shown in the component preview."
     },
     {
       "question": "How do I report issues or request variants?",
