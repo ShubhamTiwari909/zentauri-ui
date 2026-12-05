@@ -6,7 +6,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@zentauri-ui/zentauri-components/ui/select";
 import { Toggle } from "@zentauri-ui/zentauri-components/ui/toggle";
 
@@ -23,12 +22,11 @@ function Swatch({ color }: { color: string }) {
 }
 
 export function ThemeSwitcher() {
-  const { theme, themeId, setThemeId, mode, toggleMode, themes } =
-    useDashboardTheme();
+  const { theme, setThemeId, mode, toggleMode, themes } = useDashboardTheme();
 
   return (
-    <div className="flex flex-wrap items-center justify-between w-full md:w-fit gap-3">
-      <div className="w-44">
+    <div className="flex max-w-full flex-wrap items-center gap-3">
+      <div className="w-40 max-w-full">
         <Select
           multiple={false}
           value={[theme.id]}
@@ -38,18 +36,15 @@ export function ThemeSwitcher() {
           }}
         >
           <SelectTrigger
-            aria-label="Select dashboard theme"
-            className="flex w-full items-center justify-between gap-2"
+            aria-label={`Select theme, current theme: ${theme.name}`}
+            className="min-h-11 w-full gap-2"
           >
             <span className="flex items-center gap-2">
               <Swatch color={theme.swatch} />
-              <SelectValue placeholder="Theme" />
+              <span>{theme.name}</span>
             </span>
           </SelectTrigger>
-          <SelectContent
-            appearance="glass"
-            className="max-h-72 w-44 overflow-y-auto"
-          >
+          <SelectContent className="max-h-72 w-full overflow-y-auto">
             {themes.map((t) => (
               <SelectItem key={t.id} value={t.id}>
                 <span className="flex items-center gap-2">
@@ -63,14 +58,14 @@ export function ThemeSwitcher() {
       </div>
 
       <div className="flex items-center gap-2">
-        <FiSun aria-hidden className="size-4 opacity-70" />
+        <FiSun aria-hidden className="size-4 opacity-80" />
         <Toggle
           appearance="gradient-purple"
           aria-label="Toggle dark mode"
           checked={mode === "dark"}
           onCheckedChange={toggleMode}
         />
-        <FiMoon aria-hidden className="size-4 opacity-70" />
+        <FiMoon aria-hidden className="size-4 opacity-80" />
       </div>
     </div>
   );

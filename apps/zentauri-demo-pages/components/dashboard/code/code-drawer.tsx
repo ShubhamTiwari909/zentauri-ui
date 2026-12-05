@@ -17,8 +17,9 @@ export function CodeDrawer() {
   return (
     <Drawer>
       <DrawerTrigger
-        appearance="default"
-        className="inline-flex items-center gap-2 text-white"
+        appearance="glass"
+        aria-haspopup="dialog"
+        className="min-h-11 items-center gap-2 rounded-md text-sm font-medium transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:bg-slate-800"
       >
         <FiCode aria-hidden />
         View code
@@ -27,32 +28,25 @@ export function CodeDrawer() {
         side="right"
         size="xl"
         appearance="default"
-        className="border-l border-white/10 bg-slate-950 text-slate-100"
+        className="max-w-full"
       >
-        <DrawerClose className="text-slate-200 hover:bg-white/10" />
-        <DrawerHeader>
-          <DrawerTitle className="text-slate-50">
-            Build this dashboard
-          </DrawerTitle>
-          <p className="text-sm text-slate-400">
-            Copy these complete files into a fresh Next.js + Tailwind v4 app to
-            recreate the dashboard.
+        <DrawerClose className="min-h-10 min-w-10 focus-visible:outline-2 focus-visible:outline-offset-2" />
+        <DrawerHeader className="pe-10">
+          <DrawerTitle>Dashboard starter code</DrawerTitle>
+          <p className="text-sm opacity-85">
+            Copy these files into a Next.js + Tailwind v4 app to try the
+            dashboard layout and theme tokens.
           </p>
         </DrawerHeader>
-        <DrawerBody className="space-y-6 overflow-y-auto pr-1 text-slate-100">
+        <DrawerBody className="min-h-0 space-y-6 overflow-y-auto">
           {codeSnippets.map((snippet) => (
-            <article key={snippet.id} className="space-y-2">
-              <div>
-                <h3 className="text-sm font-semibold text-slate-100">
-                  {snippet.title}
-                </h3>
-                <p className="text-xs text-slate-400">{snippet.description}</p>
-              </div>
-              <CodeHighlight
-                codeString={snippet.code}
-                language={snippet.lang ?? "typescript"}
-              />
-            </article>
+            <CodeHighlight
+              key={snippet.id}
+              title={snippet.title}
+              description={snippet.description}
+              codeString={snippet.code}
+              language={snippet.lang ?? "typescript"}
+            />
           ))}
         </DrawerBody>
       </DrawerContent>

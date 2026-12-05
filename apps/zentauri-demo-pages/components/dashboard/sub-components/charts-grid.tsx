@@ -24,127 +24,171 @@ import {
   trafficSplit,
 } from "@/components/dashboard/lib/mock-data";
 
-const SECONDARY = ["violet", "amber", "emerald", "rose", "cyan"] as const;
+const trafficColors = ["violet", "amber", "emerald", "rose"] as const;
+const totalVisitors = trafficSplit.reduce(
+  (total, item) => total + item.visitors,
+  0,
+);
+const percent = new Intl.NumberFormat("en", { style: "percent" });
+const traffic = trafficSplit.map((item, index) => {
+  const color = trafficColors[index % trafficColors.length] ?? "violet";
+  return { ...item, color };
+});
+const trafficLegend = traffic.map(({ source, visitors, color }) => ({
+  name: `${source} ${percent.format(visitors / totalVisitors)}`,
+  color: chartPalette[color].fill,
+}));
 
 function ChartCard({
   title,
   description,
+  legend,
   children,
 }: {
   title: string;
   description: string;
+  legend: readonly { name: string; color: string }[];
   children: React.ReactNode;
 }) {
   return (
-    <Card appearance="glass" className="p-5">
+    <Card appearance="glass" className="min-w-0 p-3 sm:p-5">
       <CardHeader>
-        <CardTitle as="h3" className="text-base font-semibold">
+        <CardTitle as="h2" className="text-base font-semibold">
           {title}
         </CardTitle>
-        <CardDescription className="text-xs opacity-70">
-          {description}
-        </CardDescription>
+        <CardDescription className="text-sm">{description}</CardDescription>
       </CardHeader>
-      <CardBody className="mt-3">{children}</CardBody>
+      <CardBody className="mt-3 min-w-0 space-y-3">
+        {children}
+        <ul
+          aria-label={`${title} legend`}
+          className="flex flex-wrap gap-x-4 gap-y-2 text-xs"
+        >
+          {legend.map(({ name, color }) => (
+            <li key={name} className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="size-2.5 rounded-sm"
+                style={{ backgroundColor: color }}
+              />
+              {name}
+            </li>
+          ))}
+        </ul>
+      </CardBody>
     </Card>
   );
 }
 
 export function ChartsGrid() {
   const { dateRange } = useDashboard();
-  const { accentChart, chartAppearance } = useDashboardTheme();
-
-  const appearance = chartAppearance as never;
-
-  const revenue = sliceSeries(revenueSeries, dateRange);
-  const channels = sliceSeries(channelSeries, dateRange);
-
-  const palette = chartPalette as Record<string, { fill: string }>;
-  const pieData = trafficSplit.map((slice, index) => {
-    const key = SECONDARY[index % SECONDARY.length];
-    return {
-      ...slice,
-      color: key,
-      fill: palette[key]?.fill ?? "#cbd5e1",
-    };
-  });
+  const { theme, mode, chartAppearance } = useDashboardTheme();
+  const accent =
+    mode === "dark" ? theme.swatch : (theme.tokens["--zui-brand"] ?? "#4f46e5");
+  const neutral = mode === "dark" ? "#94a3b8" : "#475569";
+  const chart = {
+    appearance: chartAppearance,
+    density: "compact",
+    height: 280,
+    showLegend: false,
+    showTooltip: true,
+  } as const;
+  const revenueSeriesStyles = [
+    { dataKey: "revenue", name: "Revenue", color: accent },
+    { dataKey: "expenses", name: "Expenses", color: neutral },
+  ];
+  const channelSeriesStyles = [
+    { dataKey: "organic", name: "Organic", color: accent },
+    {
+      dataKey: "paid",
+      name: "Paid",
+      color:
+        theme.accentChart === "violet"
+          ? mode === "dark"
+            ? "#f9a8d4"
+            : "#be185d"
+          : mode === "dark"
+            ? "#c084fc"
+            : "#7c3aed",
+    },
+    {
+      dataKey: "referral",
+      name: "Referral",
+      color:
+        theme.accentChart === "amber"
+          ? mode === "dark"
+            ? "#67e8f9"
+            : "#0e7490"
+          : mode === "dark"
+            ? "#fbbf24"
+            : "#b45309",
+    },
+  ];
+  const scoreSeriesStyles = [
+    { dataKey: "score", name: "Score", color: accent },
+    { dataKey: "benchmark", name: "Benchmark", color: neutral },
+  ];
 
   return (
     <section
       aria-label="Charts"
-      className="grid grid-cols-1 gap-4 lg:grid-cols-2"
+      className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2"
     >
       <ChartCard
         title="Revenue vs Expenses"
         description="Monthly performance ($K)"
+        legend={revenueSeriesStyles}
       >
         <AreaChart
-          appearance={appearance}
-          data={revenue}
+          {...chart}
+          data={sliceSeries(revenueSeries, dateRange)}
           xKey="month"
-          height={280}
           showGrid
-          showLegend
-          showTooltip
-          series={[
-            { dataKey: "revenue", name: "Revenue", color: accentChart },
-            { dataKey: "expenses", name: "Expenses", color: "slate" },
-          ]}
+          series={revenueSeriesStyles}
         />
       </ChartCard>
 
       <ChartCard
         title="Acquisition Channels"
         description="Sessions by channel, per quarter"
+        legend={channelSeriesStyles}
       >
         <StackedBarChart
-          appearance={appearance}
-          data={channels}
+          {...chart}
+          data={sliceSeries(channelSeries, dateRange)}
           xKey="channel"
-          height={280}
           showGrid
-          showLegend
-          showTooltip
-          series={[
-            { dataKey: "organic", name: "Organic", color: accentChart },
-            { dataKey: "paid", name: "Paid", color: "violet" },
-            { dataKey: "referral", name: "Referral", color: "amber" },
-          ]}
+          series={channelSeriesStyles}
         />
       </ChartCard>
 
-      <ChartCard title="Traffic Sources" description="Share of total visitors">
+      <ChartCard
+        title="Traffic Sources"
+        description="Share of total visitors"
+        legend={trafficLegend}
+      >
         <PieChart
-          appearance={appearance}
-          data={pieData}
+          {...chart}
+          data={traffic}
           dataKey="visitors"
           nameKey="source"
           colorKey="color"
-          height={280}
-          showLegend
-          showTooltip
-          label
-          innerRadius={60}
-          outerRadius={100}
+          innerRadius="48%"
+          outerRadius="78%"
         />
       </ChartCard>
 
       <ChartCard
         title="Category Performance"
         description="Score vs benchmark by product line"
+        legend={scoreSeriesStyles}
       >
         <RadarChart
-          appearance={appearance}
+          {...chart}
           data={categoryPerformance}
           xKey="category"
-          height={280}
           showGrid
-          showLegend
-          showTooltip
-          series={[
-            { dataKey: "score", name: "Score", color: accentChart },
-            { dataKey: "benchmark", name: "Benchmark", color: "white" },
-          ]}
+          series={scoreSeriesStyles}
         />
       </ChartCard>
     </section>

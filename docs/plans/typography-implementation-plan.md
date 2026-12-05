@@ -288,7 +288,7 @@ Adopt footnotes as a component only if the docs/blog use case requires it. Ship 
 
 ### Confirmed editorial use cases and implementation boundaries
 
-The existing Prose documentation provides a rendered article use case. The blog's [block/schema roadmap](../../apps/zentauri-blogs/BLOCKS_SCHEMA_PLAN.md) identifies reading-time metadata and a future footnote inline feature, while its [rich-text editor](../../apps/zentauri-blogs/src/blocks/richText.ts) currently supports headings, links, lists and quotations. Those are reuse targets, not claims that the CMS already has a footnote renderer. The editor feature remains a separate integration task, as its roadmap specifies.
+The existing Prose documentation provides a rendered article use case. A future CMS integration could reuse the reading-time estimator, heading links, and footnotes when rendering article content.
 
 - **Heading permalinks:** link to a real section ID in the docs article. Keep Heading and TextLink siblings so the heading name remains unchanged. The exported `typographyPermalinkRecipe` class string reveals the link on hover/keyboard focus for hover-capable pointers and keeps it visible on touch-style surfaces. Authors provide the ID and accessible link name; no slug extraction occurs.
 - **Drop caps:** an opt-in article presentation example, including initial punctuation and RTL. `typographyDropCapRecipe` styles the native first-letter pseudo-element with paired size/leading/gap and existing display-font tokens. It leaves all text intact. Review the treatment with the intended script/font; it is not a global typography default or a new paragraph component.

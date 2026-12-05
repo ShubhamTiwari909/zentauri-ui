@@ -170,7 +170,7 @@ function SettingsEditor({ initial }: { initial: Settings }) {
             />
           </div>
           {autosave.status === "failed" && (
-            <p className="text-sm text-red-700 dark:text-red-300">
+            <p role="alert" className="text-sm text-red-700 dark:text-red-300">
               {autosave.error instanceof Error
                 ? autosave.error.message
                 : "Save failed. Try again."}

@@ -33,7 +33,7 @@ type ThemeContextValue = {
   /** Chart series color key for the active theme. */
   accentChart: string;
   /** Chart container appearance for the active mode. */
-  chartAppearance: string;
+  chartAppearance: ReturnType<typeof chartAppearanceForMode>;
   themes: DashboardTheme[];
 };
 
@@ -95,13 +95,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   return (
     <ThemeContext.Provider value={value}>
-      <div
+      <body
         data-theme={activeMode}
         style={themeRootStyle(theme, activeMode)}
-        className="flex min-h-dvh w-full flex-col transition-colors duration-300"
+        className="flex min-h-dvh flex-col"
       >
         {children}
-      </div>
+      </body>
     </ThemeContext.Provider>
   );
 }

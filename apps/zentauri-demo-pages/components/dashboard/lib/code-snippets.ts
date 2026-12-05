@@ -41,18 +41,28 @@ export default config;
 
 export type ThemeMode = "light" | "dark";
 
+/**
+ * A dashboard theme is just a set of \`--zui-*\` token overrides plus a page
+ * background/foreground per mode. Because every Zentauri component reads its
+ * colors from \`var(--zui-*, fallback)\` (with the \`dark:\` variant paired in the
+ * same class), applying these variables at the theme root recolors the entire
+ * dashboard — no component code changes.
+ */
 export type DashboardTheme = {
   id: string;
   name: string;
   description: string;
+  /** Accent swatch shown in the theme switcher. */
   swatch: string;
+  /** Chart series color — a key from the library chart palette. */
   accentChart: string;
+  /** Page background per mode (the theme root). */
   background: Record<ThemeMode, string>;
+  /** Base text color per mode (for content outside cards). */
   foreground: Record<ThemeMode, string>;
+  /** \`--zui-*\` overrides applied to the theme root for every mode. */
   tokens: Record<string, string>;
 };
-
-const brandFgLight = "#000000";
 
 export const THEMES: DashboardTheme[] = [
   {
@@ -83,8 +93,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "1rem",
       "--zui-brand": "#059669",
       "--zui-brand-dark": "#34d399",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#10b981",
       "--zui-focus-ring-dark": "#34d399",
     },
@@ -101,8 +109,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "0.75rem",
       "--zui-brand": "#7c3aed",
       "--zui-brand-dark": "#a78bfa",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#8b5cf6",
       "--zui-focus-ring-dark": "#a78bfa",
     },
@@ -119,8 +125,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "0.65rem",
       "--zui-brand": "#ea580c",
       "--zui-brand-dark": "#fb923c",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#f97316",
       "--zui-focus-ring-dark": "#fb923c",
     },
@@ -137,8 +141,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "1.1rem",
       "--zui-brand": "#e11d48",
       "--zui-brand-dark": "#fb7185",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#f43f5e",
       "--zui-focus-ring-dark": "#fb7185",
     },
@@ -155,8 +157,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "0.9rem",
       "--zui-brand": "#0891b2",
       "--zui-brand-dark": "#22d3ee",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#06b6d4",
       "--zui-focus-ring-dark": "#22d3ee",
     },
@@ -173,8 +173,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "0.7rem",
       "--zui-brand": "#dc2626",
       "--zui-brand-dark": "#f87171",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#ef4444",
       "--zui-focus-ring-dark": "#f87171",
     },
@@ -191,8 +189,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "0.6rem",
       "--zui-brand": "#475569",
       "--zui-brand-dark": "#94a3b8",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#64748b",
       "--zui-focus-ring-dark": "#94a3b8",
     },
@@ -209,8 +205,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "0.85rem",
       "--zui-brand": "#1d4ed8",
       "--zui-brand-dark": "#60a5fa",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#3b82f6",
       "--zui-focus-ring-dark": "#60a5fa",
     },
@@ -227,8 +221,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "1rem",
       "--zui-brand": "#0d9488",
       "--zui-brand-dark": "#2dd4bf",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#14b8a6",
       "--zui-focus-ring-dark": "#2dd4bf",
     },
@@ -245,8 +237,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "0.95rem",
       "--zui-brand": "#9333ea",
       "--zui-brand-dark": "#c084fc",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#a855f7",
       "--zui-focus-ring-dark": "#c084fc",
     },
@@ -263,8 +253,6 @@ export const THEMES: DashboardTheme[] = [
       "--zui-radius": "0.8rem",
       "--zui-brand": "#ca8a04",
       "--zui-brand-dark": "#fcd34d",
-      "--zui-brand-fg": brandFgLight,
-      "--zui-brand-fg-dark": "#ffffff",
       "--zui-focus-ring": "#eab308",
       "--zui-focus-ring-dark": "#fcd34d",
     },
@@ -275,27 +263,77 @@ export const DEFAULT_THEME_ID = THEMES[0]!.id;
 export const DEFAULT_MODE: ThemeMode = "dark";
 
 export function getTheme(id: string): DashboardTheme {
-  return THEMES.find((t) => t.id === id) ?? THEMES[0]!;
+  return THEMES.find((theme) => theme.id === id) ?? THEMES[0]!;
 }
 
-/** Inline style for the theme root: tokens + page colors + fg variable anchors. */
+function buttonColors(accent: string) {
+  const red = parseInt(accent.slice(1, 3), 16) / 255;
+  const green = parseInt(accent.slice(3, 5), 16) / 255;
+  const blue = parseInt(accent.slice(5, 7), 16) / 255;
+  const linearize = (value: number) =>
+    value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  const luminance =
+    0.2126 * linearize(red) +
+    0.7152 * linearize(green) +
+    0.0722 * linearize(blue);
+  const whiteText = 1.05 / (luminance + 0.05) >= (luminance + 0.05) / 0.05;
+  return {
+    foreground: whiteText ? "#ffffff" : "#000000",
+    // Move the hover fill away from the text color to maintain contrast.
+    hover: \`color-mix(in srgb, \${accent} 84%, \${whiteText ? "black" : "white"})\`,
+  };
+}
+
+/** Builds the inline style for the theme root: token overrides + page colors. */
 export function themeRootStyle(
   theme: DashboardTheme,
   mode: ThemeMode,
 ): CSSProperties {
+  const light = buttonColors(theme.tokens["--zui-brand"] ?? "#0f172a");
+  const dark = buttonColors(theme.tokens["--zui-brand-dark"] ?? "#f8fafc");
+
   return {
     ...theme.tokens,
-    // Anchor the library's --zui-fg chain so components resolve the correct
-    // foreground color regardless of what the app's globals.css sets on <body>.
+    "--zui-button-default-fg": light.foreground,
+    "--zui-button-default-fg-dark": dark.foreground,
+    "--zui-button-default-bg-hover": light.hover,
+    "--zui-button-default-bg-hover-dark": dark.hover,
+    "--zui-button-destructive-bg": "#be123c",
+    "--zui-button-destructive-bg-hover": "#9f1239",
+    "--zui-badge-green-bg": "#dcfce7",
+    "--zui-badge-green-fg": "#14532d",
+    "--zui-badge-green-bg-dark": "#14532d",
+    "--zui-badge-green-fg-dark": "#bbf7d0",
+    "--zui-badge-yellow-bg": "#fef3c7",
+    "--zui-badge-yellow-fg": "#78350f",
+    "--zui-badge-yellow-bg-dark": "#78350f",
+    "--zui-badge-yellow-fg-dark": "#fef3c7",
+    "--zui-badge-destructive-bg": "#be123c",
+    "--zui-drawer-overlay-bg": "#02061799",
+    "--zui-drawer-overlay-bg-dark": "#02061799",
+    "--zui-log-viewer-empty-fg": "#475569",
+    "--zui-log-viewer-empty-fg-dark": "#94a3b8",
+    "--zui-log-viewer-search-placeholder": "#475569",
+    "--zui-log-viewer-search-placeholder-dark": "#94a3b8",
+    "--zui-log-viewer-summary-fg": "#475569",
+    "--zui-log-viewer-summary-fg-dark": "#94a3b8",
+    "--zui-log-viewer-timestamp-fg": "#475569",
+    "--zui-log-viewer-timestamp-fg-dark": "#94a3b8",
+    // Anchor the library's --zui-fg chain to this theme's foreground values so
+    // every component resolves the correct color in both light and dark modes,
+    // regardless of what the surrounding app's globals.css sets on <body>.
     "--zui-fg": theme.foreground.light,
     "--zui-fg-dark": theme.foreground.dark,
     background: theme.background[mode],
     color: theme.foreground[mode],
+    "--zui-ring-offset": theme.background.light,
+    "--zui-ring-offset-dark": theme.background.dark,
+    colorScheme: mode,
   } as CSSProperties;
 }
 
 /** Chart appearance that stays legible for the active mode. */
-export function chartAppearanceForMode(mode: ThemeMode): string {
+export function chartAppearanceForMode(mode: ThemeMode): "glass" | "default" {
   return mode === "dark" ? "glass" : "default";
 }`,
   },
@@ -603,7 +641,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@zentauri-ui/zentauri-components/ui/select";
 import { Toggle } from "@zentauri-ui/zentauri-components/ui/toggle";
 
@@ -620,29 +657,30 @@ function Swatch({ color }: { color: string }) {
 }
 
 export function ThemeSwitcher() {
-  const { theme, themeId, setThemeId, mode, toggleMode, themes } = useDashboardTheme();
+  const { theme, setThemeId, mode, toggleMode, themes } =
+    useDashboardTheme();
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <div className="w-44">
+    <div className="flex max-w-full flex-wrap items-center gap-3">
+      <div className="w-40 max-w-full">
         <Select
           multiple={false}
-          value={[themeId]}
+          value={[theme.id]}
           onChange={(values) => {
             const next = values[0];
             if (next) setThemeId(next);
           }}
         >
           <SelectTrigger
-            aria-label="Select dashboard theme"
-            className="flex w-full items-center justify-between gap-2"
+            aria-label={\`Select theme, current theme: \${theme.name}\`}
+            className="min-h-11 w-full gap-2"
           >
             <span className="flex items-center gap-2">
               <Swatch color={theme.swatch} />
-              <SelectValue placeholder="Theme" />
+              <span>{theme.name}</span>
             </span>
           </SelectTrigger>
-          <SelectContent appearance="glass" className="max-h-72 w-44 overflow-y-auto">
+          <SelectContent className="max-h-72 w-full overflow-y-auto">
             {themes.map((t) => (
               <SelectItem key={t.id} value={t.id}>
                 <span className="flex items-center gap-2">
@@ -656,14 +694,14 @@ export function ThemeSwitcher() {
       </div>
 
       <div className="flex items-center gap-2">
-        <FiSun aria-hidden className="size-4 opacity-70" />
+        <FiSun aria-hidden className="size-4 opacity-80" />
         <Toggle
           appearance="gradient-purple"
           aria-label="Toggle dark mode"
           checked={mode === "dark"}
           onCheckedChange={toggleMode}
         />
-        <FiMoon aria-hidden className="size-4 opacity-70" />
+        <FiMoon aria-hidden className="size-4 opacity-80" />
       </div>
     </div>
   );
