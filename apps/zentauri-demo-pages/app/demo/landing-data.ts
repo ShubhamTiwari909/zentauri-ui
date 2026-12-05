@@ -1,21 +1,26 @@
-export type LayoutKind = "dashboard";
-
-export type DemoLayoutRoute = {
-  slug: LayoutKind;
-  label: string;
-  description: string;
-  layout: LayoutKind;
-};
-
-export const layoutRoutes = [
+export const demoRoutes = [
   {
     slug: "dashboard",
-    label: "Dashboard Layout",
+    label: "Analytics Dashboard",
     description:
-      "A product-forward composition with the live workspace leading the page.",
-    layout: "dashboard",
+      "Explore sample orders with shared filters, charts, and a sortable table.",
+    keywords: ["analytics", "orders", "date filters", "charts"],
+    appearance: "gradient-pink",
   },
-] satisfies DemoLayoutRoute[];
-
-export const getLayoutRoute = (slug: string) =>
-  layoutRoutes.find((route) => route.slug === slug);
+  {
+    slug: "workspace-settings",
+    label: "Workspace Settings",
+    description:
+      "Edit workspace preferences, see drafts save, and preview owner and viewer permissions.",
+    keywords: ["settings", "autosave", "permissions", "forms"],
+    appearance: "gradient-teal",
+  },
+  {
+    slug: "live-job-monitor",
+    label: "Live Job Monitor",
+    description:
+      "Stream job progress and logs, retry a failed run, and explore activity by time of day.",
+    keywords: ["live logs", "job progress", "SSE", "heatmap"],
+    appearance: "gradient-blue",
+  },
+] as const;
