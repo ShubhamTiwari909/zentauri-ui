@@ -28,7 +28,9 @@ export function MotionEffectPreview({
           Interactive example
         </h2>
         <p className="text-sm text-slate-300">{instruction}</p>
-        <PreviewCodeShowcase code={example}>{demo}</PreviewCodeShowcase>
+        <div className="[--zui-button-outline-fg:#f8fafc] [--zui-button-outline-bg:#ffffff0d] [--zui-button-outline-bg-hover:#ffffff1a] [--zui-button-outline-border:#ffffff38]">
+          <PreviewCodeShowcase code={example}>{demo}</PreviewCodeShowcase>
+        </div>
       </section>
       {children}
       <PreviewSeoDoc doc={seo} />
