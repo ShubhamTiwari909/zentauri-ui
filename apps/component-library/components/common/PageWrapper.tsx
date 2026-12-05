@@ -29,7 +29,7 @@ const PageWrapper = ({
   return (
     <body
       data-theme={on ? "dark" : "light"}
-      className="flex min-h-dvh flex-col bg-slate-950 text-slate-50"
+      className="flex min-h-dvh flex-col bg-site-paper text-site-ink"
     >
       {shouldShowThemeToggle(pathname) && (
         <Toggle

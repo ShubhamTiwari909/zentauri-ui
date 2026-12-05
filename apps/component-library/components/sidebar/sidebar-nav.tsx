@@ -11,7 +11,7 @@ export function SidebarNav({ onLinkClick, sidebarRouteData }: SidebarNavProps) {
     <div className="w-full">
       {sidebarRouteData.map((group, index) => (
         <div key={index} className="pb-8">
-          <h4 className="mb-1 rounded-md px-2 py-1 text-sm font-semibold tracking-tight text-white">
+          <h4 className="mb-1 rounded-md px-2 py-1 text-sm font-semibold tracking-tight text-site-ink">
             {group.title}{" "}
             {group.showCount ? (
               <Badge appearance="gradient-teal">{group.items.length}</Badge>
@@ -26,8 +26,10 @@ export function SidebarNav({ onLinkClick, sidebarRouteData }: SidebarNavProps) {
                     key={item.href}
                     href={item.disabled ? "#" : item.href}
                     className={cn(
-                      "group flex w-full items-center rounded-md border border-transparent px-2 py-1.5 hover:text-white",
-                      isActive ? "font-medium text-cyan-400" : "text-slate-400",
+                      "group flex w-full items-center rounded-md border border-transparent px-2 py-1.5 hover:bg-site-panel hover:text-site-ink",
+                      isActive
+                        ? "bg-site-panel font-semibold text-site-accent-text"
+                        : "text-site-muted",
                       item.disabled && "cursor-not-allowed opacity-60",
                     )}
                     target={item.external ? "_blank" : undefined}
@@ -35,6 +37,7 @@ export function SidebarNav({ onLinkClick, sidebarRouteData }: SidebarNavProps) {
                     onClick={
                       item.disabled ? (e) => e.preventDefault() : onLinkClick
                     }
+                    aria-current={isActive ? "page" : undefined}
                     aria-disabled={item.disabled}
                   >
                     {item.title}

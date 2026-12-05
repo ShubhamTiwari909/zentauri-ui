@@ -4,7 +4,7 @@ import { FiExternalLink } from "react-icons/fi";
 import { HOOK_PREVIEW_REGISTRY } from "@/lib/constants";
 
 import { SectionShell } from "./section-shell";
-import { Card } from "@zentauri-ui/zentauri-components/ui/card";
+import content from "../home-content.module.css";
 
 const HOME_HOOK_SLUGS = [
   "use-local-storage",
@@ -20,45 +20,38 @@ export function HomeHooksShowcase() {
 
   return (
     <SectionShell
-      eyebrow="Headless hooks"
       title="Utilities that match the kit"
       lead="Typed helpers for storage, timing, gestures, and layout—each with an interactive preview route."
     >
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className={content.hookList}>
         {hooks.map((hook) => (
-          <Card
-            key={hook.slug}
-            className="flex max-w-full flex-col gap-3 rounded-lg p-5 shadow-lg shadow-slate-950/20"
-            appearance="sky"
-          >
+          <article key={hook.slug} className="space-y-2">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="font-mono text-sm font-semibold text-slate-900 dark:text-cyan-100">
-                {hook.name}
-              </h3>
+              <h3 className="font-mono text-sm font-semibold">{hook.name}</h3>
               <Link
                 href={`/preview/hooks/${hook.slug}`}
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-900 dark:text-slate-400 transition hover:text-cyan-600"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[color:var(--accent-text)] underline-offset-4 hover:underline"
               >
                 Preview
                 <FiExternalLink className="h-3.5 w-3.5" aria-hidden />
               </Link>
             </div>
-            <p className="text-sm leading-6 text-slate-900 dark:text-slate-400">
+            <p className="text-sm leading-6 text-[color:var(--muted)]">
               {hook.description}
             </p>
-            <p className="text-xs leading-5 text-slate-900 dark:text-slate-500">
-              <span className="font-medium text-slate-900 dark:text-slate-400">
+            <p className="text-xs leading-5 text-[color:var(--muted)]">
+              <span className="font-medium text-[color:var(--muted)]">
                 Use case:{" "}
               </span>
               {hook.intro}
             </p>
-          </Card>
+          </article>
         ))}
       </div>
-      <p className="text-center text-sm">
+      <p className="mt-5 text-sm">
         <Link
           href="/preview/hooks"
-          className="font-medium text-slate-900 dark:text-cyan-300 underline-offset-4 hover:text-cyan-600 hover:underline"
+          className="font-medium text-[color:var(--accent-text)] underline-offset-4 hover:underline"
         >
           Browse all hooks
         </Link>

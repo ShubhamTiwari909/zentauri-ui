@@ -1,0 +1,97 @@
+:root {
+  --site-paper: #222627;
+  --site-ink: #eee8d8;
+  --site-accent: #5cece4;
+  --site-accent-ink: #111f20;
+  --site-dark: #181c1d;
+  --site-dark-ink: #f3ead7;
+  --site-light: #eee8d8;
+  --site-light-ink: #222627;
+  --site-accent-text: color-mix(
+    in srgb,
+    var(--site-accent) 72%,
+    var(--site-ink)
+  );
+  --site-accent-on-light: #126762;
+  --site-panel: color-mix(in srgb, var(--site-ink) 4%, var(--site-paper));
+  --site-inset: color-mix(in srgb, var(--site-dark) 50%, var(--site-paper));
+  --site-code: #141a1b;
+  --site-muted: color-mix(in srgb, var(--site-ink) 76%, var(--site-paper));
+  --site-line: color-mix(in srgb, var(--site-ink) 22%, transparent);
+  --site-dark-muted: color-mix(
+    in srgb,
+    var(--site-dark-ink) 78%,
+    var(--site-dark)
+  );
+  --site-dark-line: color-mix(in srgb, var(--site-dark-ink) 19%, transparent);
+  --site-docs: var(--site-paper);
+  --site-docs-panel: color-mix(
+    in srgb,
+    var(--site-dark-ink) 7%,
+    var(--site-docs)
+  );
+}
+
+:root[data-site-palette="tahini"] {
+  --site-paper: #ebe1c7;
+  --site-ink: #252d41;
+  --site-accent: #f26c38;
+  --site-accent-ink: #20190f;
+  --site-dark: #252d41;
+  --site-dark-ink: #f7edda;
+  --site-light: #ebe1c7;
+  --site-light-ink: #252d41;
+  --site-accent-text: #9d3916;
+  --site-accent-on-light: var(--site-accent-text);
+  --site-panel: #f5ecd7;
+  --site-inset: #e4d7b9;
+  --site-code: #20273a;
+  --site-docs: var(--site-dark);
+}
+
+@theme inline {
+  --color-site-paper: var(--site-paper);
+  --color-site-ink: var(--site-ink);
+  --color-site-muted: var(--site-muted);
+  --color-site-panel: var(--site-panel);
+  --color-site-line: var(--site-line);
+  --color-site-dark: var(--site-dark);
+  --color-site-dark-ink: var(--site-dark-ink);
+  --color-site-dark-muted: var(--site-dark-muted);
+  --color-site-dark-line: var(--site-dark-line);
+  --color-site-accent: var(--site-accent);
+  --color-site-accent-ink: var(--site-accent-ink);
+  --color-site-accent-text: var(--site-accent-text);
+  --color-site-docs: var(--site-docs);
+  --color-site-docs-panel: var(--site-docs-panel);
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--site-paper);
+    color: var(--site-ink);
+  }
+}
+
+@layer components {
+  .zentauri-palette-select {
+    display: block;
+    min-height: 2.5rem;
+    min-width: 6.4rem;
+    padding-inline: 0.45rem;
+    border: 1px solid var(--site-dark-line);
+    border-radius: 0.45rem;
+    color: var(--site-dark-ink);
+    background-color: var(--site-dark);
+    color-scheme: dark;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .zentauri-palette-select:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 2px;
+  }
+}

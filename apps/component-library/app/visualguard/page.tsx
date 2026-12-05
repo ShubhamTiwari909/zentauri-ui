@@ -66,7 +66,7 @@ const focus =
 
 export default function VisualGuardPage() {
   return (
-    <div className="flex flex-1 flex-col bg-slate-950 text-slate-50">
+    <div className="flex zentauri-docs flex-1 flex-col bg-site-docs text-site-dark-ink">
       <SiteHeader />
       <main id="visualguard-main" className="min-w-0">
         <section

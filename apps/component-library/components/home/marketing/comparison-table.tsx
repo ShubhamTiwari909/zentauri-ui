@@ -7,6 +7,7 @@ import {
   TableCell,
 } from "@zentauri-ui/zentauri-components/ui/table";
 import { SectionShell } from "./section-shell";
+import content from "../home-content.module.css";
 
 const ROWS = [
   {
@@ -42,54 +43,45 @@ const ROWS = [
 export function HomeComparisonTable() {
   return (
     <SectionShell
-      eyebrow="Landscape"
       title="How Zentauri fits in"
       lead="Every stack makes tradeoffs—here is a compact, honest snapshot. Try the previews and judge for your team."
     >
-      <div className="rounded-lg bg-linear-to-br from-emerald-300/30 via-white/10 to-cyan-300/20 p-px shadow-xl shadow-slate-950/20">
-        <div className="rounded-[7px] bg-slate-950/70">
-          <Table
-            appearance="sky"
-            className="min-w-3xl border-0 border-separate border-spacing-0"
-          >
-            <TableHeader>
-              <TableRow className="text-white">
-                <TableHead className="p-5">Aspect</TableHead>
-                <TableHead className="p-5">Zentauri UI</TableHead>
-                <TableHead className="p-5">ShadCN</TableHead>
-                <TableHead className="p-5">Chakra UI</TableHead>
-                <TableHead className="p-5">Radix</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {ROWS.map((row) => (
-                <TableRow
-                  key={row.aspect}
-                  className="border-b border-white/5 last:border-0 hover:bg-white/3"
+      <div
+        className={`${content.tableWrap} ${content.compare}`}
+        role="region"
+        aria-label="Library comparison"
+        tabIndex={0}
+      >
+        <Table
+          appearance="sky"
+          className="border-0 border-separate border-spacing-0"
+        >
+          <TableHeader>
+            <TableRow>
+              <TableHead className="p-5">Aspect</TableHead>
+              <TableHead className="p-5">Zentauri UI</TableHead>
+              <TableHead className="p-5">ShadCN</TableHead>
+              <TableHead className="p-5">Chakra UI</TableHead>
+              <TableHead className="p-5">Radix</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {ROWS.map((row) => (
+              <TableRow key={row.aspect}>
+                <TableCell
+                  scope="row"
+                  className="whitespace-nowrap p-5 font-medium"
                 >
-                  <TableCell
-                    scope="row"
-                    className="whitespace-nowrap p-5 font-medium text-white"
-                  >
-                    {row.aspect}
-                  </TableCell>
-                  <TableCell className="p-3 text-slate-200">
-                    {row.zentauri}
-                  </TableCell>
-                  <TableCell className="p-3 text-slate-200">
-                    {row.shadcn}
-                  </TableCell>
-                  <TableCell className="p-3 text-slate-200">
-                    {row.chakra}
-                  </TableCell>
-                  <TableCell className="p-3 text-slate-200">
-                    {row.radix}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+                  {row.aspect}
+                </TableCell>
+                <TableCell className="p-3">{row.zentauri}</TableCell>
+                <TableCell className="p-3">{row.shadcn}</TableCell>
+                <TableCell className="p-3">{row.chakra}</TableCell>
+                <TableCell className="p-3">{row.radix}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </div>
     </SectionShell>
   );

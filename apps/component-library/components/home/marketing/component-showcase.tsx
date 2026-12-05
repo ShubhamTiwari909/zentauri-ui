@@ -39,7 +39,7 @@ import { FiExternalLink } from "react-icons/fi";
 
 import { PreviewCodeTabs } from "./preview-code-tabs";
 import { SectionShell } from "./section-shell";
-import { cn } from "@/lib/utils";
+import content from "../home-content.module.css";
 
 const CODE_MODAL = `<div className="flex flex-wrap gap-3">
   {
@@ -219,7 +219,7 @@ function SliderDemoPreview() {
           <SliderThumb className="" />
         </SliderTrack>
       </Slider>
-      <p className="text-xs text-slate-400">Value: {value}</p>
+      <p className="text-xs text-[color:var(--muted)]">Value: {value}</p>
       <RangeSlider
         value={rangeValue}
         onValueChange={setRangeValue}
@@ -227,7 +227,7 @@ function SliderDemoPreview() {
         aria-label="Example range"
         appearance="gradient-pink"
       />
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-[color:var(--muted)]">
         Range Value: {rangeValue[0]} - {rangeValue[1]}
       </p>
     </div>
@@ -243,19 +243,18 @@ type ShowcaseRowProps = {
 
 function ShowcaseRow({ title, href, preview, code }: ShowcaseRowProps) {
   return (
-    <article
-      className={cn(
-        "border-t border-white/10 pt-5 first:border-t-0 first:pt-0",
-      )}
-    >
+    <article className={content.panel}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-semibold text-white">
+        <h3 className="text-lg font-semibold">
           <Link
             href={href}
-            className="inline-flex items-center gap-2 transition hover:text-cyan-100"
+            className="inline-flex items-center gap-2 underline-offset-4 hover:underline"
           >
             {title}
-            <FiExternalLink className="h-4 w-4 text-slate-500" aria-hidden />
+            <FiExternalLink
+              className="h-4 w-4 text-[color:var(--accent-text)]"
+              aria-hidden
+            />
           </Link>
         </h3>
       </div>
@@ -269,11 +268,11 @@ function ShowcaseRow({ title, href, preview, code }: ShowcaseRowProps) {
 export function HomeComponentShowcase() {
   return (
     <SectionShell
-      eyebrow="Live previews"
+      id="components-in-context"
       title="Components in context"
-      lead="Toggle Preview and Code—snippets mirror real props from the package."
+      lead="Try components from the package, then open the Code tab for a working example."
     >
-      <div className="space-y-5">
+      <div className={content.showcase}>
         <ShowcaseRow
           title="Modal"
           href="/preview/components/modal"

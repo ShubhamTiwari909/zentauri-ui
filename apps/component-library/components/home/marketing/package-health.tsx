@@ -10,6 +10,7 @@ import { FiCheckCircle, FiFileText, FiGrid, FiPackage } from "react-icons/fi";
 
 import { PACKAGE_TEST_HEALTH } from "./package-health-data";
 import { SectionShell } from "./section-shell";
+import content from "../home-content.module.css";
 
 const TEST_TOTALS = [
   {
@@ -43,12 +44,11 @@ const TEST_AREAS = PACKAGE_TEST_HEALTH.areas;
 export function HomePackageHealth() {
   return (
     <SectionShell
-      eyebrow="Package health"
       title="Published on npm and covered by Vitest"
       lead="The component package is tracked with live npm badges and a current test snapshot across UI primitives, hooks, and CLI behavior."
     >
       <div className="space-y-6">
-        <div className="flex flex-wrap gap-3 rounded-lg border border-white/10 bg-slate-950/45 p-4">
+        <div className="flex flex-wrap gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="https://img.shields.io/npm/v/@zentauri-ui/zentauri-components"
@@ -71,34 +71,33 @@ export function HomePackageHealth() {
           />
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={content.metrics}>
           {TEST_TOTALS.map(({ label, value, detail, icon: Icon }) => (
-            <article
-              key={label}
-              className="rounded-lg border border-white/10 bg-slate-950/70 p-5 shadow-lg shadow-slate-950/25"
-            >
+            <article key={label} className="min-w-0">
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-200 ring-1 ring-white/10">
+                <span className="text-[color:var(--accent-text)]">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--muted)]">
                     {label}
                   </p>
-                  <p className="text-2xl font-semibold tracking-tight text-white">
+                  <p className="text-2xl font-semibold tracking-tight">
                     {value}
                   </p>
                 </div>
               </div>
-              <p className="mt-3 text-sm leading-6 text-slate-400">{detail}</p>
+              <p className="mt-3 text-sm leading-6 text-[color:var(--muted)]">
+                {detail}
+              </p>
             </article>
           ))}
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-white/10 bg-slate-950/50 shadow-xl shadow-slate-950/20">
+        <div className={content.tableWrap}>
           <Table appearance="sky" className="border-0">
             <TableHeader>
-              <TableRow className="text-white">
+              <TableRow>
                 <TableHead className="p-5">Area</TableHead>
                 <TableHead className="p-5 text-right">Files</TableHead>
                 <TableHead className="p-5 text-right">Tests</TableHead>
@@ -106,19 +105,10 @@ export function HomePackageHealth() {
             </TableHeader>
             <TableBody>
               {TEST_AREAS.map((row) => (
-                <TableRow
-                  key={row.area}
-                  className="border-b border-white/5 last:border-0"
-                >
-                  <TableCell className="p-5 font-medium text-white">
-                    {row.area}
-                  </TableCell>
-                  <TableCell className="p-5 text-right text-slate-200">
-                    {row.files}
-                  </TableCell>
-                  <TableCell className="p-5 text-right text-slate-200">
-                    {row.tests}
-                  </TableCell>
+                <TableRow key={row.area}>
+                  <TableCell className="p-5 font-medium">{row.area}</TableCell>
+                  <TableCell className="p-5 text-right">{row.files}</TableCell>
+                  <TableCell className="p-5 text-right">{row.tests}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

@@ -11,21 +11,24 @@ import { HomeFeatureHighlights } from "./marketing/feature-highlights";
 import { HomeHooksShowcase } from "./marketing/hooks-showcase";
 import { HomeInstallSection } from "./marketing/install-section";
 import { HomePackageHealth } from "./marketing/package-health";
+import content from "./home-content.module.css";
 import { HomePatternDemos } from "./marketing/pattern-demos";
 
 export function HomeMarketing() {
   return (
     <ToastProvider>
-      <div className="flex flex-col gap-20 sm:gap-24 lg:gap-28">
-        <HomeFeatureHighlights />
-        <HomeComparisonTable />
-        <HomeDxSection />
-        <HomePackageHealth />
-        <HomeAccessibility />
-        <HomeInstallSection />
+      <div className={content.marketing}>
         <HomeComponentShowcase />
-        <HomeHooksShowcase />
         <HomePatternDemos />
+        <HomeInstallSection />
+        <HomeHooksShowcase />
+        <div className={content.editorialPair}>
+          <HomeFeatureHighlights />
+          <HomeDxSection />
+        </div>
+        <HomeAccessibility />
+        <HomePackageHealth />
+        <HomeComparisonTable />
       </div>
       <ToastViewportAnimated position="bottom-right" className="" />
     </ToastProvider>

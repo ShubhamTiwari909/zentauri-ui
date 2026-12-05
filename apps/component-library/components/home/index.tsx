@@ -1,13 +1,14 @@
-import { PreviewPageShell } from "@/components/common/preview-page-shell";
+import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
 import { SiteHeader } from "@/components/common/site-header";
 import { PreviewSeoDoc } from "@/components/preview/seo/seo-doc";
 import type { PreviewSeoDocument } from "@/lib/preview-seo";
 
 import { HomeHero } from "./hero";
 import { HomeMarketingLoader } from "./marketing-loader";
-
-const mainColumnClassName =
-  "relative mx-auto flex w-full max-w-6xl flex-col gap-20 px-6 py-14 sm:gap-24 sm:px-10 sm:py-20 lg:px-12";
+import { MotionLab } from "./motion-lab";
+import styles from "./home.module.css";
+import content from "./home-content.module.css";
 
 type HomePageProps = {
   seo: PreviewSeoDocument;
@@ -15,27 +16,42 @@ type HomePageProps = {
 
 export default function HomePage({ seo }: HomePageProps) {
   return (
-    <PreviewPageShell className="p-0">
-      <SiteHeader />
-      <main className="relative overflow-hidden">
-        <HomeHero seo={seo} />
-        <div className={mainColumnClassName}>
+    <div className={styles.home}>
+      <SiteHeader className={styles.header} />
+      <main>
+        <HomeHero />
+        <div className={styles.libraryInner}>
           <HomeMarketingLoader />
+        </div>
+        <div className={content.labBand}>
+          <MotionLab />
+        </div>
+        <section
+          id="reference"
+          aria-labelledby="reference-heading"
+          className={content.reference}
+        >
+          <h2 id="reference-heading">Reference &amp; FAQ</h2>
+          <PreviewSeoDoc doc={seo} />
+        </section>
+        <div className={content.closeBand}>
           <section
-            id="reference"
-            aria-labelledby="reference-heading"
-            className="space-y-6 border-t border-white/10 pt-12"
+            className={content.close}
+            aria-labelledby="home-setup-heading"
           >
-            <h2
-              id="reference-heading"
-              className="text-xl font-semibold tracking-tight text-white"
-            >
-              Reference &amp; FAQ
-            </h2>
-            <PreviewSeoDoc doc={seo} />
+            <div>
+              <h2 id="home-setup-heading">Build with Zentauri.</h2>
+              <p>
+                Install the package and configure Tailwind CSS v4 for your
+                project.
+              </p>
+            </div>
+            <Link className={styles.primary} href="/preview/installation">
+              Read the setup guide <FiArrowRight aria-hidden />
+            </Link>
           </section>
         </div>
       </main>
-    </PreviewPageShell>
+    </div>
   );
 }
