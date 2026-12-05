@@ -122,6 +122,46 @@ function referenceFromDesignSystem(
 }
 
 export const cssVariableReferences = {
+  "glass-shatter": referenceFromDesignSystem(
+    "glass-shatter",
+    "Fragment a surface into glass shards and restore it with a button.",
+  ),
+  "silk-page": referenceFromDesignSystem(
+    "silk-page",
+    "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
+  ),
+  "flashlight-mode": referenceFromDesignSystem(
+    "flashlight-mode",
+    "Move a spotlight across a scene to reveal its contents.",
+  ),
+  "pour-scroll": referenceFromDesignSystem(
+    "pour-scroll",
+    "Fill a vessel as a scroll container advances.",
+  ),
+  "pond-ripple": referenceFromDesignSystem(
+    "pond-ripple",
+    "Send concentric ripples across a surface from a tap or click.",
+  ),
+  "photo-trail": referenceFromDesignSystem(
+    "photo-trail",
+    "Stamp a short trail from caller-supplied images as a pointer moves.",
+  ),
+  "sunset-scroll": referenceFromDesignSystem(
+    "sunset-scroll",
+    "Crossfade a dusk scene into night as a scroll container advances.",
+  ),
+  "follow-text": referenceFromDesignSystem(
+    "follow-text",
+    "Turn lettering toward the pointer with a short per-letter stagger.",
+  ),
+  "book-flip": referenceFromDesignSystem(
+    "book-flip",
+    "Navigate React content with a page turn and accessible previous and next controls.",
+  ),
+  "liquid-glass": referenceFromDesignSystem(
+    "liquid-glass",
+    "Place a translucent glass surface over a backdrop that moves with scroll progress.",
+  ),
   accordion: accordionCssVariables,
   "activity-feed": activityFeedCssVariables,
   alert: alertCssVariables,

@@ -185,6 +185,22 @@ export const sidebarChartsData: SidebarNavGroup[] = [
 
 export const sidebarComponentGroups: SidebarNavGroup[] = [
   {
+    title: "Motion Lab",
+    showCount: true,
+    items: [
+      { title: "Glass Shatter", href: "/preview/components/glass-shatter" },
+      { title: "Silk Page", href: "/preview/components/silk-page" },
+      { title: "Flashlight Mode", href: "/preview/components/flashlight-mode" },
+      { title: "Pour Scroll", href: "/preview/components/pour-scroll" },
+      { title: "Pond Ripple", href: "/preview/components/pond-ripple" },
+      { title: "Photo Trail", href: "/preview/components/photo-trail" },
+      { title: "Sunset Scroll", href: "/preview/components/sunset-scroll" },
+      { title: "Follow Text", href: "/preview/components/follow-text" },
+      { title: "Book Flip", href: "/preview/components/book-flip" },
+      { title: "Liquid Glass", href: "/preview/components/liquid-glass" },
+    ],
+  },
+  {
     title: "Components",
     showCount: true,
     items: [

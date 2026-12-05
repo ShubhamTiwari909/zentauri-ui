@@ -1,0 +1,347 @@
+.lab {
+  --lab-content: var(--content, 83rem);
+  --lab-gutter: var(--gutter, clamp(1.25rem, 4.4vw, 4.5rem));
+  --lab-ink: var(--ink, #f8fafc);
+  --lab-muted: var(--muted, #cbd5e1);
+  --lab-line: var(--line, #ffffff38);
+  --lab-surface: var(--surface, #1e293b);
+  --lab-surface-ink: var(--surface-ink, #f8fafc);
+  --lab-accent: var(--accent, #67e8f9);
+
+  max-width: var(--lab-content);
+  margin-inline: auto;
+  padding: clamp(3.3rem, 7vw, 7rem) var(--lab-gutter);
+  scroll-margin-top: 5rem;
+}
+.labHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.6rem;
+}
+.labHeading h2 {
+  font-size: clamp(2.65rem, 6vw, 5.1rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-weight: 630;
+}
+.labHeading p {
+  max-width: 26rem;
+  color: var(--lab-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.instrument {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.15rem, 4vw, 3.5rem);
+}
+.effectList {
+  border-top: 1px solid var(--lab-line);
+}
+.effectButton {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--lab-line);
+  text-align: start;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.effectButton span {
+  color: var(--lab-muted);
+  font:
+    0.71rem ui-monospace,
+    monospace;
+}
+.effectButton svg {
+  opacity: 0.5;
+}
+.effectButton:hover {
+  background: color-mix(in srgb, var(--lab-ink) 8%, transparent);
+}
+.effectButton[aria-pressed="true"] {
+  color: var(--lab-surface-ink);
+  background: var(--lab-surface);
+  font-weight: 700;
+}
+.effectButton[aria-pressed="true"] span,
+.effectButton[aria-pressed="true"] svg {
+  color: var(--lab-accent);
+  opacity: 1;
+}
+.effectButton:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.preview {
+  min-width: 0;
+}
+.stageFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.8rem 0.8rem 0 0;
+}
+.stage {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 14rem;
+  aspect-ratio: 2.05;
+  gap: 0;
+}
+
+.previewControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.5rem;
+  min-height: 6.1rem;
+  background: var(--lab-surface);
+  color: var(--lab-surface-ink);
+  border-radius: 0 0 0.8rem 0.8rem;
+  padding: 0.8rem clamp(0.85rem, 3vw, 1.4rem);
+}
+.previewControls h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.previewControls p {
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  opacity: 0.84;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.48rem 0.72rem;
+  min-height: 2.6rem;
+  border: 1px solid color-mix(in srgb, var(--lab-surface-ink) 34%, transparent);
+  border-radius: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.play:hover {
+  background: color-mix(in srgb, var(--lab-surface-ink) 13%, transparent);
+}
+.play svg {
+  color: var(--lab-accent);
+}
+.slider {
+  min-width: 8.7rem;
+  font-size: 0.8rem;
+}
+.slider > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.slider > span > span {
+  font-variant-numeric: tabular-nums;
+}
+.slider input {
+  width: 100%;
+  height: 1.5rem;
+  accent-color: var(--lab-accent);
+  cursor: pointer;
+}
+.scrollTrack {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.scrollTrack::-webkit-scrollbar {
+  display: none;
+}
+.scrollTrack > div {
+  height: 240%;
+}
+
+.glassPlate {
+  --zui-glass-shatter-surface: transparent;
+  --zui-glass-shatter-surface-dark: transparent;
+  width: min(58%, 24rem);
+  height: 74%;
+}
+.glassArtwork {
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(
+      130deg,
+      #dff9ff44,
+      transparent 43%,
+      #68eee82b 72%,
+      #10161c44
+    ),
+    url("/home/zentauri-layers.webp") center / cover;
+  filter: drop-shadow(0 0 0.3rem #b7e5ff55);
+}
+.stage[data-shattered="true"] .glassArtwork {
+  filter: brightness(1.2);
+}
+
+.silkSheet {
+  width: 76%;
+  height: 72%;
+  min-height: 0;
+  font:
+    italic clamp(1.8rem, 6vw, 4.7rem) / 0.94 Georgia,
+    serif;
+}
+
+.stage[data-effect="flashlight"] {
+  --zui-flashlight-mode-bg-dark: #10110f;
+  --zui-flashlight-mode-shade-dark: #10110f;
+}
+.flashlightScene {
+  background:
+    linear-gradient(#1a180d11, #1a180d99),
+    url("/models/product-3d/forest-environment.jpg") center / cover;
+  font:
+    italic clamp(2.4rem, 7vw, 6rem) / 0.9 Georgia,
+    serif;
+}
+
+.stage[data-effect="pour"] {
+  --zui-pour-scroll-bg-dark: #e5c68d;
+  --zui-pour-scroll-vessel-dark: #f5deb0;
+  --zui-pour-scroll-rim-dark: #633e1f;
+}
+.pourVessel {
+  width: min(52%, 21rem);
+  height: 76%;
+}
+.pourVessel span {
+  color: white;
+  mix-blend-mode: difference;
+  font-size: clamp(2.3rem, 8vw, 6rem);
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.pondType,
+.trailType {
+  font:
+    italic clamp(2.6rem, 8vw, 5.8rem) / 1 Georgia,
+    serif;
+}
+.stage[data-effect="trail"] {
+  --zui-photo-trail-bg-dark: #ddd5c6;
+  --zui-photo-trail-fg-dark: #25332e;
+  --zui-photo-trail-frame-dark: #fff4df;
+}
+
+.stage[data-effect="sunset"] [data-slot="content"] {
+  position: absolute;
+  bottom: 9%;
+}
+.sunsetType {
+  font:
+    italic clamp(2rem, 6vw, 4rem) / 1 Georgia,
+    serif;
+}
+
+.stage[data-effect="follow"] {
+  --zui-follow-text-bg-dark: #2639b4;
+}
+.followType {
+  font-size: clamp(2.4rem, 8vw, 6.6rem);
+  font-weight: 850;
+}
+
+.stage[data-effect="book"] {
+  --zui-book-flip-bg-dark: #805542;
+  --zui-book-flip-fg-dark: #3d211a;
+  --zui-book-flip-paper-dark: #f7e6c4;
+  --zui-book-flip-edge-dark: #aa7956;
+}
+.book {
+  width: min(83%, 35rem);
+  height: 74%;
+  font-family: Georgia, serif;
+}
+.bookPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: clamp(0.72rem, 2.5vw, 1.55rem);
+}
+.bookPage[data-slot="left-page"] {
+  background: linear-gradient(90deg, #f7e6c4 86%, #d7b18c);
+}
+.bookPage[data-slot="right-page"] {
+  background: linear-gradient(90deg, #d7b18c, #f7e6c4 14%);
+}
+.bookPage strong {
+  font-style: italic;
+}
+.bookPage code {
+  font-size: 0.72em;
+}
+
+.stage[data-effect="liquid"] {
+  --zui-liquid-glass-tint-dark: #10162c3d;
+  --zui-liquid-glass-edge-dark: #fff9;
+}
+.glassBackdrop {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.2rem;
+  color: #fff6dc;
+  font-size: clamp(3.2rem, 11vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+}
+.liquidGlass {
+  width: min(62%, 23rem);
+  min-height: 3.9rem;
+  font-size: 0.73rem;
+  letter-spacing: 0.13em;
+  font-weight: 750;
+}
+
+@media (max-width: 720px) {
+  .labHeading {
+    display: block;
+  }
+  .labHeading p {
+    margin-top: 0.7rem;
+  }
+  .instrument {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .effectList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.5rem;
+  }
+  .effectButton {
+    gap: 0.35rem;
+    grid-template-columns: 1.3rem 1fr auto;
+    padding-inline: 0.4rem;
+  }
+}
+@media (max-width: 400px) {
+  .effectButton {
+    font-size: 0.83rem;
+  }
+  .effectButton svg {
+    display: none;
+  }
+}

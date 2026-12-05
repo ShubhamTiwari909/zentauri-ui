@@ -1,0 +1,43 @@
+{
+  "category": "Motion Lab",
+  "title": "Liquid Glass component for React",
+  "description": "Place a translucent glass surface over a backdrop that moves with scroll progress.",
+  "keywords": [
+    "liquid glass",
+    "translucent surface moving backdrop",
+    "glass scroll overlay",
+    "moving artwork blur",
+    "React",
+    "Tailwind CSS"
+  ],
+  "og": {
+    "title": "Liquid Glass · Zentauri UI",
+    "description": "Place a translucent glass surface over a backdrop that moves with scroll progress.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Liquid Glass · Zentauri UI",
+    "description": "Place a translucent glass surface over a backdrop that moves with scroll progress.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/liquid-glass",
+  "cssVariableReference": "liquid-glass",
+  "headings": {
+    "h1": "Liquid Glass",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Place a translucent glass surface over a backdrop that moves with scroll progress.",
+  "useCases": [],
+  "faqs": [
+    {
+      "question": "How do I try the effect without a mouse?",
+      "answer": "Scroll inside the preview, drag the scrollbar, or focus it and use the arrow keys."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Pass backdrop artwork behind the foreground children. Set progress directly or observe scrollRef. The backdrop stays fixed when reduced motion is enabled."
+    }
+  ]
+}
