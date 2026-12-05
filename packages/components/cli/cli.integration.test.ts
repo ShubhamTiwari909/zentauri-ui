@@ -369,6 +369,9 @@ describe("zentauri-ui CLI", () => {
     try {
       runCli(dir, ["init"]);
       runCli(dir, ["add", "sidebar"]);
+      expect(readFileSync(join(dir, "LICENSE.zentauri-ui"), "utf8")).toBe(
+        readFileSync(join(packageRoot, "LICENSE"), "utf8"),
+      );
       const uiRoot = join(dir, "src", "components", "ui");
       const sidebar = readFileSync(
         join(uiRoot, "sidebar", "sidebar-base.tsx"),
@@ -393,6 +396,9 @@ describe("zentauri-ui CLI", () => {
     try {
       runCli(dir, ["init"]);
       runCli(dir, ["add", "hook", "useDebouncedCallback"]);
+      expect(readFileSync(join(dir, "LICENSE.zentauri-ui"), "utf8")).toBe(
+        readFileSync(join(packageRoot, "LICENSE"), "utf8"),
+      );
       const hookRoot = join(dir, "src", "hooks", "useDebouncedCallback");
       const source = readFileSync(
         join(hookRoot, "useDebouncedCallback.ts"),

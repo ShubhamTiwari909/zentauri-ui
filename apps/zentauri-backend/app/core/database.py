@@ -18,6 +18,10 @@ class MongoDatabase:
         self._database = self._client[settings.mongodb_db_name]
         await self.contact_form.create_index("email")
         await self.contact_form.create_index("created_at")
+        expiry_index = await self.contact_form.create_index(
+            "expires_at", expireAfterSeconds=0
+        )
+        print(f"Contact retention index ready: {expiry_index} (expireAfterSeconds=0)", flush=True)
 
     async def close(self) -> None:
         if self._client is not None:

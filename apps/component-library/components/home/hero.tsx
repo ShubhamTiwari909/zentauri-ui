@@ -159,7 +159,7 @@ export function HomeHero({ seo }: HomeHeroProps) {
     >
       <Image
         src="/mountain-space-bg.jpg"
-        alt="Mountain space background"
+        alt=""
         fill
         preload
         sizes="100vw"

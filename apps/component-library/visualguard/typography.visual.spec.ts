@@ -6,10 +6,6 @@ test.use({ visualguardOptions: { collectHealth: true, failOn: "review" } });
 
 async function openExample(page: Page, path: string, theme: DocsTheme) {
   await page.clock.setFixedTime(new Date("2026-10-13T00:00:00Z"));
-  // Vercel supplies this telemetry script only in deployment. It renders no UI.
-  await page.route("**/_vercel/insights/script.js", (route) =>
-    route.fulfill({ contentType: "application/javascript", body: "" }),
-  );
   const response = await page.goto(path);
   expect(response?.status()).toBe(200);
   await expect(page.locator("h1").first()).toBeVisible();

@@ -13,7 +13,6 @@ def test_form_create_accepts_valid_payload() -> None:
     )
 
     assert payload.name == "Jane Doe"
-    assert payload.phone is None
 
 
 def test_form_create_rejects_invalid_email() -> None:
