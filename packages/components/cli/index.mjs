@@ -84,7 +84,7 @@
  *   command, or refused `init` overwrite. Successful runs leave default exit 0.
  */
 
-import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { constants, existsSync, readFileSync, realpathSync } from "node:fs";
 import {
   readFile,
   writeFile,
@@ -1433,6 +1433,19 @@ async function cmdInit(cwd) {
   printInitGuidance(cwd);
 }
 
+async function copyVendorLicense(configDir) {
+  // Keep the package notice beside components.json without overwriting a file.
+  try {
+    await copyFile(
+      join(packageRoot, "LICENSE"),
+      join(configDir, "LICENSE.zentauri-ui"),
+      constants.COPYFILE_EXCL,
+    );
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+  }
+}
+
 /**
  * `zentauri-components add a b c` — full pipeline: find config, validate, utils,
  * copy each UI component, compute hook closure, copy each hook, finish.
@@ -1484,8 +1497,9 @@ async function cmdAdd(names, cwd, options = {}) {
       process.exitCode = 1;
       return;
     }
-    await ensureUtilsFile(config, configDir, packageRoot);
     const resolvedHooks = payload.map((n) => resolveHookName(n, registry));
+    await copyVendorLicense(configDir);
+    await ensureUtilsFile(config, configDir, packageRoot);
     const finalHooks = await collectHookTransitiveClosure(
       packageRoot,
       resolvedHooks,
@@ -1511,6 +1525,7 @@ async function cmdAdd(names, cwd, options = {}) {
   }
   const namesToCopy = expandComponentDependencies(requestedNames, registry);
 
+  await copyVendorLicense(configDir);
   await ensureUtilsFile(config, configDir, packageRoot);
   await copyDesignSystemFiles(namesToCopy, config, configDir, packageRoot);
 

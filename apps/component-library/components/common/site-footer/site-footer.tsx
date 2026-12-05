@@ -35,9 +35,12 @@ const footerLinkGroups: FooterLinkGroup[] = [
   },
   {
     title: "Connect",
-    links: siteChromeNavItems.filter((item) =>
-      ["Contact", "GitHub"].includes(item.label),
-    ),
+    links: [
+      ...siteChromeNavItems.filter((item) =>
+        ["Contact", "GitHub"].includes(item.label),
+      ),
+      { href: "/privacy", label: "Privacy" },
+    ],
   },
 ];
 
@@ -89,7 +92,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
               <span className="block text-sm font-semibold tracking-wide">
                 Zentauri UI
               </span>
-              <span className="block text-xs text-slate-500">
+              <span className="block text-xs text-slate-400">
                 React component library
               </span>
             </span>
@@ -113,7 +116,7 @@ export function SiteFooter({ className }: SiteFooterProps) {
         <nav aria-label="Footer" className="grid gap-8 sm:grid-cols-3">
           {footerLinkGroups.map((group) => (
             <div key={group.title} className="space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                 {group.title}
               </p>
               <ul className="space-y-2">

@@ -30,10 +30,6 @@ export async function submitContactForm(
   formData.set("subject", parsed.data.subject);
   formData.set("message", parsed.data.message);
 
-  if (parsed.data.phone) {
-    formData.set("phone", parsed.data.phone);
-  }
-
   try {
     const response = await fetch(`${backendBaseUrl}/api/v1/contact-us`, {
       method: "POST",

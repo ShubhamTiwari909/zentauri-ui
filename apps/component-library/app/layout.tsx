@@ -3,7 +3,6 @@ import "./globals.css";
 import PageWrapper from "@/components/common/PageWrapper";
 import { SiteFooter } from "@/components/common/site-footer";
 import { SiteSearchProvider } from "@/components/common/site-search/site-search-provider";
-import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Zentauri UI",
@@ -21,7 +20,6 @@ export default function RootLayout({
         <SiteSearchProvider>
           <div className="flex min-h-0 flex-1 flex-col">{children}</div>
           <SiteFooter />
-          <Analytics />
         </SiteSearchProvider>
       </PageWrapper>
     </html>

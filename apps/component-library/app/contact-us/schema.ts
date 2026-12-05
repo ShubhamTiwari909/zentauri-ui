@@ -11,11 +11,6 @@ export const contactFormSchema = z.object({
     .trim()
     .email("Enter a valid email address.")
     .max(254, "Email must be 254 characters or fewer."),
-  phone: z
-    .e164("Enter a valid phone number like +919876543210")
-    .optional()
-    .or(z.literal(""))
-    .transform((value) => value || undefined),
   subject: z
     .string()
     .trim()

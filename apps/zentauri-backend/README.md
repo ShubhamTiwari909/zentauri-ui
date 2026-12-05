@@ -1,6 +1,6 @@
 # Zentauri Backend
 
-FastAPI service for receiving and reading form submissions from MongoDB.
+FastAPI service for receiving form submissions from MongoDB.
 
 ## Setup
 
@@ -38,12 +38,30 @@ The API will be available at `http://127.0.0.1:8000`.
 
 ## Endpoints
 
-| Method | Path                                     | Description                               |
-| ------ | ---------------------------------------- | ----------------------------------------- |
-| `GET`  | `/health`                                | Service health check                      |
-| `POST` | `/api/v1/contact-us`                     | Submit validated form data as form fields |
-| `GET`  | `/api/v1/contact-us?page=1&page_size=20` | List form submissions with pagination     |
-| `GET`  | `/api/v1/contact-us/{form_id}`           | Read a specific form submission           |
+| Method | Path                 | Description                                           |
+| ------ | -------------------- | ----------------------------------------------------- |
+| `GET`  | `/health`            | Service health check                                  |
+| `POST` | `/api/v1/contact-us` | Submit validated form fields and receive a receipt ID |
+
+## Contact data operations
+
+Staff with approved MongoDB access handle contact inquiries. The public API
+accepts submissions and returns only a receipt ID. New records contain no phone
+field and are scheduled for automatic deletion 180 days after submission via a
+TTL index on `expires_at`. MongoDB processes expiry asynchronously. Verify that the
+index is present in the deployment before relying on automatic expiry.
+
+Records created before this change lack `expires_at`. Review those records and
+any obligations to retain them before separately approving a cleanup or expiry
+backfill.
+
+For an access or deletion request submitted through Contact, verify control of
+the original address by sending a unique challenge to that address and waiting
+for a matching reply. Once verified, locate the relevant records using the
+original email and details supplied by the requester. Share only the verified
+requester's records via the verified address or delete only the confirmed
+records within the scope of the request. Remove any extra copies created to
+process the request and close the request with the verified requester.
 
 ## Tests
 
@@ -58,7 +76,7 @@ pytest
 ```
 
 Coverage: health check, create (201 + returned id), missing-field and
-short-message validation (422), pagination, and unknown-id (404).
+short-message validation (422), and rejection of public reads.
 
 ## Example submit request
 

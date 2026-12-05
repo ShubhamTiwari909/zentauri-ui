@@ -18,8 +18,8 @@ const A11Y_TEST_COUNT = ACCESSIBILITY_AREA?.tests ?? 0;
 const A11Y_PILLARS = [
   {
     icon: FiCheckCircle,
-    title: "axe-core on every interactive component",
-    body: "Buttons, inputs, overlays, menus, and listboxes are rendered in their real opened states and audited with axe-core—each suite asserts zero violations.",
+    title: "axe-core checks for interactive components",
+    body: "The suite checks selected buttons, inputs, overlays, menus, and listboxes with axe-core.",
   },
   {
     icon: FiMove,
@@ -29,17 +29,17 @@ const A11Y_PILLARS = [
   {
     icon: FiTarget,
     title: "Focus order and roving tabindex",
-    body: "Compound components keep a single stop in the tab sequence and move focus deliberately, so keyboard users never get lost between controls.",
+    body: "Examples such as Tabs test roving focus within a composite control.",
   },
   {
     icon: FiCommand,
     title: "Escape, Enter, and Space",
-    body: "Dialogs close on Escape and restore focus to their trigger; items activate on Enter and Space—covered by tests, not assumptions.",
+    body: "Dialogs close on Escape and restore focus to their trigger; keyboard tests exercise activation with Enter and Space.",
   },
   {
     icon: FiEye,
     title: "Focus trapping in overlays",
-    body: "Modal, Drawer, and Popover trap focus inside the dialog and hand it back on close, verified through the shared focus-management hook.",
+    body: "The Modal and Drawer tests exercise focus behavior around overlays.",
   },
   {
     icon: FiCheckCircle,
@@ -52,8 +52,8 @@ export function HomeAccessibility() {
   return (
     <SectionShell
       eyebrow="Accessibility"
-      title="Keyboard-ready and screen-reader friendly"
-      lead={`Accessibility is exercised in CI, not just documented. ${A11Y_TEST_COUNT} dedicated accessibility tests pair axe-core audits with keyboard-interaction coverage across the library's interactive and compound components.`}
+      title="Accessibility checks for components"
+      lead={`The package test inventory records ${A11Y_TEST_COUNT} accessibility checks, including axe-core and keyboard interaction tests.`}
     >
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {A11Y_PILLARS.map(({ icon: Icon, title, body }) => (

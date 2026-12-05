@@ -877,6 +877,8 @@ import { BlurIn } from "@zentauri-ui/zentauri-components/animations/blur-in";
 
 The package ships a small **Node CLI** (`zentauri-components` and `zentauri-ui` point to the same `cli/index.mjs`) that copies **selected** folders from this package’s `src/ui`, `src/animations`, `src/charts`, and `src/hooks` into your repository—similar to shadcn/ui. You keep the files, control paths via `components.json`, and imports are rewritten to your path aliases (`@/components/ui`, `@/components/animations`, `@/hooks`, `@/lib/utils`, and so on).
 
+On `add`, the CLI copies the package’s MIT notice to `LICENSE.zentauri-ui` beside `components.json`. Keep that notice with distributions of the vendored source.
+
 Which UI folders are valid for `add` is driven by **`cli/registry.json`**: a generated manifest listing every addable directory name (matching `src/ui/<name>`, animation entries like `animations/fade-in`, plus chart entries like `charts/area`) plus optional **`nameAliases`** so the CLI accepts friendly tokens (for example `button` → `buttons`).
 
 ### Commands
@@ -1006,6 +1008,7 @@ Given the default `components.json`, running `zentauri-ui add button charts/line
 ```
 your-app/
 ├── components.json
+├── LICENSE.zentauri-ui
 └── src/
     ├── components/
     │   ├── design-system/        # shared token + variant strings (copied once, never overwritten)

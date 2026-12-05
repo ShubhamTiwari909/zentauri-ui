@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocalStorage } from "@zentauri-ui/zentauri-components/hooks/useLocalStorage";
 import { Button } from "@zentauri-ui/zentauri-components/ui/buttons";
@@ -7,6 +8,7 @@ import { Card } from "@zentauri-ui/zentauri-components/ui/card";
 import { Input } from "@zentauri-ui/zentauri-components/ui/inputs";
 import {
   useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   useTransition,
@@ -21,6 +23,9 @@ const initialState: ContactFormActionState = {
   ok: false,
   message: "",
 };
+
+const contactInputClass =
+  "bg-slate-950 text-slate-50 placeholder:text-slate-400 dark:bg-slate-950 dark:text-slate-50 dark:placeholder:text-slate-400 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200";
 
 const contactSubmissionStorageKey = "zentauri-contact-submission";
 const contactSubmissionWindowMs = 24 * 60 * 60 * 1000;
@@ -68,7 +73,6 @@ export function ContactForm() {
     defaultValues: {
       name: "",
       email: "",
-      phone: "",
       subject: "",
       message: "",
     },
@@ -106,13 +110,26 @@ export function ContactForm() {
     };
   }, [clearSubmissionMarker, submissionMarker]);
 
-  if (hasMounted && submissionMarker) {
+  const confirmationRef = useRef<HTMLHeadingElement>(null);
+  const showConfirmation = hasMounted && Boolean(submissionMarker);
+
+  useEffect(() => {
+    if (showConfirmation && actionState.ok) {
+      confirmationRef.current?.focus();
+    }
+  }, [actionState.ok, showConfirmation]);
+
+  if (showConfirmation) {
     return (
       <Card appearance="glass" rounded="lg" size="lg">
         <div className="flex flex-col gap-6">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-2">
-              <h2 className="text-xl font-semibold text-white">
+              <h2
+                ref={confirmationRef}
+                tabIndex={-1}
+                className="text-xl font-semibold text-white"
+              >
                 Thank you for reaching out.
               </h2>
               <p className="max-w-2xl text-sm leading-6 text-slate-300">
@@ -152,10 +169,15 @@ export function ContactForm() {
         <h2 className="text-lg font-semibold text-white">Send a Message</h2>
       </div>
       <div className="flex flex-1 flex-col">
-        <form className="flex flex-col gap-5 pt-1" onSubmit={onSubmit}>
+        <form
+          aria-describedby="contact-privacy"
+          className="flex flex-col gap-5 pt-1 [&_label]:text-slate-100 [&_p[id$=-error]]:text-rose-200"
+          onSubmit={onSubmit}
+        >
           <div>
             <Input
               label="Name"
+              className={contactInputClass}
               placeholder="Your name"
               autoComplete="name"
               appearance={errors.name ? "error" : "info"}
@@ -166,6 +188,7 @@ export function ContactForm() {
           <div>
             <Input
               label="Email"
+              className={contactInputClass}
               placeholder="you@example.com"
               autoComplete="email"
               type="email"
@@ -177,17 +200,8 @@ export function ContactForm() {
 
           <div>
             <Input
-              label="Phone"
-              placeholder="Optional"
-              autoComplete="tel"
-              appearance={errors.phone ? "error" : "info"}
-              errorMessage={errors.phone?.message}
-              {...register("phone")}
-            />
-          </div>
-          <div>
-            <Input
               label="Subject"
+              className={contactInputClass}
               placeholder="What should we talk about?"
               appearance={errors.subject ? "error" : "info"}
               errorMessage={errors.subject?.message}
@@ -199,6 +213,7 @@ export function ContactForm() {
             <Input
               as="textarea"
               label="Message"
+              className={contactInputClass}
               placeholder="Share the details here."
               rows={7}
               appearance={errors.message ? "error" : "info"}
@@ -206,6 +221,18 @@ export function ContactForm() {
               {...register("message")}
             />
           </div>
+
+          <p id="contact-privacy" className="text-sm leading-6 text-slate-200">
+            We use your contact details and message to respond to your inquiry.
+            See our{" "}
+            <Link
+              href="/privacy"
+              className="text-cyan-200 underline underline-offset-4 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              privacy notice
+            </Link>
+            .
+          </p>
 
           {actionState.message ? (
             <p
