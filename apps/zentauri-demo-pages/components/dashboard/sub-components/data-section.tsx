@@ -72,7 +72,11 @@ const columns: DataTableColumn<Order>[] = [
     cell: ({ value }) => {
       const status = value as Order["status"];
       return (
-        <Badge appearance={statusAppearance[status]} size="sm">
+        <Badge
+          appearance={statusAppearance[status]}
+          size="sm"
+          className="text-xs"
+        >
           {status}
         </Badge>
       );
@@ -153,7 +157,7 @@ export function DataSection() {
     <Card appearance="glass" className="p-5">
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
         <div>
-          <CardTitle as="h3" className="text-base font-semibold">
+          <CardTitle as="h2" className="text-base font-semibold">
             Recent Orders
           </CardTitle>
           <CardDescription className="text-xs opacity-70">
@@ -170,9 +174,9 @@ export function DataSection() {
         >
           <FiRefreshCw
             aria-hidden
-            className={isRefreshing ? "animate-spin" : undefined}
+            className={isRefreshing ? "motion-safe:animate-spin" : undefined}
           />
-          Refresh
+          {isRefreshing ? "Refreshing…" : "Refresh"}
         </Button>
       </CardHeader>
       <CardBody className="mt-3 space-y-4">
@@ -180,7 +184,7 @@ export function DataSection() {
           aria-label="Filtered orders by date"
           className="min-w-0 space-y-2"
         >
-          <h4 className="text-sm font-semibold">Orders by date</h4>
+          <h3 className="text-sm font-semibold">Orders by date</h3>
           <p role="status" className="text-sm opacity-80">
             {filteredOrders.length} matching orders
           </p>
@@ -192,6 +196,7 @@ export function DataSection() {
                 { dataKey: "count", name: "Orders", color: accentChart },
               ]}
               appearance={mode === "dark" ? "glass" : "default"}
+              density="compact"
               height={210}
               showGrid
               showTooltip

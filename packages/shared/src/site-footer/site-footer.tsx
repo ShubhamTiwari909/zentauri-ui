@@ -27,7 +27,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-3 sm:items-end">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
             Explore
           </p>
           <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end sm:gap-x-6 sm:gap-y-2">
@@ -55,7 +55,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
           </ul>
         </nav>
       </div>
-      <div className="mx-auto mt-8 max-w-7xl border-t border-white/5 pt-6 text-center text-xs text-slate-500 sm:text-left">
+      <div className="mx-auto mt-8 max-w-7xl border-t border-white/5 pt-6 text-center text-xs text-slate-400 sm:text-left">
         © {year} Zentauri UI. All rights reserved.
       </div>
     </footer>

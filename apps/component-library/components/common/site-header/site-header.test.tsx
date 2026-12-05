@@ -61,6 +61,9 @@ describe("SiteHeader", () => {
       "href",
       "/visualguard",
     );
+    expect(
+      screen.queryByRole("link", { name: "Blog" }),
+    ).not.toBeInTheDocument();
   });
 
   it("should group catalog links into the UI dropdown", async () => {
@@ -142,6 +145,9 @@ describe("SiteHeader", () => {
     expect(
       screen.getByRole("navigation", { name: "Mobile main" }),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Blog" }),
+    ).not.toBeInTheDocument();
     expect(
       screen
         .getAllByRole("link", { name: "VisualGuard" })

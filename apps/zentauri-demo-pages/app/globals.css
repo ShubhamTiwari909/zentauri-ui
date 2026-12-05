@@ -3,7 +3,6 @@
 @source "../node_modules/@zentauri-ui/zentauri-components";
 
 :root {
-  color-scheme: dark;
   --background: #030712;
   --foreground: #f8fafc;
 }

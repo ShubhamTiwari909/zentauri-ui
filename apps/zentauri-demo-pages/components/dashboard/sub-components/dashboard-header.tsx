@@ -5,7 +5,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@zentauri-ui/zentauri-components/ui/select";
 
 import {
@@ -24,8 +23,11 @@ import { CodeDrawer } from "@/components/dashboard/code/code-drawer";
 export function DashboardHeader() {
   const { dateRange, orderStatus, setFilters } = useDashboard();
 
+  const dateLabel = DATE_RANGES.find(({ value }) => value === dateRange)?.label;
+  const statusLabel = orderStatus === "all" ? "All statuses" : orderStatus;
+
   return (
-    <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <header className="flex flex-col gap-4">
       <div>
         <Link
           href="/demo"
@@ -36,7 +38,7 @@ export function DashboardHeader() {
         <h1 className="text-2xl font-semibold tracking-tight">
           Analytics Dashboard
         </h1>
-        <p className="text-sm opacity-70">
+        <p className="text-sm opacity-80">
           Explore sample orders. Date and status filters are saved in the URL.
         </p>
       </div>
@@ -51,10 +53,13 @@ export function DashboardHeader() {
               if (match) setFilters({ range: match.value });
             }}
           >
-            <SelectTrigger aria-label="Select date range" className="w-full">
-              <SelectValue placeholder="Date range" />
+            <SelectTrigger
+              aria-label={`Order date range: ${dateLabel}`}
+              className="min-h-11 w-full"
+            >
+              {dateLabel}
             </SelectTrigger>
-            <SelectContent appearance="glass" className="w-40">
+            <SelectContent className="w-full">
               {DATE_RANGES.map((r) => (
                 <SelectItem key={r.value} value={r.value}>
                   {r.label}
@@ -74,10 +79,13 @@ export function DashboardHeader() {
                 setFilters({ status: status ?? "all" });
             }}
           >
-            <SelectTrigger aria-label="Select order status" className="w-full">
-              <SelectValue />
+            <SelectTrigger
+              aria-label={`Order status: ${statusLabel}`}
+              className="min-h-11 w-full"
+            >
+              {statusLabel}
             </SelectTrigger>
-            <SelectContent className="w-40">
+            <SelectContent className="w-full">
               <SelectItem value="all">All statuses</SelectItem>
               {orderStatuses.map((status) => (
                 <SelectItem key={status} value={status}>
