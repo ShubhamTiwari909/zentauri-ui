@@ -229,6 +229,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         href: "/preview/components/bento-grid",
       },
       {
+        title: "Bottom Navigation",
+        href: "/preview/components/bottom-navigation",
+      },
+      {
         title: "Breadcrumb",
         href: "/preview/components/breadcrumb",
       },
@@ -364,6 +368,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         href: "/preview/components/image-compare",
       },
       {
+        title: "Input Group",
+        href: "/preview/components/input-group",
+      },
+      {
         title: "Inputs",
         href: "/preview/components/inputs",
       },
@@ -388,12 +396,24 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         href: "/preview/components/masked-heading",
       },
       {
+        title: "Mention Input",
+        href: "/preview/components/mention-input",
+      },
+      {
+        title: "Menubar",
+        href: "/preview/components/menubar",
+      },
+      {
         title: "Modal",
         href: "/preview/components/modal",
       },
       {
         title: "Network Status",
         href: "/preview/components/network-status",
+      },
+      {
+        title: "Month Picker",
+        href: "/preview/components/month-picker",
       },
       {
         title: "Number Field",
@@ -558,6 +578,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
       {
         title: "Toast",
         href: "/preview/components/toast",
+      },
+      {
+        title: "Toggle Group",
+        href: "/preview/components/toggle-group",
       },
       {
         title: "Toggle",

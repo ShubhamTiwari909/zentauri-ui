@@ -1,0 +1,45 @@
+{
+  "category": "Forms",
+  "title": "Toggle Group for React and Next.js",
+  "description": "Select one or more pressed buttons with shared state and arrow-key navigation.",
+  "keywords": [
+    "React toggle group",
+    "segmented control",
+    "select view",
+    "single select buttons",
+    "multiple toggle buttons"
+  ],
+  "og": {
+    "title": "Toggle Group · Zentauri UI",
+    "description": "Select one or more pressed buttons with shared state and arrow-key navigation.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Toggle Group · Zentauri UI",
+    "description": "Select one or more pressed buttons with shared state and arrow-key navigation.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/toggle-group",
+  "headings": {
+    "h1": "Toggle Group",
+    "h2": ["Common use cases", "Usage", "FAQ"]
+  },
+  "intro": "Select one or more pressed buttons with shared state and arrow-key navigation.",
+  "useCases": ["Switch the report view."],
+  "sections": [
+    {
+      "heading": "Common use cases",
+      "body": ""
+    },
+    {
+      "heading": "Usage",
+      "body": "Use single selection for a view switch or multiple selection for independent formatting tools. Set requireSelection to keep one choice once the user selects it."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does moving focus change which options are pressed?",
+      "answer": "Arrow keys move focus. Space or Enter toggles the focused option."
+    }
+  ]
+}

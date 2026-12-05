@@ -1,0 +1,45 @@
+{
+  "category": "Forms",
+  "title": "Month Picker for React and Next.js",
+  "description": "Choose a calendar month or range of months for billing, reporting, and filters.",
+  "keywords": [
+    "React month picker",
+    "billing month",
+    "month range",
+    "reporting period",
+    "month only date picker"
+  ],
+  "og": {
+    "title": "Month Picker · Zentauri UI",
+    "description": "Choose a calendar month or range of months for billing, reporting, and filters.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Month Picker · Zentauri UI",
+    "description": "Choose a calendar month or range of months for billing, reporting, and filters.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/month-picker",
+  "headings": {
+    "h1": "Month Picker",
+    "h2": ["Common use cases", "Usage", "FAQ"]
+  },
+  "intro": "Choose a calendar month or range of months for billing, reporting, and filters.",
+  "useCases": ["Choose a billing period."],
+  "sections": [
+    {
+      "heading": "Common use cases",
+      "body": ""
+    },
+    {
+      "heading": "Usage",
+      "body": "Month values use YYYY-MM strings. In range mode the first choice sets from and the second completes the range, even when the selected end precedes the start."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How is a month submitted with a form?",
+      "answer": "Use name for one YYYY-MM value, or name.from and name.to when mode is range."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "category": "Navigation",
+  "title": "Menubar for React and Next.js",
+  "description": "Show persistent application menus with keyboard navigation and commands.",
+  "keywords": [
+    "React menubar",
+    "application menu",
+    "file edit view",
+    "desktop menus",
+    "keyboard menu commands"
+  ],
+  "og": {
+    "title": "Menubar · Zentauri UI",
+    "description": "Show persistent application menus with keyboard navigation and commands.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Menubar · Zentauri UI",
+    "description": "Show persistent application menus with keyboard navigation and commands.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/menubar",
+  "headings": {
+    "h1": "Menubar",
+    "h2": ["Common use cases", "Usage", "FAQ"]
+  },
+  "intro": "Show persistent application menus with keyboard navigation and commands.",
+  "useCases": ["Edit a report."],
+  "sections": [
+    {
+      "heading": "Common use cases",
+      "body": ""
+    },
+    {
+      "heading": "Usage",
+      "body": "Use onAction to dispatch command IDs. A shortcut hint displays a key combination, while the application owns the keyboard shortcut binding."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I run a command?",
+      "answer": "Provide an onAction handler. It receives the ID of the selected item and its parent menu."
+    }
+  ]
+}
