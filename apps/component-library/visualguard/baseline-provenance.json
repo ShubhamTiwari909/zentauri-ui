@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "17f84a6c66bbb2e75341f736aae3b4d24b7058fc",
-  "sourceDescription": "PR #162 typography documentation with the regenerated props manifest, including resolved variant option lists and inherited HTML props. Existing typography primitives and example content are unchanged. MaskedHeading fixes do not affect the typography routes.",
+  "sourceRevision": "96cbd99163fb803f4a9d2d1fe924ee0a11babb5c",
+  "sourceDescription": "PR #187 adds a Privacy link to the shared footer and improves contrast on its labels.",
   "visualguard": "3.1.0",
   "playwright": "1.58.2",
   "image": "mcr.microsoft.com/playwright:v1.58.2-jammy@sha256:4698a73749c5848d3f5fcd42a2174d172fcad2b2283e087843b115424303a565",
@@ -8,11 +8,11 @@
   "node": "24.13.0",
   "locale": "en-US",
   "timezone": "UTC",
-  "reviewStatus": "Candidate screenshots inspected locally across both themes and all three viewports, including API table changes, focus states, enlarged text and RTL. Canonical capture and complete evidence checks must pass before publishing a new reference revision; CI independently compares the pinned sets.",
-  "verifiedOn": "2026-10-17",
+  "reviewStatus": "Captured 76 cases and 88 reference sets in the pinned Linux ARM64 container. Reviewed footer captures in both themes at all three viewport sizes and compared all image regions above the footer. Pre-footer differences were limited to at most one RGB channel level.",
+  "verifiedOn": "2026-12-05",
   "casesPassed": 76,
   "checkpoints": 88,
   "githubWorkflow": "Typography visual coverage fetches the pinned reference revision and runs the complete comparison matrix on pull requests.",
-  "baselineRevision": "7b73d81b2819ffdae139911aa01c2ab874fc6f85",
-  "previousBaselineRevision": "cd2f8a692850beb45799c42b7628a36781bc938d"
+  "baselineRevision": "9d197db5bffa0dee4f616512a64936a9f42021f7",
+  "previousBaselineRevision": "7b73d81b2819ffdae139911aa01c2ab874fc6f85"
 }
