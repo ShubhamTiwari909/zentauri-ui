@@ -25,12 +25,13 @@ vi.mock("next/image", () => ({
 }));
 
 describe("HomeHero", () => {
-  it("publishes the token-first Tailwind v4 product story", () => {
+  it("introduces the React component library and its Tailwind features", () => {
     render(<HomeHero seo={homeSeo as PreviewSeoDocument} />);
 
     expect(
       screen.getByRole("heading", {
-        name: "React + Tailwind v4 UI kit with token-first theming and optional motion",
+        level: 1,
+        name: "Open-source React component library for Tailwind CSS",
       }),
     ).toBeInTheDocument();
     expect(screen.getByText("Token-first theming")).toBeInTheDocument();

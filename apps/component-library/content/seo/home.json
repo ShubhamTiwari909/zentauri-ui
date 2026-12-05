@@ -1,7 +1,7 @@
 {
   "category": "Zentauri UI",
-  "title": "Zentauri UI — React + Tailwind v4 UI kit with token-first theming",
-  "description": "Zentauri UI is a React + Tailwind v4 UI kit with token-first theming, optional Framer Motion entries, and accessible primitives. Browse docs, interactive previews, and hooks to ship dashboards and product interfaces faster.",
+  "title": "React Component Library for Tailwind CSS | Zentauri UI",
+  "description": "Build with open-source React components for Tailwind CSS v4. Explore live demos, TypeScript examples, hooks, charts, and optional Framer Motion animations.",
   "keywords": [
     "Zentauri UI",
     "React + Tailwind v4 UI kit",
@@ -14,18 +14,18 @@
     "React hooks"
   ],
   "og": {
-    "title": "Zentauri UI — Token-first React + Tailwind v4 UI kit",
-    "description": "Token-first React UI with Tailwind v4 classes, optional motion entries, and copy-ready previews for Next.js, Vite, Remix, and Astro.",
+    "title": "React Component Library for Tailwind CSS | Zentauri UI",
+    "description": "Build with open-source React components for Tailwind CSS v4. Explore live demos, TypeScript examples, hooks, charts, and optional Framer Motion animations.",
     "type": "website"
   },
   "twitter": {
-    "title": "Zentauri UI — Token-first React + Tailwind v4 UI kit",
-    "description": "Token-first React UI with Tailwind v4 classes, optional motion entries, and copy-ready previews for Next.js, Vite, Remix, and Astro.",
+    "title": "React Component Library for Tailwind CSS | Zentauri UI",
+    "description": "Build with open-source React components for Tailwind CSS v4. Explore live demos, TypeScript examples, hooks, charts, and optional Framer Motion animations.",
     "card": "summary_large_image"
   },
   "canonicalPath": "/",
   "headings": {
-    "h1": "React + Tailwind v4 UI kit with token-first theming and optional motion",
+    "h1": "Open-source React component library for Tailwind CSS",
     "h2": [
       "Why teams pick Zentauri UI",
       "What ships today",
@@ -35,7 +35,7 @@
       "FAQ"
     ]
   },
-  "intro": "Build product interfaces with React components that keep Tailwind v4 utility classes, the --zui-* token contract, and optional Framer Motion entries clearly separated. Use interactive previews, copy-ready CLI commands, and typed hooks to assemble production layouts without reinventing primitives.",
+  "intro": "Build React and Next.js interfaces with components styled for Tailwind CSS v4. Preview buttons, forms, and data tables, copy TypeScript examples, and customize the theme with CSS variables.",
   "useCases": [
     "Bootstrap dashboards with tables, navigation, overlays, and feedback components.",
     "Prototype marketing flows with buttons, cards, accordions, and form controls.",
@@ -45,8 +45,8 @@
   ],
   "faqs": [
     {
-      "question": "Is Zentauri UI only for Next.js?",
-      "answer": "No. Components are React-first; the docs emphasize Next.js App Router patterns because they are common, but you can use the package with Vite, Remix, or other React 18+ setups that support Tailwind CSS v4."
+      "question": "Can I use Zentauri UI with Next.js and Vite?",
+      "answer": "Yes. Zentauri UI works with React apps in Next.js and Vite. Install the package and configure Tailwind CSS v4 to scan its utility classes."
     },
     {
       "question": "Where do I install the package?",
@@ -55,6 +55,10 @@
     {
       "question": "Are previews the same as production exports?",
       "answer": "Yes. Preview routes demonstrate the same exports you import in your app so you can copy snippets and align versions with your lockfile."
+    },
+    {
+      "question": "Is Zentauri UI free and open source?",
+      "answer": "Yes. The React component library is available on npm under the MIT license."
     }
   ],
   "sections": [
@@ -76,7 +80,7 @@
     },
     {
       "heading": "How to explore the library",
-      "body": "Start with Installation to wire Tailwind scanning and package aliases. Browse Components for UI families, Hooks for utilities, and use site search when you know a primitive name but not its route.\n\nSet NEXT_PUBLIC_SITE_URL in deployment so canonical and Open Graph URLs resolve correctly for sharing."
+      "body": "Start with Installation to set up the package and Tailwind CSS v4. Browse the component catalog for live demos and import examples, or open the Hooks and Charts guides for React utilities and data visualization."
     }
   ],
   "useCasesSectionHeading": "Common use cases"

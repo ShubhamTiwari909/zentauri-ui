@@ -246,3 +246,9 @@ export type PreviewSeoSlug = keyof typeof previewSeoRegistry;
 export function getPreviewSeo(slug: PreviewSeoSlug): PreviewSeoDocument {
   return previewSeoRegistry[slug];
 }
+
+export function getPreviewSeoPaths(): string[] {
+  return Object.values(previewSeoRegistry).map(
+    ({ canonicalPath }) => canonicalPath,
+  );
+}

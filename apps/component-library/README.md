@@ -113,12 +113,9 @@ Root `pnpm format` runs Prettier once from the monorepo root (it is not wired th
 
 ## Environment variables
 
-| Variable               | Required            | Description                                                                                                                                                          |
-| ---------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | No                  | Public site origin (including scheme), used as `metadataBase` and for canonical / Open Graph URLs in `lib/preview-seo.ts`. Example: `https://zentauri-ui.vercel.app` |
-| `VERCEL_URL`           | Automatic on Vercel | Hostname provided by Vercel; used as a fallback when `NEXT_PUBLIC_SITE_URL` is unset                                                                                 |
-
-If neither is set locally, preview metadata falls back to `http://localhost:3000`.
+| Variable               | Required | Description                                                                                                                                                             |
+| ---------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | No       | Public origin for canonical URLs, Open Graph URLs, and the sitemap. Defaults to `https://zentauri-ui.vercel.app` in production and `http://localhost:3000` in development. |
 
 ## Related documentation
 
