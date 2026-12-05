@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@zentauri-ui/zentauri-components/ui/buttons";
-import { useState } from "react";
+import { useClipboard } from "@zentauri-ui/zentauri-components/hooks/useClipboard";
 import SyntaxHighlighter from "react-syntax-highlighter";
 import { nightOwl } from "react-syntax-highlighter/dist/esm/styles/hljs";
 
@@ -13,15 +13,7 @@ const CodeHighlight = ({
   codeString,
   language = "typescript",
 }: CodeHighlightProps) => {
-  const [copySuccess, setCopySuccess] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(codeString);
-    setCopySuccess(true);
-    setTimeout(() => {
-      setCopySuccess(false);
-    }, 2000);
-  };
+  const { copy, copied } = useClipboard();
 
   return (
     <div className="relative text-xs md:text-sm">
@@ -38,9 +30,9 @@ const CodeHighlight = ({
         size="sm"
         type="button"
         className="absolute bottom-2 right-2 md:top-2"
-        onClick={handleCopy}
+        onClick={() => void copy(codeString)}
       >
-        {copySuccess ? "Copied" : "Copy"}
+        {copied ? "Copied" : "Copy"}
       </Button>
     </div>
   );
