@@ -9,7 +9,11 @@
   "exports": {
     ".": "./src/index.ts",
     "./site-header": "./src/site-header/index.ts",
-    "./site-footer": "./src/site-footer/index.ts"
+    "./site-footer": "./src/site-footer/index.ts",
+    "./site-palette": "./src/site-palette/index.tsx",
+    "./site-palette/init": "./src/site-palette/init.tsx",
+    "./site-palette.css": "./src/site-palette/site-palette.css",
+    "./typography.css": "./src/typography.css"
   },
   "dependencies": {
     "@zentauri-ui/zentauri-components": "workspace:*",

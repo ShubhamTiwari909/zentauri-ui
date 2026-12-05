@@ -14,7 +14,7 @@ export default function ContactUsPage() {
   return (
     <PreviewPageShell className="p-0">
       <SiteHeader />
-      <main className="min-h-dvh bg-slate-950 text-slate-50">
+      <main className="zentauri-docs min-h-dvh bg-site-docs text-site-dark-ink">
         <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-16 md:px-8 lg:py-24">
           <div className="flex flex-col justify-center gap-5">
             <p className="text-sm font-medium uppercase tracking-[0.18em] text-cyan-300">

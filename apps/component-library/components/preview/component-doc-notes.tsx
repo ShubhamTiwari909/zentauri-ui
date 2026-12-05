@@ -239,20 +239,22 @@ export function ComponentDocNotes() {
   return (
     <section
       aria-label="Component adoption notes"
-      className="grid gap-3 rounded-lg border border-white/10 bg-white/[0.035] p-4 text-sm text-slate-300 shadow-xl shadow-slate-950/20 md:grid-cols-2"
+      className="grid gap-3 rounded-lg border border-site-dark-line bg-site-docs-panel p-4 text-sm text-site-dark-muted md:grid-cols-2"
     >
       <div className="flex gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-200 ring-1 ring-cyan-300/20">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-site-accent/10 text-site-accent ring-1 ring-site-accent/20">
           <FiCheckCircle className="h-4 w-4" aria-hidden />
         </span>
         <div>
-          <h2 className="font-semibold text-white">Accessibility notes</h2>
+          <h2 className="font-semibold text-site-dark-ink">
+            Accessibility notes
+          </h2>
           <p className="mt-1 leading-6 text-slate-400">{note.accessibility}</p>
         </div>
       </div>
 
       <div className="flex gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-200 ring-1 ring-emerald-300/20">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-site-accent/10 text-site-accent ring-1 ring-site-accent/20">
           {note.dependencyTone ? (
             <NoteIcon tone={note.dependencyTone} />
           ) : (
@@ -260,7 +262,7 @@ export function ComponentDocNotes() {
           )}
         </span>
         <div>
-          <h2 className="font-semibold text-white">Dependency notes</h2>
+          <h2 className="font-semibold text-site-dark-ink">Dependency notes</h2>
           <p className="mt-1 leading-6 text-slate-400">{note.dependency}</p>
         </div>
       </div>

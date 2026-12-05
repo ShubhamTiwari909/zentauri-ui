@@ -99,6 +99,13 @@ export default defineConfig({
         ),
       },
       {
+        find: "@zentauri-ui/shared/site-palette",
+        replacement: path.resolve(
+          repoRoot,
+          "packages/shared/src/site-palette/index.tsx",
+        ),
+      },
+      {
         find: "@zentauri-ui/shared",
         replacement: path.resolve(repoRoot, "packages/shared/src/index.ts"),
       },
