@@ -1,4 +1,4 @@
-import { Badge } from "@zentauri-ui/zentauri-components/ui/badge";
+import type { Metadata } from "next";
 import { Button } from "@zentauri-ui/zentauri-components/ui/buttons";
 import {
   Card,
@@ -9,60 +9,54 @@ import {
 } from "@zentauri-ui/zentauri-components/ui/card";
 import { Heading, Text } from "@zentauri-ui/zentauri-components/ui/typography";
 
-import { layoutRoutes } from "./landing-data";
+import { demoRoutes } from "./landing-data";
+
+export const metadata: Metadata = {
+  title: "Zentauri UI demos",
+  description:
+    "Explore analytics, workspace settings, and a live job monitor built with Zentauri UI.",
+};
 
 export default function DemoIndexPage() {
   return (
-    <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 sm:py-12 lg:px-8">
-      <section className="mx-auto flex max-w-7xl flex-col gap-8">
-        <div className="flex flex-col gap-4">
-          <Badge appearance="gradient-teal" size="lg">
-            Demo collection
-          </Badge>
+    <main
+      data-theme="dark"
+      className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-6 sm:py-14 lg:px-8"
+    >
+      <section className="mx-auto max-w-7xl space-y-8">
+        <header className="max-w-2xl space-y-4">
           <Heading
             level={1}
             displayLevel={1}
-            className="text-4xl sm:text-5xl lg:text-7xl text-white"
+            className="text-4xl text-white sm:text-6xl"
           >
-            Distinct Zentauri UI landing layout with switchable themes.
+            Zentauri UI demos
           </Heading>
-          <Text
-            size="lg"
-            tone="muted"
-            className="leading-7 sm:leading-8 text-slate-100"
-          >
-            Choose a layout route, then use the theme tabs inside the page to
-            preview the same content across visual styles.
+          <Text size="lg" className="text-slate-300">
+            Try complete workflows built with the published component library.
           </Text>
-        </div>
+        </header>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {layoutRoutes.map((route, index) => (
+          {demoRoutes.map((route) => (
             <Card
               key={route.slug}
-              appearance={index === 0 ? "gradient-pink" : "gradient-teal"}
+              appearance={route.appearance}
               rounded="lg"
               size="lg"
+              className="flex min-w-0 flex-col"
             >
-              <CardHeader className="">
-                <CardTitle as="h2" className="" ref={undefined}>
-                  {route.label}
-                </CardTitle>
-                <CardDescription className="" ref={undefined}>
-                  {route.description}
-                </CardDescription>
+              <CardHeader>
+                <CardTitle as="h2">{route.label}</CardTitle>
+                <CardDescription>{route.description}</CardDescription>
               </CardHeader>
-              <CardBody className="gap-5 flex flex-col justify-between">
-                <Text bold>
-                  Shared content, route-level layout, local theme tabs.
-                </Text>
+              <CardBody className="mt-auto">
                 <Button
                   as="link"
+                  appearance="outline"
                   href={`/demo/${route.slug}`}
-                  appearance={index === 0 ? "gradient-purple" : "gradient-teal"}
-                  className="w-full sm:w-auto"
                 >
-                  Open layout
+                  Open {route.label}
                 </Button>
               </CardBody>
             </Card>

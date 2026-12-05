@@ -7,23 +7,24 @@ export const DATE_RANGES: { value: DateRange; label: string }[] = [
   { value: "ytd", label: "Year to date" },
 ];
 
+export const DEFAULT_DATE_RANGE: DateRange = "30d";
 /** Reference "today" for deterministic mock filtering. */
-const REFERENCE = new Date("2026-06-21T12:00:00");
+const REFERENCE = new Date("2026-06-21T00:00:00Z");
 
 function cutoffForRange(range: DateRange): Date {
   const d = new Date(REFERENCE);
   switch (range) {
     case "7d":
-      d.setDate(d.getDate() - 7);
+      d.setUTCDate(d.getUTCDate() - 6);
       return d;
     case "30d":
-      d.setDate(d.getDate() - 30);
+      d.setUTCDate(d.getUTCDate() - 29);
       return d;
     case "90d":
-      d.setDate(d.getDate() - 90);
+      d.setUTCDate(d.getUTCDate() - 89);
       return d;
     case "ytd":
-      return new Date(d.getFullYear(), 0, 1);
+      return new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
     default:
       // compile-time exhaustiveness check — adding a new DateRange without a
       // case here becomes a type error rather than a silent empty result set.
@@ -37,7 +38,10 @@ export function filterByIsoDate<T extends { date: string }>(
   range: DateRange,
 ): T[] {
   const cutoff = cutoffForRange(range);
-  return rows.filter((row) => new Date(row.date) >= cutoff);
+  return rows.filter((row) => {
+    const date = new Date(row.date);
+    return date >= cutoff && date <= REFERENCE;
+  });
 }
 
 /** Slice a time series by range — longer ranges show more points. */

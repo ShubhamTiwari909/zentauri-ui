@@ -1,4 +1,4 @@
-import { layoutRoutes } from "@/app/demo/landing-data";
+import { demoRoutes } from "@/app/demo/landing-data";
 import { siteChromeNavItems } from "@/components/common/site-chrome-nav";
 
 export type SiteSearchEntryRecord = {
@@ -50,13 +50,13 @@ const componentLibraryEntries = [
 ] satisfies SiteSearchEntryRecord[];
 
 export function getSiteSearchEntries(): SiteSearchEntryRecord[] {
-  const layoutEntries = layoutRoutes.map((route) => ({
+  const demoEntries = demoRoutes.map((route) => ({
     id: `/demo/${route.slug}`,
     label: route.label,
     href: `/demo/${route.slug}`,
-    group: "Demo Layouts",
+    group: "Demos",
     description: route.description,
-    keywords: [route.slug, "demo", "landing", "theme"],
+    keywords: [route.slug, "demo", ...route.keywords],
   }));
 
   const navEntries = siteChromeNavItems.map((item) => ({
@@ -70,7 +70,7 @@ export function getSiteSearchEntries(): SiteSearchEntryRecord[] {
 
   const byHref = new Map<string, SiteSearchEntryRecord>();
   for (const entry of [
-    ...layoutEntries,
+    ...demoEntries,
     ...componentLibraryEntries,
     ...navEntries,
   ]) {

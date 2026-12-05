@@ -8,26 +8,36 @@ import {
   SelectValue,
 } from "@zentauri-ui/zentauri-components/ui/select";
 
-import { useDashboard } from "@/components/dashboard/sub-components/dashboard-context";
+import {
+  orderStatuses,
+  useDashboard,
+} from "@/components/dashboard/sub-components/dashboard-context";
 import { ThemeSwitcher } from "@/components/dashboard/theme/theme-switcher";
 import {
   DATE_RANGES,
-  type DateRange,
+  DEFAULT_DATE_RANGE,
 } from "@/components/dashboard/lib/date-range";
+import { Button } from "@zentauri-ui/zentauri-components/ui/buttons";
+import Link from "next/link";
 import { CodeDrawer } from "@/components/dashboard/code/code-drawer";
 
 export function DashboardHeader() {
-  const { dateRange, setDateRange } = useDashboard();
-  const range = [dateRange];
+  const { dateRange, orderStatus, setFilters } = useDashboard();
 
   return (
     <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
       <div>
+        <Link
+          href="/demo"
+          className="mb-2 inline-block text-sm underline underline-offset-4"
+        >
+          All demos
+        </Link>
         <h1 className="text-2xl font-semibold tracking-tight">
-          Analytics Overview
+          Analytics Dashboard
         </h1>
         <p className="text-sm opacity-70">
-          Built with Zentauri UI · switch themes and copy the code.
+          Explore sample orders. Date and status filters are saved in the URL.
         </p>
       </div>
 
@@ -35,8 +45,11 @@ export function DashboardHeader() {
         <div className="w-40">
           <Select
             multiple={false}
-            value={range}
-            onChange={(next) => setDateRange(next[0] as DateRange)}
+            value={[dateRange]}
+            onChange={(next) => {
+              const match = DATE_RANGES.find(({ value }) => value === next[0]);
+              if (match) setFilters({ range: match.value });
+            }}
           >
             <SelectTrigger aria-label="Select date range" className="w-full">
               <SelectValue placeholder="Date range" />
@@ -51,6 +64,40 @@ export function DashboardHeader() {
           </Select>
         </div>
 
+        <div className="w-40">
+          <Select
+            multiple={false}
+            value={[orderStatus]}
+            onChange={(next) => {
+              const status = orderStatuses.find((value) => value === next[0]);
+              if (status || next[0] === "all")
+                setFilters({ status: status ?? "all" });
+            }}
+          >
+            <SelectTrigger aria-label="Select order status" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="w-40">
+              <SelectItem value="all">All statuses</SelectItem>
+              {orderStatuses.map((status) => (
+                <SelectItem key={status} value={status}>
+                  {status}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        {(dateRange !== DEFAULT_DATE_RANGE || orderStatus !== "all") && (
+          <Button
+            appearance="ghost"
+            size="sm"
+            onClick={() =>
+              setFilters({ range: DEFAULT_DATE_RANGE, status: "all" })
+            }
+          >
+            Reset filters
+          </Button>
+        )}
         <ThemeSwitcher />
         <CodeDrawer />
       </div>
