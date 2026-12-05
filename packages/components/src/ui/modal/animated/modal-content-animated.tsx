@@ -16,6 +16,7 @@ export function ModalContentAnimated({
   size,
   position,
   appearance,
+  role = "dialog",
   animation = "scale",
   children,
   ref,
@@ -51,7 +52,7 @@ export function ModalContentAnimated({
             role="presentation"
             data-slot="modal-overlay"
             className={modalOverlayVariants()}
-            onClick={() => setOpen(false)}
+            onClick={role === "dialog" ? () => setOpen(false) : undefined}
             initial={animation === "none" ? false : overlayMotion.initial}
             animate={animation === "none" ? undefined : overlayMotion.animate}
             exit={animation === "none" ? undefined : overlayMotion.exit}
@@ -66,7 +67,7 @@ export function ModalContentAnimated({
                 (ref as React.RefObject<HTMLDivElement | null>).current = node;
               }
             }}
-            role="dialog"
+            role={role}
             aria-modal="true"
             aria-labelledby={titleId}
             aria-describedby={descriptionId}

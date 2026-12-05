@@ -42,7 +42,20 @@ import textShimmer from "@/content/seo/preview/animations/text-shimmer.json";
 import tilt from "@/content/seo/preview/animations/tilt.json";
 import wiggle from "@/content/seo/preview/animations/wiggle.json";
 
+import listPresence from "@/content/seo/preview/animations/list-presence.json";
+import sharedLayoutTransition from "@/content/seo/preview/animations/shared-layout-transition.json";
+import autoHeightCollapse from "@/content/seo/preview/animations/auto-height-collapse.json";
+import statusTransition from "@/content/seo/preview/animations/status-transition.json";
+
+export const INTERACTIVE_ANIMATION_SLUGS = [
+  "list-presence",
+  "shared-layout-transition",
+  "auto-height-collapse",
+  "status-transition",
+] as const;
+
 export const ANIMATION_PREVIEW_SLUGS = [
+  ...INTERACTIVE_ANIMATION_SLUGS,
   "fade-in",
   "fade-out",
   "fade-up",
@@ -87,8 +100,24 @@ export const ANIMATION_PREVIEW_SLUGS = [
 ] as const;
 
 export type AnimationPreviewSlug = (typeof ANIMATION_PREVIEW_SLUGS)[number];
+export type InteractiveAnimationPreviewSlug =
+  (typeof INTERACTIVE_ANIMATION_SLUGS)[number];
+export type PresetAnimationPreviewSlug = Exclude<
+  AnimationPreviewSlug,
+  InteractiveAnimationPreviewSlug
+>;
+
+export function isInteractiveAnimationSlug(
+  slug: AnimationPreviewSlug,
+): slug is InteractiveAnimationPreviewSlug {
+  return INTERACTIVE_ANIMATION_SLUGS.some((entry) => entry === slug);
+}
 
 export const animationPreviewLabels: Record<AnimationPreviewSlug, string> = {
+  "list-presence": "List Presence",
+  "shared-layout-transition": "Shared Layout Transition",
+  "auto-height-collapse": "Auto-height Collapse",
+  "status-transition": "Status Transition",
   "fade-in": "Fade In",
   "fade-out": "Fade Out",
   "fade-up": "Fade Up",
@@ -136,6 +165,10 @@ const animationSectionSeoRecord: Record<
   AnimationPreviewSlug,
   PreviewSeoDocument
 > = {
+  "list-presence": listPresence as PreviewSeoDocument,
+  "shared-layout-transition": sharedLayoutTransition as PreviewSeoDocument,
+  "auto-height-collapse": autoHeightCollapse as PreviewSeoDocument,
+  "status-transition": statusTransition as PreviewSeoDocument,
   "fade-in": fadeIn as PreviewSeoDocument,
   "fade-out": fadeOut as PreviewSeoDocument,
   "fade-up": fadeUp as PreviewSeoDocument,

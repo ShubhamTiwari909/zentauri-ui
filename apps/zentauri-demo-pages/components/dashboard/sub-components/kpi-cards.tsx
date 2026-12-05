@@ -35,7 +35,7 @@ export function KpiCards() {
         return (
           <Card key={kpi.id} appearance="glass" className="p-5">
             <CardHeader>
-              <CardTitle as="h3" className="text-sm font-medium opacity-70">
+              <CardTitle as="h2" className="text-sm font-medium">
                 {kpi.label}
               </CardTitle>
             </CardHeader>
@@ -52,12 +52,12 @@ export function KpiCards() {
                 <Badge
                   appearance={up ? "green" : "destructive"}
                   size="sm"
-                  className="inline-flex items-center gap-1"
+                  className="inline-flex items-center gap-1 text-xs"
                 >
                   {up ? <FiArrowUpRight /> : <FiArrowDownRight />}
                   {kpi.delta}%
                 </Badge>
-                <span className="text-xs opacity-60">
+                <span className="text-xs opacity-80">
                   vs {RANGE_LABEL[dateRange]}
                 </span>
               </div>

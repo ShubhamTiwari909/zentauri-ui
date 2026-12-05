@@ -13,6 +13,7 @@
     "badge",
     "bento-grid",
     "book-flip",
+    "bottom-navigation",
     "breadcrumb",
     "buttons",
     "calendar",
@@ -23,10 +24,13 @@
     "circular-menu",
     "code-block",
     "code-diff",
+    "color-picker",
     "combobox",
     "command",
+    "confirmation-dialog",
     "console-viewer",
     "context-menu",
+    "conversation-thread",
     "copy-button",
     "data-table",
     "date-picker",
@@ -49,6 +53,7 @@
     "http-request-viewer",
     "http-status-badge",
     "image-compare",
+    "input-group",
     "inputs",
     "json-viewer",
     "kbd",
@@ -56,9 +61,13 @@
     "log-viewer",
     "marquee",
     "masked-heading",
+    "mention-input",
+    "menubar",
     "modal",
+    "month-picker",
     "network-status",
     "neural-graph",
+    "number-field",
     "orbit-system",
     "otp-input",
     "package-install-command",
@@ -70,6 +79,7 @@
     "pour-scroll",
     "product-3d",
     "progress",
+    "prompt-composer",
     "qr-code",
     "qr-scanner",
     "radio-group",
@@ -88,18 +98,24 @@
     "slide-to-complete",
     "slider",
     "sortable-list",
+    "source-citation",
     "speech-recognition",
     "speech-synthesizer",
     "split-button",
     "sunset-scroll",
     "table",
     "tabs",
+    "tag-input",
     "terminal-emulator",
+    "time-field",
     "time-travel-inspector",
     "timeline",
     "timezone-select",
     "toast",
     "toggle",
+    "toggle-group",
+    "tool-approval-card",
+    "tool-run-card",
     "toolbar",
     "tooltip",
     "tree-view",
@@ -178,6 +194,7 @@
     "activity-feed",
     "alert",
     "animated-number",
+    "animations/auto-height-collapse",
     "animations/blur-in",
     "animations/blur-out",
     "animations/bounce",
@@ -192,6 +209,7 @@
     "animations/float",
     "animations/hover-lift",
     "animations/hover-scale",
+    "animations/list-presence",
     "animations/magnetic",
     "animations/parallax",
     "animations/ping",
@@ -209,12 +227,14 @@
     "animations/scale-in",
     "animations/scale-out",
     "animations/shake",
+    "animations/shared-layout-transition",
     "animations/skeleton-shimmer",
     "animations/slide-down",
     "animations/slide-left",
     "animations/slide-right",
     "animations/slide-up",
     "animations/spin",
+    "animations/status-transition",
     "animations/text-reveal",
     "animations/text-shimmer",
     "animations/tilt",
@@ -226,6 +246,7 @@
     "badge",
     "bento-grid",
     "book-flip",
+    "bottom-navigation",
     "breadcrumb",
     "buttons",
     "calendar",
@@ -245,10 +266,13 @@
     "circular-menu",
     "code-block",
     "code-diff",
+    "color-picker",
     "combobox",
     "command",
+    "confirmation-dialog",
     "console-viewer",
     "context-menu",
+    "conversation-thread",
     "copy-button",
     "data-table",
     "date-picker",
@@ -271,6 +295,7 @@
     "http-request-viewer",
     "http-status-badge",
     "image-compare",
+    "input-group",
     "inputs",
     "json-viewer",
     "kbd",
@@ -278,9 +303,13 @@
     "log-viewer",
     "marquee",
     "masked-heading",
+    "mention-input",
+    "menubar",
     "modal",
+    "month-picker",
     "network-status",
     "neural-graph",
+    "number-field",
     "orbit-system",
     "otp-input",
     "package-install-command",
@@ -292,6 +321,7 @@
     "pour-scroll",
     "product-3d",
     "progress",
+    "prompt-composer",
     "qr-code",
     "qr-scanner",
     "radio-group",
@@ -310,6 +340,7 @@
     "slide-to-complete",
     "slider",
     "sortable-list",
+    "source-citation",
     "speech-recognition",
     "speech-synthesizer",
     "spinner",
@@ -317,12 +348,17 @@
     "sunset-scroll",
     "table",
     "tabs",
+    "tag-input",
     "terminal-emulator",
+    "time-field",
     "time-travel-inspector",
     "timeline",
     "timezone-select",
     "toast",
     "toggle",
+    "toggle-group",
+    "tool-approval-card",
+    "tool-run-card",
     "toolbar",
     "tooltip",
     "tree-view",
@@ -332,6 +368,7 @@
     "world-clock"
   ],
   "animations": [
+    "animations/auto-height-collapse",
     "animations/blur-in",
     "animations/blur-out",
     "animations/bounce",
@@ -346,6 +383,7 @@
     "animations/float",
     "animations/hover-lift",
     "animations/hover-scale",
+    "animations/list-presence",
     "animations/magnetic",
     "animations/parallax",
     "animations/ping",
@@ -363,18 +401,22 @@
     "animations/scale-in",
     "animations/scale-out",
     "animations/shake",
+    "animations/shared-layout-transition",
     "animations/skeleton-shimmer",
     "animations/slide-down",
     "animations/slide-left",
     "animations/slide-right",
     "animations/slide-up",
     "animations/spin",
+    "animations/status-transition",
     "animations/text-reveal",
     "animations/text-shimmer",
     "animations/tilt",
     "animations/wiggle"
   ],
   "hooks": [
+    "useAbortableTask",
+    "useAutosave",
     "useBodyScrollLock",
     "useClickOutside",
     "useClipboard",
@@ -389,6 +431,7 @@
     "useDurationFormat",
     "useDynamicStepper",
     "useEventListener",
+    "useEventSource",
     "useFocusManagement",
     "useFullscreen",
     "useGeolocation",
@@ -414,6 +457,7 @@
     "usePrevious",
     "useRelativeTime",
     "useResizeObserver",
+    "useScrollAnchor",
     "useScrollPosition",
     "useSessionStorage",
     "useTableFilter",
@@ -428,6 +472,12 @@
     "useWindowSize"
   ],
   "componentDependencies": {
+    "confirmation-dialog": [
+      "modal"
+    ],
+    "conversation-thread": [
+      "buttons"
+    ],
     "data-table": [
       "buttons",
       "checkbox",
@@ -442,7 +492,13 @@
     "dynamic-stepper": [
       "buttons"
     ],
+    "month-picker": [
+      "popover"
+    ],
     "pagination": [
+      "buttons"
+    ],
+    "prompt-composer": [
       "buttons"
     ],
     "search": [
@@ -454,6 +510,17 @@
     "split-button": [
       "buttons",
       "dropdown"
+    ],
+    "toggle-group": [
+      "toolbar"
+    ],
+    "tool-approval-card": [
+      "buttons",
+      "json-viewer"
+    ],
+    "tool-run-card": [
+      "buttons",
+      "json-viewer"
     ]
   },
   "peerHints": {
@@ -633,6 +700,9 @@
     "spinner": [
       "framer-motion"
     ],
+    "animations/auto-height-collapse": [
+      "framer-motion"
+    ],
     "animations/blur-in": [
       "framer-motion"
     ],
@@ -673,6 +743,9 @@
       "framer-motion"
     ],
     "animations/hover-scale": [
+      "framer-motion"
+    ],
+    "animations/list-presence": [
       "framer-motion"
     ],
     "animations/magnetic": [
@@ -726,6 +799,9 @@
     "animations/shake": [
       "framer-motion"
     ],
+    "animations/shared-layout-transition": [
+      "framer-motion"
+    ],
     "animations/skeleton-shimmer": [
       "framer-motion"
     ],
@@ -742,6 +818,9 @@
       "framer-motion"
     ],
     "animations/spin": [
+      "framer-motion"
+    ],
+    "animations/status-transition": [
       "framer-motion"
     ],
     "animations/text-reveal": [

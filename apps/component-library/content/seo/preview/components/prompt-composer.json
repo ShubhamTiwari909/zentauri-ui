@@ -1,0 +1,40 @@
+{
+  "category": "Forms",
+  "title": "Prompt Composer for React and Next.js",
+  "description": "Compose a prompt with multiline text, attachments, and send and stop controls.",
+  "keywords": [
+    "React prompt composer",
+    "chat input with attachments",
+    "write and send a prompt",
+    "stop streaming a response"
+  ],
+  "og": {
+    "title": "Prompt Composer · Zentauri UI",
+    "description": "Compose a prompt with multiline text, attachments, and send and stop controls.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Prompt Composer · Zentauri UI",
+    "description": "Compose a prompt with multiline text, attachments, and send and stop controls.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/prompt-composer",
+  "headings": {
+    "h1": "Prompt Composer",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Compose a prompt with multiline text, attachments, and send and stop controls.",
+  "useCases": ["Chat input with attachments.", "Write and send a prompt."],
+  "faqs": [
+    {
+      "question": "Who owns the request?",
+      "answer": "Use onSend to start your request and status to show submitting or streaming. Clear the controlled draft after accepting the message and use onStop to cancel your request."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Attach a file, write a message, and press Enter to send. Use Shift+Enter for a new line or Stop to cancel the simulated response."
+    }
+  ]
+}

@@ -12,7 +12,7 @@ const hookSidebarItems = [...HOOK_PREVIEW_REGISTRY]
     href: `/preview/hooks/${hook.slug}`,
   }));
 
-const sidebarRouteDataShared = [
+const sidebarGettingStartedData: SidebarNavGroup[] = [
   {
     title: "Getting Started",
     showCount: false,
@@ -47,6 +47,20 @@ const sidebarRouteDataShared = [
       },
     ],
   },
+];
+
+const sidebarRecipeGroup: SidebarNavGroup = {
+  title: "Recipes",
+  showCount: false,
+  items: [
+    { title: "Agent Workspace", href: "/preview/recipes/agent-workspace" },
+    { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
+  ],
+};
+
+const sidebarRouteDataShared = [
+  ...sidebarGettingStartedData,
+  sidebarRecipeGroup,
 ];
 
 const typographySidebarItems = [
@@ -89,12 +103,13 @@ const typographySidebarItems = [
 ];
 
 export const sidebarTypographyData: SidebarNavGroup[] = [
-  ...sidebarRouteDataShared,
+  ...sidebarGettingStartedData,
   {
     title: "Typography",
     items: [...typographySidebarItems],
     showCount: true,
   },
+  sidebarRecipeGroup,
 ];
 
 export const sidebarHooksData: SidebarNavGroup[] = [
@@ -168,8 +183,7 @@ export const sidebarChartsData: SidebarNavGroup[] = [
   },
 ];
 
-export const sidebarComponentsData: SidebarNavGroup[] = [
-  ...sidebarRouteDataShared,
+export const sidebarComponentGroups: SidebarNavGroup[] = [
   {
     title: "Motion Lab",
     showCount: true,
@@ -231,6 +245,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/bento-grid",
       },
       {
+        title: "Bottom Navigation",
+        href: "/preview/components/bottom-navigation",
+      },
+      {
         title: "Breadcrumb",
         href: "/preview/components/breadcrumb",
       },
@@ -271,6 +289,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/code-diff",
       },
       {
+        title: "Color Picker",
+        href: "/preview/components/color-picker",
+      },
+      {
         title: "Combobox",
         href: "/preview/components/combobox",
       },
@@ -279,12 +301,20 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/command",
       },
       {
+        title: "Confirmation Dialog",
+        href: "/preview/components/confirmation-dialog",
+      },
+      {
         title: "Console Viewer",
         href: "/preview/components/console-viewer",
       },
       {
         title: "Context menu",
         href: "/preview/components/context-menu",
+      },
+      {
+        title: "Conversation Thread",
+        href: "/preview/components/conversation-thread",
       },
       {
         title: "Copy button",
@@ -354,6 +384,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/image-compare",
       },
       {
+        title: "Input Group",
+        href: "/preview/components/input-group",
+      },
+      {
         title: "Inputs",
         href: "/preview/components/inputs",
       },
@@ -378,12 +412,28 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/masked-heading",
       },
       {
+        title: "Mention Input",
+        href: "/preview/components/mention-input",
+      },
+      {
+        title: "Menubar",
+        href: "/preview/components/menubar",
+      },
+      {
         title: "Modal",
         href: "/preview/components/modal",
       },
       {
         title: "Network Status",
         href: "/preview/components/network-status",
+      },
+      {
+        title: "Month Picker",
+        href: "/preview/components/month-picker",
+      },
+      {
+        title: "Number Field",
+        href: "/preview/components/number-field",
       },
       {
         title: "Neural Graph",
@@ -432,6 +482,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
       {
         title: "QR code scanner",
         href: "/preview/components/qr-scanner",
+      },
+      {
+        title: "Prompt Composer",
+        href: "/preview/components/prompt-composer",
       },
       {
         title: "Radio group",
@@ -502,6 +556,10 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/sidebar",
       },
       {
+        title: "Source Citation",
+        href: "/preview/components/source-citation",
+      },
+      {
         title: "Spinner",
         href: "/preview/components/spinner",
       },
@@ -510,12 +568,20 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/table",
       },
       {
+        title: "Tag Input",
+        href: "/preview/components/tag-input",
+      },
+      {
         title: "Tabs",
         href: "/preview/components/tabs",
       },
       {
         title: "Terminal Emulator",
         href: "/preview/components/terminal-emulator",
+      },
+      {
+        title: "Time Field",
+        href: "/preview/components/time-field",
       },
       {
         title: "Time Travel Inspector",
@@ -530,8 +596,20 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
         href: "/preview/components/toast",
       },
       {
+        title: "Toggle Group",
+        href: "/preview/components/toggle-group",
+      },
+      {
         title: "Toggle",
         href: "/preview/components/toggle",
+      },
+      {
+        title: "Tool Approval Card",
+        href: "/preview/components/tool-approval-card",
+      },
+      {
+        title: "Tool Run Card",
+        href: "/preview/components/tool-run-card",
       },
       {
         title: "Toolbar",
@@ -573,4 +651,9 @@ export const sidebarComponentsData: SidebarNavGroup[] = [
       },
     ],
   },
+];
+
+export const sidebarComponentsData: SidebarNavGroup[] = [
+  ...sidebarRouteDataShared,
+  ...sidebarComponentGroups,
 ];

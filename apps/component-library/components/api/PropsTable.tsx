@@ -209,7 +209,7 @@ function PropsTableContent({ doc }: { doc: ComponentPropsDoc }) {
       <div className="space-y-4">
         {doc.subcomponents.map((subcomponent) => (
           <SubcomponentTable
-            key={`${subcomponent.source}:${subcomponent.propsType}`}
+            key={subcomponent.name}
             subcomponent={subcomponent}
           />
         ))}

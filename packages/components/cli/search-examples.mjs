@@ -1,5 +1,8 @@
+import { catalogSearchExamples } from "./catalog-search-examples.mjs";
+
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
+  ...catalogSearchExamples,
   "glass-shatter": {
     tasks: ["fragment surface", "break glass", "restore shards"],
     description:
@@ -234,6 +237,172 @@ export default function Demo() {
         <div className="h-[250%]" />
       </div>
     </div>
+  );
+}`,
+  },
+  "tool-run-card": {
+    tasks: [
+      "tool run card",
+      "agent run inspector",
+      "agent tool call status",
+      "tool execution timeline",
+      "show tool input and output",
+      "pending running succeeded failed",
+      "debug agent runs",
+    ],
+    description:
+      "Inspect agent tool runs with pending, running, succeeded, and failed states. Show JSON inputs and outputs, a failure message, or a retry action.",
+    code: `import {
+  ToolRunCard,
+  type ToolRunCardProps,
+} from "@zentauri-ui/zentauri-components/ui/tool-run-card";
+
+const runs: ToolRunCardProps[] = [
+  {
+    name: "Load order",
+    status: "succeeded",
+    input: { orderId: "ORD-1047" },
+    output: { quantity: 4 },
+  },
+  {
+    name: "Check inventory",
+    status: "running",
+    input: { item: "Packing boxes" },
+  },
+  {
+    name: "Estimate shipping",
+    status: "failed",
+    errorMessage: "The shipping estimate timed out.",
+  },
+  {
+    name: "Prepare fulfillment summary",
+    status: "pending",
+  },
+];
+
+export default function AgentRunInspector() {
+  return (
+    <ol aria-label="Order fulfillment tool runs" className="grid gap-3">
+      {runs.map((run) => (
+        <li key={run.name}>
+          <ToolRunCard {...run} appearance="teal" />
+        </li>
+      ))}
+    </ol>
+  );
+}`,
+  },
+  "number-field": {
+    tasks: [
+      "number field",
+      "number input",
+      "numeric input",
+      "quantity input",
+      "quantity stepper",
+      "minimum maximum step",
+      "seat count",
+      "decimal input",
+      "order quantity",
+    ],
+    description:
+      "Enter or step through a numeric value with optional bounds. Use min, max, and step for order quantities, seat counts, or other numeric fields.",
+    code: `"use client";
+
+import { useState } from "react";
+import { NumberField, type NumberFieldValue } from "@zentauri-ui/zentauri-components/ui/number-field";
+
+export default function Quantity() {
+  const [quantity, setQuantity] = useState<NumberFieldValue>(2);
+
+  return (
+    <NumberField
+      appearance="teal"
+      label="Quantity"
+      description="Choose 1 to 12 whole boxes."
+      name="quantity"
+      inputMode="numeric"
+      value={quantity}
+      onValueChange={(next) => setQuantity(next === null ? null : Math.round(next))}
+      min={1}
+      max={12}
+      step={1}
+    />
+  );
+}`,
+  },
+  "tag-input": {
+    tasks: [
+      "tag input",
+      "token field",
+      "chips input",
+      "paste email addresses",
+      "paste to add",
+      "multiple email addresses",
+      "invite recipients",
+      "bulk invite",
+      "project labels",
+      "add keywords",
+    ],
+    description:
+      "Create removable tags from typed text or pasted values. Validate each entry independently and keep rejected values in the editor for correction.",
+    code: `"use client";
+
+import { TagInput } from "@zentauri-ui/zentauri-components/ui/tag-input";
+
+const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+export default function InviteRecipients() {
+  return (
+    <TagInput
+      appearance="teal"
+      label="Email addresses"
+      name="recipients"
+      inputMode="email"
+      autoComplete="off"
+      placeholder="Paste or type emails"
+      getTagKey={(email) => email.toLowerCase()}
+      validateTag={(email) =>
+        emailPattern.test(email) ? undefined : "Enter a valid email address."
+      }
+    />
+  );
+}`,
+  },
+  "confirmation-dialog": {
+    tasks: [
+      "confirmation dialog",
+      "alert dialog",
+      "async delete",
+      "confirm delete",
+      "delete project",
+      "remove member",
+      "revoke api key",
+      "discard changes",
+      "destructive action",
+    ],
+    description:
+      "Ask for confirmation before a destructive action. Await the operation, close on success, and show a retryable error on failure.",
+    code: `"use client";
+
+import { ConfirmationDialog } from "@zentauri-ui/zentauri-components/ui/confirmation-dialog";
+
+export default function DeleteProject({ projectId }: { projectId: string }) {
+  return (
+    <ConfirmationDialog
+      appearance="teal"
+      triggerLabel="Delete project"
+      title="Delete this project?"
+      description="This permanently removes the project and its settings."
+      confirmLabel="Delete project"
+      pendingLabel="Deleting…"
+      errorMessage="The project could not be deleted. Try again."
+      onConfirm={async () => {
+        const response = await fetch("/api/projects/" + encodeURIComponent(projectId), {
+          method: "DELETE",
+        });
+        if (!response.ok) throw new Error("Delete failed");
+      }}
+    />
   );
 }`,
   },

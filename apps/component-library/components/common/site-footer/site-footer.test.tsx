@@ -42,6 +42,10 @@ describe("SiteFooter", () => {
     expect(
       within(nav).getByRole("link", { name: "VisualGuard" }),
     ).toHaveAttribute("href", "/visualguard");
+    expect(within(nav).getByRole("link", { name: "Privacy" })).toHaveAttribute(
+      "href",
+      "/privacy",
+    );
     const github = within(nav).getByRole("link", { name: "GitHub" });
     expect(github).toHaveAttribute(
       "href",

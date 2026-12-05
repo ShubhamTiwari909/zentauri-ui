@@ -17,10 +17,7 @@ export function AvatarHeroSection({ seo }: { seo: PreviewSeoDocument }) {
       <SectionCard className="flex flex-col gap-6">
         <div className="flex items-center gap-4">
           <AvatarAnimated size="lg" animation="subtle">
-            <AvatarImage
-              alt="Sample user"
-              src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=128&h=128&fit=crop"
-            />
+            <AvatarImage alt="" src="/icon.png" />
             <AvatarFallback>ZU</AvatarFallback>
           </AvatarAnimated>
           <div>

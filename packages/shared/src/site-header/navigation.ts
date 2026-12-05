@@ -4,11 +4,10 @@ export type SiteChromeNavItem = {
   external?: boolean;
 };
 
-export type SiteHeaderSite = "library" | "demos" | "blogs";
+export type SiteHeaderSite = "library" | "demos";
 
 export const ZENTAURI_LIBRARY_ORIGIN = "https://zentauri-ui.vercel.app";
 export const ZENTAURI_DEMOS_ORIGIN = "https://zentauri-ui-demo.vercel.app";
-export const ZENTAURI_BLOGS_ORIGIN = "https://zentauri-ui-blogs.vercel.app";
 export const ZENTAURI_GITHUB_URL =
   "https://github.com/ShubhamTiwari909/zentauri-ui";
 
@@ -47,10 +46,6 @@ export function getSiteChromeNavItems(
       label: "Demos",
     },
     {
-      href: site === "blogs" ? "/" : withOrigin("/", ZENTAURI_BLOGS_ORIGIN),
-      label: "Blog",
-    },
-    {
       href: ZENTAURI_GITHUB_URL,
       label: "GitHub",
       external: true,
@@ -61,7 +56,6 @@ export function getSiteChromeNavItems(
 export function getSiteHeaderBrand(site: SiteHeaderSite) {
   const domain = {
     demos: ZENTAURI_LIBRARY_ORIGIN,
-    blogs: ZENTAURI_BLOGS_ORIGIN,
     library: "/",
   };
   return {
@@ -82,10 +76,6 @@ const siteFooterCopy: Record<
     name: "Zentauri UI",
     description:
       "Demo landing pages wired back to the Zentauri component library and documentation.",
-  },
-  blogs: {
-    name: "Zentauri Blogs",
-    description: "Articles, guides, and updates from the Zentauri UI team.",
   },
 };
 

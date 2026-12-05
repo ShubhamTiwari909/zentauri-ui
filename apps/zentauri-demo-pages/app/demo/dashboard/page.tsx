@@ -1,7 +1,7 @@
 import { Dashboard } from "@/components/dashboard/sub-components/dashboard";
-import { ThemeProvider } from "@/components/dashboard/theme/theme-context";
 import { ToastProvider } from "@zentauri-ui/zentauri-components/ui/toast";
-import { Metadata } from "next";
+import { type Metadata } from "next";
+import { connection } from "next/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const metadata: Metadata = {
@@ -12,12 +12,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return metadata;
 }
 
-export default function Home() {
+export default async function DashboardPage() {
+  await connection();
   return (
-    <ThemeProvider>
-      <ToastProvider>
-        <Dashboard />
-      </ToastProvider>
-    </ThemeProvider>
+    <ToastProvider>
+      <Dashboard />
+    </ToastProvider>
   );
 }

@@ -1,0 +1,40 @@
+{
+  "category": "Animations",
+  "title": "Status Transition for React",
+  "description": "Swap visual indicators while announcing the latest status through a polite live region.",
+  "keywords": [
+    "Status Transition",
+    "React animation",
+    "Framer Motion",
+    "reduced motion"
+  ],
+  "og": {
+    "title": "Status Transition · Zentauri UI",
+    "description": "Swap visual indicators while announcing the latest status through a polite live region.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Status Transition · Zentauri UI",
+    "description": "Swap visual indicators while announcing the latest status through a polite live region.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/animations/status-transition",
+  "headings": {
+    "h1": "Status Transition",
+    "h2": ["Example", "Usage", "FAQ"]
+  },
+  "intro": "Swap visual indicators while announcing the latest status through a polite live region.",
+  "useCases": ["Save and background job states."],
+  "faqs": [
+    {
+      "question": "Does this respect reduced motion?",
+      "answer": "Yes. The interaction and content remain available when the reduced-motion preference disables motion."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Pass a status key and a readable label. Optional children are visual only and should contain no interactive elements. Reduced motion replaces the indicator immediately."
+    }
+  ]
+}

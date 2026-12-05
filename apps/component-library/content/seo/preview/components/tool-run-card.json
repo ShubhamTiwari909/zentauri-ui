@@ -1,0 +1,52 @@
+{
+  "category": "Developer tools",
+  "title": "Tool Run Card for React and Next.js",
+  "description": "Inspect agent tool runs with four execution states, expandable JSON input and output, failure details, and 26 appearances.",
+  "keywords": [
+    "tool run card",
+    "agent run inspector",
+    "agent tool status",
+    "tool inputs and outputs",
+    "React tool trace"
+  ],
+  "og": {
+    "title": "Tool Run Card · Zentauri UI",
+    "description": "Inspect tool calls, payloads, results, and failures.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Tool Run Card · Zentauri UI",
+    "description": "Show the state and payloads of an agent tool run.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/tool-run-card",
+  "headings": {
+    "h1": "Tool Run Card",
+    "h2": ["Run states", "Inputs and results", "FAQ"]
+  },
+  "intro": "Show what a tool is doing and what it returned. Combine cards to inspect a full agent run.",
+  "useCases": [
+    "Inspect an agent’s tool calls as they progress.",
+    "Show inputs, results, and errors for background tasks."
+  ],
+  "faqs": [
+    {
+      "question": "Can I use this with any agent framework?",
+      "answer": "Yes. Map your tool events to pending, running, succeeded, or failed and pass their data as props."
+    },
+    {
+      "question": "How does retry work?",
+      "answer": "Pass onRetry to show a Retry button on a failed card. Your application queues the retry and updates the run state."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Run states",
+      "body": "Each card shows a text status. Pass errorMessage to explain a failed run."
+    },
+    {
+      "heading": "Inputs and results",
+      "body": "Pass JSON-serializable values as input and output. Run details expands either payload when it is available."
+    }
+  ]
+}

@@ -26,7 +26,6 @@ Supporting pieces include:
 
 - **`react-syntax-highlighter`** for fenced code in the UI.
 - **`lib/preview-seo.ts`** — Types and helpers that turn structured SEO documents into Next.js `metadata`, canonical URLs, and FAQ JSON-LD.
-- **Vercel Analytics** — Wired in the root layout for usage insights on the deployed site.
 
 ## Package status and test coverage
 
@@ -34,16 +33,16 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 
 | Metric     | Result           |
 | ---------- | ---------------- |
-| Test files | 186 passed (186)   |
-| Tests      | 2231 passed (2231) |
+| Test files | 207 passed (207)   |
+| Tests      | 2285 passed (2285) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
-| Components and UI utilities    | 126        | 1717  |
-| Standalone animations          | 1          | 45    |
-| React hooks                    | 51         | 292   |
+| Components and UI utilities    | 142        | 1753  |
+| Standalone animations          | 2          | 49    |
+| React hooks                    | 55         | 300   |
 | Design system facade           | 1          | 28    |
-| CLI and import rewriting       | 4          | 50    |
+| CLI and import rewriting       | 4          | 56    |
 | Accessibility (axe + keyboard) | 2          | 52    |
 | Permission system              | 1          | 47    |
 
@@ -59,7 +58,6 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Class names       | `class-variance-authority`, `clsx`, `tailwind-merge`                                                                            |
 | Components source | `@zentauri-ui/zentauri-components` (`workspace:*` in this monorepo)                                                             |
 | Tests             | [Vitest](https://vitest.dev/) with [Testing Library](https://testing-library.com/docs/react-testing-library/intro/) and `jsdom` |
-| Analytics         | `@vercel/analytics`                                                                                                             |
 | Type checking     | TypeScript — `pnpm check-types` runs `tsc --noEmit` in this app                                                                 |
 | Formatting        | [Prettier](https://prettier.io/) — `pnpm format` in this app; root [`package.json`](../../package.json) formats the whole repo  |
 
@@ -115,12 +113,9 @@ Root `pnpm format` runs Prettier once from the monorepo root (it is not wired th
 
 ## Environment variables
 
-| Variable               | Required            | Description                                                                                                                                                          |
-| ---------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | No                  | Public site origin (including scheme), used as `metadataBase` and for canonical / Open Graph URLs in `lib/preview-seo.ts`. Example: `https://zentauri-ui.vercel.app` |
-| `VERCEL_URL`           | Automatic on Vercel | Hostname provided by Vercel; used as a fallback when `NEXT_PUBLIC_SITE_URL` is unset                                                                                 |
-
-If neither is set locally, preview metadata falls back to `http://localhost:3000`.
+| Variable               | Required | Description                                                                                                                                                             |
+| ---------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | No       | Public origin for canonical URLs, Open Graph URLs, and the sitemap. Defaults to `https://zentauri-ui.vercel.app` in production and `http://localhost:3000` in development. |
 
 ## Related documentation
 
@@ -139,3 +134,19 @@ The typography hub includes **Highlighting and relevance** (`/preview/typography
 ### Editorial typography previews
 
 `/preview/typography/editorial` combines authored heading permalinks, a tokenized first-letter recipe, repeated scoped footnote references with separate backlinks, and a reading-time playground. It demonstrates plain-text estimation, configurable rate and optional locale-aware counting. The CMS blog integration remains separate; these examples do not introduce a Markdown/Lexical parser or automatically generate note numbers/heading IDs.
+
+## Privacy and asset review
+
+- The docs app uses browser storage for site preferences and the contact
+  confirmation. The Contact page links to the privacy notice and request process.
+- Repository review found Vercel Web Analytics mounted globally. It was removed.
+  Check hosting-injected scripts and the deployed network requests separately.
+  If optional trackers are added later, verify that they remain unloaded until
+  consent is granted wherever opt-in applies.
+- The docs use a system font stack. Product 3D asset sources and license terms are
+  recorded in [the asset credits](public/models/product-3d/README.md). The
+  [mountain background](https://commons.wikimedia.org/wiki/File:MilkyWayGlacierNational.jpg)
+  is Brad Caldwell’s Glacier National Park photograph, released under
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Keep evidence of third-party asset rights and logo permissions alongside new
+  assets. Claims about test coverage should match the tests and CI configuration.

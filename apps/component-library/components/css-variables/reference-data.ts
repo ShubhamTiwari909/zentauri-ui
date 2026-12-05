@@ -1,4 +1,5 @@
-import { referenceFromDesignSystem } from "./reference-from-design-system";
+import { DesignSystem } from "@zentauri-ui/zentauri-components/design-system/facade";
+
 import { decryptedTextCssVariables } from "./data/decrypted-text";
 import { scrollExpandCssVariables } from "./data/scroll-expand";
 import { electricBorderCssVariables } from "./data/electric-border";
@@ -88,63 +89,87 @@ import { treeViewCssVariables } from "./data/tree-view";
 import { typingIndicatorCssVariables } from "./data/typing-indicator";
 import { typographyCssVariables } from "./data/typography";
 
-import type { CssVariableReference } from "./reference-types";
+import type { CssVariableReference, CssVariableToken } from "./reference-types";
+
+function referenceFromDesignSystem(
+  slug: string,
+  description: string,
+): CssVariableReference {
+  const component = DesignSystem.getComponent(slug);
+  if (!component) {
+    throw new Error(
+      `Missing design system component for CSS variables: ${slug}`,
+    );
+  }
+
+  const lightVariables: CssVariableToken[] = [];
+  const darkExamples: CssVariableToken[] = [];
+
+  for (const { name, fallback, theme } of component.variables()) {
+    if (!name.startsWith(`--zui-${slug}-`)) continue;
+
+    const variables = theme === "dark" ? darkExamples : lightVariables;
+    variables.push([name.slice("--zui-".length), fallback]);
+  }
+
+  return {
+    title: `${component.title} CSS variables`,
+    description,
+    lightVariables,
+    darkExamples,
+    darkVariableCount: darkExamples.length,
+  };
+}
 
 export const cssVariableReferences = {
   "glass-shatter": referenceFromDesignSystem(
     "glass-shatter",
-    "Glass Shatter",
     "Fragment a surface into glass shards and restore it with a button.",
   ),
   "silk-page": referenceFromDesignSystem(
     "silk-page",
-    "Silk Page",
     "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
   ),
   "flashlight-mode": referenceFromDesignSystem(
     "flashlight-mode",
-    "Flashlight Mode",
     "Move a spotlight across a scene to reveal its contents.",
   ),
   "pour-scroll": referenceFromDesignSystem(
     "pour-scroll",
-    "Pour Scroll",
     "Fill a vessel as a scroll container advances.",
   ),
   "pond-ripple": referenceFromDesignSystem(
     "pond-ripple",
-    "Pond Ripple",
     "Send concentric ripples across a surface from a tap or click.",
   ),
   "photo-trail": referenceFromDesignSystem(
     "photo-trail",
-    "Photo Trail",
     "Stamp a short trail from caller-supplied images as a pointer moves.",
   ),
   "sunset-scroll": referenceFromDesignSystem(
     "sunset-scroll",
-    "Sunset Scroll",
     "Crossfade a dusk scene into night as a scroll container advances.",
   ),
   "follow-text": referenceFromDesignSystem(
     "follow-text",
-    "Follow Text",
     "Turn lettering toward the pointer with a short per-letter stagger.",
   ),
   "book-flip": referenceFromDesignSystem(
     "book-flip",
-    "Book Flip",
     "Navigate React content with a page turn and accessible previous and next controls.",
   ),
   "liquid-glass": referenceFromDesignSystem(
     "liquid-glass",
-    "Liquid Glass",
     "Place a translucent glass surface over a backdrop that moves with scroll progress.",
   ),
   accordion: accordionCssVariables,
   "activity-feed": activityFeedCssVariables,
   alert: alertCssVariables,
   "animated-number": animatedNumberCssVariables,
+  "audio-player": referenceFromDesignSystem(
+    "audio-player",
+    "Theme the player surface, playback controls, waveform, and time labels.",
+  ),
   avatar: avatarCssVariables,
   badge: badgeCssVariables,
   "bento-grid": bentoGridCssVariables,
@@ -165,8 +190,16 @@ export const cssVariableReferences = {
   "console-viewer": consoleViewerCssVariables,
   combobox: comboboxCssVariables,
   command: commandCssVariables,
+  "confirmation-dialog": referenceFromDesignSystem(
+    "confirmation-dialog",
+    "Theme confirmation surfaces, action buttons, and focus states across appearances.",
+  ),
   "context-menu": contextMenuCssVariables,
   "copy-button": copyButtonCssVariables,
+  "data-table": referenceFromDesignSystem(
+    "data-table",
+    "Theme the toolbar, column controls, and table status messages. The table cells use the Table component tokens.",
+  ),
   "date-picker": datePickerCssVariables,
   "decrypted-text": decryptedTextCssVariables,
   divider: dividerCssVariables,
@@ -193,6 +226,58 @@ export const cssVariableReferences = {
   modal: modalCssVariables,
   "network-status": networkStatusCssVariables,
   "neural-graph": neuralGraphCssVariables,
+  "prompt-composer": referenceFromDesignSystem(
+    "prompt-composer",
+    "Theme the prompt composer surface, focus, and appearance palettes.",
+  ),
+  "conversation-thread": referenceFromDesignSystem(
+    "conversation-thread",
+    "Theme the conversation thread surface, focus, and appearance palettes.",
+  ),
+  "tool-approval-card": referenceFromDesignSystem(
+    "tool-approval-card",
+    "Theme the tool approval card surface, focus, and appearance palettes.",
+  ),
+  "source-citation": referenceFromDesignSystem(
+    "source-citation",
+    "Theme the source citation surface, focus, and appearance palettes.",
+  ),
+  "time-field": referenceFromDesignSystem(
+    "time-field",
+    "Theme the time field surface, focus, and appearance palettes.",
+  ),
+  "color-picker": referenceFromDesignSystem(
+    "color-picker",
+    "Theme the color picker surface, focus, and appearance palettes.",
+  ),
+  "input-group": referenceFromDesignSystem(
+    "input-group",
+    "Theme the input group surface, interactive states, and appearance palettes.",
+  ),
+  "mention-input": referenceFromDesignSystem(
+    "mention-input",
+    "Theme the mention input surface, interactive states, and appearance palettes.",
+  ),
+  "toggle-group": referenceFromDesignSystem(
+    "toggle-group",
+    "Theme the toggle group surface, interactive states, and appearance palettes.",
+  ),
+  "month-picker": referenceFromDesignSystem(
+    "month-picker",
+    "Theme the month picker surface, interactive states, and appearance palettes.",
+  ),
+  menubar: referenceFromDesignSystem(
+    "menubar",
+    "Theme the menubar surface, interactive states, and appearance palettes.",
+  ),
+  "bottom-navigation": referenceFromDesignSystem(
+    "bottom-navigation",
+    "Theme the bottom navigation surface, interactive states, and appearance palettes.",
+  ),
+  "number-field": referenceFromDesignSystem(
+    "number-field",
+    "Theme the number editor, increment and decrement controls, and validation messages.",
+  ),
   "orbit-system": orbitSystemCssVariables,
   "otp-input": otpInputCssVariables,
   "package-install-command": packageInstallCommandCssVariables,
@@ -205,30 +290,62 @@ export const cssVariableReferences = {
   "qr-scanner": qrScannerCssVariables,
   "radio-group": radioGroupCssVariables,
   rating: ratingCssVariables,
+  "relative-time": referenceFromDesignSystem(
+    "relative-time",
+    "Theme the relative timestamp badge and its appearance variants.",
+  ),
   "scroll-area": scrollAreaCssVariables,
   "scroll-expand": scrollExpandCssVariables,
   "secret-reveal": secretRevealCssVariables,
   search: searchCssVariables,
   select: selectCssVariables,
+  sidebar: referenceFromDesignSystem(
+    "sidebar",
+    "Theme the sidebar surface, group labels, and navigation links in their default, hover, and active states.",
+  ),
   skeleton: skeletonCssVariables,
   "slide-to-complete": slideToCompleteCssVariables,
   slider: sliderCssVariables,
   "sortable-list": sortableListCssVariables,
   "speech-recognition": speechRecognitionCssVariables,
   "speech-synthesizer": speechSynthesizerCssVariables,
+  "split-button": referenceFromDesignSystem(
+    "split-button",
+    "Theme the divider and menu width. Use the Button and Dropdown variables to theme the underlying controls.",
+  ),
   spinner: spinnerCssVariables,
   table: tableCssVariables,
   tabs: tabsCssVariables,
+  "tag-input": referenceFromDesignSystem(
+    "tag-input",
+    "Theme the input surface, tag chips, remove buttons, and validation messages.",
+  ),
   "time-travel-inspector": timeTravelInspectorCssVariables,
   timeline: timelineCssVariables,
+  "timezone-select": referenceFromDesignSystem(
+    "timezone-select",
+    "Theme the trigger, searchable menu, timezone options, and UTC offset chips.",
+  ),
   toast: toastCssVariables,
   toggle: toggleCssVariables,
+  "tool-run-card": referenceFromDesignSystem(
+    "tool-run-card",
+    "Theme tool run surfaces, detail controls, and pending, running, succeeded, and failed status badges.",
+  ),
   "change-impact-explorer": changeImpactExplorerCssVariables,
   toolbar: toolbarCssVariables,
   tooltip: tooltipCssVariables,
   "tree-view": treeViewCssVariables,
   "typing-indicator": typingIndicatorCssVariables,
   typography: typographyCssVariables,
+  wizard: referenceFromDesignSystem(
+    "wizard",
+    "Theme wizard appearance palettes, progress indicators, and sidebar steps.",
+  ),
+  "world-clock": referenceFromDesignSystem(
+    "world-clock",
+    "Theme clock cards, time and date labels, UTC offsets, and day or night indicators.",
+  ),
 } as const satisfies Record<string, CssVariableReference>;
 
 export type CssVariableReferenceSlug = keyof typeof cssVariableReferences;

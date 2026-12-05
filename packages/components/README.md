@@ -21,11 +21,11 @@ Counted from the entry lists in `tsup.config.ts`. Refresh with `pnpm --filter @z
 
 | Surface             | Count | Import shape                                          |
 | ------------------- | ----: | ----------------------------------------------------- |
-| Static UI entries   |   105 | `@zentauri-ui/zentauri-components/ui/<name>`          |
+| Static UI entries   |   121 | `@zentauri-ui/zentauri-components/ui/<name>`          |
 | Animated UI entries |    52 | `@zentauri-ui/zentauri-components/ui/<name>/animated` |
-| Animation entries   |    41 | `@zentauri-ui/zentauri-components/animations/<name>`  |
+| Animation entries   |    45 | `@zentauri-ui/zentauri-components/animations/<name>`  |
 | Chart entries       |     9 | `@zentauri-ui/zentauri-components/charts/<type>`      |
-| Hook entries        |    51 | `@zentauri-ui/zentauri-components/hooks/<entry>`      |
+| Hook entries        |    55 | `@zentauri-ui/zentauri-components/hooks/<entry>`      |
 
 `spinner` is the only animated-only UI area. Import it from `@zentauri-ui/zentauri-components/ui/spinner/animated`; there is no `@zentauri-ui/zentauri-components/ui/spinner` static entry.
 
@@ -35,16 +35,16 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 
 | Metric     | Result           |
 | ---------- | ---------------- |
-| Test files | 186 passed (186)   |
-| Tests      | 2231 passed (2231) |
+| Test files | 207 passed (207)   |
+| Tests      | 2285 passed (2285) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
-| Components and UI utilities    | 126        | 1717  |
-| Standalone animations          | 1          | 45    |
-| React hooks                    | 51         | 292   |
+| Components and UI utilities    | 142        | 1753  |
+| Standalone animations          | 2          | 49    |
+| React hooks                    | 55         | 300   |
 | Design system facade           | 1          | 28    |
-| CLI and import rewriting       | 4          | 50    |
+| CLI and import rewriting       | 4          | 56    |
 | Accessibility (axe + keyboard) | 2          | 52    |
 | Permission system              | 1          | 47    |
 
@@ -65,13 +65,13 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/grid/grid.test.tsx`                                             |    41 |
 | `src/ui/carousel/carousel.test.tsx`                                     |    40 |
 | `src/ui/inputs/input.test.tsx`                                          |    40 |
+| `cli/cli.integration.test.ts`                                           |    35 |
 | `src/ui/circular-menu/circular-menu.test.tsx`                           |    35 |
 | `src/accessibility/axe-core.test.tsx`                                   |    34 |
 | `src/ui/audio-player/audio-player.test.tsx`                             |    34 |
 | `src/ui/grid/grid-layout.test.ts`                                       |    34 |
 | `src/ui/glass-card/glass-card.test.tsx`                                 |    31 |
 | `src/ui/masked-heading/masked-heading.test.tsx`                         |    31 |
-| `cli/cli.integration.test.ts`                                           |    29 |
 | `src/ui/orbit-system/orbit-system.test.tsx`                             |    29 |
 | `src/lib/facade.test.ts`                                                |    28 |
 | `src/ui/calendar/date-utils.test.ts`                                    |    28 |
@@ -193,6 +193,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/qr-scanner/qr-scanner.test.tsx`                                 |     5 |
 | `src/ui/radio-group/radio-group.test.tsx`                               |     5 |
 | `src/ui/toggle/toggle.test.tsx`                                         |     5 |
+| `src/animations/presence-animations.test.tsx`                           |     4 |
 | `src/hooks/useBodyScrollLock/useBodyScrollLock.test.ts`                 |     4 |
 | `src/hooks/useDebouncedValue/useDebouncedValue.test.ts`                 |     4 |
 | `src/hooks/useInterval/useInterval.test.ts`                             |     4 |
@@ -200,8 +201,11 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/hooks/useToggle/useToggle.test.ts`                                 |     4 |
 | `src/ui/avatar/avatar.test.tsx`                                         |     4 |
 | `src/ui/breadcrumb/breadcrumb.test.tsx`                                 |     4 |
+| `src/ui/confirmation-dialog/confirmation-dialog.test.tsx`               |     4 |
 | `src/ui/file-upload/file-upload.test.tsx`                               |     4 |
+| `src/ui/number-field/number-field.test.tsx`                             |     4 |
 | `src/ui/tabs/tabs.test.tsx`                                             |     4 |
+| `src/ui/tag-input/tag-input.test.tsx`                                   |     4 |
 | `src/ui/tooltip/tooltip.test.tsx`                                       |     4 |
 | `src/ui/typography/typography.types.test.tsx`                           |     4 |
 | `src/hooks/useClickOutside/useClickOutside.test.tsx`                    |     3 |
@@ -211,14 +215,28 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/hooks/usePrevious/usePrevious.test.ts`                             |     3 |
 | `src/hooks/useSessionStorage/useSessionStorage.test.ts`                 |     3 |
 | `src/ui/sidebar/sidebar.test.tsx`                                       |     3 |
+| `src/ui/tool-run-card/tool-run-card.test.tsx`                           |     3 |
+| `src/hooks/useAbortableTask/useAbortableTask.test.tsx`                  |     2 |
+| `src/hooks/useAutosave/useAutosave.test.tsx`                            |     2 |
+| `src/hooks/useEventSource/useEventSource.test.tsx`                      |     2 |
 | `src/hooks/useHover/useHover.test.ts`                                   |     2 |
 | `src/hooks/useIntersectionObserver/useIntersectionObserver.test.ts`     |     2 |
 | `src/hooks/useMediaQuery/useMediaQuery.test.ts`                         |     2 |
 | `src/hooks/useNetworkStatus/useNetworkStatus.test.ts`                   |     2 |
 | `src/hooks/useResizeObserver/useResizeObserver.test.ts`                 |     2 |
+| `src/hooks/useScrollAnchor/useScrollAnchor.test.tsx`                    |     2 |
 | `src/ui/bento-grid/bento-grid.reduced-motion.test.tsx`                  |     2 |
 | `src/ui/circular-menu/circular-menu.reduced-motion.test.tsx`            |     2 |
+| `src/ui/color-picker/color-picker.test.tsx`                             |     2 |
+| `src/ui/conversation-thread/conversation-thread.test.tsx`               |     2 |
 | `src/ui/glass-shatter/glass-shatter.test.tsx`                           |     2 |
+| `src/ui/input-group/input-group.test.tsx`                               |     2 |
+| `src/ui/mention-input/mention-input.test.tsx`                           |     2 |
+| `src/ui/menubar/menubar.test.tsx`                                       |     2 |
+| `src/ui/month-picker/month-picker.test.tsx`                             |     2 |
+| `src/ui/prompt-composer/prompt-composer.test.tsx`                       |     2 |
+| `src/ui/toggle-group/toggle-group.test.tsx`                             |     2 |
+| `src/ui/tool-approval-card/tool-approval-card.test.tsx`                 |     2 |
 | `src/hooks/useInView/useInView.test.ts`                                 |     1 |
 | `src/hooks/useIsomorphicLayoutEffect/useIsomorphicLayoutEffect.test.ts` |     1 |
 | `src/hooks/usePageVisibility/usePageVisibility.test.ts`                 |     1 |
@@ -226,6 +244,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/hooks/usePrefersReducedMotion/usePrefersReducedMotion.test.ts`     |     1 |
 | `src/hooks/useWindowSize/useWindowSize.test.ts`                         |     1 |
 | `src/ui/book-flip/book-flip.test.tsx`                                   |     1 |
+| `src/ui/bottom-navigation/bottom-navigation.test.tsx`                   |     1 |
 | `src/ui/electric-border/electric-border.ssr.test.tsx`                   |     1 |
 | `src/ui/flashlight-mode/flashlight-mode.test.tsx`                       |     1 |
 | `src/ui/follow-text/follow-text.test.tsx`                               |     1 |
@@ -236,7 +255,9 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/pour-scroll/pour-scroll.test.tsx`                               |     1 |
 | `src/ui/search/search-suggestion-utils.test.ts`                         |     1 |
 | `src/ui/silk-page/silk-page.test.tsx`                                   |     1 |
+| `src/ui/source-citation/source-citation.test.tsx`                       |     1 |
 | `src/ui/sunset-scroll/sunset-scroll.test.tsx`                           |     1 |
+| `src/ui/time-field/time-field.test.tsx`                                 |     1 |
 | `src/ui/time-travel-inspector/time-travel-inspector.types.test.ts`      |     1 |
 
 ## Package exports
@@ -872,6 +893,8 @@ import { BlurIn } from "@zentauri-ui/zentauri-components/animations/blur-in";
 
 The package ships a small **Node CLI** (`zentauri-components` and `zentauri-ui` point to the same `cli/index.mjs`) that copies **selected** folders from this package’s `src/ui`, `src/animations`, `src/charts`, and `src/hooks` into your repository—similar to shadcn/ui. You keep the files, control paths via `components.json`, and imports are rewritten to your path aliases (`@/components/ui`, `@/components/animations`, `@/hooks`, `@/lib/utils`, and so on).
 
+On `add`, the CLI copies the package’s MIT notice to `LICENSE.zentauri-ui` beside `components.json`. Keep that notice with distributions of the vendored source.
+
 Which UI folders are valid for `add` is driven by **`cli/registry.json`**: a generated manifest listing every addable directory name (matching `src/ui/<name>`, animation entries like `animations/fade-in`, plus chart entries like `charts/area`) plus optional **`nameAliases`** so the CLI accepts friendly tokens (for example `button` → `buttons`).
 
 ### Commands
@@ -943,15 +966,27 @@ pnpm dlx @zentauri-ui/zentauri-components search "report date range" --json
 pnpm dlx @zentauri-ui/zentauri-components info sidebar --json
 ```
 
-Search ranks component and hook names, aliases, and curated task phrases. The JSON
-output includes package imports, source-copy commands, dependency hints, and
-usage examples where available. Use `info <name> --json` for the component’s prop
-metadata. The initial examples cover the app shell, date ranges, searchable
-multi-select, multiline input, and sortable tables.
+Search ranks names, aliases, and task phrases for components, hooks, and recipes.
+Every component in the preview catalog has a usage example. Search JSON includes
+the example, package import, dependency hints, and a source-copy command when
+the entry supports vendoring. The Permission System uses the package import
+`@zentauri-ui/zentauri-components/permission`. Use `info <name> --json` for the
+example and prop metadata, or `info <name>` to read the example in the terminal.
 
 Examples use package imports. After vendoring, substitute the import from your
 configured UI alias, such as `@/components/ui/sidebar`, and ensure Tailwind scans
 the vendored sources.
+
+### Copy the Filter Bar recipe
+
+```sh
+pnpm dlx @zentauri-ui/zentauri-components search "filterable orders table" --json
+pnpm dlx @zentauri-ui/zentauri-components info filter-bar --json
+```
+
+The recipe result includes the full TSX example, its preview path, and a command
+to vendor the components it uses. Copy the example into your app. If you vendor
+the dependencies, update the example imports to your configured local aliases.
 
 ### Registry (`cli/registry.json`)
 
@@ -989,6 +1024,7 @@ Given the default `components.json`, running `zentauri-ui add button charts/line
 ```
 your-app/
 ├── components.json
+├── LICENSE.zentauri-ui
 └── src/
     ├── components/
     │   ├── design-system/        # shared token + variant strings (copied once, never overwritten)
@@ -1060,7 +1096,7 @@ From this package directory in the monorepo:
 
 - `pnpm build` (or `npm run build`) — production bundle via `tsup` (Rollup treeshake + `scripts/prepend-use-client.mjs` via `onSuccess` so each UI entry under `dist/ui/`, animation entry under `dist/animations/`, chart entry under `dist/charts/`, and `dist/ui/<name>/animated.*` starts with `"use client"` where needed)
 - `pnpm dev` — `tsup` watch mode (same `onSuccess` hook after each rebuild)
-- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2231 test cases in total
+- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2285 test cases in total
 - `pnpm test:a11y` — focused accessibility coverage for package-level UI primitives and compound components: **axe-core** audits for every interactive component plus **keyboard-interaction** tests (focus order, arrow-key nav, Home/End, Escape/Enter) for the compound components
 - `pnpm check:tokens` — enforce the `--zui-*` token contract across design-system, variant, and local custom-property usage without generating a large checked-in token catalog
 - **`pnpm run generate:registry`** — runs `scripts/generate-registry.mjs`, which reads **`uiComponentNames`**, **`uiAnimatedComponentNames`**, **`animationEntryNames`**, **`chartEntryNames`**, and **`hooksEntryNames`** from `tsup.config.ts`, applies fixed **`nameAliases`**, scans each component/chart source to build **`peerHints`**, and writes **`cli/registry.json`** (`components` + `animations` + `hooks` + `peerHints`). Run this after adding or renaming UI, animation, chart, or hook entries so the CLI stays in sync (the script prints counts).

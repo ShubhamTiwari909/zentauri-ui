@@ -26,6 +26,8 @@ export type ModalTriggerProps = HTMLAttributes<HTMLButtonElement> & {
 };
 
 export type ModalContentProps = ModalContentVariantProps & {
+  /** Alert dialogs require an explicit response and ignore backdrop clicks. */
+  role?: "dialog" | "alertdialog";
   className?: string;
   children?: ReactNode;
   ref?: Ref<HTMLDivElement>;

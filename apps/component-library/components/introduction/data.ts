@@ -176,6 +176,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Layout",
   },
   {
+    id: "bottom-navigation",
+    name: "Bottom Navigation",
+    description:
+      "Show primary mobile destinations with an active link and safe-area padding.",
+    href: "/preview/components/bottom-navigation",
+    badge: "Navigation",
+  },
+  {
     id: "breadcrumb",
     name: "Breadcrumb",
     description:
@@ -264,12 +272,28 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Utility",
   },
   {
+    id: "color-picker",
+    name: "Color Picker",
+    description:
+      "Pick a hex color with a native picker, editable text, and reusable swatches.",
+    href: "/preview/components/color-picker",
+    badge: "Forms",
+  },
+  {
     id: "combobox",
     name: "Combobox",
     description:
       "Searchable single or multi-select dropdowns with keyboard navigation, filtering, disabled items, and controlled value support.",
     href: "/preview/components/combobox",
     badge: "Form",
+  },
+  {
+    id: "confirmation-dialog",
+    name: "Confirmation Dialog",
+    description:
+      "Confirm destructive actions, show async progress, and let users retry after a failure.",
+    href: "/preview/components/confirmation-dialog",
+    badge: "Feedback",
   },
   {
     id: "console-viewer",
@@ -294,6 +318,14 @@ export const componentsData: ComponentHighlight[] = [
       "Right-click action menus with labels, separators, disabled items, nested submenus, and dropdown-aligned variants.",
     href: "/preview/components/context-menu",
     badge: "Overlay",
+  },
+  {
+    id: "conversation-thread",
+    name: "Conversation Thread",
+    description:
+      "Render a conversation with rich messages and scroll following for streaming replies.",
+    href: "/preview/components/conversation-thread",
+    badge: "Developer tools",
   },
   {
     id: "copy-button",
@@ -440,6 +472,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Media",
   },
   {
+    id: "input-group",
+    name: "Input Group",
+    description:
+      "Compose input prefixes, suffixes, and actions inside a single themed field.",
+    href: "/preview/components/input-group",
+    badge: "Forms",
+  },
+  {
     id: "inputs",
     name: "Inputs",
     description:
@@ -488,6 +528,22 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Display",
   },
   {
+    id: "mention-input",
+    name: "Mention Input",
+    description:
+      "Insert mentions with stable IDs using keyboard-accessible static or async suggestions.",
+    href: "/preview/components/mention-input",
+    badge: "Forms",
+  },
+  {
+    id: "menubar",
+    name: "Menubar",
+    description:
+      "Show persistent application menus with keyboard navigation and commands.",
+    href: "/preview/components/menubar",
+    badge: "Navigation",
+  },
+  {
     id: "modal",
     name: "Modal",
     description:
@@ -502,6 +558,22 @@ export const componentsData: ComponentHighlight[] = [
       "Live online/offline indicator using navigator.onLine and the Network Information API, with connection-quality detection and a pulsing status dot.",
     href: "/preview/components/network-status",
     badge: "Feedback",
+  },
+  {
+    id: "month-picker",
+    name: "Month Picker",
+    description:
+      "Choose a calendar month or range of months for billing, reporting, and filters.",
+    href: "/preview/components/month-picker",
+    badge: "Forms",
+  },
+  {
+    id: "number-field",
+    name: "Number Field",
+    description:
+      "Edit bounded numeric values with keyboard and button stepping in 26 appearances.",
+    href: "/preview/components/number-field",
+    badge: "Forms",
   },
   {
     id: "otp-input",
@@ -582,6 +654,14 @@ export const componentsData: ComponentHighlight[] = [
       "Click-triggered floating panels for forms, action previews, and rich contextual content.",
     href: "/preview/components/popover",
     badge: "Overlay",
+  },
+  {
+    id: "prompt-composer",
+    name: "Prompt Composer",
+    description:
+      "Compose a prompt with multiline text, attachments, and send and stop controls.",
+    href: "/preview/components/prompt-composer",
+    badge: "Forms",
   },
   {
     id: "radio-group",
@@ -712,6 +792,22 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Form",
   },
   {
+    id: "sidebar",
+    name: "Sidebar",
+    description:
+      "Group navigation links in a collapsible desktop panel and a mobile drawer.",
+    href: "/preview/components/sidebar",
+    badge: "Navigation",
+  },
+  {
+    id: "source-citation",
+    name: "Source Citation",
+    description:
+      "Link assertions to numbered citations and render a matching list of sources.",
+    href: "/preview/components/source-citation",
+    badge: "Developer tools",
+  },
+  {
     id: "spinner",
     name: "Spinner",
     description:
@@ -728,6 +824,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Data",
   },
   {
+    id: "tag-input",
+    name: "Tag Input",
+    description:
+      "Add tags from typed or pasted text, remove them individually, and validate each value.",
+    href: "/preview/components/tag-input",
+    badge: "Forms",
+  },
+  {
     id: "tabs",
     name: "Tabs",
     description:
@@ -742,6 +846,14 @@ export const componentsData: ComponentHighlight[] = [
       "Terminal window with a title bar, prompt-prefixed commands, color-coded output, and copy-to-clipboard.",
     href: "/preview/components/terminal-emulator",
     badge: "Data",
+  },
+  {
+    id: "time-field",
+    name: "Time Field",
+    description:
+      "Collect a local time with optional bounds, native form validation, and configurable seconds-based stepping.",
+    href: "/preview/components/time-field",
+    badge: "Forms",
   },
   {
     id: "time-travel-inspector",
@@ -776,12 +888,36 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Feedback",
   },
   {
+    id: "toggle-group",
+    name: "Toggle Group",
+    description:
+      "Select one or more pressed buttons with shared state and arrow-key navigation.",
+    href: "/preview/components/toggle-group",
+    badge: "Forms",
+  },
+  {
     id: "toggle",
     name: "Toggle",
     description:
       "Switch controls with semantic appearances and spring thumb motion.",
     href: "/preview/components/toggle",
     badge: "Form",
+  },
+  {
+    id: "tool-approval-card",
+    name: "Tool Approval Card",
+    description:
+      "Review proposed tool calls with structured input and explicit approve or deny actions.",
+    href: "/preview/components/tool-approval-card",
+    badge: "Developer tools",
+  },
+  {
+    id: "tool-run-card",
+    name: "Tool Run Card",
+    description:
+      "Inspect tool runs across four states with expandable JSON inputs and outputs.",
+    href: "/preview/components/tool-run-card",
+    badge: "Developer tools",
   },
   {
     id: "toolbar",

@@ -39,6 +39,17 @@ const sharedFaqs: PreviewSeoDocument["faqs"] = [
   },
 ];
 
+const hookApiNotes: Partial<Record<HookPreviewSlug, string>> = {
+  "use-scroll-anchor":
+    "Pass changeKey when entries change. Keep contentRef on an inner wrapper so its measured height tracks images and streamed text. Use isAtBottom to show a jump button and follow to disable automatic scrolling. The default threshold is 32 pixels.",
+  "use-abortable-task":
+    "Give the task an AbortSignal as its first argument, followed by parameters passed to run. Status is idle, pending, success, error, or cancelled. retry repeats the last arguments. Pass the signal to the underlying operation to stop its work.",
+  "use-autosave":
+    "The initial value is the saved baseline. Compare drafts as immutable values. Saves run one at a time and use the most recent pending value after the current save finishes. The default delay is 500 ms. Failed drafts stay dirty until retried or superseded.",
+  "use-event-source":
+    "Pass null to disconnect. The browser handles reconnection. The event option selects named events and parse converts their data. Keep the server endpoint returning text/event-stream. The demo uses a local endpoint that emits progress from 25% through 100%.",
+};
+
 function sharedSections(
   entry: HookPreviewRegistryEntry,
 ): PreviewSeoDocument["sections"] {
@@ -73,7 +84,9 @@ function sharedSections(
     },
     {
       heading: "API notes",
-      body: "Read the interactive demo on this page for the parameters used in typical flows. Refer to TypeScript types exported next to the hook for exhaustive options.",
+      body:
+        hookApiNotes[entry.slug] ??
+        "Read the interactive demo on this page for the parameters used in typical flows. Refer to TypeScript types exported next to the hook for exhaustive options.",
     },
     {
       heading: "Common use cases",

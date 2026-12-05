@@ -1,0 +1,54 @@
+import { readFileSync, writeFileSync } from "node:fs";
+
+const recipes = {
+  "agent-workspace": {
+    description:
+      "Compose a responsive agent workspace with streaming chat, file attachments, human approval of tool calls, and linked sources.",
+    tasks: [
+      "agent workspace",
+      "build an agent workspace",
+      "agent chat with tool approvals",
+      "stream chat with tool approvals and citations",
+      "build an AI support workspace",
+      "review tool calls in an assistant conversation",
+    ],
+    componentDependencies: [
+      "sidebar",
+      "prompt-composer",
+      "conversation-thread",
+      "tool-approval-card",
+      "source-citation",
+    ],
+    docsPath: "/preview/recipes/agent-workspace",
+    code: readFileSync(
+      new URL("../cli/recipes/agent-workspace.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
+  "filter-bar": {
+    description:
+      "Filter an orders table by an inclusive date range and multiple statuses. Remove individual filters, clear all, and preserve filters when no orders match.",
+    tasks: [
+      "filter bar",
+      "filterable orders table",
+      "filter orders by date range",
+      "filter orders by date range and multiple statuses",
+      "orders dashboard filters",
+      "date range and status filters",
+      "removable filters",
+      "clear all filters",
+      "filter table by date and status",
+    ],
+    componentDependencies: ["buttons", "combobox", "data-table", "date-picker"],
+    docsPath: "/preview/recipes/filter-bar",
+    code: readFileSync(
+      new URL("../cli/recipes/filter-bar.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
+};
+
+writeFileSync(
+  new URL("../cli/recipes.json", import.meta.url),
+  `${JSON.stringify(recipes, null, 2)}\n`,
+);

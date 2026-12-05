@@ -2,7 +2,7 @@
 
 import type { ComponentType, ReactNode } from "react";
 
-import type { AnimationPreviewSlug } from "@/lib/animations-preview-registry";
+import type { PresetAnimationPreviewSlug } from "@/lib/animations-preview-registry";
 import type { HTMLMotionProps } from "framer-motion";
 import { BlurIn } from "@zentauri-ui/zentauri-components/animations/blur-in";
 import { BlurOut } from "@zentauri-ui/zentauri-components/animations/blur-out";
@@ -70,7 +70,7 @@ export type AnimationPreviewMotionProps = Omit<
 };
 
 const animationBySlug: Record<
-  AnimationPreviewSlug,
+  PresetAnimationPreviewSlug,
   ComponentType<AnimationPreviewMotionProps & { children: ReactNode }>
 > = {
   "fade-in": FadeIn,
@@ -121,7 +121,7 @@ export function AnimationBySlug({
   children,
   ...props
 }: {
-  slug: AnimationPreviewSlug;
+  slug: PresetAnimationPreviewSlug;
   children: ReactNode;
 } & AnimationPreviewMotionProps) {
   const Component = animationBySlug[slug];

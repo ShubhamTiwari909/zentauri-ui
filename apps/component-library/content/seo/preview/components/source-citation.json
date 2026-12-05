@@ -1,0 +1,40 @@
+{
+  "category": "Developer tools",
+  "title": "Source Citation for React and Next.js",
+  "description": "Link assertions to numbered citations and render a matching list of sources.",
+  "keywords": [
+    "React source citation",
+    "inline source citation",
+    "show references for an answer",
+    "numbered citations"
+  ],
+  "og": {
+    "title": "Source Citation · Zentauri UI",
+    "description": "Link assertions to numbered citations and render a matching list of sources.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Source Citation · Zentauri UI",
+    "description": "Link assertions to numbered citations and render a matching list of sources.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/source-citation",
+  "headings": {
+    "h1": "Source Citation",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Link assertions to numbered citations and render a matching list of sources.",
+  "useCases": ["Inline source citation.", "Show references for an answer."],
+  "faqs": [
+    {
+      "question": "How do I keep citation numbers aligned?",
+      "answer": "The list numbers sources in array order. Pass the matching one-based number to each inline citation and keep each source ID stable."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Use the inline citation to open its reference. The source list shows both references with their descriptions."
+    }
+  ]
+}

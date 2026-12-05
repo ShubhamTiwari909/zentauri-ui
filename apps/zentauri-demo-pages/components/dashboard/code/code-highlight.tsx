@@ -1,50 +1,54 @@
 "use client";
 
-import { useState } from "react";
 import SyntaxHighlighter from "react-syntax-highlighter";
 import { nightOwl } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import { Button } from "@zentauri-ui/zentauri-components/ui/buttons";
+import { useClipboard } from "@zentauri-ui/zentauri-components/hooks/useClipboard";
 
 type CodeHighlightProps = {
+  title: string;
+  description: string;
   codeString: string;
-  language?: string;
+  language: string;
 };
 
 export function CodeHighlight({
+  title,
+  description,
   codeString,
-  language = "typescript",
+  language,
 }: CodeHighlightProps) {
-  const [copySuccess, setCopySuccess] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(codeString);
-      setCopySuccess(true);
-      setTimeout(() => setCopySuccess(false), 2000);
-    } catch {
-      // clipboard write failed — don't show false success
-    }
-  };
+  const { copy, copied, error } = useClipboard();
 
   return (
-    <div className="relative text-xs md:text-sm">
+    <article className="min-w-0 space-y-2">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0 flex-1 basis-40">
+          <h3 className="font-semibold wrap-anywhere">{title}</h3>
+          <p className="mt-1 text-sm opacity-85">{description}</p>
+        </div>
+        <Button
+          appearance="outline"
+          size="sm"
+          type="button"
+          className="min-h-10"
+          aria-label={copied ? `Copied ${title}` : `Copy ${title}`}
+          onClick={() => void copy(codeString)}
+        >
+          {copied ? "Copied" : "Copy"}
+        </Button>
+      </div>
+      <p role="status" className={error ? "text-sm" : "sr-only"}>
+        {error ? "Could not copy code." : copied ? "Code copied." : ""}
+      </p>
       <SyntaxHighlighter
-        customStyle={{ padding: "1.5rem 1.25rem 1.5rem 1rem" }}
+        customStyle={{ margin: 0, padding: "1rem", borderRadius: "0.5rem" }}
         language={language}
         style={nightOwl}
-        wrapLongLines={true}
+        wrapLongLines
       >
         {codeString}
       </SyntaxHighlighter>
-      <Button
-        appearance="emerald"
-        size="sm"
-        type="button"
-        className="absolute bottom-2 right-2 md:top-2"
-        onClick={handleCopy}
-      >
-        {copySuccess ? "Copied" : "Copy"}
-      </Button>
-    </div>
+    </article>
   );
 }

@@ -40,6 +40,9 @@
       "@zentauri-ui/zentauri-components/hooks/utils": [
         "../../packages/components/src/lib/utils"
       ],
+      "@zentauri-ui/zentauri-components/recipes/*": [
+        "../../packages/components/cli/recipes/*"
+      ],
       "@/*": ["./*"]
     }
   },

@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/common/site-header";
 export const metadata: Metadata = {
   title: "Contact Us | Zentauri UI",
   description: "Contact the Zentauri UI team.",
+  alternates: { canonical: "/contact-us" },
 };
 
 export default function ContactUsPage() {

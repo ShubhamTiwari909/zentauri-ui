@@ -131,6 +131,7 @@ export function ModalContent({
   size,
   position,
   appearance,
+  role = "dialog",
   children,
   ref,
   id,
@@ -159,7 +160,7 @@ export function ModalContent({
           role="presentation"
           data-slot="modal-overlay"
           className={modalOverlayVariants()}
-          onClick={() => setOpen(false)}
+          onClick={role === "dialog" ? () => setOpen(false) : undefined}
         />
         <div
           ref={(node) => {
@@ -170,7 +171,7 @@ export function ModalContent({
               (ref as React.RefObject<HTMLDivElement | null>).current = node;
             }
           }}
-          role="dialog"
+          role={role}
           aria-modal="true"
           aria-labelledby={titleId}
           aria-describedby={descriptionId}

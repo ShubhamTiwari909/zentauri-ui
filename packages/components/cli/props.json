@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "version": 1,
-  "generatedFrom": "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames",
+  "generatedFrom": "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames and packages/components/src/permission/index.ts",
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -3227,6 +3227,123 @@
               "required": false,
               "group": "dom",
               "description": "Inline styles and component CSS variable overrides.",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "bottom-navigation": {
+      "slug": "bottom-navigation",
+      "subcomponents": [
+        {
+          "name": "static:BottomNavigation",
+          "displayName": "BottomNavigation",
+          "propsType": "BottomNavigationProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "activeId",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "ID of the current destination. Update it when the active route changes.",
+              "deprecated": false
+            },
+            {
+              "name": "items",
+              "type": "readonly BottomNavigationItem[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onNavigate",
+              "type": "((item: BottomNavigationItem, event: MouseEvent<HTMLAnchorElement>) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Intercept an unmodified click for client-side routing, if needed.",
+              "deprecated": false
+            },
+            {
+              "name": "placement",
+              "type": "'fixed' | 'inline' | 'sticky' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Position the navigation in normal flow, at a scroll boundary, or at the viewport edge.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
               "deprecated": false
             },
             {
@@ -8761,6 +8878,120 @@
         }
       ]
     },
+    "color-picker": {
+      "slug": "color-picker",
+      "subcomponents": [
+        {
+          "name": "static:ColorPicker",
+          "displayName": "ColorPicker",
+          "propsType": "ColorPickerProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "swatches",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "combobox": {
       "slug": "combobox",
       "subcomponents": [
@@ -9958,6 +10189,146 @@
         }
       ]
     },
+    "confirmation-dialog": {
+      "slug": "confirmation-dialog",
+      "subcomponents": [
+        {
+          "name": "static:ConfirmationDialog",
+          "displayName": "ConfirmationDialog",
+          "propsType": "ConfirmationDialogProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "open",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Controlled open state.",
+              "deprecated": false
+            },
+            {
+              "name": "cancelLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "confirmLabel",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "errorMessage",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "User-facing message shown if onConfirm throws or rejects.",
+              "deprecated": false
+            },
+            {
+              "name": "onConfirm",
+              "type": "() => void | Promise<void>",
+              "required": true,
+              "group": "behavior",
+              "description": "Successful completion closes the dialog. A rejection keeps it open for retry.",
+              "deprecated": false
+            },
+            {
+              "name": "pendingLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "triggerLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Adds a trigger button. Supply open and onOpenChange to use an external trigger.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Applied to the dialog panel.",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "console-viewer": {
       "slug": "console-viewer",
       "subcomponents": [
@@ -10854,6 +11225,108 @@
               "type": "number",
               "required": true,
               "group": "behavior",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "conversation-thread": {
+      "slug": "conversation-thread",
+      "subcomponents": [
+        {
+          "name": "static:ConversationThread",
+          "displayName": "ConversationThread",
+          "propsType": "ConversationThreadProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "autoFollow",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Follow updating content when the viewport is near the end.",
+              "deprecated": false
+            },
+            {
+              "name": "emptyState",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "messages",
+              "type": "readonly ConversationMessage[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "streaming",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "While streaming, announce status without reading every partial update.",
+              "deprecated": false
+            },
+            {
+              "name": "viewportClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
               "deprecated": false
             }
           ]
@@ -16783,6 +17256,315 @@
         }
       ]
     },
+    "input-group": {
+      "slug": "input-group",
+      "subcomponents": [
+        {
+          "name": "static:InputGroup",
+          "displayName": "InputGroup",
+          "propsType": "InputGroupProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Disable the group’s inputs and actions, including their native form behavior.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:InputGroupAddon",
+          "displayName": "InputGroupAddon",
+          "propsType": "InputGroupAddonProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "align",
+              "type": "'inline-start' | 'inline-end' | 'block-start' | 'block-end' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Put an addon inline with the control or on a separate row.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:InputGroupButton",
+          "displayName": "InputGroupButton",
+          "propsType": "InputGroupButtonProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:InputGroupInput",
+          "displayName": "InputGroupInput",
+          "propsType": "InputGroupInputProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLInputElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:InputGroupTextarea",
+          "displayName": "InputGroupTextarea",
+          "propsType": "InputGroupTextareaProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLTextAreaElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "inputs": {
       "slug": "inputs",
       "subcomponents": [
@@ -18533,6 +19315,268 @@
         }
       ]
     },
+    "mention-input": {
+      "slug": "mention-input",
+      "subcomponents": [
+        {
+          "name": "static:MentionInput",
+          "displayName": "MentionInput",
+          "propsType": "MentionInputProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "MentionInputValue | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: MentionInputValue) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "MentionInputValue | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "containerClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Classes applied to the wrapper around the textarea and suggestion list.",
+              "deprecated": false
+            },
+            {
+              "name": "debounceMs",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "loadOptions",
+              "type": "((query: string, signal: AbortSignal) => Promise<readonly MentionOption[]>) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "If provided, load suggestions instead of filtering the static options. Abort stale lookups.",
+              "deprecated": false
+            },
+            {
+              "name": "options",
+              "type": "readonly MentionOption[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Static suggestions, filtered by the text following the trigger.",
+              "deprecated": false
+            },
+            {
+              "name": "suggestionsLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Accessible name of the suggestion list.",
+              "deprecated": false
+            },
+            {
+              "name": "trigger",
+              "type": "'@' | '#' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Defaults to",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLTextAreaElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "menubar": {
+      "slug": "menubar",
+      "subcomponents": [
+        {
+          "name": "static:Menubar",
+          "displayName": "Menubar",
+          "propsType": "MenubarProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "menus",
+              "type": "readonly MenubarMenu[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onAction",
+              "type": "((itemId: string, menuId: string) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Run an enabled item selected by keyboard or pointer.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "modal": {
       "slug": "modal",
       "subcomponents": [
@@ -18664,6 +19708,14 @@
                 "xl"
               ],
               "variantGroup": "size",
+              "deprecated": false
+            },
+            {
+              "name": "role",
+              "type": "'dialog' | 'alertdialog' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Alert dialogs require an explicit response and ignore backdrop clicks.",
               "deprecated": false
             },
             {
@@ -18859,6 +19911,14 @@
               "deprecated": false
             },
             {
+              "name": "role",
+              "type": "'dialog' | 'alertdialog' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Alert dialogs require an explicit response and ignore backdrop clicks.",
+              "deprecated": false
+            },
+            {
               "name": "size",
               "type": "'md' | 'sm' | 'lg' | 'xl' | 'full' | null | undefined",
               "required": false,
@@ -18889,6 +19949,166 @@
             {
               "name": "style",
               "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "month-picker": {
+      "slug": "month-picker",
+      "subcomponents": [
+        {
+          "name": "static:MonthPicker",
+          "displayName": "MonthPicker",
+          "propsType": "MonthPickerProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | MonthRange | null | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: MonthValue) => void) | ((range: MonthRange) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "string | MonthRange | null | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "calendarLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Accessible label for the popup.",
+              "deprecated": false
+            },
+            {
+              "name": "locale",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "max",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Latest selectable month in YYYY-MM format.",
+              "deprecated": false
+            },
+            {
+              "name": "min",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Earliest selectable month in YYYY-MM format.",
+              "deprecated": false
+            },
+            {
+              "name": "mode",
+              "type": "'single' | 'range' | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Submit one input in single mode or name.from and name.to in range mode.",
+              "deprecated": false
+            },
+            {
+              "name": "placeholder",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
               "required": false,
               "group": "dom",
               "deprecated": false
@@ -19496,6 +20716,138 @@
               "name": "id",
               "type": "string",
               "required": true,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "number-field": {
+      "slug": "number-field",
+      "subcomponents": [
+        {
+          "name": "static:NumberField",
+          "displayName": "NumberField",
+          "propsType": "NumberFieldProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "NumberFieldValue | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: NumberFieldValue) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Called when a typed value is committed or the value is stepped.",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "NumberFieldValue | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Controlled value. Use null for an empty field.",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "max",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "min",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Submits the committed numeric value under this name.",
+              "deprecated": false
+            },
+            {
+              "name": "step",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Increment used by the buttons and arrow keys. Defaults to 1.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
               "group": "dom",
               "deprecated": false
             }
@@ -20910,6 +22262,325 @@
         }
       ]
     },
+    "permission": {
+      "slug": "permission",
+      "subcomponents": [
+        {
+          "name": "static:Can",
+          "displayName": "Can",
+          "propsType": "CanProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "mode",
+              "type": "PermissionMode | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permission",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permissions",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "role",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "roles",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:Cannot",
+          "displayName": "Cannot",
+          "propsType": "CanProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "mode",
+              "type": "PermissionMode | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permission",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permissions",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "role",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "roles",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:PermissionBoundary",
+          "displayName": "PermissionBoundary",
+          "propsType": "PermissionBoundaryProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:PermissionProvider",
+          "displayName": "PermissionProvider",
+          "propsType": "PermissionProviderProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "attributes",
+              "type": "Record<string, unknown> | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "loadPermissions",
+              "type": "(() => Promise<string[]>) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "loadRoles",
+              "type": "(() => Promise<string[]>) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "mode",
+              "type": "'all' | 'any' | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onPermissionDenied",
+              "type": "((details: PermissionCheckEvent) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onPermissionGranted",
+              "type": "((details: PermissionCheckEvent) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onPermissionLoaded",
+              "type": "((permissions: string[]) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permissions",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "roles",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:Role",
+          "displayName": "Role",
+          "propsType": "RoleProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:RouteGuard",
+          "displayName": "RouteGuard",
+          "propsType": "RouteGuardProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "mode",
+              "type": "PermissionMode | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permission",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "permissions",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "redirectTo",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "role",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "roles",
+              "type": "string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "photo-trail": {
       "slug": "photo-trail",
       "subcomponents": [
@@ -22254,6 +23925,153 @@
               "type": "boolean | null | undefined",
               "required": false,
               "group": "behavior",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "prompt-composer": {
+      "slug": "prompt-composer",
+      "subcomponents": [
+        {
+          "name": "static:PromptComposer",
+          "displayName": "PromptComposer",
+          "propsType": "PromptComposerProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Controlled text. The caller can clear it after sending.",
+              "deprecated": false
+            },
+            {
+              "name": "accept",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "files",
+              "type": "readonly File[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Controlled attachments. Supplying onFilesChange also enables the attachment picker.",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onFilesChange",
+              "type": "((files: readonly File[]) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onSend",
+              "type": "(draft: PromptComposerDraft) => void",
+              "required": true,
+              "group": "behavior",
+              "description": "Receives trimmed text and the selected files.",
+              "deprecated": false
+            },
+            {
+              "name": "onStop",
+              "type": "(() => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Enables the Stop button while streaming.",
+              "deprecated": false
+            },
+            {
+              "name": "placeholder",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "status",
+              "type": "PromptComposerStatus | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "The caller owns the request lifecycle.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
               "deprecated": false
             }
           ]
@@ -28497,6 +30315,145 @@
         }
       ]
     },
+    "source-citation": {
+      "slug": "source-citation",
+      "subcomponents": [
+        {
+          "name": "static:SourceCitation",
+          "displayName": "SourceCitation",
+          "propsType": "SourceCitationProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "number",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "source",
+              "type": "SourceCitationItem",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:SourceCitationList",
+          "displayName": "SourceCitationList",
+          "propsType": "SourceCitationListProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "sources",
+              "type": "readonly SourceCitationItem[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "speech-recognition": {
       "slug": "speech-recognition",
       "subcomponents": [
@@ -30135,6 +32092,133 @@
         }
       ]
     },
+    "tag-input": {
+      "slug": "tag-input",
+      "subcomponents": [
+        {
+          "name": "static:TagInput",
+          "displayName": "TagInput",
+          "propsType": "TagInputProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Initial tags in uncontrolled mode.",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((tags: readonly string[]) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Selected tags in controlled mode.",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "getTagKey",
+              "type": "((tag: string) => string) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Return a deduplication key. Defaults to the trimmed tag as entered.",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "description": "Visible label for the text editor.",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Submits each selected tag under this name.",
+              "deprecated": false
+            },
+            {
+              "name": "validateTag",
+              "type": "((tag: string) => string | undefined) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Return an error message to reject an individual tag.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "terminal-emulator": {
       "slug": "terminal-emulator",
       "subcomponents": [
@@ -30399,6 +32483,155 @@
             {
               "name": "style",
               "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "time-field": {
+      "slug": "time-field",
+      "subcomponents": [
+        {
+          "name": "static:TimeField",
+          "displayName": "TimeField",
+          "propsType": "TimeFieldProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "max",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "min",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "readOnly",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "required",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "step",
+              "type": "number | 'any' | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
               "required": false,
               "group": "dom",
               "deprecated": false
@@ -31782,6 +34015,373 @@
             },
             {
               "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "toggle-group": {
+      "slug": "toggle-group",
+      "subcomponents": [
+        {
+          "name": "static:ToggleGroup",
+          "displayName": "ToggleGroup",
+          "propsType": "ToggleGroupProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "((string | number | readonly string[]) & readonly string[]) | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Initial pressed values for uncontrolled use.",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((values: string[]) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Controlled pressed values.",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "options",
+              "type": "readonly ToggleGroupOption[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "orientation",
+              "type": "'horizontal' | 'vertical' | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "requireSelection",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Keep one option selected after the user makes a selection.",
+              "deprecated": false
+            },
+            {
+              "name": "selectionMode",
+              "type": "'single' | 'multiple' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Single mode allows one pressed value. Multiple mode allows independent choices.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "tool-approval-card": {
+      "slug": "tool-approval-card",
+      "subcomponents": [
+        {
+          "name": "static:ToolApprovalCard",
+          "displayName": "ToolApprovalCard",
+          "propsType": "ToolApprovalCardProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "errorMessage",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "input",
+              "type": "unknown",
+              "required": false,
+              "group": "behavior",
+              "description": "Optional JSON-serializable input for the proposed tool call.",
+              "deprecated": false
+            },
+            {
+              "name": "onDecision",
+              "type": "(decision: ToolApprovalDecision) => void",
+              "required": true,
+              "group": "behavior",
+              "description": "The caller owns saving the decision and updating the status.",
+              "deprecated": false
+            },
+            {
+              "name": "status",
+              "type": "ToolApprovalStatus | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "tool-run-card": {
+      "slug": "tool-run-card",
+      "subcomponents": [
+        {
+          "name": "static:ToolRunCard",
+          "displayName": "ToolRunCard",
+          "propsType": "ToolRunCardProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "contrast",
+                "cyan",
+                "default",
+                "emerald",
+                "glass",
+                "gradient-blue",
+                "gradient-green",
+                "gradient-orange",
+                "gradient-pink",
+                "gradient-purple",
+                "gray",
+                "green",
+                "indigo",
+                "lime",
+                "orange",
+                "pink",
+                "purple",
+                "red",
+                "rose",
+                "sky",
+                "slate",
+                "subtle",
+                "teal",
+                "yellow",
+                "zinc"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "errorMessage",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "A user-facing message for a failed run.",
+              "deprecated": false
+            },
+            {
+              "name": "input",
+              "type": "unknown",
+              "required": false,
+              "group": "behavior",
+              "description": "JSON-serializable tool input.",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "description": "Display name of the tool or step.",
+              "deprecated": false
+            },
+            {
+              "name": "onRetry",
+              "type": "(() => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Shows a retry button on a failed run. The parent owns retry state.",
+              "deprecated": false
+            },
+            {
+              "name": "output",
+              "type": "unknown",
+              "required": false,
+              "group": "behavior",
+              "description": "JSON-serializable tool output.",
+              "deprecated": false
+            },
+            {
+              "name": "status",
+              "type": "'pending' | 'running' | 'succeeded' | 'failed'",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
               "type": "string | undefined",
               "required": false,
               "group": "dom",

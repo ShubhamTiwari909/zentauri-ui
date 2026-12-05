@@ -72,6 +72,145 @@ const navKeywords: Record<string, readonly string[]> = {
     "moving artwork blur",
   ],
 
+  "/preview/components/bottom-navigation": [
+    "mobile bottom nav",
+    "bottom tabs",
+    "app dock",
+    "safe area navigation",
+  ],
+  "/preview/components/menubar": [
+    "application menu",
+    "file edit view",
+    "desktop menus",
+    "keyboard menu commands",
+  ],
+  "/preview/components/month-picker": [
+    "billing month",
+    "month range",
+    "reporting period",
+    "month only date picker",
+  ],
+  "/preview/components/toggle-group": [
+    "segmented control",
+    "select view",
+    "single select buttons",
+    "multiple toggle buttons",
+  ],
+  "/preview/components/mention-input": [
+    "mention teammate",
+    "autocomplete @",
+    "async mentions",
+    "tag users in a comment",
+  ],
+  "/preview/components/input-group": [
+    "input prefix",
+    "input suffix",
+    "inline action",
+    "copy api endpoint",
+  ],
+  "/preview/components/tool-run-card": [
+    "agent run inspector",
+    "tool status",
+    "execution trace",
+    "tool inputs and outputs",
+  ],
+  "/preview/components/prompt-composer": [
+    "chat input with attachments",
+    "write and send a prompt",
+    "stop streaming a response",
+  ],
+  "/preview/components/conversation-thread": [
+    "stream chat messages",
+    "render assistant transcript",
+    "follow streaming replies",
+  ],
+  "/preview/components/tool-approval-card": [
+    "review agent tool call",
+    "approve or deny a tool action",
+    "human in the loop approval",
+  ],
+  "/preview/components/source-citation": [
+    "inline source citation",
+    "show references for an answer",
+    "numbered citations",
+  ],
+  "/preview/components/time-field": [
+    "pick an appointment time",
+    "time input with min max",
+    "book a pickup time",
+  ],
+  "/preview/components/color-picker": [
+    "pick a theme color",
+    "hex color input with swatches",
+    "preview a design token",
+  ],
+  "/preview/components/number-field": [
+    "quantity",
+    "spinbutton",
+    "number input",
+    "numeric field",
+    "stepper",
+  ],
+  "/preview/recipes/agent-workspace": [
+    "AI support workspace",
+    "streaming chat",
+    "tool approvals",
+    "cited sources",
+  ],
+  "/preview/hooks/use-scroll-anchor": [
+    "scroll to bottom",
+    "follow chat messages",
+    "pin build logs",
+  ],
+  "/preview/hooks/use-abortable-task": [
+    "cancel an async request",
+    "retry a failed task",
+    "abort fetch",
+  ],
+  "/preview/hooks/use-autosave": [
+    "autosave draft",
+    "debounced draft saving",
+    "retry a failed save",
+  ],
+  "/preview/hooks/use-event-source": [
+    "server sent events",
+    "stream job progress",
+    "subscribe to SSE",
+  ],
+  "/preview/animations/list-presence": [
+    "animate filter chips",
+    "animate list insertion and removal",
+  ],
+  "/preview/animations/shared-layout-transition": [
+    "animate active tab indicator",
+    "shared layout id",
+  ],
+  "/preview/animations/auto-height-collapse": [
+    "animate dynamic content height",
+    "expand tool output",
+  ],
+  "/preview/animations/status-transition": [
+    "animate save status",
+    "swap loading and success indicators",
+  ],
+  "/preview/recipes/filter-bar": [
+    "filterable orders table",
+    "date range and status filters",
+    "removable filters",
+    "clear all filters",
+  ],
+  "/preview/components/tag-input": [
+    "paste email addresses",
+    "bulk invite",
+    "token field",
+    "chips input",
+  ],
+  "/preview/components/confirmation-dialog": [
+    "alert dialog",
+    "async delete",
+    "destructive action",
+    "confirm delete",
+  ],
   "/preview/components/sidebar": [
     "app shell",
     "dashboard navigation",

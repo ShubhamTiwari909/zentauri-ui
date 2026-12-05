@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { loadRegistry, searchEntries } from "./index.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const packageRoot = join(__dirname, "..");
@@ -39,6 +40,210 @@ function runCliError(cwd: string, args: string[]): string {
 }
 
 describe("zentauri-ui CLI", () => {
+  it("finds and vendors Tool Run Card for agent run inspection", () => {
+    const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-tool-run-"));
+    try {
+      const { results } = JSON.parse(
+        runCli(dir, ["search", "build an agent run inspector", "--json"]),
+      );
+      expect(results[0]).toMatchObject({
+        name: "tool-run-card",
+        packageImport: "@zentauri-ui/zentauri-components/ui/tool-run-card",
+        componentDependencies: expect.arrayContaining([
+          "buttons",
+          "json-viewer",
+        ]),
+        example: expect.stringContaining("AgentRunInspector"),
+      });
+      const info = JSON.parse(runCli(dir, ["info", "tool-run-card", "--json"]));
+      const appearance = info.props.subcomponents[0].props.find(
+        (prop: { name: string }) => prop.name === "appearance",
+      );
+      expect(appearance.options).toHaveLength(26);
+
+      runCli(dir, ["init"]);
+      runCli(dir, ["add", "tool-run-card"]);
+      const ui = join(dir, "src", "components", "ui");
+      for (const name of ["tool-run-card", "buttons", "json-viewer"]) {
+        expect(existsSync(join(ui, name, "index.ts"))).toBe(true);
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("finds the Number Field quantity example and vendors the component", () => {
+    const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-number-field-"));
+    try {
+      const { results } = JSON.parse(
+        runCli(dir, [
+          "search",
+          "build a quantity stepper with bounds",
+          "--json",
+        ]),
+      );
+      expect(results[0]).toMatchObject({
+        name: "number-field",
+        packageImport: "@zentauri-ui/zentauri-components/ui/number-field",
+        example: expect.stringContaining("max={12}"),
+      });
+      const info = JSON.parse(runCli(dir, ["info", "number-field", "--json"]));
+      const props = info.props.subcomponents[0].props;
+      expect(props).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ name: "min" }),
+          expect.objectContaining({ name: "max" }),
+          expect.objectContaining({ name: "step" }),
+          expect.objectContaining({
+            name: "appearance",
+            options: expect.arrayContaining([
+              "default",
+              "teal",
+              "gradient-purple",
+            ]),
+          }),
+        ]),
+      );
+      expect(
+        props.find((prop: { name: string }) => prop.name === "appearance")
+          .options,
+      ).toHaveLength(26);
+
+      runCli(dir, ["init"]);
+      runCli(dir, ["add", "number-field"]);
+      const ui = join(dir, "src", "components", "ui");
+      expect(existsSync(join(ui, "number-field", "index.ts"))).toBe(true);
+      expect(
+        existsSync(
+          join(dir, "src", "hooks", "useControllableState", "index.ts"),
+        ),
+      ).toBe(true);
+      expect(
+        existsSync(join(dirname(ui), "design-system", "number-field.ts")),
+      ).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("finds the Filter Bar recipe and returns the exact copyable source and dependencies", () => {
+    const cwd = tmpdir();
+    const source = readFileSync(
+      join(packageRoot, "cli", "recipes", "filter-bar.tsx"),
+      "utf8",
+    );
+    const { results } = JSON.parse(
+      runCli(cwd, [
+        "search",
+        "filter orders by date range and multiple statuses",
+        "--json",
+      ]),
+    );
+    expect(results[0]).toMatchObject({
+      name: "filter-bar",
+      kind: "recipe",
+      packageImport: null,
+      docsPath: "/preview/recipes/filter-bar",
+      componentDependencies: [
+        "buttons",
+        "combobox",
+        "data-table",
+        "date-picker",
+      ],
+      vendorDependenciesCommand: expect.stringContaining(
+        "add buttons combobox data-table date-picker",
+      ),
+      example: source,
+    });
+    expect(
+      JSON.parse(runCli(cwd, ["info", "FILTER-BAR", "--json"])),
+    ).toMatchObject({
+      kind: "recipe",
+      example: source,
+      props: null,
+    });
+  });
+
+  it("finds Tag Input for pasted email tasks and vendors the public entry", () => {
+    const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-tags-"));
+    try {
+      const { results } = JSON.parse(
+        runCli(dir, [
+          "search",
+          "paste a list of email addresses for a bulk invite",
+          "--json",
+        ]),
+      );
+      expect(results[0]).toMatchObject({
+        name: "tag-input",
+        packageImport: "@zentauri-ui/zentauri-components/ui/tag-input",
+        example: expect.stringContaining('inputMode="email"'),
+      });
+      const info = JSON.parse(runCli(dir, ["info", "tag-input", "--json"]));
+      const appearance = info.props.subcomponents[0].props.find(
+        (prop: { name: string }) => prop.name === "appearance",
+      );
+      expect(appearance.options).toHaveLength(26);
+
+      runCli(dir, ["init"]);
+      runCli(dir, ["add", "tag-input"]);
+      const ui = join(dir, "src", "components", "ui");
+      expect(existsSync(join(ui, "tag-input", "index.ts"))).toBe(true);
+      expect(
+        existsSync(
+          join(dir, "src", "hooks", "useControllableState", "index.ts"),
+        ),
+      ).toBe(true);
+      expect(
+        existsSync(join(dirname(ui), "design-system", "tag-input.ts")),
+      ).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("finds and vendors the Confirmation Dialog for async delete tasks", () => {
+    const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-confirmation-"));
+    try {
+      const response = JSON.parse(
+        runCli(dir, ["search", "confirm an async delete", "--json"]),
+      );
+      expect(response).toMatchObject({ schemaVersion: 1 });
+      expect(response.results[0]).toMatchObject({
+        name: "confirmation-dialog",
+        packageImport:
+          "@zentauri-ui/zentauri-components/ui/confirmation-dialog",
+        componentDependencies: ["modal"],
+        example: expect.stringContaining('method: "DELETE"'),
+      });
+      const info = JSON.parse(
+        runCli(dir, ["info", "confirmation-dialog", "--json"]),
+      );
+      const appearance = info.props.subcomponents[0].props.find(
+        (prop: { name: string }) => prop.name === "appearance",
+      );
+      expect(appearance.options).toHaveLength(26);
+
+      runCli(dir, ["init"]);
+      runCli(dir, ["add", "confirmation-dialog"]);
+      const ui = join(dir, "src", "components", "ui");
+      expect(existsSync(join(ui, "confirmation-dialog", "index.ts"))).toBe(
+        true,
+      );
+      expect(existsSync(join(ui, "modal", "index.ts"))).toBe(true);
+      expect(
+        existsSync(join(dir, "src", "hooks", "useFocusManagement", "index.ts")),
+      ).toBe(true);
+      expect(
+        existsSync(
+          join(dirname(ui), "design-system", "confirmation-dialog.ts"),
+        ),
+      ).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("ranks task matches and returns real usage examples in JSON", () => {
     const cwd = tmpdir();
     for (const [query, name, code] of [
@@ -71,11 +276,102 @@ describe("zentauri-ui CLI", () => {
     });
   });
 
+  it("finds every catalog entry by its name and returns a matching usage example", () => {
+    const catalog = readFileSync(
+      join(
+        packageRoot,
+        "../../apps/component-library/components/introduction/data.ts",
+      ),
+      "utf8",
+    );
+    const entries = Array.from(
+      catalog.matchAll(
+        /name:\s*"([^"]+)",[\s\S]*?href:\s*"\/preview\/components\/([^"]+)"/g,
+      ),
+      ([, title, slug]) => ({ title, slug }),
+    );
+    expect(entries.length).toBeGreaterThan(0);
+
+    const registry = loadRegistry();
+    for (const { title, slug } of entries) {
+      const results = searchEntries(title, registry);
+      expect(results[0], title).toMatchObject({
+        name: slug,
+        kind: "component",
+        description: expect.any(String),
+        tasks: expect.arrayContaining([expect.any(String)]),
+        example: expect.any(String),
+      });
+      expect(results[0]?.example, title).toContain(results[0]?.packageImport);
+    }
+
+    const cwd = tmpdir();
+    const query = "gate an admin action";
+    const { results } = JSON.parse(runCli(cwd, ["search", query, "--json"]));
+    const info = JSON.parse(runCli(cwd, ["info", "permission", "--json"]));
+    expect(info).toMatchObject({
+      name: "permission",
+      packageImport: "@zentauri-ui/zentauri-components/permission",
+      addCommand: null,
+      example: expect.stringContaining("<Can permission="),
+      props: {
+        slug: "permission",
+        subcomponents: [
+          {
+            displayName: "Can",
+            propsType: "CanProps",
+            props: expect.arrayContaining([
+              expect.objectContaining({ name: "permission", required: false }),
+            ]),
+          },
+          { displayName: "Cannot", propsType: "CanProps" },
+          {
+            displayName: "PermissionBoundary",
+            propsType: "PermissionBoundaryProps",
+          },
+          {
+            displayName: "PermissionProvider",
+            props: expect.arrayContaining([
+              expect.objectContaining({ name: "children", required: true }),
+              expect.objectContaining({
+                name: "loadPermissions",
+                required: false,
+              }),
+            ]),
+          },
+          {
+            displayName: "Role",
+            props: expect.arrayContaining([
+              expect.objectContaining({ name: "name", required: true }),
+            ]),
+          },
+          {
+            displayName: "RouteGuard",
+            props: expect.arrayContaining([
+              expect.objectContaining({ name: "redirectTo", required: false }),
+            ]),
+          },
+        ],
+      },
+    });
+    expect(info.props.subcomponents[1].props).toEqual(
+      info.props.subcomponents[0].props,
+    );
+    expect(results[0]).toMatchObject({
+      name: info.name,
+      example: info.example,
+    });
+    expect(runCli(cwd, ["info", "permission"])).toContain(info.example);
+  });
+
   it("vendors Sidebar with Drawer, hooks, and design tokens", () => {
     const dir = mkdtempSync(join(tmpdir(), "zentauri-cli-sidebar-"));
     try {
       runCli(dir, ["init"]);
       runCli(dir, ["add", "sidebar"]);
+      expect(readFileSync(join(dir, "LICENSE.zentauri-ui"), "utf8")).toBe(
+        readFileSync(join(packageRoot, "LICENSE"), "utf8"),
+      );
       const uiRoot = join(dir, "src", "components", "ui");
       const sidebar = readFileSync(
         join(uiRoot, "sidebar", "sidebar-base.tsx"),
@@ -100,6 +396,9 @@ describe("zentauri-ui CLI", () => {
     try {
       runCli(dir, ["init"]);
       runCli(dir, ["add", "hook", "useDebouncedCallback"]);
+      expect(readFileSync(join(dir, "LICENSE.zentauri-ui"), "utf8")).toBe(
+        readFileSync(join(packageRoot, "LICENSE"), "utf8"),
+      );
       const hookRoot = join(dir, "src", "hooks", "useDebouncedCallback");
       const source = readFileSync(
         join(hookRoot, "useDebouncedCallback.ts"),

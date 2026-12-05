@@ -7,7 +7,9 @@ MongoDB) never runs.
 """
 
 from collections.abc import Iterator
-from datetime import UTC, datetime
+from datetime import timedelta
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 from fastapi.testclient import TestClient
@@ -15,7 +17,8 @@ from fastapi.testclient import TestClient
 from app.api.v1.routes.contact_us import get_contact_form_repository
 from app.core.config import settings
 from app.core.rate_limit import limiter
-from app.schemas.form import FormCreate, FormListResponse, FormResponse
+from app.repositories.contact_us import ContactFormRepository
+from app.schemas.form import FormCreate, FormReceipt
 from main import app
 
 PREFIX = f"{settings.api_v1_prefix}/contact-us"
@@ -31,32 +34,8 @@ VALID_PAYLOAD = {
 class FakeContactFormRepository:
     """Minimal in-memory stand-in for ContactFormRepository."""
 
-    def __init__(self) -> None:
-        self._items: list[FormResponse] = []
-
-    async def create(self, payload: FormCreate) -> FormResponse:
-        now = datetime.now(UTC)
-        record = FormResponse(
-            id=str(len(self._items) + 1),
-            created_at=now,
-            updated_at=now,
-            **payload.model_dump(),
-        )
-        self._items.append(record)
-        return record
-
-    async def list(self, page: int, page_size: int) -> FormListResponse:
-        total = len(self._items)
-        newest_first = list(reversed(self._items))
-        start = (page - 1) * page_size
-        items = newest_first[start : start + page_size]
-        pages = (total + page_size - 1) // page_size if total else 0
-        return FormListResponse(
-            items=items, total=total, page=page, page_size=page_size, pages=pages
-        )
-
-    async def get_by_id(self, form_id: str) -> FormResponse | None:
-        return next((item for item in self._items if item.id == form_id), None)
+    async def create(self, payload: FormCreate) -> FormReceipt:
+        return FormReceipt(id="submission-id")
 
 
 @pytest.fixture
@@ -81,10 +60,7 @@ def test_health_check_reports_ok(client: TestClient) -> None:
 def test_create_submission_returns_201_with_id(client: TestClient) -> None:
     response = client.post(PREFIX, data=VALID_PAYLOAD)
     assert response.status_code == 201
-    body = response.json()
-    assert body["id"]
-    assert body["email"] == VALID_PAYLOAD["email"]
-    assert body["phone"] is None
+    assert response.json() == {"id": "submission-id"}
 
 
 def test_create_rejects_missing_required_field(client: TestClient) -> None:
@@ -98,25 +74,25 @@ def test_create_rejects_message_below_minimum_length(client: TestClient) -> None
     assert response.status_code == 422
 
 
-def test_list_paginates_submissions(client: TestClient) -> None:
-    for i in range(3):
-        created = client.post(
-            PREFIX, data={**VALID_PAYLOAD, "subject": f"Request {i}"}
-        )
-        assert created.status_code == 201
-
-    response = client.get(PREFIX, params={"page": 1, "page_size": 2})
-    assert response.status_code == 200
-    body = response.json()
-    assert body["total"] == 3
-    assert body["page"] == 1
-    assert body["page_size"] == 2
-    assert body["pages"] == 2
-    assert len(body["items"]) == 2
-    assert body["items"][0]["subject"] == "Request 2"
-    assert body["items"][1]["subject"] == "Request 1"
+@pytest.mark.parametrize(("suffix", "status_code"), [("", 405), ("/submission-id", 404)])
+def test_contact_submissions_cannot_be_read(
+    client: TestClient, suffix: str, status_code: int
+) -> None:
+    response = client.get(f"{PREFIX}{suffix}")
+    assert response.status_code == status_code
 
 
-def test_get_unknown_submission_returns_404(client: TestClient) -> None:
-    response = client.get(f"{PREFIX}/does-not-exist")
-    assert response.status_code == 404
+def test_new_records_expire_after_180_days(client: TestClient) -> None:
+    collection = SimpleNamespace(
+        insert_one=AsyncMock(return_value=SimpleNamespace(inserted_id="submission-id"))
+    )
+    repository = ContactFormRepository(collection)
+    app.dependency_overrides[get_contact_form_repository] = lambda: repository
+
+    response = client.post(PREFIX, data={**VALID_PAYLOAD, "phone": "+919876543210"})
+
+    assert response.status_code == 201
+    collection.insert_one.assert_awaited_once()
+    document = collection.insert_one.call_args.args[0]
+    assert "phone" not in document
+    assert document["expires_at"] - document["created_at"] == timedelta(days=180)

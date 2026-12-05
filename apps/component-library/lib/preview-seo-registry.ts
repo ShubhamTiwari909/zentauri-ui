@@ -35,6 +35,7 @@ import codeBlock from "@/content/seo/preview/components/code-block.json";
 import codeDiff from "@/content/seo/preview/components/code-diff.json";
 import combobox from "@/content/seo/preview/components/combobox.json";
 import command from "@/content/seo/preview/components/command.json";
+import confirmationDialog from "@/content/seo/preview/components/confirmation-dialog.json";
 import contextMenu from "@/content/seo/preview/components/context-menu.json";
 import copyButton from "@/content/seo/preview/components/copy-button.json";
 import dataTable from "@/content/seo/preview/components/data-table.json";
@@ -66,6 +67,19 @@ import kbd from "@/content/seo/preview/components/kbd.json";
 import marquee from "@/content/seo/preview/components/marquee.json";
 import maskedHeading from "@/content/seo/preview/components/masked-heading.json";
 import modal from "@/content/seo/preview/components/modal.json";
+import promptComposer from "@/content/seo/preview/components/prompt-composer.json";
+import conversationThread from "@/content/seo/preview/components/conversation-thread.json";
+import toolApprovalCard from "@/content/seo/preview/components/tool-approval-card.json";
+import sourceCitation from "@/content/seo/preview/components/source-citation.json";
+import timeField from "@/content/seo/preview/components/time-field.json";
+import colorPicker from "@/content/seo/preview/components/color-picker.json";
+import inputGroup from "@/content/seo/preview/components/input-group.json";
+import mentionInput from "@/content/seo/preview/components/mention-input.json";
+import toggleGroup from "@/content/seo/preview/components/toggle-group.json";
+import monthPicker from "@/content/seo/preview/components/month-picker.json";
+import menubar from "@/content/seo/preview/components/menubar.json";
+import bottomNavigation from "@/content/seo/preview/components/bottom-navigation.json";
+import numberField from "@/content/seo/preview/components/number-field.json";
 import networkStatus from "@/content/seo/preview/components/network-status.json";
 import neuralGraph from "@/content/seo/preview/components/neural-graph.json";
 import orbitSystem from "@/content/seo/preview/components/orbit-system.json";
@@ -93,6 +107,7 @@ import splitButton from "@/content/seo/preview/components/split-button.json";
 import slider from "@/content/seo/preview/components/slider.json";
 import spinner from "@/content/seo/preview/components/spinner.json";
 import table from "@/content/seo/preview/components/table.json";
+import tagInput from "@/content/seo/preview/components/tag-input.json";
 import tabs from "@/content/seo/preview/components/tabs.json";
 import timezoneSelect from "@/content/seo/preview/components/timezone-select.json";
 import timeTravelInspector from "@/content/seo/preview/components/time-travel-inspector.json";
@@ -102,6 +117,7 @@ import toggle from "@/content/seo/preview/components/toggle.json";
 import tokens from "@/content/seo/preview/components/tokens.json";
 import changeImpactExplorer from "@/content/seo/preview/components/change-impact-explorer.json";
 import sidebar from "@/content/seo/preview/components/sidebar.json";
+import toolRunCard from "@/content/seo/preview/components/tool-run-card.json";
 import toolbar from "@/content/seo/preview/components/toolbar.json";
 import tooltip from "@/content/seo/preview/components/tooltip.json";
 import treeView from "@/content/seo/preview/components/tree-view.json";
@@ -151,6 +167,7 @@ const previewSeoRegistry = {
   "code-diff": codeDiff as PreviewSeoDocument,
   combobox: combobox as PreviewSeoDocument,
   command: command as PreviewSeoDocument,
+  "confirmation-dialog": confirmationDialog as PreviewSeoDocument,
   "context-menu": contextMenu as PreviewSeoDocument,
   "copy-button": copyButton as PreviewSeoDocument,
   "data-table": dataTable as PreviewSeoDocument,
@@ -182,6 +199,19 @@ const previewSeoRegistry = {
   marquee: marquee as PreviewSeoDocument,
   "masked-heading": maskedHeading as PreviewSeoDocument,
   modal: modal as PreviewSeoDocument,
+  "prompt-composer": promptComposer as PreviewSeoDocument,
+  "conversation-thread": conversationThread as PreviewSeoDocument,
+  "tool-approval-card": toolApprovalCard as PreviewSeoDocument,
+  "source-citation": sourceCitation as PreviewSeoDocument,
+  "time-field": timeField as PreviewSeoDocument,
+  "color-picker": colorPicker as PreviewSeoDocument,
+  "input-group": inputGroup as PreviewSeoDocument,
+  "mention-input": mentionInput as PreviewSeoDocument,
+  "toggle-group": toggleGroup as PreviewSeoDocument,
+  "month-picker": monthPicker as PreviewSeoDocument,
+  menubar: menubar as PreviewSeoDocument,
+  "bottom-navigation": bottomNavigation as PreviewSeoDocument,
+  "number-field": numberField as PreviewSeoDocument,
   "network-status": networkStatus as PreviewSeoDocument,
   "neural-graph": neuralGraph as PreviewSeoDocument,
   "orbit-system": orbitSystem as PreviewSeoDocument,
@@ -209,6 +239,7 @@ const previewSeoRegistry = {
   slider: slider as PreviewSeoDocument,
   spinner: spinner as PreviewSeoDocument,
   table: table as PreviewSeoDocument,
+  "tag-input": tagInput as PreviewSeoDocument,
   tabs: tabs as PreviewSeoDocument,
   "time-travel-inspector": timeTravelInspector as PreviewSeoDocument,
   timeline: timeline as PreviewSeoDocument,
@@ -217,6 +248,7 @@ const previewSeoRegistry = {
   tokens: tokens as PreviewSeoDocument,
   "change-impact-explorer": changeImpactExplorer as PreviewSeoDocument,
   sidebar: sidebar as PreviewSeoDocument,
+  "tool-run-card": toolRunCard as PreviewSeoDocument,
   toolbar: toolbar as PreviewSeoDocument,
   tooltip: tooltip as PreviewSeoDocument,
   "tree-view": treeView as PreviewSeoDocument,
@@ -233,4 +265,10 @@ export type PreviewSeoSlug = keyof typeof previewSeoRegistry;
 
 export function getPreviewSeo(slug: PreviewSeoSlug): PreviewSeoDocument {
   return previewSeoRegistry[slug];
+}
+
+export function getPreviewSeoPaths(): string[] {
+  return Object.values(previewSeoRegistry).map(
+    ({ canonicalPath }) => canonicalPath,
+  );
 }

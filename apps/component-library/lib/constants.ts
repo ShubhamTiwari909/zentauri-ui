@@ -1,5 +1,41 @@
 export const HOOK_PREVIEW_REGISTRY = [
   {
+    slug: "use-scroll-anchor",
+    module: "useScrollAnchor",
+    name: "useScrollAnchor",
+    description:
+      "Follow new entries while a reader is near the bottom of a scrollable viewport.",
+    intro:
+      "Use a viewport ref and content ref to keep logs or chat pinned during updates without pulling users away from earlier entries.",
+  },
+  {
+    slug: "use-abortable-task",
+    module: "useAbortableTask",
+    name: "useAbortableTask",
+    description:
+      "Run, cancel, and retry an asynchronous task with an AbortSignal.",
+    intro:
+      "Start a request with run and show its lifecycle state. A newer run supersedes the previous one, and stale completions cannot overwrite the current result.",
+  },
+  {
+    slug: "use-autosave",
+    module: "useAutosave",
+    name: "useAutosave",
+    description:
+      "Debounce and serialize draft saves with explicit failure and retry states.",
+    intro:
+      "Pass the live draft value and a save function to persist changes after editing pauses.",
+  },
+  {
+    slug: "use-event-source",
+    module: "useEventSource",
+    name: "useEventSource",
+    description:
+      "Subscribe to server-sent events with a connection status and latest parsed message.",
+    intro:
+      "Use the browser EventSource API to connect to live progress, notification, or log streams.",
+  },
+  {
     slug: "use-debounced-callback",
     module: "useDebouncedCallback",
     name: "useDebouncedCallback",

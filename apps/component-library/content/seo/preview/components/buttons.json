@@ -1,7 +1,7 @@
 {
   "category": "Actions",
-  "title": "Button component variants for React apps",
-  "description": "Primary Button component for React and Next.js with variants, loading states, icons, and motion tuned for forms and dashboards.",
+  "title": "React Button Component with Tailwind CSS",
+  "description": "Try a React button with Tailwind CSS variants, icons, and loading states. Copy TypeScript examples for buttons in forms, toolbars, and dialogs.",
   "keywords": [
     "button component",
     "React",
@@ -11,18 +11,18 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Button · Zentauri UI",
-    "description": "Primary Button component for React and Next.js with variants, loading states, icons, and motion tuned for forms and dashboards.",
+    "title": "React Button Component with Tailwind CSS",
+    "description": "Try a React button with Tailwind CSS variants, icons, and loading states. Copy TypeScript examples for buttons in forms, toolbars, and dialogs.",
     "type": "website"
   },
   "twitter": {
-    "title": "Button · Zentauri UI",
-    "description": "Primary Button component for React and Next.js with variants, loading states, icons, and motion tuned for forms and dashboards.",
+    "title": "React Button Component with Tailwind CSS",
+    "description": "Try a React button with Tailwind CSS variants, icons, and loading states. Copy TypeScript examples for buttons in forms, toolbars, and dialogs.",
     "card": "summary_large_image"
   },
   "canonicalPath": "/preview/components/buttons",
   "headings": {
-    "h1": "Buttons for primary actions",
+    "h1": "React button component",
     "h2": [
       "What it does",
       "Composition and API",
@@ -32,7 +32,7 @@
       "FAQ"
     ]
   },
-  "intro": "Action buttons with variants, sizes, and motion presets for React interfaces. Drop them into Next.js forms and toolbars while keeping focus rings consistent with your Tailwind theme.",
+  "intro": "Use the Button component to style React and Next.js actions with Tailwind CSS. Explore variants and sizes, add icons to toolbar buttons, or show a loading state during form submission.",
   "useCases": [
     "Submit Next.js forms with optimistic loading feedback.",
     "Drive modal and drawer footers with primary/secondary pairing.",
@@ -45,8 +45,8 @@
       "answer": "Yes. Import it like any other React component; keep interactive subtrees in client components when you need hooks or browser APIs, and leave static structure in server components where possible."
     },
     {
-      "question": "Can I customize button with Tailwind CSS?",
-      "answer": "Zentauri UI exposes class-friendly variants and slots so you can extend styles with Tailwind utilities without fighting inline styles."
+      "question": "How do I style a React button with Tailwind CSS?",
+      "answer": "Choose an appearance and size, then add Tailwind utilities through className for layout or spacing that fits your app."
     },
     {
       "question": "Is this Button implementation accessible by default?",

@@ -1,0 +1,56 @@
+{
+  "category": "Forms",
+  "title": "Tag Input for React and Next.js",
+  "description": "Add and remove tags with keyboard shortcuts, paste multiple values, and validate each value with 26 light and dark appearances.",
+  "keywords": [
+    "React tag input",
+    "paste email addresses",
+    "token field",
+    "invite recipients",
+    "multi-value input"
+  ],
+  "og": {
+    "title": "Tag Input · Zentauri UI",
+    "description": "Add tags from typed or pasted text with per-tag validation.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Tag Input · Zentauri UI",
+    "description": "Paste, validate, and edit a list of tags.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/tag-input",
+  "headings": {
+    "h1": "Tag Input",
+    "h2": ["Adding and removing tags", "Validation and forms"]
+  },
+  "intro": "Collect labels, keywords, or email addresses in a single field. Paste a batch, correct rejected entries in place, and remove individual tags.",
+  "useCases": [
+    "Invite several people by email.",
+    "Create project labels, search keywords, or categories."
+  ],
+  "faqs": [
+    {
+      "question": "What happens when a pasted value is invalid?",
+      "answer": "Tag Input adds valid values and keeps rejected values in the editor with an error for each one. Correct the text and add it again."
+    },
+    {
+      "question": "How are duplicates handled?",
+      "answer": "By default, duplicate trimmed values are skipped. Use getTagKey for custom matching, such as case-insensitive email addresses."
+    },
+    {
+      "question": "How do tags submit with a form?",
+      "answer": "Set name to submit one value per tag. Read submitted tags with FormData.getAll(name)."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Adding and removing tags",
+      "body": "Use Enter, a comma, a semicolon, or the Add button to commit typed text. Pasting commits values separated by commas, semicolons, or new lines. Backspace in an empty field removes the last tag."
+    },
+    {
+      "heading": "Validation and forms",
+      "body": "Return a message from validateTag to reject a value. Use value and onValueChange for controlled state or defaultValue for local state. Disabled inputs omit their values from form submission."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "category": "Forms",
+  "title": "Input Group for React and Next.js",
+  "description": "Compose input prefixes, suffixes, and actions inside a single themed field.",
+  "keywords": [
+    "React input group",
+    "input prefix",
+    "input suffix",
+    "inline action",
+    "copy api endpoint"
+  ],
+  "og": {
+    "title": "Input Group · Zentauri UI",
+    "description": "Compose input prefixes, suffixes, and actions inside a single themed field.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Input Group · Zentauri UI",
+    "description": "Compose input prefixes, suffixes, and actions inside a single themed field.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/input-group",
+  "headings": {
+    "h1": "Input Group",
+    "h2": ["Common use cases", "Usage", "FAQ"]
+  },
+  "intro": "Compose input prefixes, suffixes, and actions inside a single themed field.",
+  "useCases": ["Copy an API endpoint."],
+  "sections": [
+    {
+      "heading": "Common use cases",
+      "body": ""
+    },
+    {
+      "heading": "Usage",
+      "body": "Use an InputGroupInput with a visible label. Place decorative text or an action in an InputGroupAddon, and keep action buttons after the input in the DOM."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I use an action in a form?",
+      "answer": "InputGroupButton defaults to type button. Set type submit explicitly when the action should submit the form."
+    }
+  ]
+}
