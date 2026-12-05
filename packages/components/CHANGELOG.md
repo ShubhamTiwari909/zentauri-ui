@@ -1,5 +1,22 @@
 # @zentauri-ui/zentauri-components Changelog
 
+## 2.19.0
+
+### Minor Changes
+
+- e4600ca: Add Confirmation Dialog with 26 appearances, accessible keyboard behavior, and pending and retry states for async actions. Include a task-based CLI entry and an interactive async delete example.
+- d7d12bc: Add the Filter Bar recipe for filtering an orders table by date range and multiple statuses. Expose the copyable example and dependency information through CLI search and info.
+
+  Add spacing to the built-in Confirmation Dialog trigger.
+
+- db8a05e: Add Number Field with 26 light and dark appearances, optional bounds, keyboard and button stepping, and controlled or uncontrolled values. Include an interactive quantity example and task-based CLI discovery.
+- 6e642fd: Add a responsive Sidebar with 26 light and dark appearances and an interactive App Shell example. Add task-based CLI search and machine-readable component details with usage examples.
+- 653a3e1: Add ZuiElectricBorder, an original SVG electric frame with theme-aware appearances, cursor surges, activation pulses, bounded sparks, and a static reduced-motion fallback. Include CLI installation, public types and tokens, and the interactive documentation preview.
+- 0c61ad2: Add Tag Input with 26 light and dark appearances, keyboard removal, paste-to-add, and validation for individual tags. Include an interactive email example and task-based CLI discovery.
+- 809c0f7: Add Tool Run Card with 26 light and dark appearances, four tool execution states, expandable input and output, and an optional retry action. Include an Agent Run Inspector example and task-based CLI discovery.
+
+  Give the Filter Bar status menu more room and stack the filters on small screens.
+
 ## 2.18.0
 
 ### Minor Changes
