@@ -1,0 +1,40 @@
+{
+  "category": "Animations",
+  "title": "List Presence for React",
+  "description": "Animate items entering, leaving, or changing position in a list.",
+  "keywords": [
+    "List Presence",
+    "React animation",
+    "Framer Motion",
+    "reduced motion"
+  ],
+  "og": {
+    "title": "List Presence · Zentauri UI",
+    "description": "Animate items entering, leaving, or changing position in a list.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "List Presence · Zentauri UI",
+    "description": "Animate items entering, leaving, or changing position in a list.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/animations/list-presence",
+  "headings": {
+    "h1": "List Presence",
+    "h2": ["Example", "Usage", "FAQ"]
+  },
+  "intro": "Animate items entering, leaving, or changing position in a list.",
+  "useCases": ["Filter chips and notification queues."],
+  "faqs": [
+    {
+      "question": "Does this respect reduced motion?",
+      "answer": "Yes. The interaction and content remain available when the reduced-motion preference disables motion."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Pass items, a stable getKey function, and a render function. List Presence renders a semantic list and respects reduced-motion preferences."
+    }
+  ]
+}

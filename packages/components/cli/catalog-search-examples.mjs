@@ -5,6 +5,164 @@ function example(description, tasks, imports, jsx, options = {}) {
 }
 
 const examples = {
+  useScrollAnchor: example(
+    "Follow a growing chat or log while the reader is near the bottom.",
+    [
+      "anchor chat scroll",
+      "follow new chat messages",
+      "pin live logs",
+      "preserve scroll position during streaming",
+    ],
+    "useScrollAnchor",
+    `<div ref={anchor.viewportRef} onScroll={anchor.onScroll} className="max-h-64 overflow-auto">
+  <ol ref={anchor.contentRef}>{entries.map((entry) => <li key={entry.id}>{entry.text}</li>)}</ol>
+</div>`,
+    {
+      entry: "hooks/useScrollAnchor",
+      params: "{ entries }: { entries: { id: string; text: string }[] }",
+      state: "const anchor = useScrollAnchor({ changeKey: entries });",
+    },
+  ),
+  useAbortableTask: example(
+    "Run a cancellable request and retry the last arguments.",
+    [
+      "cancel an async request",
+      "abort a fetch",
+      "retry a failed async task",
+      "cancel an upload preview",
+    ],
+    "useAbortableTask",
+    `<div>
+  <button onClick={() => void task.run("invoice")}>Load</button>
+  <button disabled={task.status !== "pending"} onClick={task.cancel}>Cancel</button>
+  <button disabled={task.status !== "error"} onClick={() => void task.retry()}>Retry</button>
+  <p role="status">{task.status}</p>
+</div>`,
+    {
+      entry: "hooks/useAbortableTask",
+      state: `const task = useAbortableTask(async (signal, id: string) => {
+    const response = await fetch("/api/previews/" + encodeURIComponent(id), { signal });
+    if (!response.ok) throw new Error("Preview failed");
+    return response.json();
+  });`,
+    },
+  ),
+  useAutosave: example(
+    "Debounce and serialize draft saves while keeping failures available to retry.",
+    [
+      "autosave a draft",
+      "debounced draft saving",
+      "retry a failed save",
+      "save form as the user types",
+    ],
+    "useAutosave",
+    `<div>
+  <textarea aria-label="Draft" value={draft} onChange={(event) => setDraft(event.target.value)} />
+  <p role="status">{autosave.status}</p>
+  {autosave.status === "failed" && <button onClick={autosave.retry}>Retry save</button>}
+</div>`,
+    {
+      entry: "hooks/useAutosave",
+      react: "useState",
+      state: `const [draft, setDraft] = useState("");
+  const autosave = useAutosave(draft, {
+    async save(value, signal) {
+      const response = await fetch("/api/draft", { method: "PUT", body: value, signal });
+      if (!response.ok) throw new Error("Could not save draft");
+    },
+  });`,
+    },
+  ),
+  useEventSource: example(
+    "Subscribe to a server-sent event stream and show the latest message or connection status.",
+    [
+      "subscribe to server sent events",
+      "stream job progress with sse",
+      "subscribe to live logs",
+      "eventsource",
+    ],
+    "useEventSource",
+    `<p role="status">{stream.data ?? stream.status}</p>`,
+    {
+      entry: "hooks/useEventSource",
+      state:
+        'const stream = useEventSource("/api/job-events", { event: "progress" });',
+    },
+  ),
+  "animations/list-presence": example(
+    "Animate keyed list items as they enter, leave, and move.",
+    [
+      "list presence",
+      "animate filter chips entering and leaving",
+      "animate list insertion and removal",
+      "animate notification list",
+    ],
+    "ListPresence",
+    `<ListPresence items={filters} getKey={(filter) => filter}>{(filter) => filter}</ListPresence>`,
+    {
+      entry: "animations/list-presence",
+      params: "{ filters }: { filters: string[] }",
+    },
+  ),
+  "animations/shared-layout-transition": example(
+    "Move a shared layout element between destinations within a named group.",
+    [
+      "shared layout transition",
+      "animate active tab indicator",
+      "move a selection highlight",
+      "shared layout id",
+    ],
+    "SharedLayoutGroup, SharedLayoutTransition",
+    `<SharedLayoutGroup>
+  {["Inbox", "Review"].map((tab) => (
+    <button key={tab} type="button" aria-pressed={selected === tab} onClick={() => setSelected(tab)} className="relative">
+      {tab}
+      {selected === tab && <SharedLayoutTransition layoutId="selected-tab" aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-current" />}
+    </button>
+  ))}
+</SharedLayoutGroup>`,
+    {
+      entry: "animations/shared-layout-transition",
+      react: "useState",
+      state: 'const [selected, setSelected] = useState("Inbox");',
+    },
+  ),
+  "animations/auto-height-collapse": example(
+    "Animate disclosure height as its content grows or shrinks.",
+    [
+      "auto height collapse",
+      "animate dynamic content height",
+      "expand streamed tool output",
+      "animate disclosure panel",
+    ],
+    "AutoHeightCollapse",
+    `<div>
+  <button aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>Details</button>
+  <AutoHeightCollapse id={id} open={open}>Tool output</AutoHeightCollapse>
+</div>`,
+    {
+      entry: "animations/auto-height-collapse",
+      react: "useId, useState",
+      state: "const id = useId();\n  const [open, setOpen] = useState(false);",
+    },
+  ),
+  "animations/status-transition": example(
+    "Animate status swaps while a live region announces the latest message.",
+    [
+      "status transition",
+      "animate save status",
+      "swap pending success and error indicators",
+      "animate loading to success",
+    ],
+    "StatusTransition",
+    `<StatusTransition status={status} label={labels[status]} />`,
+    {
+      entry: "animations/status-transition",
+      params: '{ status }: { status: "pending" | "success" | "error" }',
+      state:
+        'const labels = { pending: "Saving", success: "Saved", error: "Save failed" };',
+    },
+  ),
   "prompt-composer": example(
     "Compose a prompt with multiline text, attachments, and send and stop controls.",
     [

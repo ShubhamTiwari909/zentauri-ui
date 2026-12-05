@@ -123,6 +123,10 @@ const chartEntryNames = [
 ] as const;
 
 const animationEntryNames = [
+  "list-presence",
+  "shared-layout-transition",
+  "auto-height-collapse",
+  "status-transition",
   "fade-in",
   "fade-out",
   "fade-up",
@@ -222,6 +226,10 @@ const uiAnimatedComponentNames = [
 ] as const;
 
 const hooksEntryNames = [
+  "useAbortableTask",
+  "useAutosave",
+  "useEventSource",
+  "useScrollAnchor",
   "useBodyScrollLock",
   "useClickOutside",
   "useClipboard",

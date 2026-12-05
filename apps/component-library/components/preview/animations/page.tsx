@@ -5,11 +5,14 @@ import { PreviewHeroSeoBlock } from "@/components/preview/seo/hero-seo-block";
 import { PreviewSeoDoc } from "@/components/preview/seo/seo-doc";
 import {
   animationPreviewLabels,
+  isInteractiveAnimationSlug,
   type AnimationPreviewSlug,
+  type PresetAnimationPreviewSlug,
 } from "@/lib/animations-preview-registry";
 import type { PreviewSeoDocument } from "@/lib/preview-seo";
 import { Heading, Text } from "@zentauri-ui/zentauri-components/ui/typography";
 
+import { InteractiveAnimationExample } from "./interactive-example";
 import { AnimationBySlug, type AnimationPreviewMotionProps } from "./by-slug";
 import {
   animationOverrideExamples,
@@ -18,13 +21,13 @@ import {
   getAnimationSnippet,
 } from "./snippets";
 
-const infiniteTransitionSlugs = new Set<AnimationPreviewSlug>([
+const infiniteTransitionSlugs = new Set<PresetAnimationPreviewSlug>([
   "fade-out",
   "scale-out",
   "blur-out",
 ]);
 
-const purposePreviewSlugs = new Set<AnimationPreviewSlug>([
+const purposePreviewSlugs = new Set<PresetAnimationPreviewSlug>([
   "spin",
   "ping",
   "reorder",
@@ -205,7 +208,7 @@ function AnimationPreviewCard({
   className: string;
   docsTransition: { repeat: number; repeatDelay: number } | undefined;
   label: string;
-  slug: AnimationPreviewSlug;
+  slug: PresetAnimationPreviewSlug;
   text: string;
 }) {
   if (slug === "spin") {
@@ -315,6 +318,18 @@ export default function AnimationPreviewPage({
   seo: PreviewSeoDocument;
   slug: AnimationPreviewSlug;
 }) {
+  if (isInteractiveAnimationSlug(slug)) {
+    return (
+      <PreviewPageShell>
+        <Section variant="hero">
+          <PreviewHeroSeoBlock seo={seo} />
+        </Section>
+        <InteractiveAnimationExample slug={slug} />
+        <PreviewSeoDoc doc={seo} />
+      </PreviewPageShell>
+    );
+  }
+
   const label = animationPreviewLabels[slug];
   const docsTransition = infiniteTransitionSlugs.has(slug)
     ? { repeat: Infinity, repeatDelay: 1.5 }

@@ -1,0 +1,40 @@
+{
+  "category": "Animations",
+  "title": "Shared Layout Transition for React",
+  "description": "Move a selection indicator between destinations with a shared layout ID.",
+  "keywords": [
+    "Shared Layout Transition",
+    "React animation",
+    "Framer Motion",
+    "reduced motion"
+  ],
+  "og": {
+    "title": "Shared Layout Transition · Zentauri UI",
+    "description": "Move a selection indicator between destinations with a shared layout ID.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Shared Layout Transition · Zentauri UI",
+    "description": "Move a selection indicator between destinations with a shared layout ID.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/animations/shared-layout-transition",
+  "headings": {
+    "h1": "Shared Layout Transition",
+    "h2": ["Example", "Usage", "FAQ"]
+  },
+  "intro": "Move a selection indicator between destinations with a shared layout ID.",
+  "useCases": ["Tabs and active navigation indicators."],
+  "faqs": [
+    {
+      "question": "Does this respect reduced motion?",
+      "answer": "Yes. The interaction and content remain available when the reduced-motion preference disables motion."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Reuse the same layoutId at each destination and wrap the group in SharedLayoutGroup to isolate the identification from neighboring groups."
+    }
+  ]
+}
