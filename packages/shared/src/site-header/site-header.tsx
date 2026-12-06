@@ -88,11 +88,11 @@ export function SiteHeader({
         className,
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center gap-4 max-xl:flex-wrap px-5 py-3.5 sm:gap-6 sm:px-8 sm:py-4 lg:px-10">
+      <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3.5 max-xl:flex-wrap sm:gap-6 sm:px-8 sm:py-4 lg:px-10">
         <SiteNavLink
           item={{ href: brand.href, label: "Zentauri UI" }}
           label="Zentauri UI"
-          className="group flex shrink-0 relative items-center gap-0.5 rounded-xl py-1 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-dark"
+          className="group flex shrink-0 items-center rounded-xl py-1 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-dark"
         >
           <Image
             src={zentauriIcon}
@@ -101,10 +101,8 @@ export function SiteHeader({
             height={45}
             className="rounded-lg border border-site-dark-line"
           />
-          <span className="flex flex-col items-start gap-0.5">
-            <span className="absolute left-9 top-4.5 z-10 italic bg-site-dark min-w-20 font-semibold leading-none tracking-tight text-site-dark-ink transition group-hover:text-site-accent text-base">
-              entauri
-            </span>
+          <span className="relative -ml-2.5 bg-site-dark text-base leading-none font-semibold tracking-tight text-site-dark-ink italic transition group-hover:text-site-accent">
+            entauri
           </span>
         </SiteNavLink>
 
