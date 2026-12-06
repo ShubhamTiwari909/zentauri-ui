@@ -431,6 +431,18 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         title: "Month Picker",
         href: "/preview/components/month-picker",
       },
+      { title: "Story Viewer", href: "/preview/components/story-viewer" },
+      { title: "Swipe Actions", href: "/preview/components/swipe-actions" },
+      { title: "Reaction Bar", href: "/preview/components/reaction-bar" },
+      { title: "Wheel Picker", href: "/preview/components/wheel-picker" },
+      {
+        title: "Short Video Feed",
+        href: "/preview/components/short-video-feed",
+      },
+      {
+        title: "Visual Preset Picker",
+        href: "/preview/components/visual-preset-picker",
+      },
       {
         title: "Number Field",
         href: "/preview/components/number-field",

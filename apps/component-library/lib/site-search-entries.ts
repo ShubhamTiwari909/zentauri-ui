@@ -21,6 +21,36 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/story-viewer": [
+    "timed story slideshow",
+    "segmented autoplay media",
+    "product walkthrough",
+  ],
+  "/preview/components/swipe-actions": [
+    "reveal row actions on swipe",
+    "swipe to archive message",
+    "mobile inbox actions",
+  ],
+  "/preview/components/reaction-bar": [
+    "add emoji reactions to messages",
+    "reaction counts and toggles",
+    "chat emoji reaction picker",
+  ],
+  "/preview/components/wheel-picker": [
+    "scrolling wheel time picker",
+    "select duration with scroll wheel",
+    "spin wheel listbox",
+  ],
+  "/preview/components/short-video-feed": [
+    "vertical short video feed",
+    "swipe through short videos",
+    "scroll snap video clips",
+  ],
+  "/preview/components/visual-preset-picker": [
+    "select visual preset thumbnails",
+    "theme swatch chooser",
+    "choose photo filter preview",
+  ],
   "/preview/components/glass-shatter": [
     "fragment surface",
     "break glass",

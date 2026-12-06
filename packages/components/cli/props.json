@@ -25275,6 +25275,62 @@
         }
       ]
     },
+    "reaction-bar": {
+      "slug": "reaction-bar",
+      "subcomponents": [
+        {
+          "name": "static:ReactionBar",
+          "displayName": "ReactionBar",
+          "propsType": "ReactionBarProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "defaultValue",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((ids: readonly string[]) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "IDs selected by the current viewer.",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "reactions",
+              "type": "readonly ReactionBarItem[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "relative-time": {
       "slug": "relative-time",
       "subcomponents": [
@@ -27619,6 +27675,63 @@
             },
             {
               "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "short-video-feed": {
+      "slug": "short-video-feed",
+      "subcomponents": [
+        {
+          "name": "static:ShortVideoFeed",
+          "displayName": "ShortVideoFeed",
+          "propsType": "ShortVideoFeedProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "autoPlay",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Play the active clip muted while the feed is visible. Defaults to false.",
+              "deprecated": false
+            },
+            {
+              "name": "height",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Viewport height in pixels. Defaults to 480.",
+              "deprecated": false
+            },
+            {
+              "name": "items",
+              "type": "readonly ShortVideoFeedItem[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onActiveItemChange",
+              "type": "((id: string) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
               "type": "string | undefined",
               "required": false,
               "group": "dom",
@@ -31339,6 +31452,77 @@
         }
       ]
     },
+    "story-viewer": {
+      "slug": "story-viewer",
+      "subcomponents": [
+        {
+          "name": "static:StoryViewer",
+          "displayName": "StoryViewer",
+          "propsType": "StoryViewerProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "activeIndex",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "autoPlay",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Start the timed sequence on mount. Defaults to false.",
+              "deprecated": false
+            },
+            {
+              "name": "defaultActiveIndex",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "items",
+              "type": "readonly StoryViewerItem[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onActiveIndexChange",
+              "type": "((index: number) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onComplete",
+              "type": "(() => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Called after the final item's timer completes.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "sunset-scroll": {
       "slug": "sunset-scroll",
       "subcomponents": [
@@ -31427,6 +31611,69 @@
             },
             {
               "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "swipe-actions": {
+      "slug": "swipe-actions",
+      "subcomponents": [
+        {
+          "name": "static:SwipeActions",
+          "displayName": "SwipeActions",
+          "propsType": "SwipeActionsProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "defaultOpen",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "open",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "actions",
+              "type": "readonly SwipeActionsItem[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Accessible label for the button that reveals this row's actions.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": true,
+              "group": "content",
+              "deprecated": false
+            },
+            {
+              "name": "className",
               "type": "string | undefined",
               "required": false,
               "group": "dom",
@@ -38739,6 +38986,139 @@
             },
             {
               "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "visual-preset-picker": {
+      "slug": "visual-preset-picker",
+      "subcomponents": [
+        {
+          "name": "static:VisualPresetPicker",
+          "displayName": "VisualPresetPicker",
+          "propsType": "VisualPresetPickerProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "defaultValue",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Native radio group name. A unique name is generated when omitted.",
+              "deprecated": false
+            },
+            {
+              "name": "options",
+              "type": "readonly VisualPresetPickerOption[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "wheel-picker": {
+      "slug": "wheel-picker",
+      "subcomponents": [
+        {
+          "name": "static:WheelPicker",
+          "displayName": "WheelPicker",
+          "propsType": "WheelPickerProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "defaultValue",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "string | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "name",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Includes the current value in a native form.",
+              "deprecated": false
+            },
+            {
+              "name": "options",
+              "type": "readonly WheelPickerOption[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
               "type": "string | undefined",
               "required": false,
               "group": "dom",

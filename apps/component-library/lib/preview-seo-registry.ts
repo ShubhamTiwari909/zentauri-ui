@@ -79,6 +79,12 @@ import toggleGroup from "@/content/seo/preview/components/toggle-group.json";
 import monthPicker from "@/content/seo/preview/components/month-picker.json";
 import menubar from "@/content/seo/preview/components/menubar.json";
 import bottomNavigation from "@/content/seo/preview/components/bottom-navigation.json";
+import storyViewer from "@/content/seo/preview/components/story-viewer.json";
+import swipeActions from "@/content/seo/preview/components/swipe-actions.json";
+import reactionBar from "@/content/seo/preview/components/reaction-bar.json";
+import wheelPicker from "@/content/seo/preview/components/wheel-picker.json";
+import shortVideoFeed from "@/content/seo/preview/components/short-video-feed.json";
+import visualPresetPicker from "@/content/seo/preview/components/visual-preset-picker.json";
 import numberField from "@/content/seo/preview/components/number-field.json";
 import networkStatus from "@/content/seo/preview/components/network-status.json";
 import neuralGraph from "@/content/seo/preview/components/neural-graph.json";
@@ -211,6 +217,12 @@ const previewSeoRegistry = {
   "month-picker": monthPicker as PreviewSeoDocument,
   menubar: menubar as PreviewSeoDocument,
   "bottom-navigation": bottomNavigation as PreviewSeoDocument,
+  "story-viewer": storyViewer as PreviewSeoDocument,
+  "swipe-actions": swipeActions as PreviewSeoDocument,
+  "reaction-bar": reactionBar as PreviewSeoDocument,
+  "wheel-picker": wheelPicker as PreviewSeoDocument,
+  "short-video-feed": shortVideoFeed as PreviewSeoDocument,
+  "visual-preset-picker": visualPresetPicker as PreviewSeoDocument,
   "number-field": numberField as PreviewSeoDocument,
   "network-status": networkStatus as PreviewSeoDocument,
   "neural-graph": neuralGraph as PreviewSeoDocument,

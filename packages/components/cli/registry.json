@@ -84,6 +84,7 @@
     "qr-scanner",
     "radio-group",
     "rating",
+    "reaction-bar",
     "relative-time",
     "request-timeline-viewer",
     "resizable-panels",
@@ -92,6 +93,7 @@
     "search",
     "secret-reveal",
     "select",
+    "short-video-feed",
     "sidebar",
     "silk-page",
     "skeleton",
@@ -102,7 +104,9 @@
     "speech-recognition",
     "speech-synthesizer",
     "split-button",
+    "story-viewer",
     "sunset-scroll",
+    "swipe-actions",
     "table",
     "tabs",
     "tag-input",
@@ -121,6 +125,8 @@
     "tree-view",
     "typing-indicator",
     "typography",
+    "visual-preset-picker",
+    "wheel-picker",
     "wizard",
     "world-clock"
   ],
@@ -326,6 +332,7 @@
     "qr-scanner",
     "radio-group",
     "rating",
+    "reaction-bar",
     "relative-time",
     "request-timeline-viewer",
     "resizable-panels",
@@ -334,6 +341,7 @@
     "search",
     "secret-reveal",
     "select",
+    "short-video-feed",
     "sidebar",
     "silk-page",
     "skeleton",
@@ -345,7 +353,9 @@
     "speech-synthesizer",
     "spinner",
     "split-button",
+    "story-viewer",
     "sunset-scroll",
+    "swipe-actions",
     "table",
     "tabs",
     "tag-input",
@@ -364,6 +374,8 @@
     "tree-view",
     "typing-indicator",
     "typography",
+    "visual-preset-picker",
+    "wheel-picker",
     "wizard",
     "world-clock"
   ],
@@ -500,6 +512,9 @@
     ],
     "prompt-composer": [
       "buttons"
+    ],
+    "reaction-bar": [
+      "popover"
     ],
     "search": [
       "inputs"

@@ -1,0 +1,46 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import { WheelPicker } from "./index";
+
+const options = [
+  { value: "15", label: "15 minutes" },
+  { value: "30", label: "30 minutes", disabled: true },
+  { value: "45", label: "45 minutes" },
+  { value: "60", label: "60 minutes" },
+];
+
+afterEach(() => vi.useRealTimers());
+
+it("selects enabled options with the keyboard and includes the value in a form", () => {
+  const { container } = render(
+    <form>
+      <WheelPicker label="Duration" options={options} name="duration" />
+    </form>,
+  );
+  const list = screen.getByRole("listbox", { name: "Duration" });
+  fireEvent.keyDown(list, { key: "ArrowDown" });
+  const chosen = screen.getByRole("option", {
+    name: "45 minutes",
+    selected: true,
+  });
+  expect(list).toHaveAttribute("aria-activedescendant", chosen.id);
+  expect(new FormData(container.querySelector("form")!).get("duration")).toBe(
+    "45",
+  );
+});
+
+it("selects the nearest enabled option after scrolling", () => {
+  vi.useFakeTimers();
+  const change = vi.fn();
+  render(
+    <WheelPicker label="Duration" options={options} onValueChange={change} />,
+  );
+  const list = screen.getByRole("listbox");
+  list.scrollTop = 93;
+  fireEvent.scroll(list);
+  act(() => vi.advanceTimersByTime(150));
+  expect(
+    screen.getByRole("option", { name: "45 minutes", selected: true }),
+  ).toBeVisible();
+  expect(change).toHaveBeenCalledExactlyOnceWith("45");
+});
