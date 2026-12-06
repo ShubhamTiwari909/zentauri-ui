@@ -88,7 +88,7 @@ export function SiteHeader({
         className,
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-5 py-3.5 sm:gap-6 sm:px-8 sm:py-4 lg:px-10">
+      <div className="mx-auto flex max-w-7xl items-center gap-4 max-xl:flex-wrap px-5 py-3.5 sm:gap-6 sm:px-8 sm:py-4 lg:px-10">
         <SiteNavLink
           item={{ href: brand.href, label: "Zentauri UI" }}
           label="Zentauri UI"
@@ -136,7 +136,7 @@ export function SiteHeader({
           ) : null}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:ml-0">
+        <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1.5 xl:ml-0 xl:flex-nowrap">
           <SitePaletteSelect className="max-[375px]:hidden" />
           {SearchOpenButton ? (
             <SearchOpenButton className={iconButtonClassName} />
