@@ -49,6 +49,8 @@ it("restarts timing when the current item's duration changes", () => {
   rerender(
     <StoryViewer items={items.map((item) => ({ ...item, durationMs: 100 }))} />,
   );
-  act(() => vi.advanceTimersByTime(100));
+  act(() => vi.advanceTimersByTime(99));
+  expect(screen.getByText("Trail")).toBeVisible();
+  act(() => vi.advanceTimersByTime(1));
   expect(screen.getByText("Summit")).toBeVisible();
 });

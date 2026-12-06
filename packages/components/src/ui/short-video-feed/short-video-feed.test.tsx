@@ -35,22 +35,39 @@ it("keeps the active clip visible when new items arrive and reanchors after remo
   const first = { id: "one", title: "First clip", src: "/one.mp4" };
   const second = { id: "two", title: "Second clip", src: "/two.mp4" };
   const added = { id: "new", title: "New clip", src: "/new.mp4" };
-  const { rerender } = render(<ShortVideoFeed items={[first, second]} />);
+  const onActiveItemChange = vi.fn();
+  const { rerender } = render(
+    <ShortVideoFeed
+      items={[first, second]}
+      onActiveItemChange={onActiveItemChange}
+    />,
+  );
   const list = screen.getByRole("group", { name: "Video clips" });
   Object.defineProperty(list, "clientHeight", { value: 480 });
   list.scrollTop = 480;
   fireEvent.scroll(list);
   expect(screen.getByText("2 / 2")).toBeVisible();
 
-  rerender(<ShortVideoFeed items={[added, first, second]} />);
+  rerender(
+    <ShortVideoFeed
+      items={[added, first, second]}
+      onActiveItemChange={onActiveItemChange}
+    />,
+  );
   expect(list.scrollTop).toBe(960);
   expect(screen.getByText("3 / 3")).toBeVisible();
   expect(
     screen.getByRole("article", { name: "Second clip" }),
   ).not.toHaveAttribute("inert");
 
-  rerender(<ShortVideoFeed items={[added, first]} />);
+  rerender(
+    <ShortVideoFeed
+      items={[added, first]}
+      onActiveItemChange={onActiveItemChange}
+    />,
+  );
   expect(list.scrollTop).toBe(0);
+  expect(onActiveItemChange.mock.calls).toEqual([["two"], ["new"]]);
   expect(screen.getByText("1 / 2")).toBeVisible();
   expect(screen.getByRole("article", { name: "New clip" })).not.toHaveAttribute(
     "inert",

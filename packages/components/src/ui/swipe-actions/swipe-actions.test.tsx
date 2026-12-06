@@ -5,6 +5,7 @@ import { SwipeActions } from "./index";
 it("exposes the same actions via touch and via a keyboard-operable button", () => {
   const archive = vi.fn();
   render(
+    // A link ancestor should not prevent the row from handling a swipe.
     <div role="link">
       <SwipeActions
         actions={[{ id: "archive", label: "Archive", onAction: archive }]}

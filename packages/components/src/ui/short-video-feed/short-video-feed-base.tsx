@@ -44,8 +44,17 @@ export function ShortVideoFeed({
       if (element) element.scrollTop = index * element.clientHeight;
       anchor.current = { id: currentId, index, height };
     }
-    if (activeId !== currentId && found < 0) setActiveId(currentId);
-  }, [activeId, currentId, found, height, index]);
+    if (activeId !== currentId && found < 0) {
+      setActiveId(currentId);
+      if (
+        previous.id !== undefined &&
+        currentId !== undefined &&
+        previous.id !== currentId
+      ) {
+        onActiveItemChange?.(currentId);
+      }
+    }
+  }, [activeId, currentId, found, height, index, onActiveItemChange]);
 
   useEffect(() => {
     const element = viewport.current;

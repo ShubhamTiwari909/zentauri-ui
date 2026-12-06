@@ -27,6 +27,12 @@ export function WheelPicker({
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
   const scrollTimer = useRef<number>(undefined);
+  const optionOrder = JSON.stringify(
+    options.map(({ value: id, disabled: unavailable }) => [
+      id,
+      Boolean(unavailable),
+    ]),
+  );
   const enabled = options.flatMap((option, index) =>
     option.disabled ? [] : [index],
   );
@@ -46,7 +52,7 @@ export function WheelPicker({
     window.clearTimeout(scrollTimer.current);
     if (list.current) list.current.scrollTop = (activeIndex ?? 0) * rowHeight;
     return () => window.clearTimeout(scrollTimer.current);
-  }, [activeIndex, disabled, options]);
+  }, [activeIndex, disabled, optionOrder]);
 
   function choose(index: number) {
     window.clearTimeout(scrollTimer.current);

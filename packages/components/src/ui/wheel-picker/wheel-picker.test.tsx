@@ -85,7 +85,9 @@ it("cancels pending scroll selection when options change and omits disabled valu
   const list = screen.getByRole("listbox");
   list.scrollTop = 88;
   fireEvent.scroll(list);
+  expect(vi.getTimerCount()).toBe(1);
   rerender(picker(options.slice(0, 2)));
+  expect(vi.getTimerCount()).toBe(0);
   act(() => vi.advanceTimersByTime(150));
   expect(onValueChange).not.toHaveBeenCalled();
   expect(list.scrollTop).toBe(0);
@@ -97,4 +99,24 @@ it("cancels pending scroll selection when options change and omits disabled valu
   expect(
     new FormData(screen.getByRole<HTMLFormElement>("form")).has("duration"),
   ).toBe(false);
+});
+
+it("preserves a pending scroll through equivalent options passed on rerender", () => {
+  vi.useFakeTimers();
+  const onValueChange = vi.fn();
+  const picker = () => (
+    <WheelPicker
+      label="Duration"
+      options={options.map((option) => ({ ...option }))}
+      onValueChange={onValueChange}
+    />
+  );
+  const { rerender } = render(picker());
+  const list = screen.getByRole("listbox");
+  list.scrollTop = 90;
+  fireEvent.scroll(list);
+  rerender(picker());
+  expect(list.scrollTop).toBe(90);
+  act(() => vi.advanceTimersByTime(150));
+  expect(onValueChange).toHaveBeenCalledExactlyOnceWith("45");
 });

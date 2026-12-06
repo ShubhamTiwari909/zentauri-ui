@@ -1,7 +1,10 @@
 "use client";
 
 import { useId } from "react";
-import { zuiVisualPresetPickerOption } from "../../design-system/visual-preset-picker";
+import {
+  zuiVisualPresetPickerOption,
+  zuiVisualPresetPickerOptionHover,
+} from "../../design-system/visual-preset-picker";
 import { useControllableState } from "../../hooks/useControllableState";
 import { cn } from "../../lib/utils";
 import type { VisualPresetPickerProps } from "./types";
@@ -57,7 +60,14 @@ export function VisualPresetPicker({
                 })
               }
             />
-            <span className={zuiVisualPresetPickerOption}>
+            <span
+              className={cn(
+                zuiVisualPresetPickerOption,
+                !disabled &&
+                  !option.disabled &&
+                  zuiVisualPresetPickerOptionHover,
+              )}
+            >
               <span
                 inert
                 aria-hidden="true"
