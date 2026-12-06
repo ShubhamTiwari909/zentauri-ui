@@ -4,7 +4,7 @@ import { ComponentDocNotes } from "@/components/preview/component-doc-notes";
 import { PreviewInstallCommandBar } from "@/components/preview/install-command-bar";
 
 const previewPageShellClassName =
-  "flex min-h-0 flex-1 flex-col bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.18),transparent_30%),radial-gradient(circle_at_top_right,rgba(14,165,233,0.16),transparent_25%),linear-gradient(180deg,#020617_0%,#020617_100%)] text-slate-50";
+  "zentauri-docs flex min-h-0 flex-1 flex-col bg-site-docs text-site-dark-ink";
 
 const previewMainClassName =
   "flex min-h-0 w-full flex-1 flex-col gap-12 px-6 py-12 sm:px-10 lg:px-12";

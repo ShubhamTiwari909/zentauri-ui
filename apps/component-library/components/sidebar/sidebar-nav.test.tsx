@@ -76,12 +76,11 @@ describe("SidebarNav", () => {
     render(<SidebarNav sidebarRouteData={mockSidebarRouteData} />);
 
     const activeLink = screen.getByText("Active Link");
-    expect(activeLink).toHaveClass("text-cyan-400"); // Based on styling for active state
-    expect(activeLink).toHaveClass("font-medium");
+    expect(activeLink).toHaveAttribute("aria-current", "page");
 
     const inactiveLink = screen.getByText("Inactive Link");
-    expect(inactiveLink).not.toHaveClass("text-cyan-400");
-    expect(inactiveLink).toHaveClass("text-slate-400");
+    expect(inactiveLink).not.toHaveAttribute("aria-current");
+    expect(inactiveLink).toHaveClass("text-site-muted");
   });
 
   it("applies disabled attributes safely", () => {

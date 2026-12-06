@@ -2,7 +2,7 @@
 "use client";
 
 import { Fragment } from "react";
-import Link from "next/link";
+import { SitePaletteSelect } from "../site-palette";
 import { FiChevronDown, FiMenu, FiX } from "react-icons/fi";
 import {
   Dropdown,
@@ -20,10 +20,10 @@ import { SiteNavLink } from "./site-link";
 import type { SiteHeaderProps } from "./types";
 
 const iconButtonClassName =
-  "inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] p-0 text-slate-400 shadow-sm shadow-slate-950/20 transition hover:border-cyan-400/20 hover:bg-white/[0.07] hover:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
+  "inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] p-0 text-site-dark-muted shadow-sm shadow-slate-950/20 transition hover:border-site-dark-line hover:bg-white/[0.07] hover:text-site-dark-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-dark";
 
 const navLinkClassName =
-  "rounded-full px-3.5 py-1.5 text-sm font-medium text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/45 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950";
+  "rounded-full px-3.5 py-1.5 text-sm font-medium text-site-dark-muted transition-colors hover:bg-white/[0.06] hover:text-site-dark-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-dark";
 
 const catalogNavLabels = ["Components", "Animations", "Charts", "Typography"];
 
@@ -47,14 +47,14 @@ function SiteHeaderCatalogDropdown({
         <FiChevronDown className="h-3.5 w-3.5" aria-hidden />
       </DropdownTrigger>
       <DropdownContent
-        className="z-50 min-w-44 rounded-xl border border-white/10 bg-slate-950/95 p-1.5 text-slate-200 shadow-2xl shadow-slate-950/50 backdrop-blur-xl"
+        className="z-50 min-w-44 rounded-xl border border-white/10 bg-site-dark p-1.5 text-site-dark-ink shadow-2xl shadow-slate-950/50 backdrop-blur-xl"
         placement="bottom"
       >
         {items.map((catalogItem) => (
           <SiteNavLink
             key={catalogItem.href}
             item={catalogItem}
-            className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/6 hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/45"
+            className="block rounded-lg px-3 py-2 text-sm font-medium text-site-dark-muted transition hover:bg-white/6 hover:text-site-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent"
           />
         ))}
       </DropdownContent>
@@ -84,29 +84,29 @@ export function SiteHeader({
     <header
       data-slot="site-header"
       className={cn(
-        "sticky top-0 z-50 border-b border-white/8 bg-slate-950 shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset] backdrop-blur-xl backdrop-saturate-150",
+        "sticky top-0 z-50 border-b border-site-dark-line bg-site-dark text-site-dark-ink shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset] backdrop-blur-xl backdrop-saturate-150",
         className,
       )}
     >
-      <div className="mx-auto flex max-w-6xl max-xl:flex-wrap items-center gap-4 px-5 py-3.5 sm:gap-6 sm:px-8 sm:py-4 lg:px-10">
-        <Link
-          href={brand.href}
-          aria-label="Zentauri UI"
-          className="group flex shrink-0 relative items-center gap-0.5 rounded-xl py-1 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+      <div className="mx-auto flex max-w-7xl items-center gap-4 max-xl:flex-wrap px-5 py-3.5 sm:gap-6 sm:px-8 sm:py-4 lg:px-10">
+        <SiteNavLink
+          item={{ href: brand.href, label: "Zentauri UI" }}
+          label="Zentauri UI"
+          className="group flex shrink-0 relative items-center gap-0.5 rounded-xl py-1 pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-dark"
         >
           <Image
             src={zentauriIcon}
             alt="Brand logo"
             width={45}
             height={45}
-            className="rounded-lg border border-indigo-200"
+            className="rounded-lg border border-site-dark-line"
           />
           <span className="flex flex-col items-start gap-0.5">
-            <span className="absolute left-9 top-4.5 z-10 italic bg-slate-950 min-w-20 font-semibold leading-none tracking-tight text-indigo-100 transition group-hover:text-indigo-200 text-base">
+            <span className="absolute left-9 top-4.5 z-10 italic bg-site-dark min-w-20 font-semibold leading-none tracking-tight text-site-dark-ink transition group-hover:text-site-accent text-base">
               entauri
             </span>
           </span>
-        </Link>
+        </SiteNavLink>
 
         <nav
           aria-label="Main"
@@ -136,7 +136,8 @@ export function SiteHeader({
           ) : null}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:ml-0">
+        <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1.5 xl:ml-0 xl:flex-nowrap">
+          <SitePaletteSelect className="max-[375px]:hidden" />
           {SearchOpenButton ? (
             <SearchOpenButton className={iconButtonClassName} />
           ) : null}

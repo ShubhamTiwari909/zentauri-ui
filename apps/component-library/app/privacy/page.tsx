@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <>
       <SiteHeader />
-      <main className="flex-1 bg-slate-950 px-5 py-16 text-slate-200 sm:px-8">
+      <main className="zentauri-docs flex-1 bg-site-docs px-5 py-16 text-site-dark-ink sm:px-8">
         <article className="mx-auto max-w-2xl space-y-8 leading-7">
           <h1 className="text-4xl font-semibold text-white">Privacy notice</h1>
           <section className="space-y-2">

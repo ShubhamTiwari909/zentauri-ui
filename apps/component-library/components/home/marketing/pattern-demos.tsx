@@ -10,6 +10,7 @@ import { Progress } from "@zentauri-ui/zentauri-components/ui/progress";
 import { FiExternalLink, FiMoon, FiSun } from "react-icons/fi";
 
 import { SectionShell } from "./section-shell";
+import content from "../home-content.module.css";
 
 function AuthPatternDemo() {
   const [email, setEmail] = useState("");
@@ -71,7 +72,7 @@ function AuthPatternDemo() {
         }
       />
       {ok ? (
-        <p className="text-xs text-emerald-300" role="status">
+        <p className="text-xs text-[color:var(--accent-text)]" role="status">
           Demo passed validation.
         </p>
       ) : null}
@@ -82,32 +83,28 @@ function AuthPatternDemo() {
   );
 }
 
-const patternCardClass =
-  "flex flex-col gap-4 rounded-lg border border-white/10 bg-slate-950/60 p-5 shadow-lg shadow-slate-950/20 sm:p-6";
+const patternCardClass = `flex flex-col gap-4 ${content.panel}`;
 
 export function HomePatternDemos() {
   const [surface, setSurface] = useState<"dark" | "light">("dark");
 
   return (
     <SectionShell
-      eyebrow="Composition"
       title="Patterns that ship together"
       lead="Inputs, overlays, and feedback primitives combine without custom glue code."
     >
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className={content.patternGrid}>
         <div className={patternCardClass}>
           <div className="space-y-1">
-            <h3 className="text-base font-semibold text-white">
-              Auth-style form
-            </h3>
-            <p className="text-sm text-slate-400">
+            <h3 className="text-base font-semibold">Auth-style form</h3>
+            <p className="text-sm text-[color:var(--muted)]">
               Controlled fields with inline validation messaging.
             </p>
           </div>
           <AuthPatternDemo />
           <Link
             href="/preview/components/inputs"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-200"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[color:var(--accent-text)] underline-offset-4 hover:underline"
           >
             Input docs
             <FiExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -115,25 +112,19 @@ export function HomePatternDemos() {
         </div>
         <div className={patternCardClass}>
           <div className="space-y-1">
-            <h3 className="text-base font-semibold text-white">
-              Dashboard strip
-            </h3>
-            <p className="text-sm text-slate-400">
+            <h3 className="text-base font-semibold">Dashboard strip</h3>
+            <p className="text-sm text-[color:var(--muted)]">
               Badge + progress readout for health or rollout metrics.
             </p>
           </div>
-          <div className="rounded-lg border border-white/10 bg-white/4 p-4">
+          <div className={content.demo}>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-medium text-slate-200">
-                API success rate
-              </span>
+              <span className="text-sm font-medium">API success rate</span>
               <Badge appearance="emerald" size="sm">
                 Live
               </Badge>
             </div>
-            <p className="mt-2 text-2xl font-semibold tabular-nums text-white">
-              99.2%
-            </p>
+            <p className="mt-2 text-2xl font-semibold tabular-nums ">99.2%</p>
             <Progress
               className="mt-3"
               value={92}
@@ -144,7 +135,7 @@ export function HomePatternDemos() {
           </div>
           <Link
             href="/preview/components/progress"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-300 hover:text-cyan-200"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[color:var(--accent-text)] underline-offset-4 hover:underline"
           >
             Progress docs
             <FiExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -152,17 +143,17 @@ export function HomePatternDemos() {
         </div>
         <div className={patternCardClass}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--muted)]">
               Scoped surface
             </p>
-            <div className="inline-flex rounded-lg border border-white/10 p-0.5">
+            <div className="inline-flex rounded-lg border border-[color:var(--line)] p-0.5">
               <button
                 type="button"
                 onClick={() => setSurface("light")}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition ${
                   surface === "light"
-                    ? "bg-white/10 text-white"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-[var(--surface)] text-[color:var(--surface-ink)]"
+                    : "text-[color:var(--muted)] hover:underline"
                 }`}
                 aria-pressed={surface === "light"}
               >
@@ -174,8 +165,8 @@ export function HomePatternDemos() {
                 onClick={() => setSurface("dark")}
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition ${
                   surface === "dark"
-                    ? "bg-white/10 text-white"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-[var(--surface)] text-[color:var(--surface-ink)]"
+                    : "text-[color:var(--muted)] hover:underline"
                 }`}
                 aria-pressed={surface === "dark"}
               >
@@ -187,8 +178,8 @@ export function HomePatternDemos() {
           <div
             className={`rounded-lg border p-5 transition-colors ${
               surface === "light"
-                ? "border-slate-200 bg-slate-100 text-slate-900 shadow-inner"
-                : "border-white/10 bg-slate-950 text-slate-100 shadow-lg shadow-slate-950/40"
+                ? "border-[color:var(--line)] bg-[var(--surface-ink)] text-[color:var(--surface)]"
+                : "border-transparent bg-[var(--surface)] text-[color:var(--surface-ink)]"
             }`}
           >
             <p className="text-sm font-medium">Preview panel</p>
@@ -200,9 +191,7 @@ export function HomePatternDemos() {
             </p>
             <div className="mt-4">
               <Button
-                className={
-                  surface === "light" ? "shadow-md shadow-slate-900/10" : ""
-                }
+                className="bg-[var(--accent)] text-[color:var(--on-accent)]"
                 appearance="sky"
                 size="sm"
                 type="button"
@@ -211,11 +200,11 @@ export function HomePatternDemos() {
               </Button>
             </div>
           </div>
-          <p className="mt-3 text-sm text-slate-400">
+          <p className="mt-3 text-sm text-[color:var(--muted)]">
             See{" "}
             <Link
               href="/preview/installation"
-              className="font-medium text-cyan-300 underline-offset-2 hover:text-cyan-200 hover:underline"
+              className="font-medium text-[color:var(--accent-text)] underline-offset-2 hover:underline"
             >
               Installation
             </Link>{" "}

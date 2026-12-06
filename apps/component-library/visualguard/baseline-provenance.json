@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "96cbd99163fb803f4a9d2d1fe924ee0a11babb5c",
-  "sourceDescription": "PR #187 adds a Privacy link to the shared footer and improves contrast on its labels.",
+  "sourceRevision": "3eccd35645f423aefb680321434f53fa4a41dbfc",
+  "sourceDescription": "PR #192 applies the shared Avenir Next stack and Anthracite and Tahini site palettes. It adds a palette picker above the docs content and wraps header controls at enlarged text sizes.",
   "visualguard": "3.1.0",
   "playwright": "1.58.2",
   "image": "mcr.microsoft.com/playwright:v1.58.2-jammy@sha256:4698a73749c5848d3f5fcd42a2174d172fcad2b2283e087843b115424303a565",
@@ -8,11 +8,11 @@
   "node": "24.13.0",
   "locale": "en-US",
   "timezone": "UTC",
-  "reviewStatus": "Captured 76 cases and 88 reference sets in the pinned Linux ARM64 container. Reviewed footer captures in both themes at all three viewport sizes and compared all image regions above the footer. Pre-footer differences were limited to at most one RGB channel level.",
-  "verifiedOn": "2026-12-05",
+  "reviewStatus": "Captured 76 cases and 88 complete reference sets in the pinned Linux ARM64 container. Reviewed desktop, mobile, and narrow captures in both preview modes, including enlarged editorial text, Arabic right-to-left text, and keyboard focus cases.",
+  "verifiedOn": "2026-12-06",
   "casesPassed": 76,
   "checkpoints": 88,
   "githubWorkflow": "Typography visual coverage fetches the pinned reference revision and runs the complete comparison matrix on pull requests.",
-  "baselineRevision": "9d197db5bffa0dee4f616512a64936a9f42021f7",
-  "previousBaselineRevision": "7b73d81b2819ffdae139911aa01c2ab874fc6f85"
+  "baselineRevision": "5edf6408a5408fde39133011fd6f995cfe8c4a0e",
+  "previousBaselineRevision": "9d197db5bffa0dee4f616512a64936a9f42021f7"
 }

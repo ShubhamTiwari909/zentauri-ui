@@ -1,0 +1,306 @@
+.marketing {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(3.5rem, 7vw, 7rem);
+}
+
+.editorialPair,
+.showcase,
+.installGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2.25vw, 2rem);
+}
+
+.editorialPair {
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+}
+.editorialPair > section > header {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.showcase > article:first-child {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--panel);
+  color: var(--ink);
+  padding: clamp(0.95rem, 2.5vw, 1.6rem);
+}
+
+.demo {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  min-height: 7rem;
+  border-radius: 0.45rem;
+  background: var(--inset);
+  color: var(--ink);
+  padding: clamp(0.75rem, 2.1vw, 1.35rem);
+  --zui-progress-sky-fill-dark: var(--accent);
+  --zui-modal-trigger-sky-fg-dark: var(--ink);
+  --zui-modal-trigger-rose-fg-dark: var(--ink);
+  --zui-modal-trigger-emerald-fg-dark: var(--ink);
+}
+
+.tabbed :global([role="tablist"]) {
+  border: 0;
+  background: var(--inset);
+  border-radius: 0.4rem;
+  min-width: 0;
+}
+.tabbed :global([role="tab"]) {
+  background: transparent;
+  color: var(--ink);
+}
+.tabbed :global([role="tab"][aria-selected="false"]:hover) {
+  background: var(--panel);
+}
+.tabbed :global([role="tab"][aria-selected="true"]) {
+  background: var(--surface);
+  color: var(--surface-ink);
+}
+.tabbed :global([role="tab"]:focus-visible) {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.codePanel {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background: var(--code-bg);
+  color: var(--surface-ink);
+}
+.codePanel pre {
+  background: var(--code-bg) !important;
+  padding-right: 4.75rem !important;
+}
+.codePanel button {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ruledList {
+  border-top: 1px solid var(--line);
+}
+.ruledList > * {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.95rem 0;
+}
+.ruledList > a:hover {
+  background: var(--panel);
+}
+.ruledList > * > svg {
+  color: var(--accent-text);
+  margin-top: 0.16rem;
+}
+.ruledList p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  scrollbar-color: var(--accent-text) var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--panel);
+}
+.tableWrap table {
+  color: var(--ink);
+}
+.tableWrap thead {
+  background: var(--surface);
+  color: var(--surface-ink);
+}
+.tableWrap thead :is(th, td) {
+  color: inherit;
+}
+.tableWrap tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+.tableWrap tbody tr:last-child {
+  border-bottom: 0;
+}
+.tableWrap tbody tr:hover {
+  background: var(--inset);
+}
+.compare table {
+  min-width: 44rem;
+}
+.compare :is(th, td):nth-child(2) {
+  font-weight: 650;
+}
+.compare tbody td:nth-child(2) {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.labBand {
+  background: var(--panel);
+  border-block: 1px solid var(--line);
+}
+
+.reference {
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+  scroll-margin-top: 5rem;
+}
+.reference > h2,
+.close h2 {
+  margin-bottom: 1.15rem;
+  font-size: clamp(2.3rem, 5.3vw, 4.6rem);
+  font-weight: 650;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+.reference article {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0 clamp(1.25rem, 4vw, 3.7rem);
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.reference article > section {
+  margin: 0;
+  padding: 1.4rem 0 1.8rem;
+  border-top: 1px solid var(--line);
+}
+.reference article > section h2 {
+  color: var(--ink);
+  font-size: clamp(1.22rem, 2.25vw, 1.65rem);
+}
+.reference article > section :is(div, ul) {
+  color: var(--muted);
+}
+.reference article > section[aria-labelledby="preview-doc-faq-heading"] {
+  grid-column: 1 / -1;
+}
+.reference details {
+  margin: 0;
+  padding: 1rem 0.9rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.reference details[open] {
+  background: var(--panel);
+}
+.reference details summary {
+  color: var(--ink);
+}
+.reference details summary::marker {
+  color: var(--accent-text);
+}
+.reference details p {
+  color: var(--muted);
+}
+.reference details summary:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 0.25rem;
+}
+
+.closeBand {
+  background: var(--surface);
+  color: var(--surface-ink);
+}
+.close {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.3rem;
+  flex-wrap: wrap;
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: clamp(2.7rem, 6vw, 5.5rem) var(--gutter);
+}
+.close h2 {
+  margin-bottom: 0.55rem;
+}
+.close p {
+  color: color-mix(in srgb, var(--surface-ink) 82%, var(--surface));
+}
+
+@media (max-width: 760px) {
+  .editorialPair,
+  .showcase,
+  .installGrid,
+  .reference article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editorialPair {
+    row-gap: 3.5rem;
+  }
+}
+
+.accessibilityList,
+.hookList,
+.patternGrid,
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 2vw, 2rem);
+}
+.accessibilityList > article,
+.hookList > article {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.accessibilityList > article {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.7rem;
+}
+.accessibilityList svg {
+  color: var(--accent-text);
+  margin-top: 0.18rem;
+}
+.accessibilityList p {
+  color: var(--muted);
+}
+.patternGrid {
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.metrics {
+  gap: 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--panel);
+  border-block: 1px solid var(--line);
+  padding: 1.3rem 1rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 980px) {
+  .patternGrid,
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .codePanel pre {
+    padding-right: 1rem !important;
+  }
+  .codePanel button {
+    position: static;
+    display: flex;
+    margin: 0 0.65rem 0.65rem auto;
+  }
+  .accessibilityList,
+  .hookList,
+  .patternGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -10,6 +10,7 @@ import {
 } from "@zentauri-ui/zentauri-components/ui/tabs";
 import type { ReactNode } from "react";
 import CodeHighlight from "@/components/CodeHighlight";
+import content from "../home-content.module.css";
 
 type PreviewCodeTabsProps = {
   preview: ReactNode;
@@ -24,7 +25,7 @@ export function PreviewCodeTabs({ preview, code }: PreviewCodeTabsProps) {
       value={tab}
       defaultValue="preview"
       onValueChange={setTab}
-      className="w-full"
+      className={content.tabbed}
       variant="pills"
       size="md"
       appearance="sky"
@@ -40,12 +41,10 @@ export function PreviewCodeTabs({ preview, code }: PreviewCodeTabsProps) {
         </TabsList>
       </div>
       <TabsContentAnimated value="preview" animation="fade" className="m-0">
-        <div className="rounded-lg border border-white/10 bg-slate-100 dark:bg-white/4 p-4 sm:p-5">
-          {preview}
-        </div>
+        <div className={content.demo}>{preview}</div>
       </TabsContentAnimated>
       <TabsContentAnimated value="code" animation="fade" className="m-0">
-        <div className="relative overflow-hidden rounded-lg border border-white/10 bg-slate-950/85">
+        <div className={content.codePanel}>
           <CodeHighlight codeString={code} language="typescript" />
         </div>
       </TabsContentAnimated>

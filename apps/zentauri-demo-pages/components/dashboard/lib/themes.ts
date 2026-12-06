@@ -27,9 +27,31 @@ export type DashboardTheme = {
 
 export const THEMES: DashboardTheme[] = [
   {
+    id: "site",
+    name: "Site palette",
+    description: "Follows the Anthracite or Tahini site palette.",
+    swatch: "var(--site-accent)",
+    accentChart: "cyan",
+    background: { dark: "var(--site-docs)", light: "var(--site-light)" },
+    foreground: {
+      dark: "var(--site-dark-ink)",
+      light: "var(--site-light-ink)",
+    },
+    tokens: {
+      "--zui-brand": "var(--site-accent-on-light)",
+      "--zui-brand-dark": "var(--site-accent)",
+      "--zui-brand-fg": "#fff",
+      "--zui-brand-fg-dark": "var(--site-accent-ink)",
+      "--zui-focus-ring": "var(--site-accent-on-light)",
+      "--zui-focus-ring-dark": "var(--site-accent)",
+      "--zui-surface": "color-mix(in srgb, white 29%, var(--site-light))",
+      "--zui-surface-dark": "var(--site-docs-panel)",
+    },
+  },
+  {
     id: "midnight",
     name: "Midnight",
-    description: "Indigo accent on deep navy — the default.",
+    description: "Indigo accent on deep navy.",
     swatch: "#818cf8",
     accentChart: "indigo",
     background: { dark: "#070b1a", light: "#f4f6fb" },
