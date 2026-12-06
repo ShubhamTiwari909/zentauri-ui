@@ -20,7 +20,7 @@
   "canonicalPath": "/preview/components/reaction-bar",
   "headings": {
     "h1": "Reaction Bar",
-    "h2": ["Behavior", "FAQ"]
+    "h2": ["Behavior", "Common use cases", "FAQ"]
   },
   "intro": "Toggle and add emoji reactions with counts and selected states.",
   "useCases": [
@@ -37,6 +37,10 @@
     {
       "heading": "Behavior",
       "body": "Pass your own reaction labels and emoji. The count represents other people and the viewer’s selection adds one."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
     }
   ]
 }

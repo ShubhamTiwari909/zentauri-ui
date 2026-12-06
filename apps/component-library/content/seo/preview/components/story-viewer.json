@@ -20,7 +20,7 @@
   "canonicalPath": "/preview/components/story-viewer",
   "headings": {
     "h1": "Story Viewer",
-    "h2": ["Behavior", "FAQ"]
+    "h2": ["Behavior", "Common use cases", "FAQ"]
   },
   "intro": "Present a timed sequence with segmented progress and playback controls.",
   "useCases": ["Timed story slideshow.", "Segmented autoplay media."],
@@ -34,6 +34,10 @@
     {
       "heading": "Behavior",
       "body": "Set a duration for each item. Keep playback manual by default or opt in to autoplay. The timer pauses while the page is hidden."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
     }
   ]
 }

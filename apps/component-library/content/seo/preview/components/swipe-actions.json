@@ -20,7 +20,7 @@
   "canonicalPath": "/preview/components/swipe-actions",
   "headings": {
     "h1": "Swipe Actions",
-    "h2": ["Behavior", "FAQ"]
+    "h2": ["Behavior", "Common use cases", "FAQ"]
   },
   "intro": "Reveal actions on a row with a horizontal touch swipe or a visible button.",
   "useCases": ["Reveal row actions on swipe.", "Swipe to archive message."],
@@ -34,6 +34,10 @@
     {
       "heading": "Behavior",
       "body": "Provide labeled actions for each row and optional open state. Swiping toward the trailing edge closes the actions. Escape closes them and returns focus to the options button."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
     }
   ]
 }

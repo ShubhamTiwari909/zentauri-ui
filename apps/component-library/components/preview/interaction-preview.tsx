@@ -24,8 +24,14 @@ export function InteractionPreview({
       <Section variant="hero">
         <PreviewHeroSeoBlock seo={seo} />
       </Section>
-      <Section variant="themed-panel" className="space-y-4">
-        <h2 className="text-2xl font-semibold">Interactive example</h2>
+      <Section
+        variant="themed-panel"
+        className="space-y-4"
+        aria-labelledby="interaction-example-heading"
+      >
+        <h2 id="interaction-example-heading" className="text-2xl font-semibold">
+          Interactive example
+        </h2>
         <p className="text-sm">{instruction}</p>
         <PreviewCodeShowcase code={example}>
           <div className="mx-auto w-full max-w-lg">{children}</div>

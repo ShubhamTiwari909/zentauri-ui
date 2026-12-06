@@ -13,7 +13,7 @@ export type ShortVideoFeedItem = {
 export type ShortVideoFeedProps = {
   items: readonly ShortVideoFeedItem[];
   label?: string;
-  /** Play the active clip muted while the feed is visible. Defaults to false. */
+  /** Play the visible active clip muted unless reduced motion is requested. Defaults to false. */
   autoPlay?: boolean;
   onActiveItemChange?: (id: string) => void;
   /** Viewport height in pixels. Defaults to 480. */

@@ -12,5 +12,7 @@ export type WheelPickerProps = {
   onValueChange?: (value: string) => void;
   /** Includes the current value in a native form. */
   name?: string;
+  /** Disables scrolling, selection, and native form submission. */
+  disabled?: boolean;
   className?: string;
 };

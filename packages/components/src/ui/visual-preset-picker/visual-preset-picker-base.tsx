@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { zuiVisualPresetPickerOption } from "../../design-system/visual-preset-picker";
 import { useControllableState } from "../../hooks/useControllableState";
+import { cn } from "../../lib/utils";
 import type { VisualPresetPickerProps } from "./types";
 import { visualPresetPickerVariants } from "./variants";
 
@@ -35,7 +36,7 @@ export function VisualPresetPicker({
     <fieldset
       disabled={disabled}
       data-slot="visual-preset-picker"
-      className={visualPresetPickerVariants({ className })}
+      className={cn(visualPresetPickerVariants(), className)}
     >
       <legend className="px-1 text-sm font-medium">{label}</legend>
       <div className="flex gap-2 overflow-x-auto p-1">
@@ -47,7 +48,7 @@ export function VisualPresetPicker({
               value={option.value}
               className="peer sr-only"
               checked={option.value === selected}
-              disabled={option.disabled}
+              disabled={disabled || option.disabled}
               onChange={() => select(option.value)}
               onFocus={(event) =>
                 event.currentTarget.parentElement?.scrollIntoView?.({
@@ -58,6 +59,7 @@ export function VisualPresetPicker({
             />
             <span className={zuiVisualPresetPickerOption}>
               <span
+                inert
                 aria-hidden="true"
                 className="block aspect-square overflow-hidden rounded-md"
               >

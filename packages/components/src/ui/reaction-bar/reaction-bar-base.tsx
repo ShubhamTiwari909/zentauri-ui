@@ -49,7 +49,7 @@ export function ReactionBar({
       role="group"
       aria-label={label}
       data-slot="reaction-bar"
-      className={reactionBarVariants({ className })}
+      className={cn(reactionBarVariants(), className)}
     >
       {entries.map(({ id, label: reactionLabel, emoji, pressed, total }) => {
         if (!total) return null;

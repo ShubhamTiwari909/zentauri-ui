@@ -44,3 +44,57 @@ it("selects the nearest enabled option after scrolling", () => {
   ).toBeVisible();
   expect(change).toHaveBeenCalledExactlyOnceWith("45");
 });
+
+it("keeps the viewport on the controlled selection when a change is declined", () => {
+  vi.useFakeTimers();
+  const onValueChange = vi.fn();
+  render(
+    <WheelPicker
+      label="Duration"
+      options={options}
+      value="15"
+      onValueChange={onValueChange}
+    />,
+  );
+  const list = screen.getByRole("listbox");
+  list.scrollTop = 90;
+  fireEvent.scroll(list);
+  act(() => vi.advanceTimersByTime(150));
+  expect(onValueChange).toHaveBeenCalledExactlyOnceWith("45");
+  expect(list.scrollTop).toBe(0);
+  expect(screen.getByRole("option", { selected: true })).toHaveTextContent(
+    "15 minutes",
+  );
+});
+
+it("cancels pending scroll selection when options change and omits disabled values from forms", () => {
+  vi.useFakeTimers();
+  const onValueChange = vi.fn();
+  const picker = (currentOptions: typeof options, disabled = false) => (
+    <form aria-label="Settings">
+      <WheelPicker
+        label="Duration"
+        name="duration"
+        options={currentOptions}
+        disabled={disabled}
+        onValueChange={onValueChange}
+      />
+    </form>
+  );
+  const { rerender } = render(picker(options));
+  const list = screen.getByRole("listbox");
+  list.scrollTop = 88;
+  fireEvent.scroll(list);
+  rerender(picker(options.slice(0, 2)));
+  act(() => vi.advanceTimersByTime(150));
+  expect(onValueChange).not.toHaveBeenCalled();
+  expect(list.scrollTop).toBe(0);
+
+  rerender(picker(options, true));
+  fireEvent.keyDown(list, { key: "End" });
+  expect(onValueChange).not.toHaveBeenCalled();
+  expect(list).toHaveAttribute("aria-disabled", "true");
+  expect(
+    new FormData(screen.getByRole<HTMLFormElement>("form")).has("duration"),
+  ).toBe(false);
+});

@@ -20,7 +20,7 @@
   "canonicalPath": "/preview/components/wheel-picker",
   "headings": {
     "h1": "Wheel Picker",
-    "h2": ["Behavior", "FAQ"]
+    "h2": ["Behavior", "Common use cases", "FAQ"]
   },
   "intro": "Choose one value from a scroll-snapping list using touch, a wheel, or a keyboard.",
   "useCases": [
@@ -37,6 +37,10 @@
     {
       "heading": "Behavior",
       "body": "Pass an ordered list of unique values. The wheel selects the closest enabled option after scrolling stops. Pass a name to submit the selected value with a native form."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
     }
   ]
 }

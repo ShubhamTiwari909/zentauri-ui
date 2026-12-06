@@ -53,7 +53,7 @@ import { ReactionBar } from "@zentauri-ui/zentauri-components/ui/reaction-bar";
 
 export default function Demo() {
   return (
-    <ReactionBar reactions={[{ id: "like", label: "Like", emoji: "👍", count: 2 }]} />
+    <ReactionBar reactions={[{ id: "like", label: "Like", emoji: "👍", count: 2 }, { id: "love", label: "Love", emoji: "❤️" }]} />
   );
 }`,
   },

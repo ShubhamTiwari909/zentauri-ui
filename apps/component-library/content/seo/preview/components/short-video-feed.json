@@ -20,7 +20,7 @@
   "canonicalPath": "/preview/components/short-video-feed",
   "headings": {
     "h1": "Short Video Feed",
-    "h2": ["Behavior", "FAQ"]
+    "h2": ["Behavior", "Common use cases", "FAQ"]
   },
   "intro": "Browse stacked video clips with scroll snapping, native playback controls, and clip details.",
   "useCases": ["Vertical short video feed.", "Swipe through short videos."],
@@ -34,6 +34,10 @@
     {
       "heading": "Behavior",
       "body": "Each clip can provide captions, a poster, and custom actions. Autoplay is opt-in and muted, and inactive clips pause. The example uses local sample assets."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
     }
   ]
 }

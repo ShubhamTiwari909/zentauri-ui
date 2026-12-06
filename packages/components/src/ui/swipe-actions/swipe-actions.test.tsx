@@ -5,11 +5,13 @@ import { SwipeActions } from "./index";
 it("exposes the same actions via touch and via a keyboard-operable button", () => {
   const archive = vi.fn();
   render(
-    <SwipeActions
-      actions={[{ id: "archive", label: "Archive", onAction: archive }]}
-    >
-      <span>Weekly dispatch</span>
-    </SwipeActions>,
+    <div role="link">
+      <SwipeActions
+        actions={[{ id: "archive", label: "Archive", onAction: archive }]}
+      >
+        <span>Weekly dispatch</span>
+      </SwipeActions>
+    </div>,
   );
   const row = screen.getByText("Weekly dispatch");
   const trigger = screen.getByRole("button", { name: "Row actions" });
@@ -32,6 +34,13 @@ it("exposes the same actions via touch and via a keyboard-operable button", () =
     key: "Escape",
   });
   expect(trigger).toHaveFocus();
+
+  fireEvent.click(trigger);
+  screen.getByRole("button", { name: "Archive" }).focus();
+  fireEvent.pointerDown(row, { ...pointer, clientX: 30 });
+  fireEvent.pointerUp(row, { ...pointer, clientX: 110 });
+  expect(trigger).toHaveFocus();
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
 
   fireEvent.click(trigger);
   fireEvent.click(screen.getByRole("button", { name: "Archive" }));

@@ -9,6 +9,7 @@ import {
 import { useControllableState } from "../../hooks/useControllableState";
 import { usePageVisibility } from "../../hooks/usePageVisibility";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { cn } from "../../lib/utils";
 import type { StoryViewerProps } from "./types";
 import { storyViewerVariants } from "./variants";
 
@@ -38,11 +39,12 @@ export function StoryViewer({
   const isPlaying = playing ?? (autoPlay && !prefersReducedMotion);
 
   if (!items[activeIndex]) return null;
-  const playbackKey = JSON.stringify([
-    activeIndex,
-    items[activeIndex].id,
-    replay,
-  ]);
+  const item = items[activeIndex];
+  const duration =
+    item.durationMs && item.durationMs > 0 && Number.isFinite(item.durationMs)
+      ? item.durationMs
+      : 5000;
+  const playbackKey = JSON.stringify([activeIndex, item.id, duration, replay]);
   const hasNext = activeIndex < items.length - 1;
   const finished = completedKey === playbackKey;
 
@@ -71,12 +73,19 @@ export function StoryViewer({
     <section
       aria-label={label}
       data-slot="story-viewer"
-      className={storyViewerVariants({ className })}
+      className={cn(storyViewerVariants(), className)}
     >
+      <p
+        aria-live={isPlaying ? "off" : "polite"}
+        className="px-1 text-sm font-medium"
+      >
+        {activeIndex + 1} / {items.length} · {item.label}
+      </p>
       <StoryPlayback
         key={playbackKey}
         items={items}
         index={activeIndex}
+        duration={duration}
         playing={isPlaying}
         onEnd={advance}
       />
@@ -112,18 +121,16 @@ export function StoryViewer({
 function StoryPlayback({
   items,
   index,
+  duration,
   playing,
   onEnd,
 }: Pick<StoryViewerProps, "items"> & {
   index: number;
+  duration: number;
   playing: boolean;
   onEnd: () => void;
 }) {
   const item = items[index]!;
-  const duration =
-    item.durationMs && item.durationMs > 0 && Number.isFinite(item.durationMs)
-      ? item.durationMs
-      : 5000;
   const [elapsed, setElapsed] = useState(0);
   const elapsedRef = useRef(0);
   const finished = elapsed >= duration;
@@ -152,7 +159,7 @@ function StoryPlayback({
 
   return (
     <>
-      <div aria-hidden="true" className="flex gap-1">
+      <div aria-hidden="true" className="order-first flex gap-1">
         {items.map(({ id }, position) => (
           <span key={id} className={zuiStoryViewerTrack}>
             <span
@@ -164,12 +171,6 @@ function StoryPlayback({
           </span>
         ))}
       </div>
-      <p
-        aria-live={playing ? "off" : "polite"}
-        className="px-1 text-sm font-medium"
-      >
-        {index + 1} / {items.length} · {item.label}
-      </p>
       <div
         data-slot="story-content"
         className="min-w-0 overflow-hidden rounded-xl"

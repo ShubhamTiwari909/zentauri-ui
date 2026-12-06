@@ -3,6 +3,7 @@
 import { useId, useRef, type PointerEvent } from "react";
 import { zuiSwipeActionsButton } from "../../design-system/swipe-actions";
 import { useControllableState } from "../../hooks/useControllableState";
+import { cn } from "../../lib/utils";
 import type { SwipeActionsProps } from "./types";
 import { swipeActionsVariants } from "./variants";
 
@@ -24,6 +25,7 @@ export function SwipeActions({
   });
   const actionsId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
+  const actionList = useRef<HTMLDivElement>(null);
   const origin = useRef<{ id: number; x: number; y: number } | null>(null);
   const expanded = open && actions.length > 0;
 
@@ -35,12 +37,10 @@ export function SwipeActions({
   function beginSwipe(event: PointerEvent<HTMLDivElement>) {
     if (!actions.length || event.pointerType !== "touch" || !event.isPrimary)
       return;
-    if (
-      (event.target as Element).closest(
-        "button, a, input, select, textarea, [contenteditable], [role=button], [role=link]",
-      )
-    )
-      return;
+    const interactive = (event.target as Element).closest(
+      "button, a, input, select, textarea, [contenteditable], [role=button], [role=link]",
+    );
+    if (interactive && event.currentTarget.contains(interactive)) return;
     origin.current = {
       id: event.pointerId,
       x: event.clientX,
@@ -57,13 +57,18 @@ export function SwipeActions({
     if (Math.abs(x) < swipeThreshold || Math.abs(x) <= verticalDistance) return;
     const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
     const reveal = rtl ? x > 0 : x < 0;
-    if (reveal !== expanded) setOpen(reveal);
+    if (reveal === expanded) return;
+    if (!reveal && actionList.current?.contains(document.activeElement)) {
+      dismiss();
+    } else {
+      setOpen(reveal);
+    }
   }
 
   return (
     <div
       data-slot="swipe-actions"
-      className={swipeActionsVariants({ className })}
+      className={cn(swipeActionsVariants(), className)}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || !expanded || event.defaultPrevented)
           return;
@@ -97,6 +102,7 @@ export function SwipeActions({
         )}
       </div>
       <div
+        ref={actionList}
         id={actionsId}
         hidden={!expanded}
         className={expanded ? "flex flex-wrap justify-end gap-1" : undefined}

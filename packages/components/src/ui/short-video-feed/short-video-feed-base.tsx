@@ -6,8 +6,10 @@ import {
   zuiShortVideoFeedCaption,
   zuiShortVideoFeedViewport,
 } from "../../design-system/short-video-feed";
+import { useIsomorphicLayoutEffect } from "../../hooks/useIsomorphicLayoutEffect";
 import { usePageVisibility } from "../../hooks/usePageVisibility";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { cn } from "../../lib/utils";
 import type { ShortVideoFeedItem, ShortVideoFeedProps } from "./types";
 import { shortVideoFeedVariants } from "./variants";
 
@@ -20,14 +22,30 @@ export function ShortVideoFeed({
   className,
 }: ShortVideoFeedProps) {
   const viewport = useRef<HTMLDivElement>(null);
+  const anchor = useRef({ id: items[0]?.id, index: 0, height });
   const [activeId, setActiveId] = useState(items[0]?.id);
   const [visible, setVisible] = useState(false);
   const visibility = usePageVisibility();
   const reducedMotion = usePrefersReducedMotion();
   const found = items.findIndex(({ id }) => id === activeId);
   const index = Math.max(0, found);
+  const currentId = items[index]?.id;
   const canPlay = visible && visibility === "visible";
   const hasItems = items.length > 0;
+
+  useIsomorphicLayoutEffect(() => {
+    const previous = anchor.current;
+    if (
+      previous.id !== currentId ||
+      previous.index !== index ||
+      previous.height !== height
+    ) {
+      const element = viewport.current;
+      if (element) element.scrollTop = index * element.clientHeight;
+      anchor.current = { id: currentId, index, height };
+    }
+    if (activeId !== currentId && found < 0) setActiveId(currentId);
+  }, [activeId, currentId, found, height, index]);
 
   useEffect(() => {
     const element = viewport.current;
@@ -50,7 +68,8 @@ export function ShortVideoFeed({
 
   function setActive(next: number) {
     const item = items[next];
-    if (!item || next === index) return;
+    if (!item || item.id === anchor.current.id) return;
+    anchor.current = { id: item.id, index: next, height };
     setActiveId(item.id);
     onActiveItemChange?.(item.id);
   }
@@ -70,7 +89,7 @@ export function ShortVideoFeed({
     <section
       aria-label={label}
       data-slot="short-video-feed"
-      className={shortVideoFeedVariants({ className })}
+      className={cn(shortVideoFeedVariants(), className)}
     >
       <div
         ref={viewport}

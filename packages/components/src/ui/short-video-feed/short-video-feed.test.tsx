@@ -30,3 +30,29 @@ it("updates the active clip and gives only that clip native controls", () => {
   expect(onActiveItemChange).toHaveBeenCalledExactlyOnceWith("two");
   expect(screen.getByRole("button", { name: "Next video" })).toBeDisabled();
 });
+
+it("keeps the active clip visible when new items arrive and reanchors after removal", () => {
+  const first = { id: "one", title: "First clip", src: "/one.mp4" };
+  const second = { id: "two", title: "Second clip", src: "/two.mp4" };
+  const added = { id: "new", title: "New clip", src: "/new.mp4" };
+  const { rerender } = render(<ShortVideoFeed items={[first, second]} />);
+  const list = screen.getByRole("group", { name: "Video clips" });
+  Object.defineProperty(list, "clientHeight", { value: 480 });
+  list.scrollTop = 480;
+  fireEvent.scroll(list);
+  expect(screen.getByText("2 / 2")).toBeVisible();
+
+  rerender(<ShortVideoFeed items={[added, first, second]} />);
+  expect(list.scrollTop).toBe(960);
+  expect(screen.getByText("3 / 3")).toBeVisible();
+  expect(
+    screen.getByRole("article", { name: "Second clip" }),
+  ).not.toHaveAttribute("inert");
+
+  rerender(<ShortVideoFeed items={[added, first]} />);
+  expect(list.scrollTop).toBe(0);
+  expect(screen.getByText("1 / 2")).toBeVisible();
+  expect(screen.getByRole("article", { name: "New clip" })).not.toHaveAttribute(
+    "inert",
+  );
+});

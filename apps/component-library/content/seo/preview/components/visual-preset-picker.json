@@ -20,7 +20,7 @@
   "canonicalPath": "/preview/components/visual-preset-picker",
   "headings": {
     "h1": "Visual Preset Picker",
-    "h2": ["Behavior", "FAQ"]
+    "h2": ["Behavior", "Common use cases", "FAQ"]
   },
   "intro": "Select a preset from a thumbnail strip and use its value to update a live preview.",
   "useCases": ["Select visual preset thumbnails.", "Theme swatch chooser."],
@@ -34,6 +34,10 @@
     {
       "heading": "Behavior",
       "body": "Supply an accessible label and a decorative thumbnail for each option. Use value and onValueChange to update the surrounding preview."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
     }
   ]
 }

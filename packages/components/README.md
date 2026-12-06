@@ -36,11 +36,11 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Metric     | Result           |
 | ---------- | ---------------- |
 | Test files | 213 passed (213)   |
-| Tests      | 2293 passed (2293) |
+| Tests      | 2297 passed (2297) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
-| Components and UI utilities    | 148        | 1761  |
+| Components and UI utilities    | 148        | 1765  |
 | Standalone animations          | 2          | 49    |
 | React hooks                    | 55         | 300   |
 | Design system facade           | 1          | 28    |
@@ -208,6 +208,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/tag-input/tag-input.test.tsx`                                   |     4 |
 | `src/ui/tooltip/tooltip.test.tsx`                                       |     4 |
 | `src/ui/typography/typography.types.test.tsx`                           |     4 |
+| `src/ui/wheel-picker/wheel-picker.test.tsx`                             |     4 |
 | `src/hooks/useClickOutside/useClickOutside.test.tsx`                    |     3 |
 | `src/hooks/useDocumentTitle/useDocumentTitle.test.ts`                   |     3 |
 | `src/hooks/useFocusManagement/useFocusManagement.test.tsx`              |     3 |
@@ -215,6 +216,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/hooks/usePrevious/usePrevious.test.ts`                             |     3 |
 | `src/hooks/useSessionStorage/useSessionStorage.test.ts`                 |     3 |
 | `src/ui/sidebar/sidebar.test.tsx`                                       |     3 |
+| `src/ui/story-viewer/story-viewer.test.tsx`                             |     3 |
 | `src/ui/tool-run-card/tool-run-card.test.tsx`                           |     3 |
 | `src/hooks/useAbortableTask/useAbortableTask.test.tsx`                  |     2 |
 | `src/hooks/useAutosave/useAutosave.test.tsx`                            |     2 |
@@ -235,10 +237,9 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/menubar/menubar.test.tsx`                                       |     2 |
 | `src/ui/month-picker/month-picker.test.tsx`                             |     2 |
 | `src/ui/prompt-composer/prompt-composer.test.tsx`                       |     2 |
-| `src/ui/story-viewer/story-viewer.test.tsx`                             |     2 |
+| `src/ui/short-video-feed/short-video-feed.test.tsx`                     |     2 |
 | `src/ui/toggle-group/toggle-group.test.tsx`                             |     2 |
 | `src/ui/tool-approval-card/tool-approval-card.test.tsx`                 |     2 |
-| `src/ui/wheel-picker/wheel-picker.test.tsx`                             |     2 |
 | `src/hooks/useInView/useInView.test.ts`                                 |     1 |
 | `src/hooks/useIsomorphicLayoutEffect/useIsomorphicLayoutEffect.test.ts` |     1 |
 | `src/hooks/usePageVisibility/usePageVisibility.test.ts`                 |     1 |
@@ -257,7 +258,6 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/pour-scroll/pour-scroll.test.tsx`                               |     1 |
 | `src/ui/reaction-bar/reaction-bar.test.tsx`                             |     1 |
 | `src/ui/search/search-suggestion-utils.test.ts`                         |     1 |
-| `src/ui/short-video-feed/short-video-feed.test.tsx`                     |     1 |
 | `src/ui/silk-page/silk-page.test.tsx`                                   |     1 |
 | `src/ui/source-citation/source-citation.test.tsx`                       |     1 |
 | `src/ui/sunset-scroll/sunset-scroll.test.tsx`                           |     1 |
@@ -1102,7 +1102,7 @@ From this package directory in the monorepo:
 
 - `pnpm build` (or `npm run build`) — production bundle via `tsup` (Rollup treeshake + `scripts/prepend-use-client.mjs` via `onSuccess` so each UI entry under `dist/ui/`, animation entry under `dist/animations/`, chart entry under `dist/charts/`, and `dist/ui/<name>/animated.*` starts with `"use client"` where needed)
 - `pnpm dev` — `tsup` watch mode (same `onSuccess` hook after each rebuild)
-- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2293 test cases in total
+- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2297 test cases in total
 - `pnpm test:a11y` — focused accessibility coverage for package-level UI primitives and compound components: **axe-core** audits for every interactive component plus **keyboard-interaction** tests (focus order, arrow-key nav, Home/End, Escape/Enter) for the compound components
 - `pnpm check:tokens` — enforce the `--zui-*` token contract across design-system, variant, and local custom-property usage without generating a large checked-in token catalog
 - **`pnpm run generate:registry`** — runs `scripts/generate-registry.mjs`, which reads **`uiComponentNames`**, **`uiAnimatedComponentNames`**, **`animationEntryNames`**, **`chartEntryNames`**, and **`hooksEntryNames`** from `tsup.config.ts`, applies fixed **`nameAliases`**, scans each component/chart source to build **`peerHints`**, and writes **`cli/registry.json`** (`components` + `animations` + `hooks` + `peerHints`). Run this after adding or renaming UI, animation, chart, or hook entries so the CLI stays in sync (the script prints counts).

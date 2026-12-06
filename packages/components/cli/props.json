@@ -27698,7 +27698,7 @@
               "type": "boolean | undefined",
               "required": false,
               "group": "behavior",
-              "description": "Play the active clip muted while the feed is visible. Defaults to false.",
+              "description": "Play the visible active clip muted unless reduced motion is requested. Defaults to false.",
               "deprecated": false
             },
             {
@@ -31465,7 +31465,23 @@
               "name": "activeIndex",
               "type": "number | undefined",
               "required": false,
-              "group": "behavior",
+              "group": "controlled",
+              "description": "Controlled, zero-based item index. Finite values are truncated and clamped to the available range.",
+              "deprecated": false
+            },
+            {
+              "name": "defaultActiveIndex",
+              "type": "number | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Initial zero-based index for uncontrolled use. Defaults to 0 and uses the same bounds as activeIndex.",
+              "deprecated": false
+            },
+            {
+              "name": "onActiveIndexChange",
+              "type": "((index: number) => void) | undefined",
+              "required": false,
+              "group": "controlled",
               "deprecated": false
             },
             {
@@ -31474,13 +31490,6 @@
               "required": false,
               "group": "behavior",
               "description": "Start the timed sequence on mount. Defaults to false.",
-              "deprecated": false
-            },
-            {
-              "name": "defaultActiveIndex",
-              "type": "number | undefined",
-              "required": false,
-              "group": "behavior",
               "deprecated": false
             },
             {
@@ -31493,13 +31502,6 @@
             {
               "name": "label",
               "type": "string | undefined",
-              "required": false,
-              "group": "behavior",
-              "deprecated": false
-            },
-            {
-              "name": "onActiveIndexChange",
-              "type": "((index: number) => void) | undefined",
               "required": false,
               "group": "behavior",
               "deprecated": false
@@ -39009,6 +39011,7 @@
               "type": "string | undefined",
               "required": false,
               "group": "controlled",
+              "description": "Initial value. Falls back to the first enabled option when needed.",
               "deprecated": false
             },
             {
@@ -39016,6 +39019,7 @@
               "type": "((value: string) => void) | undefined",
               "required": false,
               "group": "controlled",
+              "description": "Called on user selection. Initial and fallback selections do not emit a change.",
               "deprecated": false
             },
             {
@@ -39093,6 +39097,14 @@
               "type": "string | undefined",
               "required": false,
               "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Disables scrolling, selection, and native form submission.",
               "deprecated": false
             },
             {
