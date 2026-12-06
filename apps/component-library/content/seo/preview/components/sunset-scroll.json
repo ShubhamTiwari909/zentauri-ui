@@ -1,0 +1,43 @@
+{
+  "category": "Motion Lab",
+  "title": "Sunset Scroll component for React",
+  "description": "Crossfade a dusk scene into night as a scroll container advances.",
+  "keywords": [
+    "sunset scroll",
+    "day to night scroll",
+    "scroll sunset transition",
+    "sun moon scroll",
+    "React",
+    "Tailwind CSS"
+  ],
+  "og": {
+    "title": "Sunset Scroll · Zentauri UI",
+    "description": "Crossfade a dusk scene into night as a scroll container advances.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Sunset Scroll · Zentauri UI",
+    "description": "Crossfade a dusk scene into night as a scroll container advances.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/sunset-scroll",
+  "cssVariableReference": "sunset-scroll",
+  "headings": {
+    "h1": "Sunset Scroll",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Crossfade a dusk scene into night as a scroll container advances.",
+  "useCases": [],
+  "faqs": [
+    {
+      "question": "How do I try the effect without a mouse?",
+      "answer": "Scroll inside the preview, drag the scrollbar, or focus it and use the arrow keys."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Use day and night for decorative layer artwork, and children for foreground content. The sky still crossfades with reduced motion enabled and the sun and moon stay in place."
+    }
+  ]
+}

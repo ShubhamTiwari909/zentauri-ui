@@ -1,0 +1,43 @@
+{
+  "category": "Motion Lab",
+  "title": "Book Flip component for React",
+  "description": "Navigate React content with a page turn and accessible previous and next controls.",
+  "keywords": [
+    "book flip",
+    "accessible book navigation",
+    "flip book pages",
+    "page turn effect",
+    "React",
+    "Tailwind CSS"
+  ],
+  "og": {
+    "title": "Book Flip · Zentauri UI",
+    "description": "Navigate React content with a page turn and accessible previous and next controls.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Book Flip · Zentauri UI",
+    "description": "Navigate React content with a page turn and accessible previous and next controls.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/book-flip",
+  "cssVariableReference": "book-flip",
+  "headings": {
+    "h1": "Book Flip",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Navigate React content with a page turn and accessible previous and next controls.",
+  "useCases": [],
+  "faqs": [
+    {
+      "question": "How do I try the effect without a mouse?",
+      "answer": "Use Previous page and Next page, or focus the book and use the arrow keys, Home, and End."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Pages accept React content. Supply page and onPageChange to manage navigation externally. The component announces the current page and updates immediately when reduced motion is enabled."
+    }
+  ]
+}

@@ -3099,6 +3099,147 @@
         }
       ]
     },
+    "book-flip": {
+      "slug": "book-flip",
+      "subcomponents": [
+        {
+          "name": "static:BookFlip",
+          "displayName": "BookFlip",
+          "propsType": "BookFlipProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "bookClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "defaultPage",
+              "type": "number | undefined",
+              "required": false,
+              "default": "0",
+              "group": "behavior",
+              "description": "Initial zero-based page index when uncontrolled.",
+              "deprecated": false
+            },
+            {
+              "name": "formatPageStatus",
+              "type": "((current: number, total: number) => string) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Localize the live page announcement.",
+              "deprecated": false
+            },
+            {
+              "name": "hideControls",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Hide built-in navigation when providing accessible external controls.",
+              "deprecated": false
+            },
+            {
+              "name": "leftPage",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "description": "Optional fixed page on the left side of a spread.",
+              "deprecated": false
+            },
+            {
+              "name": "nextLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onPageChange",
+              "type": "((page: number) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "page",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Controlled zero-based page index.",
+              "deprecated": false
+            },
+            {
+              "name": "pageClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "pages",
+              "type": "readonly ReactNode[]",
+              "required": true,
+              "group": "behavior",
+              "description": "Pages to navigate, in reading order. Only the current page is interactive.",
+              "deprecated": false
+            },
+            {
+              "name": "previousLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "rightPage",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "description": "Optional fixed page on the right side of a spread.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "bottom-navigation": {
       "slug": "bottom-navigation",
       "subcomponents": [
@@ -15235,6 +15376,160 @@
         }
       ]
     },
+    "flashlight-mode": {
+      "slug": "flashlight-mode",
+      "subcomponents": [
+        {
+          "name": "static:FlashlightMode",
+          "displayName": "FlashlightMode",
+          "propsType": "FlashlightModeProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "point",
+              "type": "SurfacePoint | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Initial point in percentages from 0 to 100. Pass a new point to move the effect from an external control.",
+              "deprecated": false
+            },
+            {
+              "name": "sceneClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Class applied to the full reveal scene.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "follow-text": {
+      "slug": "follow-text",
+      "subcomponents": [
+        {
+          "name": "static:FollowText",
+          "displayName": "FollowText",
+          "propsType": "FollowTextProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "as",
+              "type": "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | undefined",
+              "required": false,
+              "default": "\"span\"",
+              "group": "behavior",
+              "description": "Semantic element used for the text.",
+              "deprecated": false
+            },
+            {
+              "name": "point",
+              "type": "SurfacePoint | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Initial point in percentages from 0 to 100. Pass a new point to move the effect from an external control.",
+              "deprecated": false
+            },
+            {
+              "name": "textClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Class applied to the element containing the letters.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "string",
+              "required": true,
+              "group": "content",
+              "description": "The lettering to display.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "gauge": {
       "slug": "gauge",
       "subcomponents": [
@@ -15692,6 +15987,125 @@
               "type": "CSSProperties | undefined",
               "required": false,
               "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "glass-shatter": {
+      "slug": "glass-shatter",
+      "subcomponents": [
+        {
+          "name": "static:GlassShatter",
+          "displayName": "GlassShatter",
+          "propsType": "GlassShatterProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "defaultShattered",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": "false",
+              "group": "behavior",
+              "description": "Initial state when uncontrolled.",
+              "deprecated": false
+            },
+            {
+              "name": "hideControl",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Hide the built-in button when providing an external control.",
+              "deprecated": false
+            },
+            {
+              "name": "onShatteredChange",
+              "type": "((shattered: boolean) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Called when the built-in button requests a state change.",
+              "deprecated": false
+            },
+            {
+              "name": "renderFragment",
+              "type": "((index: number) => ReactNode) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Visual-only fragment renderer for content with IDs, controls, or side effects. Use unique IDs per fragment when needed.",
+              "deprecated": false
+            },
+            {
+              "name": "restoreLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "shattered",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Controlled shatter state.",
+              "deprecated": false
+            },
+            {
+              "name": "shatterLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "surfaceClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Class applied to the surface frame that sizes the artwork and its fragments.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
               "deprecated": false
             },
             {
@@ -18033,6 +18447,108 @@
               "type": "CSSProperties | undefined",
               "required": false,
               "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "liquid-glass": {
+      "slug": "liquid-glass",
+      "subcomponents": [
+        {
+          "name": "static:LiquidGlass",
+          "displayName": "LiquidGlass",
+          "propsType": "LiquidGlassProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "backdrop",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "description": "Artwork or content behind the glass.",
+              "deprecated": false
+            },
+            {
+              "name": "backdropClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onProgressChange",
+              "type": "((progress: number) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Reports the normalized scroll position of the container.",
+              "deprecated": false
+            },
+            {
+              "name": "progress",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Controlled progress from 0 to 1. Takes precedence over observed scrolling.",
+              "deprecated": false
+            },
+            {
+              "name": "scrollRef",
+              "type": "{ readonly current: HTMLElement | null; } | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Ref to a mounted vertical scroll container.",
+              "deprecated": false
+            },
+            {
+              "name": "surfaceClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
               "deprecated": false
             },
             {
@@ -22065,6 +22581,190 @@
         }
       ]
     },
+    "photo-trail": {
+      "slug": "photo-trail",
+      "subcomponents": [
+        {
+          "name": "static:PhotoTrail",
+          "displayName": "PhotoTrail",
+          "propsType": "PhotoTrailProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "hideControl",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Hide the built-in keyboard and touch control when providing an external control.",
+              "deprecated": false
+            },
+            {
+              "name": "images",
+              "type": "readonly string[]",
+              "required": true,
+              "group": "behavior",
+              "description": "Decorative images cycled through in order. Provide equivalent text separately for meaningful images.",
+              "deprecated": false
+            },
+            {
+              "name": "maxPhotos",
+              "type": "number | undefined",
+              "required": false,
+              "default": "6",
+              "group": "behavior",
+              "description": "Number of simultaneous photos, from 1 to 12.",
+              "deprecated": false
+            },
+            {
+              "name": "points",
+              "type": "readonly SurfacePoint[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "New points stamp a short trail, for example from a separate button. Coordinates are percentages.",
+              "deprecated": false
+            },
+            {
+              "name": "spacing",
+              "type": "number | undefined",
+              "required": false,
+              "default": "10",
+              "group": "behavior",
+              "description": "Minimum distance between pointer stamps, in surface percentage points.",
+              "deprecated": false
+            },
+            {
+              "name": "trailLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "pond-ripple": {
+      "slug": "pond-ripple",
+      "subcomponents": [
+        {
+          "name": "static:PondRipple",
+          "displayName": "PondRipple",
+          "propsType": "PondRippleProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "hideControl",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Hide the built-in keyboard and touch control when providing an external control.",
+              "deprecated": false
+            },
+            {
+              "name": "origin",
+              "type": "SurfacePoint | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "A new object sends a ripple from this point, in percentages from 0 to 100.",
+              "deprecated": false
+            },
+            {
+              "name": "rippleLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "popover": {
       "slug": "popover",
       "subcomponents": [
@@ -22373,6 +23073,95 @@
               "type": "CSSProperties | undefined",
               "required": false,
               "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "pour-scroll": {
+      "slug": "pour-scroll",
+      "subcomponents": [
+        {
+          "name": "static:PourScroll",
+          "displayName": "PourScroll",
+          "propsType": "PourScrollProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "onProgressChange",
+              "type": "((progress: number) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Reports the normalized scroll position of the container.",
+              "deprecated": false
+            },
+            {
+              "name": "progress",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Controlled progress from 0 to 1. Takes precedence over observed scrolling.",
+              "deprecated": false
+            },
+            {
+              "name": "scrollRef",
+              "type": "{ readonly current: HTMLElement | null; } | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Ref to a mounted vertical scroll container.",
+              "deprecated": false
+            },
+            {
+              "name": "vesselClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Class applied to the vessel.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode | ((progress: number) => ReactNode)",
+              "required": false,
+              "group": "content",
+              "description": "Content layered in front of the fill. A renderer receives normalized progress.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
               "deprecated": false
             },
             {
@@ -27024,6 +27813,78 @@
         }
       ]
     },
+    "silk-page": {
+      "slug": "silk-page",
+      "subcomponents": [
+        {
+          "name": "static:SilkPage",
+          "displayName": "SilkPage",
+          "propsType": "SilkPageProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "point",
+              "type": "SurfacePoint | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Initial point in percentages from 0 to 100. Pass a new point to move the effect from an external control.",
+              "deprecated": false
+            },
+            {
+              "name": "surfaceClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Class applied to the deforming fabric.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "skeleton": {
       "slug": "skeleton",
       "subcomponents": [
@@ -30465,6 +31326,103 @@
               "type": "CSSProperties | undefined",
               "required": false,
               "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "sunset-scroll": {
+      "slug": "sunset-scroll",
+      "subcomponents": [
+        {
+          "name": "static:SunsetScroll",
+          "displayName": "SunsetScroll",
+          "propsType": "SunsetScrollProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "day",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "description": "Additional daytime artwork layered behind the foreground.",
+              "deprecated": false
+            },
+            {
+              "name": "night",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "description": "Additional nighttime artwork layered behind the foreground.",
+              "deprecated": false
+            },
+            {
+              "name": "onProgressChange",
+              "type": "((progress: number) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Reports the normalized scroll position of the container.",
+              "deprecated": false
+            },
+            {
+              "name": "progress",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Controlled progress from 0 to 1. Takes precedence over observed scrolling.",
+              "deprecated": false
+            },
+            {
+              "name": "scrollRef",
+              "type": "{ readonly current: HTMLElement | null; } | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Ref to a mounted vertical scroll container.",
+              "deprecated": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode | ((progress: number) => ReactNode)",
+              "required": false,
+              "group": "content",
+              "description": "Foreground content, optionally rendered from normalized progress.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "MotionSurfaceStyle | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "Inline styles and component CSS variable overrides.",
               "deprecated": false
             },
             {

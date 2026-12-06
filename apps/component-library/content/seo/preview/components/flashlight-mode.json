@@ -1,0 +1,43 @@
+{
+  "category": "Motion Lab",
+  "title": "Flashlight Mode component for React",
+  "description": "Move a spotlight across a scene to reveal its contents.",
+  "keywords": [
+    "flashlight mode",
+    "movable spotlight",
+    "flashlight reveal",
+    "cursor spotlight",
+    "React",
+    "Tailwind CSS"
+  ],
+  "og": {
+    "title": "Flashlight Mode · Zentauri UI",
+    "description": "Move a spotlight across a scene to reveal its contents.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Flashlight Mode · Zentauri UI",
+    "description": "Move a spotlight across a scene to reveal its contents.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/flashlight-mode",
+  "cssVariableReference": "flashlight-mode",
+  "headings": {
+    "h1": "Flashlight Mode",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Move a spotlight across a scene to reveal its contents.",
+  "useCases": [],
+  "faqs": [
+    {
+      "question": "How do I try the effect without a mouse?",
+      "answer": "Move the pointer over the scene or drag on touch. Focus the scene and use the arrow keys to move the light."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Theme the reveal radius and falloff through CSS variables. The shade is decorative and clears when a control inside the scene receives keyboard focus."
+    }
+  ]
+}

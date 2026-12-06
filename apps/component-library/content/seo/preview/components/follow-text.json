@@ -1,0 +1,43 @@
+{
+  "category": "Motion Lab",
+  "title": "Follow Text component for React",
+  "description": "Turn lettering toward the pointer with a short per-letter stagger.",
+  "keywords": [
+    "follow text",
+    "pointer reactive lettering",
+    "letters follow cursor",
+    "text tilt",
+    "React",
+    "Tailwind CSS"
+  ],
+  "og": {
+    "title": "Follow Text · Zentauri UI",
+    "description": "Turn lettering toward the pointer with a short per-letter stagger.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Follow Text · Zentauri UI",
+    "description": "Turn lettering toward the pointer with a short per-letter stagger.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/follow-text",
+  "cssVariableReference": "follow-text",
+  "headings": {
+    "h1": "Follow Text",
+    "h2": ["Usage", "FAQ"]
+  },
+  "intro": "Turn lettering toward the pointer with a short per-letter stagger.",
+  "useCases": [],
+  "faqs": [
+    {
+      "question": "How do I try the effect without a mouse?",
+      "answer": "Move across the letters or focus the surface and use the arrow keys."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Choose a semantic heading or paragraph using as. Assistive technology reads the original phrase once. Long passages render as ordinary text."
+    }
+  ]
+}
