@@ -274,6 +274,30 @@ export const cssVariableReferences = {
     "bottom-navigation",
     "Theme the bottom navigation surface, interactive states, and appearance palettes.",
   ),
+  "story-viewer": referenceFromDesignSystem(
+    "story-viewer",
+    "Theme the story viewer surface and interactive states.",
+  ),
+  "swipe-actions": referenceFromDesignSystem(
+    "swipe-actions",
+    "Theme the swipe actions surface and interactive states.",
+  ),
+  "reaction-bar": referenceFromDesignSystem(
+    "reaction-bar",
+    "Theme the reaction bar surface and interactive states.",
+  ),
+  "wheel-picker": referenceFromDesignSystem(
+    "wheel-picker",
+    "Theme the wheel picker surface and interactive states.",
+  ),
+  "short-video-feed": referenceFromDesignSystem(
+    "short-video-feed",
+    "Theme the short video feed surface and interactive states.",
+  ),
+  "visual-preset-picker": referenceFromDesignSystem(
+    "visual-preset-picker",
+    "Theme the visual preset picker surface and interactive states.",
+  ),
   "number-field": referenceFromDesignSystem(
     "number-field",
     "Theme the number editor, increment and decrement controls, and validation messages.",

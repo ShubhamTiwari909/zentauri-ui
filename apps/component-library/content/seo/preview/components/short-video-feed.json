@@ -1,0 +1,43 @@
+{
+  "category": "Media",
+  "title": "Short Video Feed for React and Next.js",
+  "description": "Browse stacked video clips with scroll snapping, native playback controls, and clip details.",
+  "keywords": [
+    "vertical short video feed",
+    "swipe through short videos",
+    "scroll snap video clips"
+  ],
+  "og": {
+    "title": "Short Video Feed · Zentauri UI",
+    "description": "Browse stacked video clips with scroll snapping, native playback controls, and clip details.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Short Video Feed · Zentauri UI",
+    "description": "Browse stacked video clips with scroll snapping, native playback controls, and clip details.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/short-video-feed",
+  "headings": {
+    "h1": "Short Video Feed",
+    "h2": ["Behavior", "Common use cases", "FAQ"]
+  },
+  "intro": "Browse stacked video clips with scroll snapping, native playback controls, and clip details.",
+  "useCases": ["Vertical short video feed.", "Swipe through short videos."],
+  "faqs": [
+    {
+      "question": "How can I navigate without swiping?",
+      "answer": "Use the Previous video and Next video buttons, or focus the video list and press Up or Down."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Behavior",
+      "body": "Each clip can provide captions, a poster, and custom actions. Autoplay is opt-in and muted, and inactive clips pause. The example uses local sample assets."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

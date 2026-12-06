@@ -1,0 +1,43 @@
+{
+  "category": "Forms",
+  "title": "Visual Preset Picker for React and Next.js",
+  "description": "Select a preset from a thumbnail strip and use its value to update a live preview.",
+  "keywords": [
+    "select visual preset thumbnails",
+    "theme swatch chooser",
+    "choose photo filter preview"
+  ],
+  "og": {
+    "title": "Visual Preset Picker · Zentauri UI",
+    "description": "Select a preset from a thumbnail strip and use its value to update a live preview.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Visual Preset Picker · Zentauri UI",
+    "description": "Select a preset from a thumbnail strip and use its value to update a live preview.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/visual-preset-picker",
+  "headings": {
+    "h1": "Visual Preset Picker",
+    "h2": ["Behavior", "Common use cases", "FAQ"]
+  },
+  "intro": "Select a preset from a thumbnail strip and use its value to update a live preview.",
+  "useCases": ["Select visual preset thumbnails.", "Theme swatch chooser."],
+  "faqs": [
+    {
+      "question": "Does the selected preset submit with a form?",
+      "answer": "Yes. Pass a name to submit the selected radio value with the parent form."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Behavior",
+      "body": "Supply an accessible label and a decorative thumbnail for each option. Use value and onValueChange to update the surrounding preview."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

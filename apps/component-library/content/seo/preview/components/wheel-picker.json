@@ -1,0 +1,46 @@
+{
+  "category": "Forms",
+  "title": "Wheel Picker for React and Next.js",
+  "description": "Choose one value from a scroll-snapping list using touch, a wheel, or a keyboard.",
+  "keywords": [
+    "scrolling wheel time picker",
+    "select duration with scroll wheel",
+    "spin wheel listbox"
+  ],
+  "og": {
+    "title": "Wheel Picker · Zentauri UI",
+    "description": "Choose one value from a scroll-snapping list using touch, a wheel, or a keyboard.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Wheel Picker · Zentauri UI",
+    "description": "Choose one value from a scroll-snapping list using touch, a wheel, or a keyboard.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/wheel-picker",
+  "headings": {
+    "h1": "Wheel Picker",
+    "h2": ["Behavior", "Common use cases", "FAQ"]
+  },
+  "intro": "Choose one value from a scroll-snapping list using touch, a wheel, or a keyboard.",
+  "useCases": [
+    "Scrolling wheel time picker.",
+    "Select duration with scroll wheel."
+  ],
+  "faqs": [
+    {
+      "question": "Can I combine multiple wheels?",
+      "answer": "Yes. Render separately labeled wheels and coordinate their values in the parent, for example for hours and minutes."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Behavior",
+      "body": "Pass an ordered list of unique values. The wheel selects the closest enabled option after scrolling stops. Pass a name to submit the selected value with a native form."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

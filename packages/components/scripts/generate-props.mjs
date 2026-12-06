@@ -398,6 +398,9 @@ function classifyProp(name, isDom) {
     name === "defaultChecked" ||
     name === "open" ||
     name === "defaultOpen" ||
+    name === "activeIndex" ||
+    name === "defaultActiveIndex" ||
+    name === "onActiveIndexChange" ||
     name.startsWith("onValue") ||
     name.startsWith("onOpen") ||
     name.startsWith("onChecked")

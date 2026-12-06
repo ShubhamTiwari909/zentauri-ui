@@ -1,0 +1,43 @@
+{
+  "category": "Interaction",
+  "title": "Swipe Actions for React and Next.js",
+  "description": "Reveal actions on a row with a horizontal touch swipe or a visible button.",
+  "keywords": [
+    "reveal row actions on swipe",
+    "swipe to archive message",
+    "mobile inbox actions"
+  ],
+  "og": {
+    "title": "Swipe Actions · Zentauri UI",
+    "description": "Reveal actions on a row with a horizontal touch swipe or a visible button.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Swipe Actions · Zentauri UI",
+    "description": "Reveal actions on a row with a horizontal touch swipe or a visible button.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/swipe-actions",
+  "headings": {
+    "h1": "Swipe Actions",
+    "h2": ["Behavior", "Common use cases", "FAQ"]
+  },
+  "intro": "Reveal actions on a row with a horizontal touch swipe or a visible button.",
+  "useCases": ["Reveal row actions on swipe.", "Swipe to archive message."],
+  "faqs": [
+    {
+      "question": "Can users open the row actions with a keyboard?",
+      "answer": "Yes. Focus and activate the row actions button, then Tab to an action."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Behavior",
+      "body": "Provide labeled actions for each row and optional open state. Swiping toward the trailing edge closes the actions. Escape closes them and returns focus to the options button."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

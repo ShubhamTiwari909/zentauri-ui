@@ -1,0 +1,43 @@
+{
+  "category": "Media",
+  "title": "Story Viewer for React and Next.js",
+  "description": "Present a timed sequence with segmented progress and playback controls.",
+  "keywords": [
+    "timed story slideshow",
+    "segmented autoplay media",
+    "product walkthrough"
+  ],
+  "og": {
+    "title": "Story Viewer · Zentauri UI",
+    "description": "Present a timed sequence with segmented progress and playback controls.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Story Viewer · Zentauri UI",
+    "description": "Present a timed sequence with segmented progress and playback controls.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/story-viewer",
+  "headings": {
+    "h1": "Story Viewer",
+    "h2": ["Behavior", "Common use cases", "FAQ"]
+  },
+  "intro": "Present a timed sequence with segmented progress and playback controls.",
+  "useCases": ["Timed story slideshow.", "Segmented autoplay media."],
+  "faqs": [
+    {
+      "question": "Can an item contain video?",
+      "answer": "Yes. Render your media through the content callback and use its paused state to coordinate playback."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Behavior",
+      "body": "Set a duration for each item. Keep playback manual by default or opt in to autoplay. The timer pauses while the page is hidden."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

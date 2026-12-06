@@ -1,0 +1,46 @@
+{
+  "category": "Feedback",
+  "title": "Reaction Bar for React and Next.js",
+  "description": "Toggle and add emoji reactions with counts and selected states.",
+  "keywords": [
+    "add emoji reactions to messages",
+    "reaction counts and toggles",
+    "chat emoji reaction picker"
+  ],
+  "og": {
+    "title": "Reaction Bar · Zentauri UI",
+    "description": "Toggle and add emoji reactions with counts and selected states.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Reaction Bar · Zentauri UI",
+    "description": "Toggle and add emoji reactions with counts and selected states.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/reaction-bar",
+  "headings": {
+    "h1": "Reaction Bar",
+    "h2": ["Behavior", "Common use cases", "FAQ"]
+  },
+  "intro": "Toggle and add emoji reactions with counts and selected states.",
+  "useCases": [
+    "Add emoji reactions to messages.",
+    "Reaction counts and toggles."
+  ],
+  "faqs": [
+    {
+      "question": "How do I save reactions?",
+      "answer": "Pass the viewer’s reaction IDs through value and save updates from onValueChange in your application."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Behavior",
+      "body": "Pass your own reaction labels and emoji. The count represents other people and the viewer’s selection adds one."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

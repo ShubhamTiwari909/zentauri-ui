@@ -568,6 +568,54 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Forms",
   },
   {
+    id: "story-viewer",
+    name: "Story Viewer",
+    description:
+      "Present a timed sequence with segmented progress and playback controls.",
+    href: "/preview/components/story-viewer",
+    badge: "Media",
+  },
+  {
+    id: "swipe-actions",
+    name: "Swipe Actions",
+    description:
+      "Reveal actions on a row with a horizontal touch swipe or a visible button.",
+    href: "/preview/components/swipe-actions",
+    badge: "Interaction",
+  },
+  {
+    id: "reaction-bar",
+    name: "Reaction Bar",
+    description:
+      "Toggle and add emoji reactions with counts and selected states.",
+    href: "/preview/components/reaction-bar",
+    badge: "Feedback",
+  },
+  {
+    id: "wheel-picker",
+    name: "Wheel Picker",
+    description:
+      "Choose one value from a scroll-snapping list using touch, a wheel, or a keyboard.",
+    href: "/preview/components/wheel-picker",
+    badge: "Forms",
+  },
+  {
+    id: "short-video-feed",
+    name: "Short Video Feed",
+    description:
+      "Browse stacked video clips with scroll snapping, native playback controls, and clip details.",
+    href: "/preview/components/short-video-feed",
+    badge: "Media",
+  },
+  {
+    id: "visual-preset-picker",
+    name: "Visual Preset Picker",
+    description:
+      "Select a preset from a thumbnail strip and use its value to update a live preview.",
+    href: "/preview/components/visual-preset-picker",
+    badge: "Forms",
+  },
+  {
     id: "number-field",
     name: "Number Field",
     description:

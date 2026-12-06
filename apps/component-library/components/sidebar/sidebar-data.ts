@@ -495,6 +495,7 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         title: "Rating",
         href: "/preview/components/rating",
       },
+      { title: "Reaction Bar", href: "/preview/components/reaction-bar" },
       {
         title: "Request Timeline Viewer",
         href: "/preview/components/request-timeline-viewer",
@@ -522,6 +523,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
       {
         title: "Select",
         href: "/preview/components/select",
+      },
+      {
+        title: "Short Video Feed",
+        href: "/preview/components/short-video-feed",
       },
       {
         title: "Skeleton",
@@ -563,6 +568,8 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         title: "Spinner",
         href: "/preview/components/spinner",
       },
+      { title: "Story Viewer", href: "/preview/components/story-viewer" },
+      { title: "Swipe Actions", href: "/preview/components/swipe-actions" },
       {
         title: "Table",
         href: "/preview/components/table",
@@ -627,6 +634,11 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         title: "Typing indicator",
         href: "/preview/components/typing-indicator",
       },
+      {
+        title: "Visual Preset Picker",
+        href: "/preview/components/visual-preset-picker",
+      },
+      { title: "Wheel Picker", href: "/preview/components/wheel-picker" },
       {
         title: "Wizard",
         href: "/preview/components/wizard",

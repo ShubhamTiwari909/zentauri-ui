@@ -3,6 +3,114 @@ import { catalogSearchExamples } from "./catalog-search-examples.mjs";
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
   ...catalogSearchExamples,
+  "story-viewer": {
+    tasks: [
+      "timed story slideshow",
+      "segmented autoplay media",
+      "product walkthrough",
+    ],
+    description:
+      "Present a timed sequence with segmented progress and playback controls.",
+    code: `"use client";
+
+import { StoryViewer } from "@zentauri-ui/zentauri-components/ui/story-viewer";
+
+export default function Demo() {
+  return (
+    <StoryViewer items={[{ id: "intro", label: "Introduction", content: "Welcome" }, { id: "steps", label: "Next steps", content: "Pick a task" }]} />
+  );
+}`,
+  },
+  "swipe-actions": {
+    tasks: [
+      "reveal row actions on swipe",
+      "swipe to archive message",
+      "mobile inbox actions",
+    ],
+    description:
+      "Reveal actions on a row with a horizontal touch swipe or a visible button.",
+    code: `"use client";
+
+import { SwipeActions } from "@zentauri-ui/zentauri-components/ui/swipe-actions";
+
+export default function Demo({ onArchive }: { onArchive: () => void }) {
+  return (
+    <SwipeActions actions={[{ id: "archive", label: "Archive", onAction: onArchive }]}><span>Weekly dispatch</span></SwipeActions>
+  );
+}`,
+  },
+  "reaction-bar": {
+    tasks: [
+      "add emoji reactions to messages",
+      "reaction counts and toggles",
+      "chat emoji reaction picker",
+    ],
+    description:
+      "Toggle and add emoji reactions with counts and selected states.",
+    code: `"use client";
+
+import { ReactionBar } from "@zentauri-ui/zentauri-components/ui/reaction-bar";
+
+export default function Demo() {
+  return (
+    <ReactionBar reactions={[{ id: "like", label: "Like", emoji: "👍", count: 2 }, { id: "love", label: "Love", emoji: "❤️" }]} />
+  );
+}`,
+  },
+  "wheel-picker": {
+    tasks: [
+      "scrolling wheel time picker",
+      "select duration with scroll wheel",
+      "spin wheel listbox",
+    ],
+    description:
+      "Choose one value from a scroll-snapping list using touch, a wheel, or a keyboard.",
+    code: `"use client";
+
+import { WheelPicker } from "@zentauri-ui/zentauri-components/ui/wheel-picker";
+
+export default function Demo() {
+  return (
+    <WheelPicker label="Duration" options={[{ value: "15", label: "15 minutes" }, { value: "30", label: "30 minutes" }]} />
+  );
+}`,
+  },
+  "short-video-feed": {
+    tasks: [
+      "vertical short video feed",
+      "swipe through short videos",
+      "scroll snap video clips",
+    ],
+    description:
+      "Browse stacked video clips with scroll snapping, native playback controls, and clip details.",
+    code: `"use client";
+
+import { ShortVideoFeed } from "@zentauri-ui/zentauri-components/ui/short-video-feed";
+
+export default function Demo() {
+  return (
+    <ShortVideoFeed items={[{ id: "intro", title: "Introduction", src: "/intro.mp4" }, { id: "tour", title: "Tour", src: "/tour.mp4" }]} />
+  );
+}`,
+  },
+  "visual-preset-picker": {
+    tasks: [
+      "select visual preset thumbnails",
+      "theme swatch chooser",
+      "choose photo filter preview",
+    ],
+    description:
+      "Select a preset from a thumbnail strip and use its value to update a live preview.",
+    code: `"use client";
+
+import { VisualPresetPicker } from "@zentauri-ui/zentauri-components/ui/visual-preset-picker";
+
+export default function Demo() {
+  return (
+    <VisualPresetPicker label="Theme" options={[{ value: "blue", label: "Blue", thumbnail: <span className="block size-full bg-blue-700" /> }]} />
+  );
+}`,
+  },
   "glass-shatter": {
     tasks: ["fragment surface", "break glass", "restore shards"],
     description:
