@@ -35,8 +35,12 @@ body {
 }
 
 /* Keep example code readable when JavaScript is disabled. */
+[data-preview-source] {
+  display: none;
+}
+
 @media (scripting: none) {
-  [data-preview-source][hidden] {
+  [data-preview-source] {
     display: block;
   }
 

@@ -47,7 +47,6 @@ export default function PreviewCodeShowcase({
         <>
           <div className="min-h-px">{children}</div>
           <pre
-            hidden
             data-preview-source
             className="mt-4 overflow-x-auto rounded-lg border border-site-dark-line bg-site-dark p-4 text-sm text-site-dark-ink"
           >
