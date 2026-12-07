@@ -14,6 +14,7 @@ import {
   PEER_INSTALL_COMMANDS,
   REACT_ICONS_INSTALL_COMMANDS,
   RECHARTS_INSTALL_COMMANDS,
+  TAILWIND_PACKAGE_SOURCE,
 } from "@/lib/home-install-commands";
 import type { PreviewSeoDocument } from "@/lib/preview-seo";
 import {
@@ -28,9 +29,6 @@ import {
 import { ModalContentAnimated } from "@zentauri-ui/zentauri-components/ui/modal/animated";
 import { Tabs } from "@zentauri-ui/zentauri-components/ui/tabs";
 import { TabsContentAnimated } from "@zentauri-ui/zentauri-components/ui/tabs/animated";
-
-const GLOBALS_CSS_SNIPPET = `@import "tailwindcss";
-@source "../node_modules/@zentauri-ui/zentauri-components";`;
 
 const STATIC_IMPORT_SNIPPET = `import { Modal, ModalTrigger, ModalClose, ModalHeader, ModalTitle, ModalDescription, ModalBody } from "@zentauri-ui/zentauri-components/ui/modal";`;
 
@@ -481,7 +479,10 @@ export default function InstallationPreviewPage({
             if your file lives elsewhere.
           </p>
           <div className="mt-5 overflow-hidden rounded-xl border border-white/10">
-            <CodeHighlight codeString={GLOBALS_CSS_SNIPPET} language="css" />
+            <CodeHighlight
+              codeString={TAILWIND_PACKAGE_SOURCE}
+              language="css"
+            />
           </div>
         </Section>
 

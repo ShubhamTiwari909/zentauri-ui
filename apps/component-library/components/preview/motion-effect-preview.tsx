@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import PreviewCodeShowcase from "@/components/code-showcase/PreviewCodeShowcase";
 import { PreviewPageShell } from "@/components/common/preview-page-shell";
@@ -32,6 +33,28 @@ export function MotionEffectPreview({
           <PreviewCodeShowcase code={example}>{demo}</PreviewCodeShowcase>
         </div>
       </section>
+      {seo.tutorial?.length ? (
+        <section
+          aria-labelledby="tutorial-heading"
+          className="max-w-2xl space-y-4"
+        >
+          <h2 id="tutorial-heading" className="text-2xl font-semibold">
+            Use it in a React project
+          </h2>
+          <p>
+            Start with the{" "}
+            <Link href="/preview/installation" className="underline">
+              Zentauri UI installation guide
+            </Link>
+            , then copy the example above into a client component.
+          </p>
+          <ol className="list-decimal space-y-2 pl-5">
+            {seo.tutorial.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
       {children}
       <PreviewSeoDoc doc={seo} />
     </PreviewPageShell>

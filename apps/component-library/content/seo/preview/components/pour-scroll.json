@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Pour Scroll component for React",
+  "title": "React Scroll-Driven Liquid Fill Animation",
   "description": "Fill a vessel as a scroll container advances.",
   "keywords": [
     "pour scroll",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Pour Scroll · Zentauri UI",
+    "title": "React Scroll-Driven Liquid Fill Animation",
     "description": "Fill a vessel as a scroll container advances.",
     "type": "website"
   },
   "twitter": {
-    "title": "Pour Scroll · Zentauri UI",
+    "title": "React Scroll-Driven Liquid Fill Animation",
     "description": "Fill a vessel as a scroll container advances.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "pour-scroll",
   "headings": {
     "h1": "Pour Scroll",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Fill a vessel as a scroll container advances.",
   "useCases": [],
@@ -39,5 +42,10 @@
       "heading": "Usage",
       "body": "Pass scrollRef to observe a vertical scroller or supply progress from 0 to 1. A child function receives the normalized fill amount to render a label."
     }
+  ],
+  "tutorial": [
+    "Place PourScroll beside an overflowing scroll container in a relatively positioned wrapper. Pass the container ref as scrollRef.",
+    "Use the children render function to show a label based on normalized progress from 0 to 1.",
+    "Give the scroll region a label and keyboard focus, then test the animation with both a trackpad and the arrow keys."
   ]
 }

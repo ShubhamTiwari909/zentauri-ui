@@ -1,6 +1,9 @@
 import { Section } from "@/components/common/Section";
 import Link from "next/link";
 
+import { searchExamples } from "../../../../../packages/components/cli/search-examples.mjs";
+import CodeHighlight from "@/components/CodeHighlight";
+
 import { PreviewPageShell } from "@/components/common/preview-page-shell";
 import { PreviewApiSection } from "@/components/preview/api-section";
 import { PreviewHeroSeoBlock } from "@/components/preview/seo/hero-seo-block";
@@ -53,6 +56,10 @@ export default function TypographyHubPage({
         ))}
       </Section>
 
+      <Section>
+        <h2 className="mb-4 text-2xl font-semibold">Typography example</h2>
+        <CodeHighlight codeString={searchExamples.typography.code} />
+      </Section>
       <PreviewApiSection slug="typography" />
       <PreviewSeoDoc doc={seo} />
     </PreviewPageShell>

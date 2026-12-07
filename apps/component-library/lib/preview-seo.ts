@@ -55,6 +55,7 @@ export type PreviewSeoDocument = {
   useCases: string[];
   faqs: PreviewSeoFaqItem[];
   sections: PreviewSeoSection[];
+  tutorial?: string[];
   /** When set, a `sections` row with this same `heading` and empty `body` renders `useCases`. */
   useCasesSectionHeading?: string;
 };
@@ -64,12 +65,23 @@ export const previewSeoMetadataBase = new URL(getPreviewSiteUrl());
 export function previewSeoDocumentToMetadata(
   doc: PreviewSeoDocument,
 ): Metadata {
+  const markdownPath =
+    doc.canonicalPath === "/preview/typography"
+      ? "/preview/components/typography.md"
+      : doc.canonicalPath === "/preview/installation" ||
+          /^\/preview\/components\/[^/]+$/.test(doc.canonicalPath)
+        ? `${doc.canonicalPath}.md`
+        : undefined;
+
   return {
     title: doc.title,
     description: doc.description,
     keywords: doc.keywords,
     alternates: {
       canonical: doc.canonicalPath,
+      ...(markdownPath && {
+        types: { "text/markdown": markdownPath },
+      }),
     },
     openGraph: {
       title: doc.og.title,

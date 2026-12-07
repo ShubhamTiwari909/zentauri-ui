@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Silk Page component for React",
+  "title": "React Silk Page Hover Effect",
   "description": "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
   "keywords": [
     "silk page",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Silk Page · Zentauri UI",
+    "title": "React Silk Page Hover Effect",
     "description": "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
     "type": "website"
   },
   "twitter": {
-    "title": "Silk Page · Zentauri UI",
+    "title": "React Silk Page Hover Effect",
     "description": "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "silk-page",
   "headings": {
     "h1": "Silk Page",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Pull a soft surface toward the pointer with a fabric-like tilt and skew.",
   "useCases": [],
@@ -39,5 +42,9 @@
       "heading": "Usage",
       "body": "Pass content as children and use surfaceClassName to style the fabric. A new point can move the fabric from an external control. The sheet remains still when reduced motion is enabled."
     }
+  ],
+  "tutorial": [
+    "Import SilkPage into a client component and use its children for the artwork or typography on the fabric.",
+    "Move across the surface to see the fabric respond. Test the layout at rest so the foreground remains legible without pointer input."
   ]
 }

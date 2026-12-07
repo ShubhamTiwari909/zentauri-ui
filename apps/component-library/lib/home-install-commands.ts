@@ -5,6 +5,9 @@ import {
 
 /** Shared install/CLI strings for home + installation preview (single source of truth). */
 
+export const TAILWIND_PACKAGE_SOURCE = `@import "tailwindcss";
+@source "../node_modules/@zentauri-ui/zentauri-components";`;
+
 export const INSTALL_COMMANDS = {
   npm: "npm install @zentauri-ui/zentauri-components",
   pnpm: "pnpm install @zentauri-ui/zentauri-components",

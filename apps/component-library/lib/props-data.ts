@@ -43,7 +43,9 @@ export type PropsManifest = {
 const manifest = propsManifest as PropsManifest;
 
 export function getComponentProps(slug: string) {
-  return manifest.components[slug];
+  return Object.hasOwn(manifest.components, slug)
+    ? manifest.components[slug]
+    : undefined;
 }
 
 export function listComponentPropsDocs() {

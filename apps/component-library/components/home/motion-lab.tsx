@@ -10,6 +10,7 @@ import { PondRipple } from "@zentauri-ui/zentauri-components/ui/pond-ripple";
 import { PourScroll } from "@zentauri-ui/zentauri-components/ui/pour-scroll";
 import { SilkPage } from "@zentauri-ui/zentauri-components/ui/silk-page";
 import { SunsetScroll } from "@zentauri-ui/zentauri-components/ui/sunset-scroll";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { FiArrowUpRight, FiPlay, FiRotateCcw } from "react-icons/fi";
 import styles from "./motion-lab.module.css";
@@ -17,60 +18,70 @@ import styles from "./motion-lab.module.css";
 const effects = [
   {
     id: "shatter",
+    slug: "glass-shatter",
     name: "Glass shatter",
     hint: "Break the surface into glass fragments.",
     control: "Shatter glass",
   },
   {
     id: "silk",
+    slug: "silk-page",
     name: "Silk page",
     hint: "Move across the surface to pull it like fabric.",
     control: "Pull silk",
   },
   {
     id: "flashlight",
+    slug: "flashlight-mode",
     name: "Flashlight mode",
     hint: "Move the light to reveal what’s in the dark.",
     control: "Move light",
   },
   {
     id: "pour",
+    slug: "pour-scroll",
     name: "Pour scroll",
     hint: "Scroll in the preview or use the slider to fill it.",
     control: "scroll",
   },
   {
     id: "ripple",
+    slug: "pond-ripple",
     name: "Pond ripple",
     hint: "Tap anywhere on the water to send out a ripple.",
     control: "Make a ripple",
   },
   {
     id: "trail",
+    slug: "photo-trail",
     name: "Photo trail",
     hint: "Sweep across the preview to leave snapshots behind.",
     control: "Show trail",
   },
   {
     id: "sunset",
+    slug: "sunset-scroll",
     name: "Sunset scroll",
     hint: "Scroll in the preview or use the slider to move from dusk to night.",
     control: "scroll",
   },
   {
     id: "follow",
+    slug: "follow-text",
     name: "Follow text",
     hint: "Move over the lettering to turn it toward you.",
     control: "Turn letters",
   },
   {
     id: "book",
+    slug: "book-flip",
     name: "Book flip",
     hint: "Turn the page to move from tokens to components.",
     control: "Turn page",
   },
   {
     id: "liquid",
+    slug: "liquid-glass",
     name: "Liquid glass",
     hint: "Scroll in the preview or use the slider to move the artwork behind the glass.",
     control: "scroll",
@@ -359,6 +370,23 @@ export function MotionLab() {
           <EffectPreview key={active.id} effect={active} />
         </div>
       </div>
+      <details className="mt-5">
+        <summary className="w-fit cursor-pointer text-sm underline underline-offset-4">
+          Motion Lab tutorials
+        </summary>
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {effects.map(({ slug, name }) => (
+            <li key={slug}>
+              <Link
+                href={`/preview/components/${slug}`}
+                className="underline underline-offset-4"
+              >
+                {name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
