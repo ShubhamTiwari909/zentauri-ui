@@ -2,7 +2,6 @@ import CodeHighlight from "@/components/CodeHighlight";
 import { Section } from "@/components/common/Section";
 import { cssVariableReferences } from "@/components/css-variables/reference-data";
 import { PreviewPageShell } from "@/components/common/preview-page-shell";
-import { PreviewHeroSeoBlock } from "@/components/preview/seo/hero-seo-block";
 import { PreviewSeoDoc } from "@/components/preview/seo/seo-doc";
 import type { PreviewSeoDocument } from "@/lib/preview-seo";
 import Link from "next/link";
@@ -17,6 +16,7 @@ import type {
   ZuiTokenReference,
   ZuiTokenReferenceGroup,
 } from "./types";
+import { DesignFoundations } from "./design-foundations";
 import { TokenPlayground } from "./token-playground";
 
 const themeLabels: Record<TokenTheme, string> = {
@@ -34,22 +34,6 @@ const componentCssVariableEntries = Object.entries(cssVariableReferences).map(
       reference.lightVariables.length + reference.darkVariableCount,
   }),
 );
-const uniqueTokenNames = new Set(zuiTokenReferences.map((token) => token.name));
-const uniqueDarkTokenNames = new Set(
-  zuiTokenReferences
-    .filter((token) => token.theme === "dark")
-    .map((token) => token.name),
-);
-
-const paletteExample = [
-  { label: "Brand", token: "--zui-brand", value: "#2563eb" },
-  { label: "Hover", token: "--zui-brand-hover", value: "#1d4ed8" },
-  { label: "Success", token: "--zui-status-success", value: "#16a34a" },
-  { label: "Warning", token: "--zui-status-warning", value: "#d97706" },
-  { label: "Error", token: "--zui-status-error", value: "#e11d48" },
-  { label: "Info", token: "--zui-status-info", value: "#0284c7" },
-] as const;
-
 function formatCssDeclarations(tokens: readonly ZuiTokenReference[]) {
   return tokens
     .map((token) => `  ${token.name}: ${token.fallback};`)
@@ -124,35 +108,6 @@ function getTokenOverrideSnippet() {
     `:root {\n${formatCssDeclarations(lightTokens)}\n}`,
     `/* Dark theme tokens use the same contract with -dark appended. */\n.dark {\n${formatCssDeclarations(darkTokens)}\n}`,
   ].join("\n\n");
-}
-
-function PalettePreview() {
-  return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {paletteExample.map((color) => (
-        <div
-          key={color.token}
-          className="rounded-xl border border-white/10 bg-white/5 p-3"
-        >
-          <div
-            className="h-16 rounded-lg border border-black/10 dark:border-white/10"
-            style={{ backgroundColor: color.value }}
-          />
-          <div className="mt-3 space-y-1">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">
-              {color.label}
-            </p>
-            <p className="font-mono text-xs text-slate-700 dark:text-slate-400">
-              {color.token}
-            </p>
-            <p className="font-mono text-xs text-cyan-900 dark:text-cyan-200">
-              {color.value}
-            </p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
 }
 
 function splitTopLevelFallback(value: string) {
@@ -390,36 +345,46 @@ export default function TokenReferencePage({
 }) {
   return (
     <PreviewPageShell>
-      <Section variant="plain" className="space-y-6">
-        <PreviewHeroSeoBlock seo={seo} />
-
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-slate-400">
-              Unique variables
-            </p>
-            <p className="mt-2 text-3xl font-semibold text-white">
-              {uniqueTokenNames.size}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-slate-400">
-              Components
-            </p>
-            <p className="mt-2 text-3xl font-semibold text-white">
-              {componentCssVariableEntries.length}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-slate-400">
-              Dark variables
-            </p>
-            <p className="mt-2 text-3xl font-semibold text-white">
-              {uniqueDarkTokenNames.size}
-            </p>
-          </div>
+      <Section
+        variant="plain"
+        className="space-y-5"
+        aria-labelledby="design-system-heading"
+      >
+        <div className="max-w-2xl space-y-3">
+          <h1
+            id="design-system-heading"
+            className="text-4xl font-semibold tracking-tight text-site-dark-ink sm:text-5xl"
+          >
+            {seo.headings.h1}
+          </h1>
+          <p className="max-w-prose text-base leading-7 text-site-dark-muted">
+            {seo.intro}
+          </p>
         </div>
+        <nav aria-label="On this page">
+          <ul className="flex flex-wrap gap-2">
+            {[
+              ["Typography", "#typography"],
+              ["Colors", "#colors"],
+              ["Spacing", "#spacing"],
+              ["Shape and focus", "#shape-and-focus"],
+              ["Token playground", "#token-playground"],
+              ["CSS variable reference", "#css-variable-reference"],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="inline-flex min-h-10 items-center rounded-xl border border-site-dark-line px-3 py-2 text-sm text-site-dark-ink hover:bg-site-docs-panel hover:text-site-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-site-accent"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Section>
+
+      <DesignFoundations />
 
       <Section className="space-y-5">
         <div className="space-y-2">
@@ -444,11 +409,11 @@ export default function TokenReferencePage({
 
       <TokenArchitectureSection />
 
-      <Section className="space-y-5">
+      <Section
+        id="token-playground"
+        className="scroll-mt-44 space-y-5 sm:scroll-mt-24"
+      >
         <div className="space-y-2">
-          <p className="text-xs font-medium uppercase text-cyan-900 dark:text-cyan-200">
-            Playground
-          </p>
           <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">
             Preview appearances and copy variables
           </h2>
@@ -479,8 +444,6 @@ export default function TokenReferencePage({
           </p>
         </div>
 
-        <PalettePreview />
-
         <div className="overflow-hidden rounded-xl border border-white/10">
           <CodeHighlight codeString={getPaletteThemeSnippet()} language="css" />
         </div>
@@ -508,11 +471,11 @@ export default function TokenReferencePage({
         </div>
       </Section>
 
-      <Section className="space-y-6">
+      <Section
+        id="css-variable-reference"
+        className="scroll-mt-44 space-y-6 sm:scroll-mt-24"
+      >
         <div className="space-y-2">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-cyan-900 dark:text-cyan-200">
-            Reference table
-          </p>
           <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Global tokens from source
           </h2>

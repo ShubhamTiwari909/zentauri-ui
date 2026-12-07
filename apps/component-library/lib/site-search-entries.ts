@@ -310,6 +310,11 @@ const navKeywords: Record<string, readonly string[]> = {
   ],
   "/preview/tokens": [
     "tokens",
+    "design system",
+    "foundations",
+    "spacing scale",
+    "type scale",
+    "color swatches",
     "design tokens",
     "css variables",
     "--zui",
