@@ -40,7 +40,7 @@ function fencedCode(language: string, code: string) {
 }
 
 function tableCell(text: string) {
-  return text.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  return text.replace(/[\\|]/g, "\\$&").replace(/\r?\n/g, " ");
 }
 
 function documentSections(doc: PreviewSeoDocument, depth: number) {

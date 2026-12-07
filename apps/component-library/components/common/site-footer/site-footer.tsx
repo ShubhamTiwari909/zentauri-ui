@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SiteNavLink } from "@zentauri-ui/shared/site-header";
-import { libraryGuideLinks } from "@/lib/library-guides";
 import { cn } from "@/lib/utils";
 import {
   siteChromeNavItems,
@@ -17,29 +16,23 @@ type FooterLinkGroup = {
 const footerLinkGroups: FooterLinkGroup[] = [
   {
     title: "Build",
-    links: [
-      ...siteChromeNavItems.filter((item) =>
-        ["Installation", "Components", "Hooks", "Animations"].includes(
-          item.label,
-        ),
+    links: siteChromeNavItems.filter((item) =>
+      ["Installation", "Components", "Hooks", "Animations"].includes(
+        item.label,
       ),
-      { href: "/llms.txt", label: "Docs for AI agents" },
-    ],
+    ),
   },
   {
     title: "Explore",
-    links: [
-      ...siteChromeNavItems.filter((item) =>
-        [
-          "Typography",
-          "Charts",
-          "Design tokens",
-          "Demos",
-          "VisualGuard",
-        ].includes(item.label),
-      ),
-      ...libraryGuideLinks,
-    ],
+    links: siteChromeNavItems.filter((item) =>
+      [
+        "Typography",
+        "Charts",
+        "Design tokens",
+        "Demos",
+        "VisualGuard",
+      ].includes(item.label),
+    ),
   },
   {
     title: "Connect",
