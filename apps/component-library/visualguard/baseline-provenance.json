@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "3eccd35645f423aefb680321434f53fa4a41dbfc",
-  "sourceDescription": "PR #192 applies the shared Avenir Next stack and Anthracite and Tahini site palettes. It adds a palette picker above the docs content and wraps header controls at enlarged text sizes.",
+  "sourceRevision": "aed2e6fdf33fd21e4789aa4ada481997de9d7763",
+  "sourceDescription": "PR #195 puts the wordmark in the mobile header layout and adjusts its spacing. PR #196 refines the native palette selector with a swatch, rounded outline, and inset chevron.",
   "visualguard": "3.1.0",
   "playwright": "1.58.2",
   "image": "mcr.microsoft.com/playwright:v1.58.2-jammy@sha256:4698a73749c5848d3f5fcd42a2174d172fcad2b2283e087843b115424303a565",
@@ -8,11 +8,11 @@
   "node": "24.13.0",
   "locale": "en-US",
   "timezone": "UTC",
-  "reviewStatus": "Captured 76 cases and 88 complete reference sets in the pinned Linux ARM64 container. Reviewed desktop, mobile, and narrow captures in both preview modes, including enlarged editorial text, Arabic right-to-left text, and keyboard focus cases.",
-  "verifiedOn": "2026-12-06",
+  "reviewStatus": "Captured 76 cases and 88 complete reference sets in the pinned Linux ARM64 container. Verified matching rendering fingerprints and image dimensions, and reviewed the header changes in desktop, mobile, narrow, enlarged editorial, and Arabic right-to-left captures.",
+  "verifiedOn": "2026-12-07",
   "casesPassed": 76,
   "checkpoints": 88,
   "githubWorkflow": "Typography visual coverage fetches the pinned reference revision and runs the complete comparison matrix on pull requests.",
-  "baselineRevision": "5edf6408a5408fde39133011fd6f995cfe8c4a0e",
-  "previousBaselineRevision": "9d197db5bffa0dee4f616512a64936a9f42021f7"
+  "baselineRevision": "179dd967cde084cdab2d65bd162a0567102f4048",
+  "previousBaselineRevision": "5edf6408a5408fde39133011fd6f995cfe8c4a0e"
 }
