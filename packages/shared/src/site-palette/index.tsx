@@ -85,21 +85,25 @@ export function SitePaletteSelect({ className }: { className?: string }) {
   if (!state) return null;
 
   return (
-    <select
-      aria-label="Site palette"
+    <span
       className={
         className
-          ? `zentauri-palette-select ${className}`
-          : "zentauri-palette-select"
+          ? `zentauri-palette-control ${className}`
+          : "zentauri-palette-control"
       }
-      value={state.palette}
-      onChange={(event) => {
-        if (isSitePalette(event.target.value))
-          state.selectPalette(event.target.value);
-      }}
     >
-      <option value="anthracite">{sitePalettes.anthracite.label}</option>
-      <option value="tahini">{sitePalettes.tahini.label}</option>
-    </select>
+      <select
+        aria-label="Site palette"
+        className="zentauri-palette-select"
+        value={state.palette}
+        onChange={(event) => {
+          if (isSitePalette(event.target.value))
+            state.selectPalette(event.target.value);
+        }}
+      >
+        <option value="anthracite">{sitePalettes.anthracite.label}</option>
+        <option value="tahini">{sitePalettes.tahini.label}</option>
+      </select>
+    </span>
   );
 }
