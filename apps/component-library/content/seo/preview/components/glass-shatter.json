@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Glass Shatter component for React",
+  "title": "React Glass Shatter Animation",
   "description": "Fragment a surface into glass shards and restore it with a button.",
   "keywords": [
     "glass shatter",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Glass Shatter · Zentauri UI",
+    "title": "React Glass Shatter Animation",
     "description": "Fragment a surface into glass shards and restore it with a button.",
     "type": "website"
   },
   "twitter": {
-    "title": "Glass Shatter · Zentauri UI",
+    "title": "React Glass Shatter Animation",
     "description": "Fragment a surface into glass shards and restore it with a button.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "glass-shatter",
   "headings": {
     "h1": "Glass Shatter",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Fragment a surface into glass shards and restore it with a button.",
   "useCases": [],
@@ -39,5 +42,10 @@
       "heading": "Usage",
       "body": "Provide renderFragment for surfaces with controls, fixed IDs or side effects. Return inert visual artwork and give any IDs in it unique values. The original content stays mounted while the glass is broken."
     }
+  ],
+  "tutorial": [
+    "Import GlassShatter into a client component and wrap the artwork that should break into fragments.",
+    "Activate the surface in the preview to shatter it, then use its reset control to restore it.",
+    "For a surface with interactive children, supply renderFragment with an inert visual copy. Keep IDs unique in fragment markup."
   ]
 }

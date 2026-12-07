@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Follow Text component for React",
+  "title": "React Pointer-Tracking Text Animation",
   "description": "Turn lettering toward the pointer with a short per-letter stagger.",
   "keywords": [
     "follow text",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Follow Text · Zentauri UI",
+    "title": "React Pointer-Tracking Text Animation",
     "description": "Turn lettering toward the pointer with a short per-letter stagger.",
     "type": "website"
   },
   "twitter": {
-    "title": "Follow Text · Zentauri UI",
+    "title": "React Pointer-Tracking Text Animation",
     "description": "Turn lettering toward the pointer with a short per-letter stagger.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "follow-text",
   "headings": {
     "h1": "Follow Text",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Turn lettering toward the pointer with a short per-letter stagger.",
   "useCases": [],
@@ -39,5 +42,9 @@
       "heading": "Usage",
       "body": "Choose a semantic heading or paragraph using as. Assistive technology reads the original phrase once. Long passages render as ordinary text."
     }
+  ],
+  "tutorial": [
+    "Wrap a short label in FollowText and choose an as value that fits its role in the document.",
+    "Move the pointer across the heading to preview the response. Check that the heading remains readable at rest and with reduced motion enabled."
   ]
 }

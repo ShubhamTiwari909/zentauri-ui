@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Pond Ripple component for React",
+  "title": "React Water Ripple Effect on Click",
   "description": "Send concentric ripples across a surface from a tap or click.",
   "keywords": [
     "pond ripple",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Pond Ripple · Zentauri UI",
+    "title": "React Water Ripple Effect on Click",
     "description": "Send concentric ripples across a surface from a tap or click.",
     "type": "website"
   },
   "twitter": {
-    "title": "Pond Ripple · Zentauri UI",
+    "title": "React Water Ripple Effect on Click",
     "description": "Send concentric ripples across a surface from a tap or click.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "pond-ripple",
   "headings": {
     "h1": "Pond Ripple",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Send concentric ripples across a surface from a tap or click.",
   "useCases": [],
@@ -39,5 +42,9 @@
       "heading": "Usage",
       "body": "The ripple stays within the surface. Pass a new origin object in percent units to trigger a ripple from another control. Reduced motion keeps the rings stationary."
     }
+  ],
+  "tutorial": [
+    "Wrap decorative content in PondRipple and activate the preview at different positions to see the waves originate at the input point.",
+    "Keep the content meaningful at rest and verify that the surrounding controls are usable with reduced motion enabled."
   ]
 }

@@ -7,6 +7,7 @@ import {
   sidebarChartsData,
 } from "@/components/sidebar/sidebar-data";
 import { HOOK_PREVIEW_REGISTRY } from "@/lib/constants";
+import { libraryGuideLinks } from "@/lib/library-guides";
 
 export type SiteSearchEntryRecord = {
   id: string;
@@ -514,6 +515,10 @@ function buildSiteSearchEntries(): SiteSearchEntryRecord[] {
       external: nav.external,
       keywords: extra,
     });
+  }
+
+  for (const guide of libraryGuideLinks) {
+    byHref.set(guide.href, { ...guide, id: guide.href, group: "Guides" });
   }
 
   return [...byHref.values()];

@@ -3,6 +3,20 @@ import { catalogSearchExamples } from "./catalog-search-examples.mjs";
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
   ...catalogSearchExamples,
+  typography: {
+    tasks: ["semantic headings", "typography scale", "style text"],
+    description: "Render semantic headings and text with token-based typography.",
+    code: `import { Heading, Text } from "@zentauri-ui/zentauri-components/ui/typography";
+
+export default function Example() {
+  return (
+    <section>
+      <Heading level={2}>Account settings</Heading>
+      <Text>Manage your profile and notifications.</Text>
+    </section>
+  );
+}`,
+  },
   "story-viewer": {
     tasks: [
       "timed story slideshow",

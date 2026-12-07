@@ -13,7 +13,13 @@
     "nextjs",
     "charts",
     "hooks",
-    "animations"
+    "animations",
+    "tailwindcss-v4",
+    "framer-motion",
+    "react-19",
+    "ui-components",
+    "motion-primitives",
+    "react-hooks"
   ],
   "homepage": "https://zentauri-ui.vercel.app/",
   "bugs": {

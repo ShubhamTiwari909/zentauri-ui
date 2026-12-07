@@ -3,6 +3,7 @@ import { SitePaletteInit } from "@zentauri-ui/shared/site-palette/init";
 import type { Metadata } from "next";
 import "./globals.css";
 import { previewSeoMetadataBase } from "@/lib/preview-seo";
+import { LibraryJsonLd } from "@/components/seo/library-json-ld";
 import PageWrapper from "@/components/common/PageWrapper";
 import { SiteFooter } from "@/components/common/site-footer";
 import { SiteSearchProvider } from "@/components/common/site-search/site-search-provider";
@@ -23,6 +24,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className="h-full antialiased">
       <head>
         <SitePaletteInit />
+        <link rel="describedby" href="/llms.txt" />
+        <LibraryJsonLd />
       </head>
       <PageWrapper>
         <SitePaletteProvider>

@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Flashlight Mode component for React",
+  "title": "React Flashlight Reveal Effect",
   "description": "Move a spotlight across a scene to reveal its contents.",
   "keywords": [
     "flashlight mode",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Flashlight Mode · Zentauri UI",
+    "title": "React Flashlight Reveal Effect",
     "description": "Move a spotlight across a scene to reveal its contents.",
     "type": "website"
   },
   "twitter": {
-    "title": "Flashlight Mode · Zentauri UI",
+    "title": "React Flashlight Reveal Effect",
     "description": "Move a spotlight across a scene to reveal its contents.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "flashlight-mode",
   "headings": {
     "h1": "Flashlight Mode",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Move a spotlight across a scene to reveal its contents.",
   "useCases": [],
@@ -39,5 +42,9 @@
       "heading": "Usage",
       "body": "Theme the reveal radius and falloff through CSS variables. The shade is decorative and clears when a control inside the scene receives keyboard focus."
     }
+  ],
+  "tutorial": [
+    "Wrap the content in FlashlightMode to add a spotlight that follows the pointer.",
+    "Move the spotlight over the preview to reveal the artwork. Keep essential instructions and controls outside the darkened surface."
   ]
 }

@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Book Flip component for React",
+  "title": "React Book Flip Component with Page-Turn Animation",
   "description": "Navigate React content with a page turn and accessible previous and next controls.",
   "keywords": [
     "book flip",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Book Flip · Zentauri UI",
+    "title": "React Book Flip Component with Page-Turn Animation",
     "description": "Navigate React content with a page turn and accessible previous and next controls.",
     "type": "website"
   },
   "twitter": {
-    "title": "Book Flip · Zentauri UI",
+    "title": "React Book Flip Component with Page-Turn Animation",
     "description": "Navigate React content with a page turn and accessible previous and next controls.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "book-flip",
   "headings": {
     "h1": "Book Flip",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Navigate React content with a page turn and accessible previous and next controls.",
   "useCases": [],
@@ -39,5 +42,10 @@
       "heading": "Usage",
       "body": "Pages accept React content. Supply page and onPageChange to manage navigation externally. The component announces the current page and updates immediately when reduced motion is enabled."
     }
+  ],
+  "tutorial": [
+    "Create a pages array of keyed React elements and pass it to BookFlip.",
+    "Use the built-in navigation to turn pages. To synchronize the book with other controls, provide page and onPageChange.",
+    "Check the first and last page with keyboard navigation and confirm the content updates with reduced motion enabled."
   ]
 }

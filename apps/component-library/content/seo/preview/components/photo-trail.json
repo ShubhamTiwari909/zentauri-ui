@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Photo Trail component for React",
+  "title": "React Mouse Image Trail Effect",
   "description": "Stamp a short trail from caller-supplied images as a pointer moves.",
   "keywords": [
     "photo trail",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Photo Trail · Zentauri UI",
+    "title": "React Mouse Image Trail Effect",
     "description": "Stamp a short trail from caller-supplied images as a pointer moves.",
     "type": "website"
   },
   "twitter": {
-    "title": "Photo Trail · Zentauri UI",
+    "title": "React Mouse Image Trail Effect",
     "description": "Stamp a short trail from caller-supplied images as a pointer moves.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "photo-trail",
   "headings": {
     "h1": "Photo Trail",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Stamp a short trail from caller-supplied images as a pointer moves.",
   "useCases": [],
@@ -39,5 +42,9 @@
       "heading": "Usage",
       "body": "Supply image URLs in display order. Replace the example paths with files from your own public directory. Stamps are decorative, expire automatically and stay within maxPhotos. Reduced motion shows stationary photos briefly."
     }
+  ],
+  "tutorial": [
+    "Put a small set of optimized images in your app and replace the sample paths in the images array with their public URLs.",
+    "Move over PhotoTrail to reveal the images in sequence. Keep the trail decorative and place any essential images in the normal page content."
   ]
 }

@@ -5,7 +5,28 @@
 
 Zentauri UI is a **pnpm + Turborepo** monorepo for a **React component library** and its **Next.js documentation / preview site**. The publishable UI kit lives in `packages/components` as **`@zentauri-ui/zentauri-components`**. The interactive catalog (demos, props guidance, code snippets) lives in **`apps/component-library`**.
 
-Public site: [zentauri-ui.vercel.app](https://zentauri-ui.vercel.app/)
+[Browse components](https://zentauri-ui.vercel.app/preview/components) · [Install Zentauri UI](https://zentauri-ui.vercel.app/preview/installation) · [Try Motion Lab](https://zentauri-ui.vercel.app/#motion-lab)
+
+| Workflow | Zentauri UI | shadcn/ui | daisyUI |
+| --- | --- | --- | --- |
+| Add UI | Install the React package or vendor individual components with the CLI | Copy component source from a registry with the CLI | Install a Tailwind plugin and use semantic CSS classes |
+| Theme | Override component and appearance CSS variables | Customize semantic theme tokens in your app | Configure plugin themes |
+| Explore | React components, hooks, charts, and Motion Lab effects | React components, charts, blocks, and community registries | CSS components and themes for framework-independent markup |
+
+[Zentauri UI installation](https://zentauri-ui.vercel.app/preview/installation) · [shadcn/ui documentation](https://ui.shadcn.com/docs) · [daisyUI documentation](https://daisyui.com/docs/v5/)
+
+## Documentation for AI coding agents
+
+Use [llms.txt](https://zentauri-ui.vercel.app/llms.txt) to find component Markdown by category, or fetch a specific page such as the [Button reference](https://zentauri-ui.vercel.app/preview/components/button.md). The [complete component reference](https://zentauri-ui.vercel.app/llms-full.txt) includes examples and prop tables. The [CLI registry](https://zentauri-ui.vercel.app/registry.json) lists addable entries and dependencies.
+
+The CLI can search by task, show an entry's import paths and props, and copy supported component source into your project.
+
+```sh
+pnpm dlx @zentauri-ui/zentauri-components search "loading button" --json
+pnpm dlx @zentauri-ui/zentauri-components info buttons --json
+pnpm dlx @zentauri-ui/zentauri-components init
+pnpm dlx @zentauri-ui/zentauri-components add buttons
+```
 
 ---
 

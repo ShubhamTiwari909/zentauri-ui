@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Liquid Glass component for React",
+  "title": "React Liquid Glass Component for Tailwind CSS",
   "description": "Place a translucent glass surface over a backdrop that moves with scroll progress.",
   "keywords": [
     "liquid glass",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Liquid Glass · Zentauri UI",
+    "title": "React Liquid Glass Component for Tailwind CSS",
     "description": "Place a translucent glass surface over a backdrop that moves with scroll progress.",
     "type": "website"
   },
   "twitter": {
-    "title": "Liquid Glass · Zentauri UI",
+    "title": "React Liquid Glass Component for Tailwind CSS",
     "description": "Place a translucent glass surface over a backdrop that moves with scroll progress.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "liquid-glass",
   "headings": {
     "h1": "Liquid Glass",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Place a translucent glass surface over a backdrop that moves with scroll progress.",
   "useCases": [],
@@ -39,5 +42,10 @@
       "heading": "Usage",
       "body": "Pass backdrop artwork behind the foreground children. Set progress directly or observe scrollRef. The backdrop stays fixed when reduced motion is enabled."
     }
+  ],
+  "tutorial": [
+    "Pass the artwork as backdrop and place labels or other foreground content inside LiquidGlass.",
+    "Attach scrollRef to a labeled, overflowing region. For a slider or external controller, pass a progress value between 0 and 1.",
+    "Check text contrast against the brightest backdrop and verify the surface remains legible when reduced motion keeps the backdrop fixed."
   ]
 }

@@ -279,8 +279,10 @@ export function getPreviewSeo(slug: PreviewSeoSlug): PreviewSeoDocument {
   return previewSeoRegistry[slug];
 }
 
+export function listPreviewSeoDocuments(): PreviewSeoDocument[] {
+  return Object.values(previewSeoRegistry);
+}
+
 export function getPreviewSeoPaths(): string[] {
-  return Object.values(previewSeoRegistry).map(
-    ({ canonicalPath }) => canonicalPath,
-  );
+  return listPreviewSeoDocuments().map(({ canonicalPath }) => canonicalPath);
 }

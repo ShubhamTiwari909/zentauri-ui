@@ -33,3 +33,14 @@ body {
 .zentauri-docs .zentauri-docs {
   background: transparent;
 }
+
+/* Keep example code readable when JavaScript is disabled. */
+@media (scripting: none) {
+  [data-preview-source][hidden] {
+    display: block;
+  }
+
+  [data-preview-toggle] {
+    display: none;
+  }
+}

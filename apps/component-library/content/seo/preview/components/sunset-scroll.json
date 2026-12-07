@@ -1,6 +1,6 @@
 {
   "category": "Motion Lab",
-  "title": "Sunset Scroll component for React",
+  "title": "React Scroll-Driven Sunset Gradient",
   "description": "Crossfade a dusk scene into night as a scroll container advances.",
   "keywords": [
     "sunset scroll",
@@ -11,12 +11,12 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "Sunset Scroll · Zentauri UI",
+    "title": "React Scroll-Driven Sunset Gradient",
     "description": "Crossfade a dusk scene into night as a scroll container advances.",
     "type": "website"
   },
   "twitter": {
-    "title": "Sunset Scroll · Zentauri UI",
+    "title": "React Scroll-Driven Sunset Gradient",
     "description": "Crossfade a dusk scene into night as a scroll container advances.",
     "card": "summary_large_image"
   },
@@ -24,7 +24,10 @@
   "cssVariableReference": "sunset-scroll",
   "headings": {
     "h1": "Sunset Scroll",
-    "h2": ["Usage", "FAQ"]
+    "h2": [
+      "Usage",
+      "FAQ"
+    ]
   },
   "intro": "Crossfade a dusk scene into night as a scroll container advances.",
   "useCases": [],
@@ -39,5 +42,10 @@
       "heading": "Usage",
       "body": "Use day and night for decorative layer artwork, and children for foreground content. The sky still crossfades with reduced motion enabled and the sun and moon stay in place."
     }
+  ],
+  "tutorial": [
+    "Pass an overflowing container ref to SunsetScroll so scrolling drives the backdrop from dusk to night.",
+    "Read normalized progress in the children render function to coordinate foreground content with the backdrop.",
+    "Verify text contrast throughout the transition and test keyboard scrolling with the container focused."
   ]
 }
