@@ -1,0 +1,24 @@
+name: Capture privacy footer visual references
+
+on:
+  push:
+    branches: [codex/privacy-footer-reference-capture]
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture references in the pinned ARM64 browser image
+        run: bash scripts/visualguard/run-container.sh update
+      - name: Upload the candidate reference sets
+        uses: actions/upload-artifact@v4
+        with:
+          name: privacy-footer-candidate-references
+          path: apps/component-library/visualguard-results/candidate-baselines/
+          if-no-files-found: error
+          retention-days: 1
