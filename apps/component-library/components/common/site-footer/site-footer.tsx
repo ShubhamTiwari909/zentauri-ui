@@ -41,6 +41,7 @@ const footerLinkGroups: FooterLinkGroup[] = [
         ["Contact", "GitHub"].includes(item.label),
       ),
       { href: "/privacy", label: "Privacy" },
+      { href: "/privacy#analytics", label: "Cookie settings" },
     ],
   },
 ];
