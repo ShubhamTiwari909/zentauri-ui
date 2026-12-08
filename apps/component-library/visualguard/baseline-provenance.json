@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "aed2e6fdf33fd21e4789aa4ada481997de9d7763",
-  "sourceDescription": "PR #195 puts the wordmark in the mobile header layout and adjusts its spacing. PR #196 refines the native palette selector with a swatch, rounded outline, and inset chevron.",
+  "sourceRevision": "f13683771004483bc563cb24d8ed510b15e9d3ea",
+  "sourceDescription": "PR #202 adds a Cookie settings footer link that points to the existing Privacy Notice consent controls.",
   "visualguard": "3.1.0",
   "playwright": "1.58.2",
   "image": "mcr.microsoft.com/playwright:v1.58.2-jammy@sha256:4698a73749c5848d3f5fcd42a2174d172fcad2b2283e087843b115424303a565",
@@ -8,11 +8,11 @@
   "node": "24.13.0",
   "locale": "en-US",
   "timezone": "UTC",
-  "reviewStatus": "Captured 76 cases and 88 complete reference sets in the pinned Linux ARM64 container. Verified matching rendering fingerprints and image dimensions, and reviewed the header changes in desktop, mobile, narrow, enlarged editorial, and Arabic right-to-left captures.",
-  "verifiedOn": "2026-12-07",
+  "reviewStatus": "Captured 76 cases and 88 complete reference sets in GitHub Actions run 48015431188 using the pinned Linux ARM64 environment. Verified matching identities and rendering fingerprints. Reviewed the footer at desktop, mobile and narrow widths and checked for changes outside the footer. Two list screenshots had only single-channel-step shadow differences outside the footer, below the existing comparator sensitivity.",
+  "verifiedOn": "2026-12-08",
   "casesPassed": 76,
   "checkpoints": 88,
   "githubWorkflow": "Typography visual coverage fetches the pinned reference revision and runs the complete comparison matrix on pull requests.",
-  "baselineRevision": "179dd967cde084cdab2d65bd162a0567102f4048",
-  "previousBaselineRevision": "5edf6408a5408fde39133011fd6f995cfe8c4a0e"
+  "baselineRevision": "57db017a903e60bdbfe82872d557c1b0a31d8dac",
+  "previousBaselineRevision": "179dd967cde084cdab2d65bd162a0567102f4048"
 }
