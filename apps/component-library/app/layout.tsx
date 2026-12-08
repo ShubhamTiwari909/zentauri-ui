@@ -33,10 +33,10 @@ export default function RootLayout({
           <SiteSearchProvider>
             <div className="flex min-h-0 flex-1 flex-col">{children}</div>
             <SiteFooter />
+            <GoogleAnalytics />
           </SiteSearchProvider>
         </SitePaletteProvider>
       </PageWrapper>
-      <GoogleAnalytics />
     </html>
   );
 }
