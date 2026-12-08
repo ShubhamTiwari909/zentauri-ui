@@ -1,10 +1,10 @@
 import { SitePaletteProvider } from "@zentauri-ui/shared/site-palette";
 import { SitePaletteInit } from "@zentauri-ui/shared/site-palette/init";
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
 import { previewSeoMetadataBase } from "@/lib/preview-seo";
 import { LibraryJsonLd } from "@/components/seo/library-json-ld";
+import { GoogleAnalytics } from "@/components/common/google-analytics";
 import PageWrapper from "@/components/common/PageWrapper";
 import { SiteFooter } from "@/components/common/site-footer";
 import { SiteSearchProvider } from "@/components/common/site-search/site-search-provider";
@@ -36,16 +36,7 @@ export default function RootLayout({
           </SiteSearchProvider>
         </SitePaletteProvider>
       </PageWrapper>
-      <Script id="google-tag-manager-init" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-        `}
-      </Script>
-      <Script
-        src="https://www.googletagmanager.com/gtm.js?id=GTM-WXRDTW7K"
-        strategy="afterInteractive"
-      />
+      <GoogleAnalytics />
     </html>
   );
 }
