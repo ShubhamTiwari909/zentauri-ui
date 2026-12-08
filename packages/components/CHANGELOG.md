@@ -1,5 +1,41 @@
 # @zentauri-ui/zentauri-components Changelog
 
+## 3.0.1
+
+### Patch Changes
+
+- Add npm keywords for React 19, Tailwind CSS v4, Framer Motion, motion primitives, UI components, and React hooks. Include a typography usage example in CLI search and info output.
+
+## 3.0.0
+
+### Major Changes
+
+- deb4cc1: Zentauri UI 3.0 adds 34 UI entries, four hooks, and four animation entries since 2.18.0.
+  - **Workflow and AI UI:** Conversation Thread, Prompt Composer, Source Citation, Time Field, Tool Approval Card, and Color Picker. The Agent Workspace recipe shows how to compose these primitives into a complete workflow.
+  - **Form and navigation primitives:** Input Group, Mention Input, Toggle Group, Month Picker, Menubar, and Bottom Navigation.
+  - **Motion Lab:** Book Flip, Flashlight Mode, Follow Text, Glass Shatter, Liquid Glass, Photo Trail, Pond Ripple, Pour Scroll, Silk Page, and Sunset Scroll.
+  - **Workflow hooks:** `useAbortableTask`, `useAutosave`, `useEventSource`, and `useScrollAnchor`.
+  - **Animation entries:** List Presence, Shared Layout Transition, Auto Height Collapse, and Status Transition.
+  - **CLI and docs:** Search the component catalog by task, get structured results from `search --json` and `info --json`, and find recipe dependencies and component CSS variables from the docs.
+
+  Update with `pnpm add @zentauri-ui/zentauri-components@3.0.0`. If you vendor source with the CLI, review and apply updates to your local copies separately.
+
+### Minor Changes
+
+- aa26e5b: Add Story Viewer, Swipe Actions, Reaction Bar, Wheel Picker, Short Video Feed, and Visual Preset Picker with theme tokens, keyboard controls, interactive examples, and CLI support.
+- e4600ca: Add Confirmation Dialog with 26 appearances, accessible keyboard behavior, and pending and retry states for async actions. Include a task-based CLI entry and an interactive async delete example.
+- d7d12bc: Add the Filter Bar recipe for filtering an orders table by date range and multiple statuses. Expose the copyable example and dependency information through CLI search and info.
+
+  Add spacing to the built-in Confirmation Dialog trigger.
+
+- db8a05e: Add Number Field with 26 light and dark appearances, optional bounds, keyboard and button stepping, and controlled or uncontrolled values. Include an interactive quantity example and task-based CLI discovery.
+- 6e642fd: Add a responsive Sidebar with 26 light and dark appearances and an interactive App Shell example. Add task-based CLI search and machine-readable component details with usage examples.
+- 653a3e1: Add ZuiElectricBorder, an original SVG electric frame with theme-aware appearances, cursor surges, activation pulses, bounded sparks, and a static reduced-motion fallback. Include CLI installation, public types and tokens, and the interactive documentation preview.
+- 0c61ad2: Add Tag Input with 26 light and dark appearances, keyboard removal, paste-to-add, and validation for individual tags. Include an interactive email example and task-based CLI discovery.
+- 809c0f7: Add Tool Run Card with 26 light and dark appearances, four tool execution states, expandable input and output, and an optional retry action. Include an Agent Run Inspector example and task-based CLI discovery.
+
+  Give the Filter Bar status menu more room and stack the filters on small screens.
+
 ## 2.18.0
 
 ### Minor Changes
