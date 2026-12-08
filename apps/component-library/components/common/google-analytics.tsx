@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 const MEASUREMENT_ID = "G-ETR31C9BK9";
 const DISABLE_ANALYTICS = `ga-disable-${MEASUREMENT_ID}` as const;
@@ -18,11 +18,6 @@ let sessionConsent: Consent | null = null;
 declare global {
   interface Window {
     [DISABLE_ANALYTICS]?: boolean;
-    gtag?: (
-      command: "event",
-      name: "page_view",
-      parameters: { page_location: string; page_referrer: string },
-    ) => void;
   }
 }
 
@@ -146,23 +141,6 @@ export function GoogleAnalytics() {
 }
 
 function AnalyticsTracker() {
-  const pathname = usePathname();
-  const [isReady, setIsReady] = useState(false);
-  const previousPage = useRef<string>(null);
-
-  useEffect(() => {
-    if (!isReady || window[DISABLE_ANALYTICS] || !window.gtag) return;
-
-    const pageLocation = window.location.origin + pathname;
-    if (pageLocation === previousPage.current) return;
-
-    window.gtag("event", "page_view", {
-      page_location: pageLocation,
-      page_referrer: previousPage.current ?? document.referrer,
-    });
-    previousPage.current = pageLocation;
-  }, [isReady, pathname]);
-
   return (
     <>
       <Script id="google-analytics-init" strategy="afterInteractive">
@@ -171,7 +149,6 @@ function AnalyticsTracker() {
           function gtag() { window.dataLayer.push(arguments); }
           gtag('js', new Date());
           gtag('config', '${MEASUREMENT_ID}', {
-            send_page_view: false,
             cookie_domain: 'none',
             allow_google_signals: false,
             allow_ad_personalization_signals: false
@@ -181,7 +158,6 @@ function AnalyticsTracker() {
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`}
         strategy="afterInteractive"
-        onReady={() => setIsReady(true)}
       />
     </>
   );
