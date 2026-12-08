@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 const MEASUREMENT_ID = "G-ETR31C9BK9";
 const DISABLE_ANALYTICS = `ga-disable-${MEASUREMENT_ID}` as const;
@@ -28,6 +28,14 @@ function getConsent(): Consent | null {
     return value === "allowed" || value === "declined" ? value : null;
   } catch {
     return sessionConsent;
+  }
+}
+
+function clearAnalyticsCookies() {
+  for (const name of ["_ga", `_ga_${MEASUREMENT_ID.slice(2)}`]) {
+    const expiredCookie = `${name}=; Max-Age=0; Path=/`;
+    document.cookie = expiredCookie;
+    document.cookie = `${expiredCookie}; Domain=${window.location.hostname}`;
   }
 }
 
@@ -58,10 +66,7 @@ function setConsent(consent: Consent) {
   const isAllowed = consent === "allowed";
   window[DISABLE_ANALYTICS] = !isAllowed;
   if (!isAllowed) {
-    const streamCookie = `_ga_${MEASUREMENT_ID.slice(2)}`;
-    for (const name of ["_ga", streamCookie]) {
-      document.cookie = `${name}=; Max-Age=0; Path=/`;
-    }
+    clearAnalyticsCookies();
   }
   try {
     window.localStorage.setItem(CONSENT_KEY, consent);
@@ -115,6 +120,10 @@ export function GoogleAnalytics() {
   const consent = useConsent();
   const pathname = usePathname();
 
+  useEffect(() => {
+    if (consent === null || consent === "declined") clearAnalyticsCookies();
+  }, [consent]);
+
   if (consent === "allowed") return <AnalyticsTracker />;
   if (consent !== null || pathname === "/privacy") return null;
 
@@ -127,7 +136,7 @@ export function GoogleAnalytics() {
         Optional analytics
       </h2>
       <p className="text-sm leading-relaxed">
-        We use Google Analytics to count page visits if you allow it.{" "}
+        If you allow analytics, Google Analytics uses cookies to measure visits.{" "}
         <Link
           href="/privacy#analytics"
           className="text-site-accent underline underline-offset-4"
