@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { previewSeoMetadataBase } from "@/lib/preview-seo";
 import { LibraryJsonLd } from "@/components/seo/library-json-ld";
+import { GoogleAnalytics } from "@/components/common/google-analytics";
 import PageWrapper from "@/components/common/PageWrapper";
 import { SiteFooter } from "@/components/common/site-footer";
 import { SiteSearchProvider } from "@/components/common/site-search/site-search-provider";
@@ -32,6 +33,7 @@ export default function RootLayout({
           <SiteSearchProvider>
             <div className="flex min-h-0 flex-1 flex-col">{children}</div>
             <SiteFooter />
+            <GoogleAnalytics />
           </SiteSearchProvider>
         </SitePaletteProvider>
       </PageWrapper>

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AnalyticsPreferences } from "@/components/common/google-analytics";
 import { SiteHeader } from "@/components/common/site-header";
 
 export const metadata: Metadata = {
   title: "Privacy | Zentauri UI",
   description:
-    "How the Zentauri UI documentation site handles contact information.",
+    "How Zentauri UI handles contact information and optional site analytics.",
 };
 
 export default function PrivacyPage() {
@@ -39,6 +40,17 @@ export default function PrivacyPage() {
               fields. Your browser may also remember site preferences such as
               your theme.
             </p>
+          </section>
+          <section id="analytics" className="space-y-3">
+            <h2 className="text-xl font-semibold text-white">
+              Optional analytics
+            </h2>
+            <p>
+              If you allow analytics, Google Analytics uses cookies to measure
+              which pages people visit. This browser remembers your choice,
+              and you can change it here at any time.
+            </p>
+            <AnalyticsPreferences />
           </section>
           <section className="space-y-2">
             <h2 className="text-xl font-semibold text-white">
