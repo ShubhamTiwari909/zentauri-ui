@@ -1,7 +1,7 @@
 {
   "category": "Motion Lab",
-  "title": "React Scroll-Driven Liquid Fill Animation",
-  "description": "Fill a vessel as a scroll container advances.",
+  "title": "Pour Scroll – React Liquid Fill on Scroll",
+  "description": "Fill a vessel as users scroll in React. Try the Pour Scroll demo, copy the TypeScript example, and theme the liquid with Tailwind CSS v4.",
   "keywords": [
     "pour scroll",
     "scroll fill vessel",
@@ -11,13 +11,13 @@
     "Tailwind CSS"
   ],
   "og": {
-    "title": "React Scroll-Driven Liquid Fill Animation",
-    "description": "Fill a vessel as a scroll container advances.",
+    "title": "Pour Scroll – React Liquid Fill on Scroll",
+    "description": "Fill a vessel as users scroll in React. Try the Pour Scroll demo, copy the TypeScript example, and theme the liquid with Tailwind CSS v4.",
     "type": "website"
   },
   "twitter": {
-    "title": "React Scroll-Driven Liquid Fill Animation",
-    "description": "Fill a vessel as a scroll container advances.",
+    "title": "Pour Scroll – React Liquid Fill on Scroll",
+    "description": "Fill a vessel as users scroll in React. Try the Pour Scroll demo, copy the TypeScript example, and theme the liquid with Tailwind CSS v4.",
     "card": "summary_large_image"
   },
   "canonicalPath": "/preview/components/pour-scroll",
@@ -25,27 +25,48 @@
   "headings": {
     "h1": "Pour Scroll",
     "h2": [
-      "Usage",
+      "How scroll drives the liquid fill",
+      "Common use cases",
       "FAQ"
     ]
   },
-  "intro": "Fill a vessel as a scroll container advances.",
-  "useCases": [],
+  "intro": "Pour Scroll is a React component that fills a vessel as users scroll. Try the demo, then copy the TypeScript example to build a liquid progress indicator for an article, product story, or onboarding flow.",
+  "useCases": [
+    "Show reading progress alongside an article that scrolls inside a panel.",
+    "Fill a product illustration as visitors move through a story.",
+    "Use a controlled fill to visualize progress through an onboarding flow."
+  ],
   "faqs": [
     {
+      "question": "Why is the vessel still empty when I scroll?",
+      "answer": "Attach scrollRef to the mounted element that actually scrolls. Give it a bounded height and vertical overflow, then add enough content for it to scroll. The observed progress stays at 0 while the container has no overflow."
+    },
+    {
+      "question": "Can I drive Pour Scroll with page scroll?",
+      "answer": "Yes. Measure page scroll progress in your app and pass the fraction to the progress prop. Leave scrollRef out when the app owns the progress value."
+    },
+    {
+      "question": "Does Pour Scroll require Framer Motion?",
+      "answer": "Pour Scroll uses a scroll listener and CSS transforms. Install Zentauri UI and configure Tailwind CSS v4 to scan its source classes."
+    },
+    {
       "question": "How do I try the effect without a mouse?",
-      "answer": "Scroll inside the preview, drag the scrollbar, or focus it and use the arrow keys."
+      "answer": "Tab to the labeled scroll region, then use the Up and Down arrow keys to change the fill."
     }
   ],
   "sections": [
     {
-      "heading": "Usage",
-      "body": "Pass scrollRef to observe a vertical scroller or supply progress from 0 to 1. A child function receives the normalized fill amount to render a label."
+      "heading": "How scroll drives the liquid fill",
+      "body": "PourScroll measures how far an overflowing container has scrolled and converts that distance to a value from 0 to 1. The vessel is empty at 0 and full at 1. Use the children render function to show a percentage alongside the fill.\n\nPass progress to drive the fill from your own state, such as page scroll or a step counter. A supplied progress value takes precedence over scrollRef. To change the liquid gradient, override the --zui-pour-scroll-liquid CSS variable and its dark-mode counterpart."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
     }
   ],
   "tutorial": [
-    "Place PourScroll beside an overflowing scroll container in a relatively positioned wrapper. Pass the container ref as scrollRef.",
-    "Use the children render function to show a label based on normalized progress from 0 to 1.",
-    "Give the scroll region a label and keyboard focus, then test the animation with both a trackpad and the arrow keys."
+    "Copy the example into a client component. Attach scrollRef to the vertical scroll region that should drive the fill.",
+    "Give the scroll region a bounded height and enough content to overflow. In the demo, the region covers the vessel and a taller inner element provides the scroll distance.",
+    "Multiply the children render function’s progress value by 100 to show a percentage. Check that the value updates when you scroll with the keyboard."
   ]
 }
