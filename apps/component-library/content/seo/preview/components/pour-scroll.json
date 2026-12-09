@@ -24,11 +24,7 @@
   "cssVariableReference": "pour-scroll",
   "headings": {
     "h1": "Pour Scroll",
-    "h2": [
-      "How scroll drives the liquid fill",
-      "Common use cases",
-      "FAQ"
-    ]
+    "h2": ["How scroll drives the liquid fill", "Common use cases", "FAQ"]
   },
   "intro": "Pour Scroll is a React component that fills a vessel as users scroll. Try the demo, then copy the TypeScript example to build a liquid progress indicator for an article, product story, or onboarding flow.",
   "useCases": [
