@@ -48,7 +48,7 @@ import {
 } from "./workspace";
 
 export type ServerOptions = {
-  /** Where relative paths resolve. Defaults to the process's working directory. */
+  /** Root for local file access and relative paths. Defaults to the process's working directory. */
   cwd?: string;
 };
 
@@ -428,14 +428,22 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     "open_project_file",
     {
       title: "Open a project file",
-      description: `Open a ${BRAND.projectFileExtension} file (relative paths resolve against ${cwd}). Older schema versions are migrated. An invalid file still opens, with its issues, so it can be fixed.`,
+      description: `Open a ${BRAND.projectFileExtension} file (file access is restricted to ${cwd}). Older schema versions are migrated. An invalid file still opens, with its issues, so it can be fixed.`,
       inputSchema: { path: z.string() },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     ({ path }) =>
       run(async () => {
-        const file = resolvePath(cwd, path);
+        const file = await resolvePath(cwd, path);
         const doc = await readProjectFile(file);
+        if (
+          !doc ||
+          typeof doc !== "object" ||
+          !Object.hasOwn(doc, "schemaVersion") ||
+          !["project", "elements", "timelines"].some((field) => Object.hasOwn(doc, field))
+        ) {
+          throw new FileError(`${file} does not look like a Motion Studio project.`);
+        }
         const validation = validate(doc);
         // A valid file opens migrated to the current version, defaults filled in.
         const draft = toDraft(validation.ok ? validation.project : doc);
@@ -463,8 +471,11 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     ({ projectId: id, path, overwrite }) =>
       run(async () => {
         const entry = workspace.get(id);
-        const file = path === undefined ? entry.file : projectPath(cwd, path);
-        if (file === undefined) throw new EditError("This project has no file yet: pass a path.");
+        if (path === undefined && entry.file === undefined) {
+          throw new EditError("This project has no file yet: pass a path.");
+        }
+        const file =
+          path === undefined ? await resolvePath(cwd, entry.file!) : await projectPath(cwd, path);
         const validation = validate(entry.draft);
         if (!validation.ok) {
           throw new EditError(
@@ -507,10 +518,7 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
         styling: option(unique("styling")),
         engine: option(unique("engine")),
         language: option(unique("language")),
-        outDir: z
-          .string()
-          .optional()
-          .describe(`Folder to write the export into; relative paths resolve against ${cwd}.`),
+        outDir: z.string().optional().describe(`Folder within ${cwd} to write the export into.`),
         overwrite: z
           .boolean()
           .default(false)
@@ -555,7 +563,9 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
         }
         const bundle = await formatBundle(exportProject(validation.project, options));
         const written = args.outDir
-          ? await writeBundle(resolvePath(cwd, args.outDir), bundle, { overwrite: args.overwrite })
+          ? await writeBundle(cwd, await resolvePath(cwd, args.outDir), bundle, {
+              overwrite: args.overwrite,
+            })
           : undefined;
         const contents = args.contents ?? (written ? "none" : "main");
         return {

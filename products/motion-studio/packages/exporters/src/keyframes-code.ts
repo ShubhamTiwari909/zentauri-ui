@@ -160,7 +160,7 @@ export function keyframesStylesheet(project: Project): string {
 
   return [
     `/*`,
-    ` * ${project.project.name}: the animation, as CSS keyframes. The browser plays it with no`,
+    ` * ${project.project.name.replaceAll("*/", "* /").replace(/[\r\n]+/g, " ")}: the animation, as CSS keyframes. The browser plays it with no`,
     ` * script; selectors use the layers' data attributes, so it works whatever styles them.`,
     ` */`,
     ...variables.flatMap((variable) => [

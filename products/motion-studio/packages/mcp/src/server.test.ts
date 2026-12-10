@@ -1,4 +1,4 @@
-import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -13,7 +13,7 @@ let dir: string;
 let client: Client;
 
 beforeAll(async () => {
-  dir = await mkdtemp(join(tmpdir(), "motion-studio-mcp-"));
+  dir = await realpath(await mkdtemp(join(tmpdir(), "motion-studio-mcp-")));
 });
 
 afterAll(async () => {
@@ -275,6 +275,51 @@ describe("the server", () => {
     expect((await call("open_project_file", { path: "not-json.motionstudio.json" })).isError).toBe(
       true,
     );
+  });
+
+  it("does not return unrelated JSON documents as repairable projects", async () => {
+    await writeFile(join(dir, "settings.json"), JSON.stringify({ settings: "not a project" }));
+    const result = await call("open_project_file", { path: "settings.json" });
+    expect(result).toMatchObject({
+      isError: true,
+      value: expect.stringContaining("does not look like"),
+    });
+    expect(result.value).not.toContain("not a project");
+  });
+
+  it("keeps file tools inside the workspace and preserves files behind symlinks", async () => {
+    const other = await mkdtemp(join(tmpdir(), "motion-studio-mcp-other-"));
+    try {
+      const destination = join(other, "outside.json");
+      await writeFile(destination, "{}");
+      await symlink(destination, join(dir, "linked.json"));
+      await symlink(other, join(dir, "linked-folder"), "dir");
+      await call("get_sample", { id: "hero-entrance", open: true });
+
+      expect(await call("open_project_file", { path: destination })).toMatchObject({
+        isError: true,
+      });
+      expect(await call("open_project_file", { path: "linked.json" })).toMatchObject({
+        isError: true,
+      });
+      expect(
+        await call("save_project_file", {
+          projectId: "hero-entrance",
+          path: "linked.json",
+          overwrite: true,
+        }),
+      ).toMatchObject({ isError: true });
+      expect(
+        await call("export_project", {
+          projectId: "hero-entrance",
+          outDir: "linked-folder",
+          overwrite: true,
+        }),
+      ).toMatchObject({ isError: true });
+      expect(await readFile(destination, "utf8")).toBe("{}");
+    } finally {
+      await rm(other, { recursive: true, force: true });
+    }
   });
 
   it("exports to any target, returning the code or writing the files", async () => {

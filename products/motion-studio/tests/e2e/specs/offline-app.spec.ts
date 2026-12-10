@@ -39,6 +39,32 @@ test("installs as an app, with a manifest and icons", async ({ page, request }) 
   expect(manifest.icons.some((icon) => icon.purpose === "maskable")).toBe(true);
 });
 
+test("blocks external image requests in the production editor", async ({ page }) => {
+  const response = await page.goto(APP);
+  expect(response?.headers()["content-security-policy"]).toContain("img-src 'self' data: blob:");
+  let networkRequested = false;
+  await page.route("https://example.invalid/studio-test-image.png", async (route) => {
+    networkRequested = true;
+    await route.abort();
+  });
+  const blocked = await page.evaluate(async () => {
+    const violation = new Promise<string>((resolve) => {
+      window.addEventListener(
+        "securitypolicyviolation",
+        (event) => resolve(event.effectiveDirective),
+        {
+          once: true,
+        },
+      );
+    });
+    const image = new Image();
+    image.src = "https://example.invalid/studio-test-image.png";
+    return violation;
+  });
+  expect(blocked).toBe("img-src");
+  expect(networkRequested).toBe(false);
+});
+
 test("opens and works with no network once it has loaded", async ({ page, context }) => {
   await install(page);
   await context.setOffline(true);

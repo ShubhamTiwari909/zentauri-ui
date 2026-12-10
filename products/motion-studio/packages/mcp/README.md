@@ -7,7 +7,7 @@ pnpm --filter @motion-studio/mcp build
 claude mcp add motion-studio -- node "$PWD/products/motion-studio/packages/mcp/dist/cli.js"
 ```
 
-`--dir <folder>` sets where relative paths resolve; it defaults to the folder the client starts the server in.
+`--dir <folder>` sets the allowed workspace for file reads and writes. It defaults to the folder where the client starts the server. Relative paths resolve there, and paths through symlinks inside the workspace are refused.
 
 | Kind      | What it offers                                                                                                                                                                                                                                                                                                |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

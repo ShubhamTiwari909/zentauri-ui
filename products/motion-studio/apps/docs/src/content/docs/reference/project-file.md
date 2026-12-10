@@ -122,7 +122,7 @@ And by type:
 | `ellipse` | None                                                                                                       |
 | `group`   | None. A group draws nothing itself; it moves, scales, rotates and fades its children.                      |
 | `path`    | `d`: SVG path data in the coordinates of `viewBox`, `[x, y, width, height]`. Drawn stretched to the frame. |
-| `image`   | `src`: the image, usually a data URL. `alt`: its text alternative.                                         |
+| `image`   | `src`: the image. Use an embedded data URL for previewing in the editor. `alt`: its text alternative.      |
 
 ### Style
 

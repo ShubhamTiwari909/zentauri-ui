@@ -94,7 +94,7 @@ Every edit returns the project's validation, so the assistant sees a mistake, su
 ## Good to know
 
 - Projects the assistant is working on live in the server's memory until it saves them. Ask it to save before you close the client.
-- The server reads and writes files with your permissions, wherever the assistant asks. It won't overwrite an existing project file or write an export into a folder that has files in it unless asked to, and your client shows each tool call before or as it runs.
+- The file tools are confined to the working directory or the folder selected with `--dir`. Paths through symlinks inside that folder are refused. Existing files and non-empty export folders require overwrite permission, except when saving a project back to its own file.
 - Hidden layers are left out of exports, as in the editor, and the export says which.
 
 Why the server works the way it does is in [ADR 0025](../../decisions/0025-mcp-server/).

@@ -4,7 +4,7 @@ import { parseArgs } from "node:util";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { createServer } from "./server";
 
-// `--dir <folder>`: where relative paths resolve, for clients that start servers elsewhere
+// `--dir <folder>`: allowed file workspace, for clients that start servers elsewhere
 // (Claude Desktop starts them in its own folder). Defaults to the working directory.
 const { values } = parseArgs({ options: { dir: { type: "string" } } });
 const server = createServer({ cwd: resolve(values.dir ?? process.cwd()) });

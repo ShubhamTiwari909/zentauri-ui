@@ -36,6 +36,34 @@ const read = (bundle: ExportBundle, path: string) => {
 
 const main = (bundle: ExportBundle) => read(bundle, bundle.main);
 
+describe("project strings in generated templates", () => {
+  it("keeps braces in Astro names, titles and text literal", async () => {
+    const project = load();
+    project.project.name = "Label {42}";
+    const layer = project.elements.find((element) => element.type === "text")!;
+    layer.content = "Value {42} & more";
+
+    const bundle = await formatBundle(exportProject(project, target({ framework: "astro" })));
+    const page = read(bundle, "src/pages/index.astro");
+    const component = read(bundle, "src/components/Label42.astro");
+    for (const contents of [page, component]) {
+      expect(contents).not.toContain("{42}");
+      expect(contents).toMatch(/(?:&#123;|&#x7b;)42(?:&#125;|&#x7d;)/i);
+    }
+  });
+
+  it("keeps quotes and ampersands in React image attributes", async () => {
+    const project = load("product-card");
+    project.project.name = 'Rock & "Roll"';
+    const image = project.elements.find((element) => element.type === "image")!;
+    image.alt = 'Rock & "Roll"';
+    const bundle = await formatBundle(exportProject(project, target({ framework: "react" })));
+    const component = read(bundle, "src/RockRoll.jsx");
+    expect(component).toMatch(/aria-label=\{['"]Rock & /);
+    expect(component).toMatch(/alt=\{['"]Rock & /);
+  });
+});
+
 describe("every export target", () => {
   it("covers each framework's stylings × 4 engines × 2 languages: 96 targets", () => {
     // Vanilla, Astro and Svelte with CSS or Tailwind; React and Vue with CSS Modules too;

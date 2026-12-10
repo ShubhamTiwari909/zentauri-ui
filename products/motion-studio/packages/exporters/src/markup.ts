@@ -21,15 +21,21 @@ import { escapeHtml, htmlText, jsxText, slug } from "./naming";
 import { clickTargets } from "./interactions";
 
 /**
- * HTML for Vanilla and Astro, JSX for React, and Vue and Svelte templates: HTML in which `{`
- * starts code, so braces are escaped.
+ * HTML for Vanilla, JSX for React, and template markup for Astro, Vue and Svelte.
  */
-export type Flavour = "html" | "jsx" | "vue" | "svelte";
+export type Flavour = "html" | "astro" | "jsx" | "vue" | "svelte";
 
 const braces = (text: string) => text.replaceAll("{", "&#123;").replaceAll("}", "&#125;");
+export const astroText = (text: string) => braces(htmlText(text));
 /** An attribute value, escaped for the flavour (HTML-like flavours only). */
 const attribute = (flavour: Flavour, value: string) =>
-  flavour === "vue" || flavour === "svelte" ? braces(escapeHtml(value)) : escapeHtml(value);
+  flavour === "html" ? escapeHtml(value) : braces(escapeHtml(value));
+
+/** JSX attribute quotes are HTML-like; JS escapes only work inside an expression. */
+const jsxAttribute = (value: string) => {
+  const literal = JSON.stringify(value);
+  return /["&<>{}\\\r\n\t]/.test(value) ? `{${literal}}` : literal;
+};
 
 /**
  * Text content in a flavour. Vue and Svelte collapse runs of whitespace in template text, even
@@ -39,6 +45,7 @@ const attribute = (flavour: Flavour, value: string) =>
 function text(flavour: Flavour, value: string): string {
   if (flavour === "jsx") return jsxText(value);
   if (flavour === "html") return htmlText(value);
+  if (flavour === "astro") return astroText(value);
   if (!/[{}<>&\n\t]| {2}|^\s|\s$/.test(value)) return htmlText(value);
   const literal = JSON.stringify(value);
   // In Vue, "}}" would end the interpolation and "<" could read as a tag: escape both in the string.
@@ -96,7 +103,7 @@ function element(
   const cls = (names: string) => classAttribute(flavour, classes, names);
   // A click target is a button: focusable, announced, and pressed with Enter or Space too.
   const button = clickTargets(project).has(el.id);
-  const label = html ? `"${attribute(flavour, el.name)}"` : JSON.stringify(el.name);
+  const label = html ? `"${attribute(flavour, el.name)}"` : jsxAttribute(el.name);
   const role = button
     ? ` role="button" ${html ? `tabindex="0"` : `tabIndex={0}`}${el.type === "text" ? "" : ` aria-label=${label}`}`
     : "";
@@ -129,7 +136,7 @@ function element(
       return [
         html
           ? `${indent}<img ${attrs} src="${attribute(flavour, el.src)}" alt="${attribute(flavour, el.alt)}" />`
-          : `${indent}<img ${attrs} src=${JSON.stringify(el.src)} alt=${JSON.stringify(el.alt)} />`,
+          : `${indent}<img ${attrs} src=${jsxAttribute(el.src)} alt=${jsxAttribute(el.alt)} />`,
       ];
     case "path": {
       // An inline SVG stretched to the frame; its stroke keeps its width (vector-effect).
@@ -139,7 +146,7 @@ function element(
       const attributes = pathAttributes(rest ? { ...el, d: rest } : el).map(([name, value]) =>
         html
           ? `${name}="${attribute(flavour, value)}"`
-          : `${name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())}=${JSON.stringify(value)}`,
+          : `${name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())}=${jsxAttribute(value)}`,
       );
       const dash = html
         ? `style="stroke-dashoffset: ${PATH_DASH_OFFSET}"`
@@ -180,7 +187,7 @@ export function stageMarkup(
 ): string[] {
   const label =
     flavour === "jsx"
-      ? JSON.stringify(project.project.name)
+      ? jsxAttribute(project.project.name)
       : `"${attribute(flavour, project.project.name)}"`;
   const stage = [
     `<${tag}${extra} ${classAttribute(flavour, classes, classes.stage)} data-ms-stage="${slug(project.project.name)}" aria-label=${label}>`,

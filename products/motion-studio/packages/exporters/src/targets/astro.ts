@@ -1,5 +1,5 @@
-import { stageMarkup } from "../markup";
-import { componentName, escapeHtml, slug } from "../naming";
+import { astroText, stageMarkup } from "../markup";
+import { componentName, slug } from "../naming";
 import { ANIMATION_CSS_NOTE, file, indented, json, pageCss, TRIGGER_SCRIPT_NOTE } from "./shared";
 import type { FrameworkAdapter } from "./types";
 
@@ -53,7 +53,7 @@ export const astro: FrameworkAdapter = {
           "astro",
           [
             ...(animationCss ? [`---`, `import "./${name}.animation.css";`, `---`, ``] : []),
-            ...stageMarkup(project, "html", classes, { tag: "section" }),
+            ...stageMarkup(project, "astro", classes, { tag: "section" }),
             ...(hasScript
               ? [
                   ``,
@@ -82,7 +82,7 @@ export const astro: FrameworkAdapter = {
             `  <head>`,
             `    <meta charset="utf-8" />`,
             `    <meta name="viewport" content="width=device-width, initial-scale=1" />`,
-            `    <title>${escapeHtml(project.project.name)}</title>`,
+            `    <title>${astroText(project.project.name)}</title>`,
             `  </head>`,
             `  <body>`,
             `    <${name} />`,
