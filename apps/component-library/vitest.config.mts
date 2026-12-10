@@ -35,6 +35,18 @@ export default defineConfig({
         find: /^react-dom\/client$/,
         replacement: require.resolve("react-dom/client"),
       },
+      // The editor hooks must use the docs app's React peer instance.
+      {
+        find: /^@tiptap\/react$/,
+        replacement: require.resolve("@tiptap/react"),
+      },
+      {
+        find: /^@zentauri-ui\/zentauri-components\/ui\/rich-text-field\/(content|document)$/,
+        replacement: path.resolve(
+          repoRoot,
+          "packages/components/src/ui/rich-text-field/$1",
+        ),
+      },
       {
         find: /^framer-motion$/,
         replacement: require.resolve("framer-motion"),

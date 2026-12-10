@@ -624,6 +624,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Forms",
   },
   {
+    id: "rich-text-field",
+    name: "Rich Text Field",
+    description:
+      "Edit formatted text with a configurable toolbar and persist the document as versioned JSON.",
+    href: "/preview/components/rich-text-field",
+    badge: "Forms",
+  },
+  {
     id: "otp-input",
     name: "OTP input",
     description:

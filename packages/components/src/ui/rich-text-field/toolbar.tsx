@@ -1,0 +1,270 @@
+"use client";
+
+import { useEditorState } from "@tiptap/react";
+import type { ChainedCommands, Editor } from "@tiptap/core";
+import { useId, useState } from "react";
+import {
+  LuBold,
+  LuCode,
+  LuCodeXml,
+  LuHeading1,
+  LuHeading2,
+  LuHeading3,
+  LuItalic,
+  LuLink,
+  LuList,
+  LuListOrdered,
+  LuQuote,
+  LuRedo2,
+  LuStrikethrough,
+  LuUnderline,
+  LuUndo2,
+} from "react-icons/lu";
+import {
+  zuiRichTextFieldAction,
+  zuiRichTextFieldToolbar,
+} from "../../design-system/rich-text-field";
+import { Button } from "../buttons";
+import { isRichTextLink } from "./schema";
+import type { RichTextFieldProps, RichTextTool } from "./types";
+
+const tools = {
+  bold: { label: "Bold", icon: LuBold, mark: "bold" },
+  italic: { label: "Italic", icon: LuItalic, mark: "italic" },
+  strike: { label: "Strikethrough", icon: LuStrikethrough, mark: "strike" },
+  underline: { label: "Underline", icon: LuUnderline, mark: "underline" },
+  inlineCode: { label: "Inline code", icon: LuCode, mark: "code" },
+  link: { label: "Link", icon: LuLink, mark: "link" },
+  heading1: { label: "Heading 1", icon: LuHeading1, level: 1 },
+  heading2: { label: "Heading 2", icon: LuHeading2, level: 2 },
+  heading3: { label: "Heading 3", icon: LuHeading3, level: 3 },
+  bulletList: { label: "Bulleted list", icon: LuList, node: "bulletList" },
+  orderedList: {
+    label: "Numbered list",
+    icon: LuListOrdered,
+    node: "orderedList",
+  },
+  blockquote: { label: "Quote", icon: LuQuote, node: "blockquote" },
+  codeBlock: { label: "Code block", icon: LuCodeXml, node: "codeBlock" },
+  undo: { label: "Undo", icon: LuUndo2 },
+  redo: { label: "Redo", icon: LuRedo2 },
+} as const;
+
+const commands: Record<
+  Exclude<RichTextTool, "link">,
+  (chain: ChainedCommands) => ChainedCommands
+> = {
+  bold: (chain) => chain.toggleBold(),
+  italic: (chain) => chain.toggleItalic(),
+  strike: (chain) => chain.toggleStrike(),
+  underline: (chain) => chain.toggleUnderline(),
+  inlineCode: (chain) => chain.toggleCode(),
+  heading1: (chain) => chain.toggleHeading({ level: 1 }),
+  heading2: (chain) => chain.toggleHeading({ level: 2 }),
+  heading3: (chain) => chain.toggleHeading({ level: 3 }),
+  bulletList: (chain) => chain.toggleBulletList(),
+  orderedList: (chain) => chain.toggleOrderedList(),
+  blockquote: (chain) => chain.toggleBlockquote(),
+  codeBlock: (chain) => chain.toggleCodeBlock(),
+  undo: (chain) => chain.undo(),
+  redo: (chain) => chain.redo(),
+};
+
+const compact = [
+  "bold",
+  "italic",
+  "link",
+  "bulletList",
+  "undo",
+  "redo",
+] as const;
+const full = Object.keys(tools) as RichTextTool[];
+
+function pressed(editor: Editor, tool: RichTextTool) {
+  const item = tools[tool];
+  if ("mark" in item) return editor.isActive(item.mark);
+  if ("node" in item) return editor.isActive(item.node);
+  if ("level" in item) return editor.isActive("heading", { level: item.level });
+  return false;
+}
+
+export function RichTextToolbar({
+  editor,
+  disabled,
+  toolbar,
+  renderToolbar,
+}: {
+  editor: Editor;
+  disabled: boolean;
+  toolbar: NonNullable<RichTextFieldProps["toolbar"]>;
+  renderToolbar: RichTextFieldProps["renderToolbar"];
+}) {
+  const urlId = useId();
+  const [link, setLink] = useState<string | null>(null);
+  const [linkError, setLinkError] = useState(false);
+  const { activeTools, enabledTools } = useEditorState({
+    editor,
+    selector: ({ editor: instance }) => ({
+      activeTools: full.filter((tool) => pressed(instance, tool)),
+      enabledTools: full.filter((tool) =>
+        tool === "link"
+          ? instance.can().setLink({ href: "https://example.com" })
+          : commands[tool](instance.can().chain()).run(),
+      ),
+    }),
+  });
+
+  const isActive = (tool: RichTextTool) => activeTools.includes(tool);
+  const canRun = (tool: RichTextTool) =>
+    !disabled && enabledTools.includes(tool);
+
+  function run(tool: RichTextTool) {
+    if (!canRun(tool)) return;
+    if (tool === "link") {
+      setLink(editor.getAttributes("link").href ?? "");
+      setLinkError(false);
+      return;
+    }
+    commands[tool](editor.chain().focus()).run();
+  }
+
+  function closeLink() {
+    setLink(null);
+    setLinkError(false);
+    editor.commands.focus();
+  }
+
+  function applyLink() {
+    const href = link?.trim();
+    if (!isRichTextLink(href)) {
+      setLinkError(true);
+      return;
+    }
+    const chain = editor.chain().focus();
+    if (editor.state.selection.empty && !editor.isActive("link")) {
+      chain
+        .insertContent({
+          type: "text",
+          text: href,
+          marks: [{ type: "link", attrs: { href } }],
+        })
+        .run();
+    } else {
+      chain.extendMarkRange("link").setLink({ href }).run();
+    }
+    closeLink();
+  }
+
+  const visibleTools =
+    toolbar === "full" ? full : toolbar === "compact" ? compact : toolbar;
+  return (
+    <>
+      {renderToolbar
+        ? renderToolbar({ isActive, canRun, run })
+        : visibleTools &&
+          visibleTools.length > 0 && (
+            <div
+              role="group"
+              aria-label="Text formatting"
+              data-slot="rich-text-toolbar"
+              className={zuiRichTextFieldToolbar}
+            >
+              {[...new Set(visibleTools)].map((tool) => {
+                const { icon: Icon, label } = tools[tool];
+                return (
+                  <button
+                    key={tool}
+                    type="button"
+                    className={zuiRichTextFieldAction}
+                    title={label}
+                    aria-label={label}
+                    aria-pressed={
+                      tool === "undo" || tool === "redo"
+                        ? undefined
+                        : isActive(tool)
+                    }
+                    disabled={!canRun(tool)}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => run(tool)}
+                  >
+                    <Icon aria-hidden="true" className="size-4" />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+      {link !== null && !disabled && (
+        <div className={zuiRichTextFieldToolbar}>
+          <label className="sr-only" htmlFor={urlId}>
+            Link URL
+          </label>
+          <input
+            id={urlId}
+            autoFocus
+            type="text"
+            inputMode="url"
+            autoComplete="off"
+            spellCheck={false}
+            aria-invalid={linkError || undefined}
+            aria-describedby={linkError ? `${urlId}-error` : undefined}
+            className="min-h-9 min-w-36 flex-1 rounded-md border border-current/25 bg-transparent px-2.5 text-sm focus-visible:outline-2"
+            placeholder="https://example.com"
+            value={link}
+            onChange={(event) => {
+              setLink(event.target.value);
+              setLinkError(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                applyLink();
+              } else if (event.key === "Escape") {
+                event.preventDefault();
+                event.stopPropagation();
+                closeLink();
+              }
+            }}
+          />
+          <Button type="button" size="sm" onClick={applyLink}>
+            Apply link
+          </Button>
+          {isActive("link") && (
+            <Button
+              type="button"
+              size="sm"
+              appearance="outline"
+              onClick={() => {
+                editor
+                  .chain()
+                  .focus()
+                  .extendMarkRange("link")
+                  .unsetLink()
+                  .run();
+                closeLink();
+              }}
+            >
+              Remove link
+            </Button>
+          )}
+          <Button
+            type="button"
+            size="sm"
+            appearance="outline"
+            onClick={closeLink}
+          >
+            Cancel
+          </Button>
+          {linkError && (
+            <p
+              id={`${urlId}-error`}
+              role="alert"
+              className="basis-full px-1 text-xs"
+            >
+              Enter a valid web address, email link, phone link, or local path.
+            </p>
+          )}
+        </div>
+      )}
+    </>
+  );
+}

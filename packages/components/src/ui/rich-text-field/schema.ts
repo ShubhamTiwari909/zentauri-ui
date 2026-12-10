@@ -1,0 +1,80 @@
+import { getSchema } from "@tiptap/core";
+import Link from "@tiptap/extension-link";
+import type { Schema } from "@tiptap/pm/model";
+import StarterKit from "@tiptap/starter-kit";
+
+export function isRichTextLink(href: unknown): href is string {
+  return (
+    typeof href === "string" &&
+    !/[\s\\\p{Cc}]/u.test(href) &&
+    /^(?:https?:\/\/[^/?#]+|(?:mailto|tel):[^?#]+|\/(?!\/)|[?#])/i.test(href)
+  );
+}
+
+export const richTextExtensions = [
+  StarterKit.configure({
+    heading: { levels: [1, 2, 3] },
+    link: false,
+  }),
+  Link.extend({
+    addAttributes() {
+      return {
+        href: { default: null },
+      };
+    },
+  }).configure({
+    openOnClick: false,
+    defaultProtocol: "https",
+    HTMLAttributes: { target: null, rel: null, class: null },
+    isAllowedUri: (href, { defaultValidate }) =>
+      defaultValidate(href) && isRichTextLink(href),
+  }),
+];
+
+let schema: Schema | undefined;
+
+function richTextSchema() {
+  return (schema ??= getSchema(richTextExtensions));
+}
+
+export const richTextVersion = 1;
+
+export function readRichTextDocument(input: unknown) {
+  if (
+    typeof input !== "object" ||
+    input === null ||
+    !("version" in input) ||
+    input.version !== richTextVersion ||
+    !("document" in input)
+  ) {
+    return null;
+  }
+
+  try {
+    const schema = richTextSchema();
+    const doc = schema.nodeFromJSON(input.document);
+    if (doc.type !== schema.topNodeType) return null;
+    doc.check();
+
+    let valid = true;
+    doc.descendants((node) => {
+      if (
+        node.type.name === "heading" &&
+        ![1, 2, 3].includes(node.attrs.level)
+      ) {
+        valid = false;
+      }
+
+      for (const mark of node.marks) {
+        if (mark.type.name !== "link") continue;
+        if (!isRichTextLink(mark.attrs.href)) {
+          valid = false;
+        }
+      }
+    });
+
+    return valid ? doc : null;
+  } catch {
+    return null;
+  }
+}

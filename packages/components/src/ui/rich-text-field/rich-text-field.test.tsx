@@ -1,0 +1,161 @@
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  RichTextField,
+  RichTextContent,
+  createRichTextValue,
+  getRichTextHTML,
+  getRichTextText,
+  parseRichTextValue,
+  type RichTextValue,
+} from ".";
+
+const example: RichTextValue = {
+  version: 1,
+  document: {
+    type: "doc",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          { type: "text", text: "<Review>", marks: [{ type: "bold" }] },
+        ],
+      },
+      {
+        type: "paragraph",
+        content: [{ type: "text", text: "Second paragraph" }],
+      },
+    ],
+  },
+};
+
+afterEach(cleanup);
+
+describe("rich text documents", () => {
+  it("validates versioned JSON and exports escaped HTML and plain text", () => {
+    expect(parseRichTextValue(JSON.parse(JSON.stringify(example)))).toEqual(
+      example,
+    );
+    expect(getRichTextText(example)).toBe("<Review>\nSecond paragraph");
+    expect(getRichTextHTML(example)).toContain(
+      "<strong>&lt;Review&gt;</strong>",
+    );
+    expect(parseRichTextValue(createRichTextValue())).toEqual(
+      createRichTextValue(),
+    );
+  });
+
+  it("rejects unknown versions and invalid document structure", () => {
+    expect(parseRichTextValue({ ...example, version: 2 })).toBeNull();
+    expect(
+      parseRichTextValue({
+        ...example,
+        document: { type: "doc", content: [{ type: "unknown" }] },
+      }),
+    ).toBeNull();
+    expect(
+      parseRichTextValue({
+        ...example,
+        document: {
+          type: "doc",
+          content: [{ type: "text", text: "No block" }],
+        },
+      }),
+    ).toBeNull();
+  });
+
+  it("rejects unsafe links and retains supported relative links", () => {
+    function documentWithLink(href: string): RichTextValue {
+      return {
+        version: 1,
+        document: {
+          type: "doc",
+          content: [
+            {
+              type: "paragraph",
+              content: [
+                {
+                  type: "text",
+                  text: "Docs",
+                  marks: [{ type: "link", attrs: { href } }],
+                },
+              ],
+            },
+          ],
+        },
+      };
+    }
+
+    expect(getRichTextHTML(documentWithLink("javascript:alert(1)"))).toBeNull();
+    expect(
+      getRichTextHTML(documentWithLink("java\tscript:alert(1)")),
+    ).toBeNull();
+    expect(getRichTextHTML(documentWithLink("/docs"))).toContain(
+      'href="/docs"',
+    );
+  });
+});
+
+describe("rich text field", () => {
+  it("renders saved formatting and exposes a labeled textbox with the requested toolbar", async () => {
+    render(
+      <RichTextField
+        label="Description"
+        required
+        description="Add reproduction details"
+        defaultValue={example}
+        toolbar={["italic", "bold"]}
+      />,
+    );
+    const editor = await screen.findByRole("textbox", { name: "Description" });
+    expect(editor).toHaveAttribute("aria-required", "true");
+    expect(editor).toHaveAccessibleDescription("Add reproduction details");
+    expect(editor.querySelector("strong")).toHaveTextContent("<Review>");
+    expect(
+      screen
+        .getAllByRole("button")
+        .map((button) => button.getAttribute("aria-label")),
+    ).toEqual(["Italic", "Bold"]);
+  });
+
+  it("loads external value changes without emitting edits and supports read-only mode", async () => {
+    const onValueChange = vi.fn();
+    const { rerender } = render(
+      <RichTextField
+        label="Description"
+        value={example}
+        onValueChange={onValueChange}
+      />,
+    );
+    const editor = await screen.findByRole("textbox", { name: "Description" });
+    expect(screen.getByRole("button", { name: "Bold" })).toBeEnabled();
+    rerender(
+      <RichTextField
+        label="Description"
+        value={createRichTextValue()}
+        onValueChange={onValueChange}
+        readOnly
+      />,
+    );
+    expect(editor).toHaveAttribute("contenteditable", "false");
+    expect(editor).toHaveAttribute("aria-readonly", "true");
+    expect(editor).not.toHaveTextContent("<Review>");
+    expect(
+      screen.queryByRole("group", { name: "Text formatting" }),
+    ).not.toBeInTheDocument();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("renders saved text without an editor and shows a fallback for an invalid value", () => {
+    const { rerender } = render(<RichTextContent value={example} />);
+    expect(screen.getByText("<Review>").tagName).toBe("STRONG");
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    rerender(
+      <RichTextContent
+        value={{ ...example, document: { type: "doc", content: [] } }}
+        fallback="Unavailable"
+      />,
+    );
+    expect(screen.getByText("Unavailable")).toBeInTheDocument();
+  });
+});
