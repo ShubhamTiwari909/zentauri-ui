@@ -61,6 +61,14 @@
     {
       "heading": "Read-only rendering",
       "body": "Import RichTextContent from @zentauri-ui/zentauri-components/ui/rich-text-field/content to render the saved value without mounting an editor. It works in a React Server Component and accepts a fallback for invalid values. For a writable field, import RichTextField from @zentauri-ui/zentauri-components/ui/rich-text-field in a client component."
+    },
+    {
+      "heading": "Inline and block equations",
+      "body": "Install @tiptap/extension-mathematics and katex@^0.16.47, and import \"katex/dist/katex.min.css\" once in your app. In the full toolbar, choose Inline equation or Block equation, enter LaTeX, and apply. To revise an equation, select it and choose its toolbar action again. Custom tool lists accept inlineMath and blockMath. The JSON stores nodes such as {\"type\":\"inlineMath\",\"attrs\":{\"latex\":\"x^2\"}}. Use blockMath for a display equation. Both the preview and HTML export typeset LaTeX, and plain-text export retains the formula source."
+    },
+    {
+      "heading": "Code blocks and syntax highlighting",
+      "body": "Install @tiptap/extension-code-block-lowlight and lowlight@^3.3.0. Choose Code block, then select the code to see the Code language picker. Choose Auto-detect, Plain text, JavaScript, TypeScript, JSON, Python, Bash, CSS, HTML / XML, SQL, or Rust. The editor and read-only view highlight the same source. JSON preserves code as text and the selected language in codeBlock.attrs.language, with null for automatic detection. Inline code remains available as a separate tool."
     }
   ]
 }

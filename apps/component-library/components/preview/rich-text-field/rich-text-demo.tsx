@@ -31,6 +31,25 @@ const initialDescription: RichTextValue = {
         ],
       },
       {
+        type: "paragraph",
+        content: [
+          { type: "text", text: "Measure the cache hit rate " },
+          { type: "inlineMath", attrs: { latex: "r = h / n" } },
+          { type: "text", text: " across repeat visits." },
+        ],
+      },
+      { type: "blockMath", attrs: { latex: "r = \\frac{h}{h + m}" } },
+      {
+        type: "codeBlock",
+        attrs: { language: "typescript" },
+        content: [
+          {
+            type: "text",
+            text: "const hitRate = (hits: number, misses: number) => hits / (hits + misses);",
+          },
+        ],
+      },
+      {
         type: "heading",
         attrs: { level: 3 },
         content: [{ type: "text", text: "Acceptance criteria" }],

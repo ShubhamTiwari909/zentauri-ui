@@ -5,6 +5,8 @@ import type { ChainedCommands, Editor } from "@tiptap/core";
 import { useId, useState } from "react";
 import {
   LuBold,
+  LuSigma,
+  LuSquareRadical,
   LuCode,
   LuCodeXml,
   LuHeading1,
@@ -32,11 +34,19 @@ import { Button } from "../buttons";
 import { headingLevels, isRichTextLink } from "./schema";
 import type { RichTextFieldProps, RichTextTool } from "./types";
 
+import { codeLanguages } from "./technical-content";
+
 const tools = {
   bold: { label: "Bold", icon: LuBold, mark: "bold" },
   italic: { label: "Italic", icon: LuItalic, mark: "italic" },
   strike: { label: "Strikethrough", icon: LuStrikethrough, mark: "strike" },
   underline: { label: "Underline", icon: LuUnderline, mark: "underline" },
+  inlineMath: {
+    label: "Inline equation",
+    icon: LuSquareRadical,
+    node: "inlineMath",
+  },
+  blockMath: { label: "Block equation", icon: LuSigma, node: "blockMath" },
   inlineCode: { label: "Inline code", icon: LuCode, mark: "code" },
   link: { label: "Link", icon: LuLink, mark: "link" },
   heading1: { label: "Heading 1", icon: LuHeading1, level: 1 },
@@ -58,7 +68,7 @@ const tools = {
 } as const;
 
 const commands: Record<
-  Exclude<RichTextTool, "link">,
+  Exclude<RichTextTool, "link" | "inlineMath" | "blockMath">,
   (chain: ChainedCommands) => ChainedCommands
 > = {
   bold: (chain) => chain.toggleBold(),
@@ -111,11 +121,16 @@ export function RichTextToolbar({
 }) {
   const urlId = useId();
   const [link, setLink] = useState<string | null>(null);
+  const [equation, setEquation] = useState<{
+    type: "inlineMath" | "blockMath";
+    latex: string;
+  } | null>(null);
   const [linkError, setLinkError] = useState(false);
-  const { activeTools, enabledTools, blockStyle, canParagraph } =
+  const { activeTools, enabledTools, blockStyle, canParagraph, language } =
     useEditorState({
       editor,
       selector: ({ editor: instance }) => ({
+        language: String(instance.getAttributes("codeBlock").language ?? ""),
         blockStyle: instance.isActive("heading")
           ? String(instance.getAttributes("heading").level)
           : instance.isActive("paragraph")
@@ -126,7 +141,9 @@ export function RichTextToolbar({
         enabledTools: full.filter((tool) =>
           tool === "link"
             ? instance.can().setLink({ href: "https://example.com" })
-            : commands[tool](instance.can().chain()).run(),
+            : tool === "inlineMath" || tool === "blockMath"
+              ? !instance.isActive("codeBlock")
+              : commands[tool](instance.can().chain()).run(),
         ),
       }),
     });
@@ -137,12 +154,31 @@ export function RichTextToolbar({
 
   function run(tool: RichTextTool) {
     if (!canRun(tool)) return;
+    if (tool === "inlineMath" || tool === "blockMath") {
+      setLink(null);
+      setEquation({
+        type: tool,
+        latex: editor.getAttributes(tool).latex ?? "",
+      });
+      return;
+    }
     if (tool === "link") {
+      setEquation(null);
       setLink(editor.getAttributes("link").href ?? "");
       setLinkError(false);
       return;
     }
     commands[tool](editor.chain().focus()).run();
+  }
+
+  function applyEquation() {
+    if (!equation?.latex.trim()) return;
+    const attrs = { latex: equation.latex.trim() };
+    const chain = editor.chain().focus();
+    if (editor.isActive(equation.type))
+      chain.updateAttributes(equation.type, attrs).run();
+    else chain.insertContent({ type: equation.type, attrs }).run();
+    setEquation(null);
   }
 
   function closeLink() {
@@ -259,6 +295,94 @@ export function RichTextToolbar({
               })}
             </div>
           )}
+      {isActive("codeBlock") &&
+        (renderToolbar ||
+          (visibleTools &&
+            visibleTools.some((tool) => tool === "codeBlock"))) && (
+          <label className={zuiRichTextFieldToolbar}>
+            Code language
+            <span className="relative inline-flex">
+              <select
+                aria-label="Code language"
+                className="h-9 appearance-none rounded-md border border-current/20 bg-transparent ps-3 pe-9 text-sm focus-visible:outline-2"
+                value={language}
+                disabled={disabled}
+                onChange={(event) =>
+                  editor
+                    .chain()
+                    .focus()
+                    .updateAttributes("codeBlock", {
+                      language: event.target.value || null,
+                    })
+                    .run()
+                }
+              >
+                <option value="">Auto-detect</option>
+                {language && !Object.hasOwn(codeLanguages, language) && (
+                  <option value={language}>{language}</option>
+                )}
+                {Object.entries(codeLanguages).map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+              <LuChevronDown
+                aria-hidden="true"
+                className="pointer-events-none absolute end-3 top-1/2 size-3.5 -translate-y-1/2"
+              />
+            </span>
+          </label>
+        )}
+      {equation && !disabled && (
+        <div className={zuiRichTextFieldToolbar}>
+          <label className="sr-only" htmlFor={urlId}>
+            LaTeX equation
+          </label>
+          <input
+            id={urlId}
+            autoFocus
+            aria-label="LaTeX equation"
+            placeholder="Enter LaTeX"
+            value={equation.latex}
+            onChange={(event) =>
+              setEquation({ ...equation, latex: event.target.value })
+            }
+            className="min-h-9 min-w-36 flex-1 rounded-md border border-current/25 bg-transparent px-2.5 font-mono text-sm"
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                applyEquation();
+              }
+              if (event.key === "Escape") {
+                event.preventDefault();
+                event.stopPropagation();
+                setEquation(null);
+                editor.commands.focus();
+              }
+            }}
+          />
+          <Button
+            type="button"
+            size="sm"
+            disabled={!equation.latex.trim()}
+            onClick={applyEquation}
+          >
+            Apply equation
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            appearance="outline"
+            onClick={() => {
+              setEquation(null);
+              editor.commands.focus();
+            }}
+          >
+            Cancel
+          </Button>
+        </div>
+      )}
       {link !== null && !disabled && (
         <div className={zuiRichTextFieldToolbar}>
           <label className="sr-only" htmlFor={urlId}>

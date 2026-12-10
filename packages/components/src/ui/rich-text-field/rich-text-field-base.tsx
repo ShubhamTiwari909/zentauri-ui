@@ -1,5 +1,6 @@
 "use client";
 
+import { NodeSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import { useEffect, useMemo } from "react";
 import { cn } from "../../lib/utils";
@@ -55,6 +56,19 @@ function RichTextEditor({
     editable: !locked,
     content: document?.toJSON() ?? createRichTextValue().document,
     editorProps: {
+      handleClickOn(view, _pos, node, nodePos) {
+        if (
+          !view.editable ||
+          (node.type.name !== "inlineMath" && node.type.name !== "blockMath")
+        )
+          return false;
+        view.dispatch(
+          view.state.tr.setSelection(
+            NodeSelection.create(view.state.doc, nodePos),
+          ),
+        );
+        return true;
+      },
       attributes: {
         id: control.id,
         role: "textbox",

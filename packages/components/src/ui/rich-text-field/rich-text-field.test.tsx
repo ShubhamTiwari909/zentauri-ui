@@ -45,6 +45,52 @@ describe("rich text documents", () => {
     );
   });
 
+  it("round-trips math and highlighted code through JSON, static HTML and the read-only renderer", () => {
+    const value: RichTextValue = {
+      version: 1,
+      document: {
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [{ type: "inlineMath", attrs: { latex: "x^2" } }],
+          },
+          { type: "blockMath", attrs: { latex: "y=x^2" } },
+          {
+            type: "codeBlock",
+            attrs: { language: "javascript" },
+            content: [{ type: "text", text: "const tag = '<b>';" }],
+          },
+        ],
+      },
+    };
+    expect(parseRichTextValue(JSON.parse(JSON.stringify(value)))).toEqual(
+      value,
+    );
+    expect(getRichTextText(value)).toContain("x^2");
+    const { container } = render(<RichTextContent value={value} />);
+    const html = document.createElement("div");
+    html.innerHTML = getRichTextHTML(value)!;
+    for (const output of [html, container]) {
+      expect(output.querySelectorAll(".katex")).toHaveLength(2);
+      expect(output.querySelector(".katex-display")).toBeTruthy();
+      expect(output.querySelector(".hljs-keyword")).toHaveTextContent("const");
+      expect(output.querySelector("code")).toHaveTextContent(
+        "const tag = '<b>';",
+      );
+      expect(output.querySelector("code b")).toBeNull();
+    }
+    expect(
+      parseRichTextValue({
+        version: 1,
+        document: {
+          type: "doc",
+          content: [{ type: "blockMath", attrs: { latex: 42 } }],
+        },
+      }),
+    ).toBeNull();
+  });
+
   it("rejects unknown versions and invalid document structure", () => {
     expect(parseRichTextValue({ ...example, version: 2 })).toBeNull();
     expect(

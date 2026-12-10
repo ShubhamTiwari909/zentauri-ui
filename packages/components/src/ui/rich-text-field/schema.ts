@@ -1,4 +1,7 @@
 import { getSchema } from "@tiptap/core";
+import { InlineMath, BlockMath } from "@tiptap/extension-mathematics";
+import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
+import { highlighter, mathOptions } from "./technical-content";
 import Link from "@tiptap/extension-link";
 import type { Schema } from "@tiptap/pm/model";
 import StarterKit from "@tiptap/starter-kit";
@@ -17,7 +20,11 @@ export const richTextExtensions = [
   StarterKit.configure({
     heading: { levels: [...headingLevels] },
     link: false,
+    codeBlock: false,
   }),
+  InlineMath.configure({ katexOptions: mathOptions }),
+  BlockMath.configure({ katexOptions: { ...mathOptions, displayMode: true } }),
+  CodeBlockLowlight.configure({ lowlight: highlighter }),
   Link.extend({
     addAttributes() {
       return {
@@ -62,6 +69,8 @@ export function readRichTextDocument(input: unknown) {
     doc.descendants((node) => {
       const { language, level, start, type } = node.attrs;
       if (
+        ((node.type.name === "inlineMath" || node.type.name === "blockMath") &&
+          (typeof node.attrs.latex !== "string" || !node.attrs.latex.trim())) ||
         (node.type.name === "heading" && !headingLevels.includes(level)) ||
         (node.type.name === "codeBlock" &&
           language != null &&

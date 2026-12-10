@@ -1,5 +1,9 @@
 import type { JSONContent } from "@tiptap/core";
-import { renderToHTMLString } from "@tiptap/static-renderer/pm/html-string";
+import { codeSpec, equationHTML } from "./technical-content";
+import {
+  domOutputSpecToHTMLString,
+  renderToHTMLString,
+} from "@tiptap/static-renderer/pm/html-string";
 import {
   readRichTextDocument,
   richTextExtensions,
@@ -29,13 +33,30 @@ export function parseRichTextValue(input: unknown): RichTextValue | null {
 /** Extract text for indexing or a short preview. Returns null for invalid input. */
 export function getRichTextText(input: unknown): string | null {
   const doc = readRichTextDocument(input);
-  return doc?.textBetween(0, doc.content.size, "\n", "\n") ?? null;
+  return (
+    doc?.textBetween(0, doc.content.size, "\n", (node) =>
+      node.type.name === "inlineMath" || node.type.name === "blockMath"
+        ? node.attrs.latex
+        : "\n",
+    ) ?? null
+  );
 }
 
 /** Render a validated document as HTML. Returns null for invalid input. */
 export function getRichTextHTML(input: unknown): string | null {
   const doc = readRichTextDocument(input);
   return doc
-    ? renderToHTMLString({ content: doc, extensions: richTextExtensions })
+    ? renderToHTMLString({
+        content: doc,
+        extensions: richTextExtensions,
+        options: {
+          nodeMapping: {
+            inlineMath: ({ node }) => equationHTML(node),
+            blockMath: ({ node }) => `<div>${equationHTML(node)}</div>`,
+            codeBlock: ({ node }) =>
+              domOutputSpecToHTMLString(codeSpec(node))(),
+          },
+        },
+      })
     : null;
 }

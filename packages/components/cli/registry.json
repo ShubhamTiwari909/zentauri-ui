@@ -684,8 +684,12 @@
     ],
     "rich-text-field": [
       "react-icons",
+      "katex",
+      "lowlight",
       "@tiptap/core",
+      "@tiptap/extension-code-block-lowlight",
       "@tiptap/extension-link",
+      "@tiptap/extension-mathematics",
       "@tiptap/pm",
       "@tiptap/react",
       "@tiptap/starter-kit",

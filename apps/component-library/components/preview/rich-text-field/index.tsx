@@ -31,14 +31,15 @@ export default function RichTextFieldPreview({
         <CodeHighlight
           language="bash"
           codeString={`pnpm add @zentauri-ui/zentauri-components
-pnpm add react-icons @tiptap/core@^3.35.2 @tiptap/extension-link@^3.35.2 @tiptap/pm@^3.35.2 @tiptap/react@^3.35.2 @tiptap/starter-kit@^3.35.2 @tiptap/static-renderer@^3.35.2
+pnpm add react-icons @tiptap/core@^3.35.2 @tiptap/extension-link@^3.35.2 @tiptap/pm@^3.35.2 @tiptap/react@^3.35.2 @tiptap/starter-kit@^3.35.2 @tiptap/static-renderer@^3.35.2 @tiptap/extension-mathematics@^3.35.2 @tiptap/extension-code-block-lowlight@^3.35.2 katex@^0.16.47 lowlight@^3.3.0
 
 # Or copy the source after initializing the CLI
 pnpm dlx @zentauri-ui/zentauri-components add rich-text-field`}
         />
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Include the package or vendored files in your Tailwind v4 source
-          paths.
+          paths. Import <code>katex/dist/katex.min.css</code> once in your app
+          for equation layout and fonts.
         </p>
       </Section>
       <Section variant="themed-panel" className="space-y-4">

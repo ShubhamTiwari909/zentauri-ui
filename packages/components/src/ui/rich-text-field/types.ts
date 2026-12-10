@@ -8,6 +8,8 @@ export type RichTextTool =
   | "italic"
   | "strike"
   | "underline"
+  | "inlineMath"
+  | "blockMath"
   | "inlineCode"
   | "link"
   | "heading1"

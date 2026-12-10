@@ -36,11 +36,11 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Metric     | Result           |
 | ---------- | ---------------- |
 | Test files | 221 passed (221)   |
-| Tests      | 2312 passed (2312) |
+| Tests      | 2313 passed (2313) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
-| Components and UI utilities    | 152        | 1775  |
+| Components and UI utilities    | 152        | 1776  |
 | Standalone animations          | 2          | 49    |
 | React hooks                    | 59         | 305   |
 | Design system facade           | 1          | 28    |
@@ -160,6 +160,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/electric-border/geometry.test.ts`                               |     7 |
 | `src/ui/kbd/kbd.test.tsx`                                               |     7 |
 | `src/ui/neural-graph/neural-graph.test.tsx`                             |     7 |
+| `src/ui/rich-text-field/rich-text-field.test.tsx`                       |     7 |
 | `src/ui/typography/typography.test.tsx`                                 |     7 |
 | `src/ui/world-clock/world-clock.test.tsx`                               |     7 |
 | `src/charts/charts.test.tsx`                                            |     6 |
@@ -179,7 +180,6 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/empty-state/empty-state.test.tsx`                               |     6 |
 | `src/ui/qr-code/qr-code.test.tsx`                                       |     6 |
 | `src/ui/relative-time/relative-time.test.tsx`                           |     6 |
-| `src/ui/rich-text-field/rich-text-field.test.tsx`                       |     6 |
 | `src/ui/search/filter-search-suggestions.test.ts`                       |     6 |
 | `src/ui/timezone-select/timezone-select.test.tsx`                       |     6 |
 | `src/ui/toast/toast.test.tsx`                                           |     6 |
@@ -1110,7 +1110,7 @@ From this package directory in the monorepo:
 
 - `pnpm build` (or `npm run build`) — production bundle via `tsup` (Rollup treeshake + `scripts/prepend-use-client.mjs` via `onSuccess` so each UI entry under `dist/ui/`, animation entry under `dist/animations/`, chart entry under `dist/charts/`, and `dist/ui/<name>/animated.*` starts with `"use client"` where needed)
 - `pnpm dev` — `tsup` watch mode (same `onSuccess` hook after each rebuild)
-- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2312 test cases in total
+- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2313 test cases in total
 - `pnpm test:a11y` — focused accessibility coverage for package-level UI primitives and compound components: **axe-core** audits for every interactive component plus **keyboard-interaction** tests (focus order, arrow-key nav, Home/End, Escape/Enter) for the compound components
 - `pnpm check:tokens` — enforce the `--zui-*` token contract across design-system, variant, and local custom-property usage without generating a large checked-in token catalog
 - **`pnpm run generate:registry`** — runs `scripts/generate-registry.mjs`, which reads **`uiComponentNames`**, **`uiAnimatedComponentNames`**, **`animationEntryNames`**, **`chartEntryNames`**, and **`hooksEntryNames`** from `tsup.config.ts`, applies fixed **`nameAliases`**, scans each component/chart source to build **`peerHints`**, and writes **`cli/registry.json`** (`components` + `animations` + `hooks` + `peerHints`). Run this after adding or renaming UI, animation, chart, or hook entries so the CLI stays in sync (the script prints counts).
