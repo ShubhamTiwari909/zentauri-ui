@@ -22,4 +22,12 @@ export type ActivityHeatmapProps = Omit<
   locale?: string;
   label?: string;
   formatDay?: (day: ActivityDay) => string;
+  /** Override the default English legend and empty-state strings. */
+  labels?: {
+    less?: string;
+    more?: string;
+    empty?: string;
+    rangeTooLarge?: string;
+    legend?: (formattedMaximum: string) => string;
+  };
 };

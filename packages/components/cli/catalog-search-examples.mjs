@@ -1360,13 +1360,22 @@ const examples = {
       "responsive toolbar overflow",
       "move excess actions into a menu",
     ],
-    "Toolbar, ToolbarGroup, ToolbarButton",
-    `<Toolbar aria-label="Order actions">
+    "Toolbar, ToolbarGroup, ToolbarButton, ToolbarOverflow",
+    `<div className="space-y-4">
+<Toolbar aria-label="Order actions">
   <ToolbarGroup>
     <ToolbarButton onClick={refresh}>Refresh</ToolbarButton>
     <ToolbarButton onClick={exportOrder}>Export</ToolbarButton>
   </ToolbarGroup>
-</Toolbar>`,
+</Toolbar>
+<ToolbarOverflow
+  aria-label="Responsive order actions"
+  actions={[
+    { id: "refresh", label: "Refresh orders", priority: 1, onAction: refresh },
+    { id: "export", label: "Export order data", onAction: exportOrder },
+  ]}
+/>
+</div>`,
     {
       params:
         "{ refresh, exportOrder }: { refresh: () => void; exportOrder: () => void }",

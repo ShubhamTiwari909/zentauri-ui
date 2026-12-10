@@ -33,7 +33,8 @@ function buildDays(
   const start = startDate ? timestamp(startDate) : first;
   const end = endDate ? timestamp(endDate) : last;
   const count = (end - start) / dayLength + 1;
-  if (!Number.isFinite(count) || count < 1 || count > 3660) return [];
+  if (count > 3660 && Number.isFinite(count)) return null;
+  if (!Number.isFinite(count) || count < 1) return [];
 
   return Array.from({ length: count }, (_, index) => {
     const date = isoDate(start + index * dayLength);
@@ -51,13 +52,15 @@ export function ActivityHeatmap({
   locale = "en",
   label = "Daily activity",
   formatDay,
+  labels,
   className,
   ...props
 }: ActivityHeatmapProps) {
-  const days = useMemo(
+  const calendar = useMemo(
     () => buildDays(data, startDate, endDate),
     [data, endDate, startDate],
   );
+  const days = calendar ?? [];
   const max = days.reduce((highest, day) => Math.max(highest, day.value), 0);
   const [active, setActive] = useState<string>();
   const cells = useRef(new Map<string, HTMLButtonElement>());
@@ -200,9 +203,13 @@ export function ActivityHeatmap({
           </div>
           <div
             className="flex items-center gap-1 text-xs"
-            aria-label={`Activity intensity from 0 to ${number.format(max)}`}
+            role="img"
+            aria-label={
+              labels?.legend?.(number.format(max)) ??
+              `Activity intensity from 0 to ${number.format(max)}`
+            }
           >
-            <span className="me-1">Less</span>
+            <span className="me-1">{labels?.less ?? "Less"}</span>
             {zuiActivityHeatmapLevels.map((color) => (
               <span
                 key={color}
@@ -210,11 +217,16 @@ export function ActivityHeatmap({
                 aria-hidden="true"
               />
             ))}
-            <span className="ms-1">More</span>
+            <span className="ms-1">{labels?.more ?? "More"}</span>
           </div>
         </>
       ) : (
-        <p className="text-sm">No activity to display.</p>
+        <p className="text-sm">
+          {calendar === null
+            ? (labels?.rangeTooLarge ??
+              "Choose a date range of 3,660 days or fewer.")
+            : (labels?.empty ?? "No activity to display.")}
+        </p>
       )}
     </div>
   );

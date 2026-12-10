@@ -83,7 +83,7 @@ export default function KanbanDemo() {
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2" aria-label="Layout">
+      <div className="flex gap-2" role="group" aria-label="Layout">
         <button
           type="button"
           aria-pressed={board}

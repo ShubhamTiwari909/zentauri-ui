@@ -5,7 +5,7 @@ import { useMemo } from "react";
 export type OverflowItem = {
   id: string;
   width: number;
-  /** Higher values are kept visible first. */
+  /** Higher values are considered first. A smaller action can still fit when a wider one overflows. */
   priority?: number;
 };
 

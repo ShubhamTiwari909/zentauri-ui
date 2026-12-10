@@ -42,7 +42,14 @@ export default function OverflowItemsDemo() {
                     <summary className="cursor-pointer">More</summary>
                     <ul>
                       {overflow.map((item) => (
-                        <li key={item.id}>{item.id}</li>
+                        <li
+                          key={item.id}
+                          aria-current={
+                            item.id === "Toolbar" ? "page" : undefined
+                          }
+                        >
+                          {item.id}
+                        </li>
                       ))}
                     </ul>
                   </details>

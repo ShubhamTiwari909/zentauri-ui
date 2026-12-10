@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { useQueryState } from ".";
 
 it("synchronizes instances and observes popstate while preserving unrelated URL fields", () => {
-  window.history.replaceState(null, "", "/?untouched=1#anchor");
+  window.history.replaceState({ route: "orders" }, "", "/?untouched=1#anchor");
   const { result } = renderHook(() => [
     useQueryState("filter"),
     useQueryState("filter"),
@@ -12,6 +12,7 @@ it("synchronizes instances and observes popstate while preserving unrelated URL 
   expect(result.current[1]![0]).toBe("paid");
   expect(window.location.search).toBe("?untouched=1&filter=paid");
   expect(window.location.hash).toBe("#anchor");
+  expect(window.history.state).toEqual({ route: "orders" });
   act(() => {
     window.history.replaceState(null, "", "/?untouched=1&filter=open");
     window.dispatchEvent(new PopStateEvent("popstate"));

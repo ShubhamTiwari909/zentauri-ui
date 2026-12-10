@@ -5,6 +5,8 @@ import { useCallback, useSyncExternalStore } from "react";
 export type QueryStateOptions = {
   defaultValue?: string;
   history?: "push" | "replace";
+  /** Set false when a framework's native history integration supplies its own state. */
+  preserveHistoryState?: boolean;
 };
 
 const queryChange = "zentauri:query-state-change";
@@ -21,7 +23,11 @@ function subscribe(onChange: () => void) {
 /** Stores a string in one URL search parameter. Pass null to remove it. */
 export function useQueryState(
   key: string,
-  { defaultValue = "", history = "replace" }: QueryStateOptions = {},
+  {
+    defaultValue = "",
+    history = "replace",
+    preserveHistoryState = true,
+  }: QueryStateOptions = {},
 ) {
   const value = useSyncExternalStore(
     subscribe,
@@ -38,10 +44,14 @@ export function useQueryState(
       if (url.href === window.location.href) return;
 
       const method = history === "push" ? "pushState" : "replaceState";
-      window.history[method](null, "", url);
+      window.history[method](
+        preserveHistoryState ? window.history.state : null,
+        "",
+        url,
+      );
       window.dispatchEvent(new Event(queryChange));
     },
-    [history, key],
+    [history, key, preserveHistoryState],
   );
 
   return [value, setValue] as const;

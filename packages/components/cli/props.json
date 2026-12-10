@@ -628,6 +628,14 @@
               "deprecated": false
             },
             {
+              "name": "labels",
+              "type": "{ less?: string; more?: string; empty?: string; rangeTooLarge?: string; legend?: (formattedMaximum: string) => string; } | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Override the default English legend and empty-state strings.",
+              "deprecated": false
+            },
+            {
               "name": "locale",
               "type": "string | undefined",
               "required": false,
@@ -33798,6 +33806,7 @@
               "type": "number",
               "required": true,
               "group": "controlled",
+              "description": "Controlled playhead position. Update it immediately when starting an asynchronous seek.",
               "deprecated": false
             },
             {

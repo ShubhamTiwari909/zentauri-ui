@@ -5,7 +5,7 @@ import { PreviewPageShell } from "@/components/common/preview-page-shell";
 import { PreviewHeroSeoBlock } from "@/components/preview/seo/hero-seo-block";
 import { PreviewSeoDoc } from "@/components/preview/seo/seo-doc";
 import {
-  CHART_PREVIEW_SLUGS,
+  ALL_CHART_PREVIEW_SLUGS,
   chartPreviewLabels,
 } from "@/lib/charts-preview-registry";
 import type { PreviewSeoDocument } from "@/lib/preview-seo";
@@ -32,7 +32,7 @@ export default function ChartsHubPage({ seo }: { seo: PreviewSeoDocument }) {
         variant="plain"
         className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
       >
-        {["activity-heatmap" as const, ...CHART_PREVIEW_SLUGS].map((slug) => (
+        {ALL_CHART_PREVIEW_SLUGS.map((slug) => (
           <Link
             key={slug}
             href={`/preview/charts/${slug}`}

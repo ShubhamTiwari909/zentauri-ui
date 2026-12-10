@@ -28,7 +28,7 @@
   "sections": [
     {
       "heading": "Usage",
-      "body": "Pass UTC calendar dates in YYYY-MM-DD format. Missing dates within the range render as zero. Supply onDaySelect for a controlled selection and optionally format each accessible label."
+      "body": "Pass UTC calendar dates in YYYY-MM-DD format. Missing dates within the range render as zero. Pass selectedDate with onDaySelect for controlled selection, and use formatDay to customize accessible labels."
     },
     {
       "heading": "Common use cases",

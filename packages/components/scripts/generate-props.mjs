@@ -700,12 +700,12 @@ function readPropsForNode(node, checker, variantDefinition, componentName) {
 /**
  * Read all public props declarations for one static or animated component entry.
  *
- * Static entries inspect `src/ui/<name>/types.ts` and merge cva metadata from
+ * Static entries inspect `src/ui/<name>/types.ts or src/charts/<name>/types.ts` and merge cva metadata from
  * `variants.ts`. Animated entries inspect `src/ui/<name>/animated/types.ts`;
  * they intentionally do not merge static cva definitions because animated prop
  * types usually extend static props and add motion-specific behavior.
  *
- * @param {{ program: ts.Program, checker: ts.TypeChecker, componentName: string, sourceKind: "static" | "animated" }} params Extraction inputs.
+ * @param {{ program: ts.Program, checker: ts.TypeChecker, componentName: string, sourceKind: "static" | "animated", directory?: "ui" | "charts" }} params Extraction inputs.
  * @returns {Array<{ name: string, displayName: string, propsType: string, source: string, props: Array<Record<string, unknown>> }>} Subcomponent manifest entries.
  */
 function readPropsFile({

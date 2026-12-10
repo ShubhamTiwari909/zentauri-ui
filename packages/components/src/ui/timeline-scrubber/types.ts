@@ -7,6 +7,7 @@ export type TimelineScrubberProps = Omit<
 > & {
   /** Duration and positions use seconds. */
   duration: number;
+  /** Controlled playhead position. Update it immediately when starting an asynchronous seek. */
   value: number;
   onSeek: (time: number) => void;
   chapters?: readonly TimelineChapter[];

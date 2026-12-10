@@ -32,6 +32,7 @@ export default function PanZoomDemo() {
       </div>
       <div
         ref={viewport}
+        role="region"
         tabIndex={0}
         aria-label="Map viewport. Arrow keys pan the map."
         className="h-48 max-w-sm overflow-hidden rounded-lg border border-current/20"

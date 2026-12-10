@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useId, useMemo, useState } from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 
-import { useSelection } from "../../hooks/useSelection";
 import { usePagination } from "../../hooks/usePagination";
+import { useSelection } from "../../hooks/useSelection";
 import { useTableFilter } from "../../hooks/useTableFilter";
 import { useTableSort } from "../../hooks/useTableSort";
 import { useVirtualList } from "../../hooks/useVirtualList";
@@ -347,8 +347,13 @@ export function DataTableBase<TData, TKey extends string = string>(
     ? (virtualList.virtualItems[0]?.start ?? 0)
     : 0;
 
+  const selectableIds = useMemo(
+    () => processedRows.map((entry) => entry.id),
+    [processedRows],
+  );
+  const extendSelection = useRef(false);
   const selection = useSelection({
-    ids: processedRows.map((entry) => entry.id),
+    ids: selectableIds,
     selectedIds: selectedRowIds,
     defaultSelectedIds: defaultSelectedRowIds,
     onSelectionChange: (nextIds) => {
@@ -359,9 +364,13 @@ export function DataTableBase<TData, TKey extends string = string>(
       onRowSelectionChange?.([...nextIds], nextRows);
     },
   });
-  const selectedRows = keyedData
-    .filter((entry) => selection.isSelected(entry.id))
-    .map((entry) => entry.row);
+  const { selectedIds } = selection;
+  const selectedRows = useMemo(() => {
+    const ids = new Set(selectedIds);
+    return keyedData
+      .filter((entry) => ids.has(entry.id))
+      .map((entry) => entry.row);
+  }, [keyedData, selectedIds]);
 
   const setColumnVisible = useCallback(
     (columnId: TKey, checked: boolean) => {
@@ -421,12 +430,14 @@ export function DataTableBase<TData, TKey extends string = string>(
             <Checkbox
               aria-label={`Select ${rowSelectionLabel}`}
               checked={rowSelected}
-              onClick={(event) => {
-                if (!event.shiftKey) return;
-                event.preventDefault();
-                selection.toggle(rowId, true);
+              onClickCapture={(event) => {
+                extendSelection.current = event.shiftKey;
               }}
-              onCheckedChange={() => selection.toggle(rowId)}
+              onCheckedChange={() => {
+                const extend = extendSelection.current;
+                extendSelection.current = false;
+                selection.toggle(rowId, extend);
+              }}
             />
           </TableCell>
         ) : null}

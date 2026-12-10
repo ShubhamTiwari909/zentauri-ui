@@ -32,7 +32,7 @@ export function KanbanBoardBase<T extends KanbanCard>({
     if (pendingFocus.current === null) return;
     controls.current.get(pendingFocus.current)?.focus();
     pendingFocus.current = null;
-  }, [columns, announcement]);
+  }, [columns]);
 
   function move(
     cardId: string,

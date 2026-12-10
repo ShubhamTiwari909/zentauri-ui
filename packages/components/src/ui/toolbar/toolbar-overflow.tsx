@@ -60,7 +60,10 @@ export function ToolbarOverflow({
       });
     };
     update();
-    if (typeof ResizeObserver === "undefined") return;
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", update);
+      return () => window.removeEventListener("resize", update);
+    }
     const observer = new ResizeObserver(update);
     observer.observe(outer);
     observer.observe(bar);
@@ -91,8 +94,8 @@ export function ToolbarOverflow({
       moreButton.current?.focus();
       focusedAction.current = null;
     }
-    if (!overflow.length && open) setOpen(false);
-  }, [open, overflow.length, overflowIds]);
+    if ((!overflow.length || disabled) && open) setOpen(false);
+  }, [disabled, open, overflow.length, overflowIds]);
 
   return (
     <div ref={root} className="relative min-w-0">
@@ -113,7 +116,13 @@ export function ToolbarOverflow({
           <span className={toolbarItemVariants({ size })}>⋯</span>
         </div>
       </div>
-      <Toolbar {...props} size={size} disabled={disabled} className={className}>
+      <Toolbar
+        {...props}
+        wrap={false}
+        size={size}
+        disabled={disabled}
+        className={className}
+      >
         {visible.map((action) => (
           <ToolbarButton
             key={action.id}
@@ -121,6 +130,9 @@ export function ToolbarOverflow({
             className="shrink-0 whitespace-nowrap"
             onFocus={() => {
               focusedAction.current = action.id;
+            }}
+            onBlur={() => {
+              focusedAction.current = null;
             }}
             onClick={action.onAction}
           >

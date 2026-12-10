@@ -15,7 +15,10 @@ const orders = [
 type View = { name: string; state: string };
 
 export default function SavedViews() {
-  const [state, setState] = useQueryState("orders", { history: "push" });
+  const [state, setState] = useQueryState("orders", {
+    history: "push",
+    preserveHistoryState: false,
+  });
   const [stored, setViews] = useLocalStorage<View[]>(
     "zentauri:saved-order-views",
     [],
@@ -25,10 +28,20 @@ export default function SavedViews() {
     () => true,
     () => false,
   );
-  const views = hydrated ? stored : [];
+  const views =
+    hydrated && Array.isArray(stored)
+      ? stored.filter(
+          (view) =>
+            typeof view?.name === "string" && typeof view.state === "string",
+        )
+      : [];
   const [name, setName] = useState("");
   const params = new URLSearchParams(state);
-  const status = params.get("status") ?? "";
+  const requestedStatus = params.get("status");
+  const status =
+    requestedStatus === "Open" || requestedStatus === "Paid"
+      ? requestedStatus
+      : "";
   const sort = params.get("sort") === "asc" ? "asc" : "desc";
 
   function update(key: string, value: string) {
@@ -125,7 +138,11 @@ export default function SavedViews() {
       )}
       <DataTable
         aria-label="Orders"
-        data={sort === "asc" ? [...filtered].reverse() : filtered}
+        data={filtered.sort((left, right) =>
+          sort === "asc"
+            ? left.id.localeCompare(right.id)
+            : right.id.localeCompare(left.id),
+        )}
         getRowId={(order) => order.id}
         columns={[
           { id: "id", header: "Order", accessor: "id" },

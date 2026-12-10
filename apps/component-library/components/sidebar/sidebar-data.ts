@@ -54,10 +54,10 @@ const sidebarRecipeGroup: SidebarNavGroup = {
   showCount: false,
   items: [
     { title: "Agent Workspace", href: "/preview/recipes/agent-workspace" },
+    { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
+    { title: "Gallery Lightbox", href: "/preview/recipes/gallery-lightbox" },
     { title: "Inbox", href: "/preview/recipes/inbox" },
     { title: "Saved Views", href: "/preview/recipes/saved-views" },
-    { title: "Gallery Lightbox", href: "/preview/recipes/gallery-lightbox" },
-    { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
   ],
 };
 

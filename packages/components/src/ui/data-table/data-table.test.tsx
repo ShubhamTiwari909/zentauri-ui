@@ -217,11 +217,18 @@ describe("DataTable", () => {
     await user.click(
       screen.getByRole("checkbox", { name: "Select Ada Lovelace" }),
     );
+    const end = screen.getByRole("checkbox", {
+      name: "Select Katherine Johnson",
+    });
+    await user.keyboard("{Shift>}");
+    await user.click(end);
+    await user.keyboard("{/Shift}");
+    expect(end).toBeChecked();
+    expect(
+      screen.getByRole("checkbox", { name: "Select Grace Hopper" }),
+    ).toBeChecked();
     await user.click(screen.getByRole("button", { name: "Archive selected" }));
-
-    expect(handleArchive).toHaveBeenCalledWith([
-      expect.objectContaining({ id: "ada", name: "Ada Lovelace" }),
-    ]);
+    expect(handleArchive).toHaveBeenCalledWith(people);
   });
 
   it("should keep row selection stable across paginated fallback row ids", async () => {

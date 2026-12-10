@@ -766,6 +766,8 @@ function printInfo(input, registry) {
     console.log("Type: recipe");
     console.log(`Preview: ${entry.docsPath}`);
     console.log(`Vendor dependencies: ${entry.vendorDependenciesCommand}`);
+    if (entry.vendorHooksCommand)
+      console.log(`Vendor hooks: ${entry.vendorHooksCommand}`);
     console.log(`\n${entry.description}\n\n${entry.example}`);
     return;
   }

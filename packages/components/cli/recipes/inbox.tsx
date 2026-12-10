@@ -54,8 +54,9 @@ export default function Inbox() {
   const visible = messages.filter(
     (message) => !unreadOnly || (message.unread && !read.includes(message.id)),
   );
+  const extendSelection = useRef(false);
   const selection = useSelection({ ids: visible.map((message) => message.id) });
-  const detail = visible.find((message) => message.id === active);
+  const detail = visible.find((message) => message.id === active) ?? visible[0];
   const tabStop = detail?.id ?? visible[0]?.id;
 
   function closeDrawer(open: boolean) {
@@ -107,13 +108,14 @@ export default function Inbox() {
               <Checkbox
                 aria-label={`Select ${message.subject}`}
                 checked={selection.isSelected(message.id)}
-                onClick={(event) => {
-                  if (event.shiftKey) {
-                    event.preventDefault();
-                    selection.toggle(message.id, true);
-                  }
+                onClickCapture={(event) => {
+                  extendSelection.current = event.shiftKey;
                 }}
-                onCheckedChange={() => selection.toggle(message.id)}
+                onCheckedChange={() => {
+                  const extend = extendSelection.current;
+                  extendSelection.current = false;
+                  selection.toggle(message.id, extend);
+                }}
               />
               <button
                 type="button"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useQueryState } from "@zentauri-ui/zentauri-components/hooks/useQueryState";
 import { Button } from "@zentauri-ui/zentauri-components/ui/buttons";
 import {
@@ -204,8 +204,9 @@ function FilterChip({
 export default function FilterableOrders() {
   const [encodedFilters, setEncodedFilters] = useQueryState("orderFilters", {
     history: "push",
+    preserveHistoryState: false,
   });
-  const filters = readFilters(encodedFilters);
+  const filters = useMemo(() => readFilters(encodedFilters), [encodedFilters]);
   const setFilters = (next: OrderFilters) =>
     setEncodedFilters(serializeFilters(next));
   const dateTrigger = useRef<HTMLButtonElement>(null);

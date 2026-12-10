@@ -280,7 +280,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `@zentauri-ui/zentauri-components/ui/<name>`          | Single UI area: static primitives, compound parts, variants, and types. Does **not** include Framer Motion–based animated exports.                                                         |
 | `@zentauri-ui/zentauri-components/ui/<name>/animated` | Motion entry for that area when published: animated components, motion presets, and related types (depends on **framer-motion**).                                                          |
 | `@zentauri-ui/zentauri-components/animations/<name>`  | Standalone Motion wrapper and preset entry for reusable transitions such as `fade-in`, `scale-in`, and `blur-out` (depends on **framer-motion**).                                          |
-| `@zentauri-ui/zentauri-components/charts/<type>`      | Responsive Recharts chart entry for `area`, `bar`, `stacked-bar`, `radar`, `scatter`, `bubble`, `funnel`, `line`, or `pie`, with shared variants, palettes, and exported chart prop types. |
+| `@zentauri-ui/zentauri-components/charts/<type>`      | Responsive Recharts chart entry for `area`, `bar`, `stacked-bar`, `radar`, `scatter`, `bubble`, `funnel`, `line`, or `pie`, plus the standalone `activity-heatmap` calendar chart. |
 | `@zentauri-ui/zentauri-components/hooks/<entry>`      | One hook module or `utils` (`cn`, `clampPage`, `range` from `src/lib/utils.ts`). Entries match files under `src/hooks/` (see **React hooks**).                                             |
 
 The UI `<name>` segment matches the folder under `src/ui/` (for example `accordion`, `select`, `empty-state`, `buttons` for `Button`, `inputs` for `Input`, `typography` for `Heading` / `Text` and related primitives). The hooks `<entry>` is the file stem (for example `useMediaQuery`, `usePagination`) or `utils`.
@@ -524,7 +524,7 @@ Import the chart you need from `@zentauri-ui/zentauri-components/charts/<type>`,
 
 **Types:** `AreaChartProps`, `BarChartProps`, `StackedBarChartProps`, `RadarChartProps`, `ScatterChartProps`, `BubbleChartProps`, `FunnelChartProps`, `LineChartProps`, `PieChartProps`, plus shared `ChartSeries`, `ChartDatum`, `ChartColor`, `ChartMargin`, and `ChartSharedStatic`.
 
-**Chart entries:** `charts/area`, `charts/bar`, `charts/stacked-bar`, `charts/radar`, `charts/scatter`, `charts/bubble`, `charts/funnel`, `charts/line`, `charts/pie`.
+**Chart entries:** `charts/area`, `charts/bar`, `charts/stacked-bar`, `charts/radar`, `charts/scatter`, `charts/bubble`, `charts/funnel`, `charts/line`, `charts/pie`, `charts/activity-heatmap`.
 
 **Variants:** `appearance` (`default`, `muted`, `outline`, `glass`) and `density` (`compact`, `comfortable`, `spacious`). Color presets are exported via `chartPalette` and `chartColorValues`.
 

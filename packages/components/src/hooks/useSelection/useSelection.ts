@@ -25,6 +25,7 @@ export function useSelection({
     onChange: onSelectionChange,
   });
   const selected = useMemo(() => new Set(value), [value]);
+  const stableSelectedIds = useMemo(() => [...selected], [selected]);
   const ordered = useMemo(() => [...new Set(ids)], [ids]);
   const anchor = useRef<string | null>(null);
   const visibleCount = ordered.filter((id) => selected.has(id)).length;
@@ -57,11 +58,12 @@ export function useSelection({
     const visible = new Set(ordered);
     if (!visible.size) return;
     anchor.current = null;
-    setValue((previous) =>
-      ordered.every((id) => previous.includes(id))
+    setValue((previous) => {
+      const current = new Set(previous);
+      return ordered.every((id) => current.has(id))
         ? previous.filter((id) => !visible.has(id))
-        : [...new Set([...previous, ...ordered])],
-    );
+        : [...new Set([...current, ...ordered])];
+    });
   }
 
   function clear() {
@@ -70,7 +72,7 @@ export function useSelection({
   }
 
   return {
-    selectedIds: [...selected],
+    selectedIds: stableSelectedIds,
     isSelected: (id: string) => selected.has(id),
     allSelected,
     isIndeterminate: visibleCount > 0 && !allSelected,

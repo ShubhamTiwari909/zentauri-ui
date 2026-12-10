@@ -12,11 +12,7 @@ export const metadata: Metadata = {
 
 export default function RecipePage() {
   return (
-    <ProductRecipePreview
-      title="Inbox"
-      description={recipe.description}
-      code={recipe.code}
-    >
+    <ProductRecipePreview title="Inbox" recipe={recipe}>
       <Demo />
     </ProductRecipePreview>
   );

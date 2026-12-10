@@ -36,6 +36,15 @@ export default function GalleryLightbox() {
   const reducedMotion = usePrefersReducedMotion();
   const active = selected === null ? null : photos[selected];
 
+  function zoomAtCenter(factor: number) {
+    const view = viewport.current;
+    if (view)
+      zoom.zoomBy(factor, {
+        x: view.clientWidth / 2,
+        y: view.clientHeight / 2,
+      });
+  }
+
   function close() {
     setSelected(null);
     opener.current?.focus();
@@ -97,19 +106,20 @@ export default function GalleryLightbox() {
           </button>
           <div
             className="mb-2 flex flex-wrap gap-2 text-sm"
+            role="group"
             aria-label="Image zoom controls"
           >
             <button
               type="button"
               aria-label="Zoom in"
-              onClick={() => zoom.zoomBy(1.25)}
+              onClick={() => zoomAtCenter(1.25)}
             >
               Zoom in
             </button>
             <button
               type="button"
               aria-label="Zoom out"
-              onClick={() => zoom.zoomBy(0.8)}
+              onClick={() => zoomAtCenter(0.8)}
             >
               Zoom out
             </button>
@@ -136,6 +146,7 @@ export default function GalleryLightbox() {
             <div
               ref={viewport}
               tabIndex={0}
+              role="region"
               aria-label="Image viewport. Arrow keys pan the image."
               className="overflow-hidden rounded-lg"
               onKeyDown={(event) => {

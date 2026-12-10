@@ -15,10 +15,7 @@ export default function ScrubberDemo() {
   const chapter = chapters.filter((item) => item.time <= time).at(-1);
   return (
     <div className="grid gap-8">
-      <div
-        role="status"
-        className="min-h-20 rounded-lg border border-current/15 p-4 text-sm"
-      >
+      <div className="min-h-20 rounded-lg border border-current/15 p-4 text-sm">
         <p className="font-medium">{chapter?.label}</p>
         <p className="tabular-nums opacity-75">{time} seconds</p>
       </div>
