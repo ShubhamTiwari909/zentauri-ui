@@ -1,5 +1,6 @@
 "use client";
 
+import { LuChevronDown } from "react-icons/lu";
 import { useState } from "react";
 import CodeHighlight from "@/components/CodeHighlight";
 import {
@@ -102,16 +103,24 @@ function RichTextPanels() {
       >
         <label className="flex items-center gap-3 text-sm font-medium">
           Toolbar
-          <select
-            className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 focus-visible:outline-2 dark:border-slate-700 dark:bg-slate-900"
-            value={toolbar}
-            onChange={(event) =>
-              setToolbar(event.target.value === "compact" ? "compact" : "full")
-            }
-          >
-            <option value="full">Full</option>
-            <option value="compact">Compact</option>
-          </select>
+          <span className="relative inline-flex">
+            <select
+              className="rounded-md border border-slate-300 bg-white appearance-none ps-3 pe-9 py-1.5 focus-visible:outline-2 dark:border-slate-700 dark:bg-slate-900"
+              value={toolbar}
+              onChange={(event) =>
+                setToolbar(
+                  event.target.value === "compact" ? "compact" : "full",
+                )
+              }
+            >
+              <option value="full">Full</option>
+              <option value="compact">Compact</option>
+            </select>
+            <LuChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute end-3 top-1/2 size-3.5 -translate-y-1/2"
+            />
+          </span>
         </label>
         <RichTextField
           label="Description"

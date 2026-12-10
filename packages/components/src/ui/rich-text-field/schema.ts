@@ -11,9 +11,11 @@ export function isRichTextLink(href: unknown): href is string {
   );
 }
 
+export const headingLevels = [1, 2, 3, 4, 5, 6] as const;
+
 export const richTextExtensions = [
   StarterKit.configure({
-    heading: { levels: [1, 2, 3] },
+    heading: { levels: [...headingLevels] },
     link: false,
   }),
   Link.extend({
@@ -60,7 +62,7 @@ export function readRichTextDocument(input: unknown) {
     doc.descendants((node) => {
       const { language, level, start, type } = node.attrs;
       if (
-        (node.type.name === "heading" && ![1, 2, 3].includes(level)) ||
+        (node.type.name === "heading" && !headingLevels.includes(level)) ||
         (node.type.name === "codeBlock" &&
           language != null &&
           typeof language !== "string") ||

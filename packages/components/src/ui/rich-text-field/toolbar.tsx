@@ -10,6 +10,10 @@ import {
   LuHeading1,
   LuHeading2,
   LuHeading3,
+  LuHeading4,
+  LuHeading5,
+  LuHeading6,
+  LuChevronDown,
   LuItalic,
   LuLink,
   LuList,
@@ -25,7 +29,7 @@ import {
   zuiRichTextFieldToolbar,
 } from "../../design-system/rich-text-field";
 import { Button } from "../buttons";
-import { isRichTextLink } from "./schema";
+import { headingLevels, isRichTextLink } from "./schema";
 import type { RichTextFieldProps, RichTextTool } from "./types";
 
 const tools = {
@@ -38,6 +42,9 @@ const tools = {
   heading1: { label: "Heading 1", icon: LuHeading1, level: 1 },
   heading2: { label: "Heading 2", icon: LuHeading2, level: 2 },
   heading3: { label: "Heading 3", icon: LuHeading3, level: 3 },
+  heading4: { label: "Heading 4", icon: LuHeading4, level: 4 },
+  heading5: { label: "Heading 5", icon: LuHeading5, level: 5 },
+  heading6: { label: "Heading 6", icon: LuHeading6, level: 6 },
   bulletList: { label: "Bulleted list", icon: LuList, node: "bulletList" },
   orderedList: {
     label: "Numbered list",
@@ -62,6 +69,9 @@ const commands: Record<
   heading1: (chain) => chain.toggleHeading({ level: 1 }),
   heading2: (chain) => chain.toggleHeading({ level: 2 }),
   heading3: (chain) => chain.toggleHeading({ level: 3 }),
+  heading4: (chain) => chain.toggleHeading({ level: 4 }),
+  heading5: (chain) => chain.toggleHeading({ level: 5 }),
+  heading6: (chain) => chain.toggleHeading({ level: 6 }),
   bulletList: (chain) => chain.toggleBulletList(),
   orderedList: (chain) => chain.toggleOrderedList(),
   blockquote: (chain) => chain.toggleBlockquote(),
@@ -102,17 +112,24 @@ export function RichTextToolbar({
   const urlId = useId();
   const [link, setLink] = useState<string | null>(null);
   const [linkError, setLinkError] = useState(false);
-  const { activeTools, enabledTools } = useEditorState({
-    editor,
-    selector: ({ editor: instance }) => ({
-      activeTools: full.filter((tool) => pressed(instance, tool)),
-      enabledTools: full.filter((tool) =>
-        tool === "link"
-          ? instance.can().setLink({ href: "https://example.com" })
-          : commands[tool](instance.can().chain()).run(),
-      ),
-    }),
-  });
+  const { activeTools, enabledTools, blockStyle, canParagraph } =
+    useEditorState({
+      editor,
+      selector: ({ editor: instance }) => ({
+        blockStyle: instance.isActive("heading")
+          ? String(instance.getAttributes("heading").level)
+          : instance.isActive("paragraph")
+            ? "paragraph"
+            : "",
+        canParagraph: instance.can().setParagraph(),
+        activeTools: full.filter((tool) => pressed(instance, tool)),
+        enabledTools: full.filter((tool) =>
+          tool === "link"
+            ? instance.can().setLink({ href: "https://example.com" })
+            : commands[tool](instance.can().chain()).run(),
+        ),
+      }),
+    });
 
   const isActive = (tool: RichTextTool) => activeTools.includes(tool);
   const canRun = (tool: RichTextTool) =>
@@ -170,6 +187,55 @@ export function RichTextToolbar({
               className={zuiRichTextFieldToolbar}
             >
               {[...new Set(visibleTools)].map((tool) => {
+                if (toolbar === "full" && "level" in tools[tool]) {
+                  if (tool !== "heading1") return null;
+                  return (
+                    <span key="block-style" className="relative inline-flex">
+                      <select
+                        aria-label="Heading style"
+                        value={blockStyle}
+                        disabled={
+                          disabled ||
+                          (!canParagraph &&
+                            !headingLevels.some((level) =>
+                              canRun(`heading${level}`),
+                            ))
+                        }
+                        className="h-9 appearance-none rounded-md border border-current/20 bg-transparent ps-3 pe-9 text-sm focus-visible:outline-2 disabled:opacity-40"
+                        onChange={(event) => {
+                          const level = headingLevels.find(
+                            (level) => String(level) === event.target.value,
+                          );
+                          const chain = editor.chain().focus();
+                          if (level) chain.setHeading({ level }).run();
+                          else chain.setParagraph().run();
+                        }}
+                      >
+                        {blockStyle === "" && (
+                          <option value="" disabled>
+                            Block style
+                          </option>
+                        )}
+                        <option value="paragraph" disabled={!canParagraph}>
+                          Paragraph
+                        </option>
+                        {headingLevels.map((level) => (
+                          <option
+                            key={level}
+                            value={level}
+                            disabled={!canRun(`heading${level}`)}
+                          >
+                            Heading {level}
+                          </option>
+                        ))}
+                      </select>
+                      <LuChevronDown
+                        aria-hidden="true"
+                        className="pointer-events-none absolute end-3 top-1/2 size-3.5 -translate-y-1/2"
+                      />
+                    </span>
+                  );
+                }
                 const { icon: Icon, label } = tools[tool];
                 return (
                   <button

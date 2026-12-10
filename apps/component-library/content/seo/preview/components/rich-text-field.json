@@ -52,7 +52,7 @@
   "sections": [
     {
       "heading": "Toolbar customization",
-      "body": "Use toolbar=\"compact\", toolbar=\"full\", an ordered list of tools, or toolbar={false}. To replace the default toolbar, pass renderToolbar and use the supplied isActive, canRun, and run functions. Rich Text Field supports labels, descriptions, validation messages, disabled state, and read-only mode. The required prop marks the field for assistive technology. Validate the document when saving."
+      "body": "Use toolbar=\"compact\", toolbar=\"full\", an ordered list of tools, or toolbar={false}. The full toolbar includes a dropdown for Paragraph and Heading 1 through Heading 6. For a custom tool list, use heading1 through heading6 individually. To replace the default toolbar, pass renderToolbar and use the supplied isActive, canRun, and run functions. Rich Text Field supports labels, descriptions, validation messages, disabled state, and read-only mode. The required prop marks the field for assistive technology. Validate the document when saving."
     },
     {
       "heading": "Document API",

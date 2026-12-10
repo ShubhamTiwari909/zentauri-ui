@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   RichTextField,
@@ -109,7 +109,7 @@ describe("rich text documents", () => {
 
 describe("rich text field", () => {
   it("renders saved formatting and exposes a labeled textbox with the requested toolbar", async () => {
-    render(
+    const { rerender } = render(
       <RichTextField
         label="Description"
         required
@@ -127,6 +127,25 @@ describe("rich text field", () => {
         .getAllByRole("button")
         .map((button) => button.getAttribute("aria-label")),
     ).toEqual(["Italic", "Bold"]);
+    const onValueChange = vi.fn();
+    rerender(
+      <RichTextField
+        label="Description"
+        defaultValue={example}
+        toolbar="full"
+        onValueChange={onValueChange}
+      />,
+    );
+    const style = screen.getByRole("combobox", { name: "Heading style" });
+    for (const level of [1, 2, 3, 4, 5, 6]) {
+      fireEvent.change(style, { target: { value: String(level) } });
+      expect(editor.querySelector(`h${level}`)).toHaveTextContent("<Review>");
+      expect(getRichTextHTML(onValueChange.mock.lastCall?.[0])).toContain(
+        `<h${level}>`,
+      );
+    }
+    fireEvent.change(style, { target: { value: "paragraph" } });
+    expect(editor.querySelector("p")).toHaveTextContent("<Review>");
   });
 
   it("loads external value changes without emitting edits and supports read-only mode", async () => {
