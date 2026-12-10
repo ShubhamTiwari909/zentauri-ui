@@ -208,6 +208,7 @@ export default function GalleryLightbox() {
               }}
             >
               <SharedLayoutTransition
+                key={active.id}
                 layoutId={active.id}
                 className={
                   reducedMotion
