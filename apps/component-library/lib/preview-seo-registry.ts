@@ -88,6 +88,7 @@ import wheelPicker from "@/content/seo/preview/components/wheel-picker.json";
 import shortVideoFeed from "@/content/seo/preview/components/short-video-feed.json";
 import visualPresetPicker from "@/content/seo/preview/components/visual-preset-picker.json";
 import numberField from "@/content/seo/preview/components/number-field.json";
+import richTextField from "@/content/seo/preview/components/rich-text-field.json";
 import networkStatus from "@/content/seo/preview/components/network-status.json";
 import neuralGraph from "@/content/seo/preview/components/neural-graph.json";
 import orbitSystem from "@/content/seo/preview/components/orbit-system.json";
@@ -226,6 +227,7 @@ const previewSeoRegistry = {
   "short-video-feed": shortVideoFeed as PreviewSeoDocument,
   "visual-preset-picker": visualPresetPicker as PreviewSeoDocument,
   "number-field": numberField as PreviewSeoDocument,
+  "rich-text-field": richTextField as PreviewSeoDocument,
   "network-status": networkStatus as PreviewSeoDocument,
   "neural-graph": neuralGraph as PreviewSeoDocument,
   "orbit-system": orbitSystem as PreviewSeoDocument,

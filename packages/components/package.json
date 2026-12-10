@@ -83,6 +83,16 @@
       "import": "./dist/typography/reading-time.mjs",
       "require": "./dist/typography/reading-time.js"
     },
+    "./ui/rich-text-field/document": {
+      "types": "./dist/ui/rich-text-field/document.d.ts",
+      "import": "./dist/ui/rich-text-field/document.mjs",
+      "require": "./dist/ui/rich-text-field/document.js"
+    },
+    "./ui/rich-text-field/content": {
+      "types": "./dist/ui/rich-text-field/content.d.ts",
+      "import": "./dist/ui/rich-text-field/content.mjs",
+      "require": "./dist/ui/rich-text-field/content.js"
+    },
     "./ui/*": {
       "types": "./dist/ui/*/index.d.ts",
       "import": "./dist/ui/*.mjs",
@@ -144,9 +154,19 @@
   },
   "peerDependencies": {
     "@google/model-viewer": "^4.3.1",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-code-block-lowlight": "^3.35.2",
+    "@tiptap/extension-link": "^3.35.2",
+    "@tiptap/extension-mathematics": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@tiptap/static-renderer": "^3.35.2",
     "class-variance-authority": "*",
     "clsx": "*",
     "framer-motion": "*",
+    "katex": "^0.18.10",
+    "lowlight": "^3.3.0",
     "react": ">18",
     "react-dom": ">18",
     "react-icons": "*",
@@ -158,7 +178,37 @@
     "@google/model-viewer": {
       "optional": true
     },
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extension-code-block-lowlight": {
+      "optional": true
+    },
+    "@tiptap/extension-link": {
+      "optional": true
+    },
+    "@tiptap/extension-mathematics": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/static-renderer": {
+      "optional": true
+    },
     "framer-motion": {
+      "optional": true
+    },
+    "katex": {
+      "optional": true
+    },
+    "lowlight": {
       "optional": true
     },
     "react-icons": {
@@ -178,6 +228,14 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
+    "@tiptap/core": "3.35.2",
+    "@tiptap/extension-code-block-lowlight": "3.35.2",
+    "@tiptap/extension-link": "3.35.2",
+    "@tiptap/extension-mathematics": "3.35.2",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/react": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
+    "@tiptap/static-renderer": "3.35.2",
     "@types/node": "^20.19.39",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
@@ -187,6 +245,8 @@
     "cross-env": "^7.0.3",
     "eslint": "^9.39.1",
     "jsdom": "^26.1.0",
+    "katex": "0.18.10",
+    "lowlight": "3.3.0",
     "three": "0.183.0",
     "tsup": "^8.5.1",
     "typescript": "^5",

@@ -1,0 +1,86 @@
+{
+  "category": "Forms",
+  "title": "Rich Text Field for React and Next.js",
+  "description": "Edit formatted text with a customizable toolbar, save versioned JSON, and display the same document in a read-only renderer.",
+  "keywords": [
+    "React rich text field",
+    "WYSIWYG editor",
+    "custom toolbar",
+    "rich text JSON",
+    "read-only rich text"
+  ],
+  "og": {
+    "title": "Rich Text Field · Zentauri UI",
+    "description": "Edit, preview, and copy a versioned rich text document.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Rich Text Field · Zentauri UI",
+    "description": "A rich text editor with a configurable toolbar and a JSON data API.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/rich-text-field",
+  "headings": {
+    "h1": "Rich Text Field",
+    "h2": [
+      "Toolbar customization",
+      "Document API",
+      "Read-only rendering",
+      "Inline and block equations",
+      "Code blocks and syntax highlighting",
+      "Font size and text color",
+      "Common use cases",
+      "FAQ"
+    ]
+  },
+  "intro": "Edit issue descriptions, comments, or articles with formatting controls that fit the screen. Store the document as versioned JSON and display the same content anywhere in your app.",
+  "useCases": [
+    "Write a formatted issue description with headings and lists.",
+    "Give comments a compact set of formatting controls.",
+    "Save a document through an API and render it on a read-only page."
+  ],
+  "faqs": [
+    {
+      "question": "Do toolbar options limit the saved document?",
+      "answer": "No. The toolbar changes which actions appear. A compact editor can still open and preserve content written with the full toolbar."
+    },
+    {
+      "question": "Does the component handle persistence?",
+      "answer": "The field returns JSON via onValueChange. Send that value to your API or CMS and use parseRichTextValue to validate incoming documents before saving them."
+    },
+    {
+      "question": "Can I load a different document into the same editor?",
+      "answer": "Pass the new value through the controlled prop. Use a React key when switching records so the new record starts with its own undo history."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Toolbar customization",
+      "body": "Use toolbar=\"compact\", toolbar=\"full\", an ordered list of tools, or toolbar={false}. The full toolbar includes a dropdown for Paragraph and Heading 1 through Heading 6. For a custom tool list, use heading1 through heading6 individually. To replace the default toolbar, pass renderToolbar and use the supplied isActive, canRun, and run functions. Rich Text Field supports labels, descriptions, validation messages, disabled state, and read-only mode. The required prop marks the field for assistive technology. Validate the document when saving."
+    },
+    {
+      "heading": "Document API",
+      "body": "Store a JSON value shaped like { version: 1, document: { type: \"doc\", content: [...] } }. From @zentauri-ui/zentauri-components/ui/rich-text-field/document, use createRichTextValue to start empty, parseRichTextValue to validate and normalize a payload, getRichTextText for indexing, and getRichTextHTML for HTML export. The parser and exporters return null for invalid documents or unknown versions. For an editable controlled field, pass both value and onValueChange. Use defaultValue for an uncontrolled field."
+    },
+    {
+      "heading": "Read-only rendering",
+      "body": "Import RichTextContent from @zentauri-ui/zentauri-components/ui/rich-text-field/content to render the saved value without mounting an editor. It works in a React Server Component and accepts a fallback for invalid values. For a writable field, import RichTextField from @zentauri-ui/zentauri-components/ui/rich-text-field in a client component."
+    },
+    {
+      "heading": "Inline and block equations",
+      "body": "Install @tiptap/extension-mathematics and katex@^0.18.10, and import \"katex/dist/katex.min.css\" once in your app. In the full toolbar, choose Inline equation or Block equation, enter LaTeX, and apply. To revise an equation, select it and choose its toolbar action again. Custom tool lists accept inlineMath and blockMath. The JSON stores nodes such as {\"type\":\"inlineMath\",\"attrs\":{\"latex\":\"x^2\"}}. Use blockMath for a display equation. Both the preview and HTML export typeset LaTeX, and plain-text export retains the formula source."
+    },
+    {
+      "heading": "Code blocks and syntax highlighting",
+      "body": "Install @tiptap/extension-code-block-lowlight and lowlight@^3.3.0. Choose Code block, then select the code to see the Code language picker. Choose Auto-detect, Plain text, JavaScript, TypeScript, JSON, Python, Bash, CSS, HTML / XML, SQL, or Rust. The editor and read-only view highlight the same source. JSON preserves code as text and the selected language in codeBlock.attrs.language, with null for automatic detection. Inline code remains available as a separate tool."
+    },
+    {
+      "heading": "Font size and text color",
+      "body": "Select text, or place the caret before typing. Open Font size to choose Small, Medium, Large, or Extra large. Open Text color to choose the Accent, Muted, or Emphasis theme swatch or use the custom color picker. Reset size and Reset color independently restore inherited formatting. The full toolbar includes both controls. Add either to your own toolbar with toolbar={[\"fontSize\", \"textColor\"]}. The compact preset omits both. Version 1 JSON stores each as a separate mark, for example {\"type\":\"fontSize\",\"attrs\":{\"value\":\"large\"}} and {\"type\":\"textColor\",\"attrs\":{\"value\":\"accent\"}}. Custom colors use six-digit hex values. Named swatches follow the light and dark theme tokens. Render a saved value with <RichTextContent value={value} /> or export HTML with getRichTextHTML(value)."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

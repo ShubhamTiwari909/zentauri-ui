@@ -83,6 +83,11 @@ add(
   "ui/time-travel-inspector/history.d.ts",
 );
 
+for (const entry of ["document", "content"]) {
+  const path = `ui/rich-text-field/${entry}`;
+  add(`${path}.mjs`, `${path}.js`, `${path}.d.ts`);
+}
+
 if (!existsSync(dist)) {
   console.error(
     "dist/ does not exist. Run `npm run build` before checking exports.",

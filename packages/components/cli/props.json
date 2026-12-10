@@ -26530,6 +26530,210 @@
         }
       ]
     },
+    "rich-text-field": {
+      "slug": "rich-text-field",
+      "subcomponents": [
+        {
+          "name": "static:RichTextContent",
+          "displayName": "RichTextContent",
+          "propsType": "RichTextContentProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "value",
+              "type": "RichTextValue",
+              "required": true,
+              "group": "controlled",
+              "description": "Document to display. Invalid documents render the fallback.",
+              "deprecated": false
+            },
+            {
+              "name": "fallback",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:RichTextField",
+          "displayName": "RichTextField",
+          "propsType": "RichTextFieldProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "default",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "default",
+                "subtle"
+              ],
+              "variantGroup": "appearance",
+              "deprecated": false
+            },
+            {
+              "name": "defaultValue",
+              "type": "RichTextValue | undefined",
+              "required": false,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: RichTextValue) => void) | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Runs when the document changes through editing.",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "RichTextValue | undefined",
+              "required": false,
+              "group": "controlled",
+              "description": "Controlled document. Pass an empty document to clear the editor.",
+              "deprecated": false
+            },
+            {
+              "name": "description",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "editorClassName",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "error",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "invalid",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "description": "Visible label attached to the editor.",
+              "deprecated": false
+            },
+            {
+              "name": "placeholder",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "readOnly",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "renderToolbar",
+              "type": "((api: RichTextToolbarApi) => ReactNode) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Replace the toolbar with your own controls using the same formatting commands.",
+              "deprecated": false
+            },
+            {
+              "name": "required",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "toolbar",
+              "type": "false | 'full' | 'compact' | readonly RichTextTool[] | undefined",
+              "required": false,
+              "default": "\"compact\"",
+              "group": "behavior",
+              "description": "Show a preset, an ordered list of tools, or no toolbar.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "description": "ID for the focusable editor control.",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "scroll-area": {
       "slug": "scroll-area",
       "subcomponents": [

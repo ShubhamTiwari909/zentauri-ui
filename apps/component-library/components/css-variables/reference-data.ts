@@ -314,6 +314,10 @@ export const cssVariableReferences = {
     "number-field",
     "Theme the number editor, increment and decrement controls, and validation messages.",
   ),
+  "rich-text-field": referenceFromDesignSystem(
+    "rich-text-field",
+    "Theme the editor surface, formatting toolbar, links, placeholder, and focus state.",
+  ),
   "orbit-system": orbitSystemCssVariables,
   "otp-input": otpInputCssVariables,
   "package-install-command": packageInstallCommandCssVariables,

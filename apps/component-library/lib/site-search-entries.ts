@@ -22,6 +22,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/rich-text-field": [
+    "wysiwyg",
+    "rich text editor",
+    "format text",
+    "document JSON",
+  ],
   "/preview/components/story-viewer": [
     "timed story slideshow",
     "segmented autoplay media",

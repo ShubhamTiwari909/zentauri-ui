@@ -440,6 +440,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
         href: "/preview/components/number-field",
       },
       {
+        title: "Rich Text Field",
+        href: "/preview/components/rich-text-field",
+      },
+      {
         title: "Neural Graph",
         href: "/preview/components/neural-graph",
       },

@@ -5,6 +5,11 @@ import { fileURLToPath } from "node:url";
 const packageRoot = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const directive = '"use client";\n';
 const serverEntries = new Set([
+  ...["document", "content"].flatMap((entry) =>
+    ["mjs", "js"].map((format) =>
+      join(packageRoot, "dist", "ui", "rich-text-field", `${entry}.${format}`),
+    ),
+  ),
   join(packageRoot, "dist", "ui", "time-travel-inspector", "history.mjs"),
   join(packageRoot, "dist", "ui", "time-travel-inspector", "history.js"),
 ]);

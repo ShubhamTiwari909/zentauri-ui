@@ -3,6 +3,38 @@ import { catalogSearchExamples } from "./catalog-search-examples.mjs";
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
   ...catalogSearchExamples,
+  "rich-text-field": {
+    tasks: [
+      "rich text editor",
+      "WYSIWYG field",
+      "format a description",
+      "save rich text as JSON",
+    ],
+    description:
+      "Edit formatted text with a customizable toolbar and save versioned JSON.",
+    code: `"use client";
+import { useState } from "react";
+import { RichTextField } from "@zentauri-ui/zentauri-components/ui/rich-text-field";
+import { createRichTextValue } from "@zentauri-ui/zentauri-components/ui/rich-text-field/document";
+import { RichTextContent } from "@zentauri-ui/zentauri-components/ui/rich-text-field/content";
+
+export default function DescriptionField() {
+  const [description, setDescription] = useState(createRichTextValue);
+
+  return (
+    <>
+      <RichTextField
+        label="Description"
+        value={description}
+        onValueChange={setDescription}
+        toolbar={["bold", "italic", "link", "bulletList", "codeBlock"]}
+        placeholder="Write a description…"
+      />
+      <RichTextContent value={description} />
+    </>
+  );
+}`,
+  },
   usePanZoom: {
     tasks: ["zoom to fit", "pan image", "canvas zoom state"],
     description: "Manage scale and translation for content in a viewport.",

@@ -1393,9 +1393,17 @@ function printAdoptionHints(resolvedNames, registry, config, configDir) {
   }
 
   if (needed.size > 0) {
-    console.log("\nOptional peer dependencies:");
+    console.log(
+      resolvedNames.includes("rich-text-field")
+        ? "\nPeer dependencies for the selected components:"
+        : "\nOptional peer dependencies:",
+    );
     for (const [peer, users] of needed) {
-      const reason = PEER_HINT_REASONS[peer] ?? "";
+      const reason =
+        PEER_HINT_REASONS[peer] ??
+        (users.includes("rich-text-field")
+          ? "required by Rich Text Field"
+          : "");
       console.log(
         `  - ${peer}${reason ? ` (${reason})` : ""} — used by ${users.join(", ")}`,
       );
