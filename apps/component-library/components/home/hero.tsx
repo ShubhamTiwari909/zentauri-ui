@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { FiArrowDown, FiArrowRight, FiLayers } from "react-icons/fi";
 
-import { PaletteControls } from "./home-palette";
 import styles from "./home.module.css";
 
 export function HomeHero() {
@@ -48,7 +47,6 @@ export function HomeHero() {
             </span>
             <span>Theme / Structure / Motion</span>
           </figcaption>
-          <PaletteControls />
         </figure>
       </div>
 

@@ -22,10 +22,6 @@
   flex: 1;
 }
 
-:global(html[data-site-palette="tahini"]) .home {
-  color-scheme: light;
-}
-
 .home ::selection {
   color: var(--on-accent);
   background: var(--accent);
@@ -158,9 +154,6 @@
   position: relative;
   background: radial-gradient(ellipse at 39% 42%, #363b3c, #202525 72%);
 }
-:global(html[data-site-palette="tahini"]) .artwork {
-  filter: hue-rotate(171deg) saturate(0.78) sepia(0.14);
-}
 .specimenCaption {
   display: flex;
   flex-wrap: wrap;
@@ -180,90 +173,6 @@
 }
 .specimenCaption span + span {
   opacity: 0.78;
-}
-.paletteControls {
-  padding: 0.75rem 1rem 0.8rem;
-}
-.paletteChoices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  min-width: 0;
-}
-.paletteChoices legend {
-  margin-bottom: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 650;
-}
-.paletteChoice {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.1rem;
-  padding: 0.25rem 0.55rem;
-  border: 1px solid transparent;
-  border-radius: 0.35rem;
-  font-size: 0.78rem;
-  cursor: pointer;
-}
-.paletteChoice:hover,
-.paletteChoice:has(input:checked) {
-  background: color-mix(in srgb, var(--surface-ink) 11%, transparent);
-}
-.paletteChoice:has(input:checked) {
-  border-color: color-mix(in srgb, var(--surface-ink) 43%, transparent);
-}
-.paletteChoice:has(input:focus-visible) {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-.paletteChoice input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-.paletteChoice span {
-  width: 0.77rem;
-  height: 0.77rem;
-  border-radius: 50%;
-  background: var(--sample);
-}
-.paletteChoice[data-swatch="anthracite"] {
-  --sample: #5cece4;
-}
-.paletteChoice[data-swatch="tahini"] {
-  --sample: #f26c38;
-}
-.proportions {
-  display: grid;
-  grid-template-columns: 6fr 3fr 1fr;
-  margin-top: 0.65rem;
-  gap: 2px;
-}
-.proportions li {
-  font:
-    0.7rem ui-monospace,
-    monospace;
-  padding: 0.23rem 0.3rem;
-}
-.proportions li:first-child {
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--line);
-}
-.proportions li:nth-child(2) {
-  background: var(--ink);
-  color: var(--paper);
-}
-.proportions li:last-child {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.paletteNames {
-  margin-top: 0.4rem;
-  font-size: 0.72rem;
-  opacity: 0.82;
 }
 
 .heroFoot {

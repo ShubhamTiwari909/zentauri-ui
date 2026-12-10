@@ -15,7 +15,8 @@ export default defineConfig({
   timeout: 180000,
   expect: { timeout: 10000 },
   fullyParallel: true,
-  workers: 4,
+  // Concurrent full-page captures can produce unstable mobile screenshots.
+  workers: 1,
   retries: 0,
   forbidOnly: true,
   reporter: [

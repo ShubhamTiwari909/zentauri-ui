@@ -32,23 +32,6 @@
   );
 }
 
-:root[data-site-palette="tahini"] {
-  --site-paper: #ebe1c7;
-  --site-ink: #252d41;
-  --site-accent: #f26c38;
-  --site-accent-ink: #20190f;
-  --site-dark: #252d41;
-  --site-dark-ink: #f7edda;
-  --site-light: #ebe1c7;
-  --site-light-ink: #252d41;
-  --site-accent-text: #9d3916;
-  --site-accent-on-light: var(--site-accent-text);
-  --site-panel: #f5ecd7;
-  --site-inset: #e4d7b9;
-  --site-code: #20273a;
-  --site-docs: var(--site-dark);
-}
-
 @theme inline {
   --color-site-paper: var(--site-paper);
   --color-site-ink: var(--site-ink);
@@ -71,85 +54,5 @@
   body {
     background: var(--site-paper);
     color: var(--site-ink);
-  }
-}
-
-@layer components {
-  .zentauri-palette-control {
-    position: relative;
-    display: inline-grid;
-    justify-self: start;
-  }
-
-  .zentauri-palette-control::before,
-  .zentauri-palette-control::after {
-    content: "";
-    position: absolute;
-    inset-block-start: 50%;
-    pointer-events: none;
-  }
-
-  .zentauri-palette-control::before {
-    inset-inline-start: 0.625rem;
-    inline-size: 0.4375rem;
-    block-size: 0.4375rem;
-    border-radius: 50%;
-    background: var(--site-accent);
-    translate: 0 -50%;
-  }
-
-  .zentauri-palette-control::after {
-    inset-inline-end: 0.75rem;
-    inline-size: 0.375rem;
-    block-size: 0.375rem;
-    border-inline-end: 1.5px solid var(--site-dark-muted);
-    border-block-end: 1.5px solid var(--site-dark-muted);
-    translate: 0 -70%;
-    rotate: 45deg;
-  }
-
-  .zentauri-palette-select {
-    appearance: none;
-    display: block;
-    min-height: 2.5rem;
-    padding-inline: 1.375rem 1.625rem;
-    border: 1px solid var(--site-dark-line);
-    border-radius: 999px;
-    color: var(--site-dark-ink);
-    background-color: color-mix(
-      in srgb,
-      var(--site-dark-ink) 5%,
-      var(--site-dark)
-    );
-    color-scheme: dark;
-    font-size: 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .zentauri-palette-select:hover {
-    border-color: var(--site-dark-muted);
-    background-color: color-mix(
-      in srgb,
-      var(--site-dark-ink) 9%,
-      var(--site-dark)
-    );
-  }
-
-  .zentauri-palette-select:focus-visible {
-    outline: 2px solid var(--site-accent);
-    outline-offset: 2px;
-  }
-
-  @media (forced-colors: active) {
-    .zentauri-palette-control::before,
-    .zentauri-palette-control::after {
-      display: none;
-    }
-
-    .zentauri-palette-select {
-      appearance: auto;
-      padding-inline: 0.625rem;
-    }
   }
 }
