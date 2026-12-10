@@ -48,6 +48,17 @@ describe("rich text documents", () => {
   it("rejects unknown versions and invalid document structure", () => {
     expect(parseRichTextValue({ ...example, version: 2 })).toBeNull();
     expect(
+      getRichTextHTML({
+        ...example,
+        document: {
+          type: "doc",
+          content: [
+            { type: "codeBlock", attrs: { language: { toString: "invalid" } } },
+          ],
+        },
+      }),
+    ).toBeNull();
+    expect(
       parseRichTextValue({
         ...example,
         document: { type: "doc", content: [{ type: "unknown" }] },

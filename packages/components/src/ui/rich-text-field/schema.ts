@@ -58,9 +58,15 @@ export function readRichTextDocument(input: unknown) {
 
     let valid = true;
     doc.descendants((node) => {
+      const { language, level, start, type } = node.attrs;
       if (
-        node.type.name === "heading" &&
-        ![1, 2, 3].includes(node.attrs.level)
+        (node.type.name === "heading" && ![1, 2, 3].includes(level)) ||
+        (node.type.name === "codeBlock" &&
+          language != null &&
+          typeof language !== "string") ||
+        (node.type.name === "orderedList" &&
+          (!Number.isSafeInteger(start) ||
+            (type != null && typeof type !== "string")))
       ) {
         valid = false;
       }
