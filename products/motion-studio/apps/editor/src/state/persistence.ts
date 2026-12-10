@@ -253,9 +253,13 @@ export function saveToFile() {
   documentStore.getState().markSaved();
 }
 
-const stripExtension = (name: string) =>
-  name.replace(new RegExp(`(${BRAND.projectFileExtension.replace(/\./g, "\\.")}|\\.json)$`), "") ||
-  "untitled";
+function stripExtension(name: string) {
+  const extension = name.endsWith(BRAND.projectFileExtension)
+    ? BRAND.projectFileExtension
+    : ".json";
+  const stem = name.endsWith(extension) ? name.slice(0, -extension.length) : name;
+  return stem || "untitled";
+}
 
 /** Read a project file the user picked. Reports problems through the save status. */
 export async function openFile(file: File): Promise<boolean> {

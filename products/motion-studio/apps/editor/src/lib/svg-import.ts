@@ -5,6 +5,8 @@
  * their places when they're stretched together into one frame.
  */
 
+import { SaxesParser } from "saxes";
+
 export type ImportedShape = {
   name: string;
   d: string;
@@ -21,7 +23,36 @@ export type ImportedSvg = {
   transformed: number;
 };
 
-const SHAPES = "path, line, polyline, polygon, rect, circle, ellipse";
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+const SHAPES = ["path", "line", "polyline", "polygon", "rect", "circle", "ellipse"];
+// These containers are used by the selector below to exclude definitions and non-drawing content.
+const SKIPPED = ["defs", "clipPath", "mask", "symbol", "pattern", "marker", "foreignObject"];
+const ELEMENTS = new Set(["svg", "title", ...SHAPES, ...SKIPPED]);
+const ATTRIBUTES = [
+  "id",
+  "viewBox",
+  "width",
+  "height",
+  "transform",
+  "style",
+  "stroke",
+  "stroke-width",
+  "stroke-linecap",
+  "fill",
+  "d",
+  "points",
+  "x",
+  "y",
+  "x1",
+  "y1",
+  "x2",
+  "y2",
+  "cx",
+  "cy",
+  "r",
+  "rx",
+  "ry",
+];
 
 const num = (element: Element, name: string, fallback = 0) => {
   const value = Number.parseFloat(element.getAttribute(name) ?? "");
@@ -111,13 +142,53 @@ function pathData(element: Element): string {
   }
 }
 
-/** Parse SVG text. Throws with a reason people can read when it isn't usable. */
-export function readSvg(text: string): ImportedSvg {
-  const doc = new DOMParser().parseFromString(text, "image/svg+xml");
-  const svg = doc.documentElement;
-  if (svg.localName !== "svg" || doc.querySelector("parsererror")) {
+/** Build a detached SVG from the geometry and presentation data the importer reads. */
+function parseSvg(text: string): Element {
+  const parser = new SaxesParser({ xmlns: true });
+  const stack: (Element | null)[] = [];
+  let root: Element | undefined;
+
+  parser.on("opentag", ({ local, uri, attributes }) => {
+    const parent = stack.at(-1);
+    if (
+      (uri !== "" && uri !== SVG_NAMESPACE) ||
+      local === "script" ||
+      local === "style" ||
+      (stack.length === 0 ? local !== "svg" : !parent)
+    ) {
+      stack.push(null);
+      return;
+    }
+
+    const element = document.createElementNS(SVG_NAMESPACE, ELEMENTS.has(local) ? local : "g");
+    for (const name of ATTRIBUTES) {
+      const attribute = attributes[name];
+      if (attribute) element.setAttribute(name, attribute.value);
+    }
+    if (parent) parent.append(element);
+    else root = element;
+    stack.push(element);
+  });
+  parser.on("closetag", () => stack.pop());
+  const appendTitleText = (value: string) => {
+    const element = stack.at(-1);
+    if (element?.closest("title")) element.append(value);
+  };
+  parser.on("text", appendTitleText);
+  parser.on("cdata", appendTitleText);
+
+  try {
+    parser.write(text).close();
+  } catch {
     throw new Error("isn't an SVG file");
   }
+  if (!root) throw new Error("isn't an SVG file");
+  return root;
+}
+
+/** Parse SVG text. Throws with a reason people can read when it isn't usable. */
+export function readSvg(text: string): ImportedSvg {
+  const svg = parseSvg(text);
   const box = (svg.getAttribute("viewBox") ?? "")
     .trim()
     .split(/[\s,]+/)
@@ -129,9 +200,9 @@ export function readSvg(text: string): ImportedSvg {
 
   let transformed = 0;
   const shapes: ImportedShape[] = [];
-  svg.querySelectorAll(SHAPES).forEach((element, index) => {
+  svg.querySelectorAll(SHAPES.join(", ")).forEach((element, index) => {
     // Definitions (gradients, clip paths, symbols) aren't drawn on their own.
-    if (element.closest("defs, clipPath, mask, symbol, pattern, marker")) return;
+    if (element.closest(SKIPPED.join(", "))) return;
     const d = pathData(element);
     if (!d) return;
     if (element.closest("[transform]")) transformed++;

@@ -58,6 +58,20 @@ describe("SVG import", () => {
     );
   });
 
+  it("keeps SVG geometry and title text while ignoring foreign and non-drawing elements", () => {
+    const svg = readSvg(`<s:svg xmlns:s="http://www.w3.org/2000/svg" viewBox="0 0 12 12">
+      <s:g style="fill: #123456">
+        <s:path d="M 0 0 L 1 1"><s:title>Mark &amp; &lt;label&gt;</s:title></s:path>
+      </s:g>
+      <s:script><s:path d="M 1 1 L 2 2" /></s:script>
+      <s:foreignObject><s:rect width="4" height="4" /></s:foreignObject>
+    </s:svg>`);
+    expect(svg.shapes).toEqual([
+      { name: "Mark & <label>", d: "M 0 0 L 1 1", fill: "#123456", strokeWidth: 0 },
+    ]);
+    expect(() => readSvg("<svg><path></svg>")).toThrow("isn't an SVG file");
+  });
+
   it("adds one path, or a group of paths sharing the viewBox", () => {
     const project = load(pricingCard);
     const svg = readSvg(icon);

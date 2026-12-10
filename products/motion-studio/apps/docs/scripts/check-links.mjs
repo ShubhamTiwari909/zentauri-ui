@@ -22,7 +22,7 @@ async function htmlFiles(dir) {
   return nested.flat();
 }
 
-const decode = (text) => text.replaceAll("&amp;", "&").replaceAll("&#38;", "&");
+const decode = (text) => text.replace(/&(?:amp|#38);/g, "&");
 
 const pages = new Map();
 for (const file of await htmlFiles(DIST)) {
