@@ -28,8 +28,8 @@ export type DashboardTheme = {
 export const THEMES: DashboardTheme[] = [
   {
     id: "site",
-    name: "Site palette",
-    description: "Follows the Anthracite or Tahini site palette.",
+    name: "Anthracite",
+    description: "Uses the Anthracite site colors.",
     swatch: "var(--site-accent)",
     accentChart: "cyan",
     background: { dark: "var(--site-docs)", light: "var(--site-light)" },

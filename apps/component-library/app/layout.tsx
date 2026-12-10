@@ -1,5 +1,3 @@
-import { SitePaletteProvider } from "@zentauri-ui/shared/site-palette";
-import { SitePaletteInit } from "@zentauri-ui/shared/site-palette/init";
 import type { Metadata } from "next";
 import "./globals.css";
 import { previewSeoMetadataBase } from "@/lib/preview-seo";
@@ -22,20 +20,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full antialiased">
+    <html lang="en" className="h-full antialiased">
       <head>
-        <SitePaletteInit />
         <link rel="describedby" href="/llms.txt" />
         <LibraryJsonLd />
       </head>
       <PageWrapper>
-        <SitePaletteProvider>
-          <SiteSearchProvider>
-            <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-            <SiteFooter />
-            <GoogleAnalytics />
-          </SiteSearchProvider>
-        </SitePaletteProvider>
+        <SiteSearchProvider>
+          <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+          <SiteFooter />
+          <GoogleAnalytics />
+        </SiteSearchProvider>
       </PageWrapper>
     </html>
   );

@@ -1,16 +1,11 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { HomeHero } from "./hero";
-import { SitePaletteProvider } from "@zentauri-ui/shared/site-palette";
 
 describe("HomeHero", () => {
   it("shows the React and Tailwind v4 product story with links to the library", () => {
-    render(
-      <SitePaletteProvider>
-        <HomeHero />
-      </SitePaletteProvider>,
-    );
+    render(<HomeHero />);
 
     expect(
       screen.getByRole("heading", { name: "Build UI. Make it yours." }),
@@ -29,18 +24,7 @@ describe("HomeHero", () => {
       "href",
       "/preview/hooks",
     );
-    const anthracite = screen.getByRole("radio", { name: "Anthracite" });
-    const tahini = screen.getByRole("radio", { name: "Tahini" });
 
-    expect(screen.getAllByRole("radio")).toEqual([anthracite, tahini]);
-    expect(anthracite).toBeChecked();
-
-    fireEvent.click(tahini);
-    expect(tahini).toBeChecked();
-    expect(
-      screen.getByText("Tahini Cream / Thunder Navy / Tangerine Blitz"),
-    ).toBeVisible();
-    fireEvent.click(anthracite);
-    expect(anthracite).toBeChecked();
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
   });
 });

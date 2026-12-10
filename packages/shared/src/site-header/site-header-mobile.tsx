@@ -13,7 +13,6 @@ import {
 import { FiList, FiX } from "react-icons/fi";
 
 import type { SiteChromeNavItem } from "./navigation";
-import { SitePaletteSelect } from "../site-palette";
 import { SiteNavLink } from "./site-link";
 
 const sectionLabels: Record<"build" | "catalog" | "more", readonly string[]> = {
@@ -121,7 +120,6 @@ export function SiteHeaderMobile({
           </DrawerClose>
         </DrawerHeader>
         <DrawerBody className="overflow-y-auto px-5 py-5 text-site-dark-ink">
-          <SitePaletteSelect className="mb-5 min-[376px]:hidden" />
           <nav aria-label="Mobile main" className="space-y-7">
             {navSections.map((section) => (
               <section key={section.title} className="space-y-3">

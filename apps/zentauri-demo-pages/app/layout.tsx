@@ -1,5 +1,3 @@
-import { SitePaletteProvider } from "@zentauri-ui/shared/site-palette";
-import { SitePaletteInit } from "@zentauri-ui/shared/site-palette/init";
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/common/site-footer";
 import { SiteHeader } from "@/components/common/site-header";
@@ -18,25 +16,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full antialiased">
-      <head>
-        <SitePaletteInit />
-      </head>
-      <SitePaletteProvider>
-        <ThemeProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-100 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-slate-950"
-          >
-            Skip to content
-          </a>
-          <SiteSearchProvider>
-            <SiteHeader />
-            {children}
-            <SiteFooter />
-          </SiteSearchProvider>
-        </ThemeProvider>
-      </SitePaletteProvider>
+    <html lang="en" className="h-full antialiased">
+      <ThemeProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-100 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-slate-950"
+        >
+          Skip to content
+        </a>
+        <SiteSearchProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </SiteSearchProvider>
+      </ThemeProvider>
     </html>
   );
 }

@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import { SidebarNav } from "./sidebar-nav";
 import Link from "next/link";
-import { SitePaletteSelect } from "@zentauri-ui/shared/site-palette";
 import { cn } from "@/lib/utils";
 import { SiteHeader } from "@/components/common/site-header";
 import { SiteSearchOpenButton } from "@/components/common/site-search/site-search-open-button";
@@ -76,9 +75,6 @@ export function SidebarLayout({
 
       {/* Main Content Area */}
       <main className="zentauri-docs min-w-0 w-full">
-        <div className="hidden justify-end border-b border-site-dark-line bg-site-dark py-3 pe-24 ps-6 lg:flex">
-          <SitePaletteSelect />
-        </div>
         {/* Overlay for mobile when sidebar is open */}
         {isMobileMenuOpen && (
           <div
