@@ -1681,9 +1681,12 @@ async function main() {
       const catalog = JSON.parse(
         readFileSync(join(__dirname, "props.json"), "utf8"),
       );
+      const propsSlug = name.startsWith("charts/")
+        ? name.slice("charts/".length)
+        : name;
       const props =
-        kind === "component" && Object.hasOwn(catalog.components, name)
-          ? catalog.components[name]
+        kind === "component" && Object.hasOwn(catalog.components, propsSlug)
+          ? catalog.components[propsSlug]
           : null;
       printJson({ ...describeEntry(name, kind, registry), props });
     } else {
