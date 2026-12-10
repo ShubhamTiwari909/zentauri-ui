@@ -52,7 +52,9 @@ export type RichTextFieldProps = VariantProps<typeof richTextFieldVariants> & {
   defaultValue?: RichTextValue;
   /** Runs when the document changes through editing. */
   onValueChange?: (value: RichTextValue) => void;
-  /** Show a preset, an ordered list of tools, or no toolbar. */
+  /** Show a preset, an ordered list of tools, or no toolbar.
+   * @default "compact"
+   */
   toolbar?: "compact" | "full" | readonly RichTextTool[] | false;
   /** Replace the toolbar with your own controls using the same formatting commands. */
   renderToolbar?: (api: RichTextToolbarApi) => ReactNode;

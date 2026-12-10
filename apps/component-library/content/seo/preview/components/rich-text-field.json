@@ -26,6 +26,10 @@
       "Toolbar customization",
       "Document API",
       "Read-only rendering",
+      "Inline and block equations",
+      "Code blocks and syntax highlighting",
+      "Font size and text color",
+      "Common use cases",
       "FAQ"
     ]
   },
@@ -56,7 +60,7 @@
     },
     {
       "heading": "Document API",
-      "body": "Store a JSON value shaped like { version: 1, document: { type: \"doc\", content: [...] } }. From @zentauri-ui/zentauri-components/ui/rich-text-field/document, use createRichTextValue to start empty, parseRichTextValue to validate and normalize a payload, getRichTextText for indexing, and getRichTextHTML for HTML export. The parser and exporters return null for invalid documents or unknown versions."
+      "body": "Store a JSON value shaped like { version: 1, document: { type: \"doc\", content: [...] } }. From @zentauri-ui/zentauri-components/ui/rich-text-field/document, use createRichTextValue to start empty, parseRichTextValue to validate and normalize a payload, getRichTextText for indexing, and getRichTextHTML for HTML export. The parser and exporters return null for invalid documents or unknown versions. For an editable controlled field, pass both value and onValueChange. Use defaultValue for an uncontrolled field."
     },
     {
       "heading": "Read-only rendering",
@@ -73,6 +77,10 @@
     {
       "heading": "Font size and text color",
       "body": "Select text, or place the caret before typing. Open Font size to choose Small, Medium, Large, or Extra large. Open Text color to choose the Accent, Muted, or Emphasis theme swatch or use the custom color picker. Reset size and Reset color independently restore inherited formatting. The full toolbar includes both controls. Add either to your own toolbar with toolbar={[\"fontSize\", \"textColor\"]}. The compact preset omits both. Version 1 JSON stores each as a separate mark, for example {\"type\":\"fontSize\",\"attrs\":{\"value\":\"large\"}} and {\"type\":\"textColor\",\"attrs\":{\"value\":\"accent\"}}. Custom colors use six-digit hex values. Named swatches follow the light and dark theme tokens. Render a saved value with <RichTextContent value={value} /> or export HTML with getRichTextHTML(value)."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
     }
   ]
 }

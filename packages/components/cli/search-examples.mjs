@@ -14,7 +14,8 @@ export const searchExamples = {
       "Edit formatted text with a customizable toolbar and save versioned JSON.",
     code: `"use client";
 import { useState } from "react";
-import { RichTextField, createRichTextValue } from "@zentauri-ui/zentauri-components/ui/rich-text-field";
+import { RichTextField } from "@zentauri-ui/zentauri-components/ui/rich-text-field";
+import { createRichTextValue } from "@zentauri-ui/zentauri-components/ui/rich-text-field/document";
 import { RichTextContent } from "@zentauri-ui/zentauri-components/ui/rich-text-field/content";
 
 export default function DescriptionField() {

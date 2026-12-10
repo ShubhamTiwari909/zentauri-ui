@@ -38,7 +38,7 @@ export default defineConfig({
       // The editor hooks must use the docs app's React peer instance.
       {
         find: /^@tiptap\/react$/,
-        replacement: require.resolve("@tiptap/react"),
+        replacement: fileURLToPath(import.meta.resolve("@tiptap/react")),
       },
       {
         find: /^@zentauri-ui\/zentauri-components\/ui\/rich-text-field\/(content|document)$/,

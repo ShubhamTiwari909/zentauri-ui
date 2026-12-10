@@ -62,8 +62,8 @@ export function readRichTextDocument(input: unknown) {
     return null;
   }
 
+  const schema = richTextSchema();
   try {
-    const schema = richTextSchema();
     const doc = schema.nodeFromJSON(input.document);
     if (doc.type !== schema.topNodeType) return null;
     doc.check();

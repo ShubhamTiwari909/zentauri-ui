@@ -26710,6 +26710,7 @@
               "name": "toolbar",
               "type": "false | 'full' | 'compact' | readonly RichTextTool[] | undefined",
               "required": false,
+              "default": "\"compact\"",
               "group": "behavior",
               "description": "Show a preset, an ordered list of tools, or no toolbar.",
               "deprecated": false
