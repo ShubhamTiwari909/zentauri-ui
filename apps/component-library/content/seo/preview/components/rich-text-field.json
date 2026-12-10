@@ -69,6 +69,10 @@
     {
       "heading": "Code blocks and syntax highlighting",
       "body": "Install @tiptap/extension-code-block-lowlight and lowlight@^3.3.0. Choose Code block, then select the code to see the Code language picker. Choose Auto-detect, Plain text, JavaScript, TypeScript, JSON, Python, Bash, CSS, HTML / XML, SQL, or Rust. The editor and read-only view highlight the same source. JSON preserves code as text and the selected language in codeBlock.attrs.language, with null for automatic detection. Inline code remains available as a separate tool."
+    },
+    {
+      "heading": "Font size and text color",
+      "body": "Select text, or place the caret before typing. Open Font size to choose Small, Medium, Large, or Extra large. Open Text color to choose the Accent, Muted, or Emphasis theme swatch or use the custom color picker. Reset size and Reset color independently restore inherited formatting. The full toolbar includes both controls. Add either to your own toolbar with toolbar={[\"fontSize\", \"textColor\"]}. The compact preset omits both. Version 1 JSON stores each as a separate mark, for example {\"type\":\"fontSize\",\"attrs\":{\"value\":\"large\"}} and {\"type\":\"textColor\",\"attrs\":{\"value\":\"accent\"}}. Custom colors use six-digit hex values. Named swatches follow the light and dark theme tokens. Render a saved value with <RichTextContent value={value} /> or export HTML with getRichTextHTML(value)."
     }
   ]
 }

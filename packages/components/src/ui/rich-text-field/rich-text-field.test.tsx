@@ -91,6 +91,50 @@ describe("rich text documents", () => {
     ).toBeNull();
   });
 
+  it("preserves independent size and color marks and rejects unknown style values", () => {
+    const styled = (size: string, color: string): RichTextValue => ({
+      version: 1,
+      document: {
+        type: "doc",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              {
+                type: "text",
+                text: "Styled",
+                marks: [
+                  { type: "fontSize", attrs: { value: size } },
+                  { type: "textColor", attrs: { value: color } },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    });
+    for (const color of ["accent", "#13579b"]) {
+      const value = styled("large", color);
+      expect(parseRichTextValue(value)).toEqual(value);
+      const { container, unmount } = render(<RichTextContent value={value} />);
+      const html = document.createElement("div");
+      html.innerHTML = getRichTextHTML(value)!;
+      for (const output of [html, container]) {
+        expect(output.querySelector('[data-font-size="large"]')).toHaveStyle({
+          fontSize: "1.25rem",
+        });
+        expect(
+          output.querySelector(`[data-text-color="${color}"]`),
+        ).toHaveTextContent("Styled");
+      }
+      unmount();
+    }
+    expect(parseRichTextValue(styled("unknown", "accent"))).toBeNull();
+    expect(
+      parseRichTextValue(styled("large", "inherit; display:none")),
+    ).toBeNull();
+  });
+
   it("rejects unknown versions and invalid document structure", () => {
     expect(parseRichTextValue({ ...example, version: 2 })).toBeNull();
     expect(

@@ -2,6 +2,7 @@ import { getSchema } from "@tiptap/core";
 import { InlineMath, BlockMath } from "@tiptap/extension-mathematics";
 import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
 import { highlighter, mathOptions } from "./technical-content";
+import { appearanceMark, validAppearance } from "./text-appearance";
 import Link from "@tiptap/extension-link";
 import type { Schema } from "@tiptap/pm/model";
 import StarterKit from "@tiptap/starter-kit";
@@ -22,6 +23,8 @@ export const richTextExtensions = [
     link: false,
     codeBlock: false,
   }),
+  appearanceMark("fontSize"),
+  appearanceMark("textColor"),
   InlineMath.configure({ katexOptions: mathOptions }),
   BlockMath.configure({ katexOptions: { ...mathOptions, displayMode: true } }),
   CodeBlockLowlight.configure({ lowlight: highlighter }),
@@ -83,7 +86,13 @@ export function readRichTextDocument(input: unknown) {
       }
 
       for (const mark of node.marks) {
-        if (mark.type.name !== "link") continue;
+        const name = mark.type.name;
+        if (
+          (name === "fontSize" || name === "textColor") &&
+          !validAppearance(name, mark.attrs.value)
+        )
+          valid = false;
+        if (name !== "link") continue;
         if (!isRichTextLink(mark.attrs.href)) {
           valid = false;
         }

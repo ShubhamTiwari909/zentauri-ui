@@ -4,6 +4,8 @@ import type { RichTextValue } from "./document";
 import type { richTextFieldVariants } from "./variants";
 
 export type RichTextTool =
+  | "fontSize"
+  | "textColor"
   | "bold"
   | "italic"
   | "strike"

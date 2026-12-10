@@ -5,6 +5,8 @@ import type { ChainedCommands, Editor } from "@tiptap/core";
 import { useId, useState } from "react";
 import {
   LuBold,
+  LuPalette,
+  LuCaseSensitive,
   LuSigma,
   LuSquareRadical,
   LuCode,
@@ -36,7 +38,12 @@ import type { RichTextFieldProps, RichTextTool } from "./types";
 
 import { codeLanguages } from "./technical-content";
 
+import { AppearanceControls } from "./appearance-controls";
+import type { AppearanceTool } from "./text-appearance";
+
 const tools = {
+  fontSize: { label: "Font size", icon: LuCaseSensitive, mark: "fontSize" },
+  textColor: { label: "Text color", icon: LuPalette, mark: "textColor" },
   bold: { label: "Bold", icon: LuBold, mark: "bold" },
   italic: { label: "Italic", icon: LuItalic, mark: "italic" },
   strike: { label: "Strikethrough", icon: LuStrikethrough, mark: "strike" },
@@ -68,7 +75,7 @@ const tools = {
 } as const;
 
 const commands: Record<
-  Exclude<RichTextTool, "link" | "inlineMath" | "blockMath">,
+  Exclude<RichTextTool, AppearanceTool | "link" | "inlineMath" | "blockMath">,
   (chain: ChainedCommands) => ChainedCommands
 > = {
   bold: (chain) => chain.toggleBold(),
@@ -125,28 +132,44 @@ export function RichTextToolbar({
     type: "inlineMath" | "blockMath";
     latex: string;
   } | null>(null);
+  const [appearance, setAppearance] = useState<AppearanceTool | null>(null);
   const [linkError, setLinkError] = useState(false);
-  const { activeTools, enabledTools, blockStyle, canParagraph, language } =
-    useEditorState({
-      editor,
-      selector: ({ editor: instance }) => ({
-        language: String(instance.getAttributes("codeBlock").language ?? ""),
-        blockStyle: instance.isActive("heading")
-          ? String(instance.getAttributes("heading").level)
-          : instance.isActive("paragraph")
-            ? "paragraph"
-            : "",
-        canParagraph: instance.can().setParagraph(),
-        activeTools: full.filter((tool) => pressed(instance, tool)),
-        enabledTools: full.filter((tool) =>
-          tool === "link"
-            ? instance.can().setLink({ href: "https://example.com" })
-            : tool === "inlineMath" || tool === "blockMath"
-              ? !instance.isActive("codeBlock")
-              : commands[tool](instance.can().chain()).run(),
-        ),
+  const {
+    activeTools,
+    enabledTools,
+    blockStyle,
+    canParagraph,
+    language,
+    fontSize,
+    textColor,
+  } = useEditorState({
+    editor,
+    selector: ({ editor: instance }) => ({
+      fontSize: instance.getAttributes("fontSize").value ?? null,
+      textColor: instance.getAttributes("textColor").value ?? null,
+      language: String(instance.getAttributes("codeBlock").language ?? ""),
+      blockStyle: instance.isActive("heading")
+        ? String(instance.getAttributes("heading").level)
+        : instance.isActive("paragraph")
+          ? "paragraph"
+          : "",
+      canParagraph: instance.can().setParagraph(),
+      activeTools: full.filter((tool) => pressed(instance, tool)),
+      enabledTools: full.filter((tool) => {
+        if (tool === "link")
+          return instance.can().setLink({ href: "https://example.com" });
+        if (tool === "inlineMath" || tool === "blockMath")
+          return !instance.isActive("codeBlock");
+        if (tool === "fontSize" || tool === "textColor")
+          return (
+            instance.can().setMark(tool) &&
+            !instance.isActive("code") &&
+            !instance.isActive("codeBlock")
+          );
+        return commands[tool](instance.can().chain()).run();
       }),
-    });
+    }),
+  });
 
   const isActive = (tool: RichTextTool) => activeTools.includes(tool);
   const canRun = (tool: RichTextTool) =>
@@ -154,6 +177,13 @@ export function RichTextToolbar({
 
   function run(tool: RichTextTool) {
     if (!canRun(tool)) return;
+    if (tool === "fontSize" || tool === "textColor") {
+      setAppearance(appearance === tool ? null : tool);
+      setLink(null);
+      setEquation(null);
+      return;
+    }
+    setAppearance(null);
     if (tool === "inlineMath" || tool === "blockMath") {
       setLink(null);
       setEquation({
@@ -208,7 +238,7 @@ export function RichTextToolbar({
     closeLink();
   }
 
-  const visibleTools =
+  const visibleTools: readonly RichTextTool[] | false =
     toolbar === "full" ? full : toolbar === "compact" ? compact : toolbar;
   return (
     <>
@@ -280,6 +310,11 @@ export function RichTextToolbar({
                     className={zuiRichTextFieldAction}
                     title={label}
                     aria-label={label}
+                    aria-expanded={
+                      tool === "fontSize" || tool === "textColor"
+                        ? appearance === tool
+                        : undefined
+                    }
                     aria-pressed={
                       tool === "undo" || tool === "redo"
                         ? undefined
@@ -333,6 +368,16 @@ export function RichTextToolbar({
               />
             </span>
           </label>
+        )}
+      {appearance &&
+        canRun(appearance) &&
+        (renderToolbar ||
+          (visibleTools && visibleTools.includes(appearance))) && (
+          <AppearanceControls
+            tool={appearance}
+            editor={editor}
+            current={appearance === "fontSize" ? fontSize : textColor}
+          />
         )}
       {equation && !disabled && (
         <div className={zuiRichTextFieldToolbar}>
