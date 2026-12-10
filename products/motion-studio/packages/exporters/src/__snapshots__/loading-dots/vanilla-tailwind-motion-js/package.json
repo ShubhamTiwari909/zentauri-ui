@@ -1,0 +1,20 @@
+{
+  "name": "loading-dots-vanilla-tailwind-motion-js",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Loading dots, exported from Motion Studio.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "motion": "15.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  }
+}

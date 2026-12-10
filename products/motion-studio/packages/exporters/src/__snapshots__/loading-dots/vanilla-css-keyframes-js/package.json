@@ -1,0 +1,13 @@
+{
+  "name": "loading-dots-vanilla-css-keyframes-js",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Loading dots, exported from Motion Studio.",
+  "type": "module",
+  "scripts": {
+    "dev": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}

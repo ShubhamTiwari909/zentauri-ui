@@ -1,0 +1,116 @@
+import { LeftOut, Project } from "@motion-studio/core";
+import { CompatibilityIssue } from "@motion-studio/engines";
+type Framework = "vanilla" | "react" | "astro" | "vue" | "svelte";
+/** Plain CSS, Tailwind CSS v4 utilities, or CSS Modules (React and Vue). */
+type Styling = "css" | "tailwind" | "modules";
+/** GSAP, Motion, the browser's own Web Animations API (ADR 0022), or CSS keyframes (ADR 0023). */
+type Engine = "gsap" | "motion" | "waapi" | "keyframes";
+type Language = "js" | "ts";
+type ExportOptions = {
+  framework: Framework;
+  styling: Styling;
+  engine: Engine;
+  language: Language;
+};
+type FileLanguage = "html" | "css" | "js" | "jsx" | "ts" | "tsx" | "astro" | "vue" | "svelte" | "json" | "markdown";
+type ExportFile = {
+  /** Path inside the export folder, e.g. "index.html" or "src/HeroEntrance.tsx". */
+  path: string;
+  language: FileLanguage;
+  contents: string;
+};
+type ExportBundle = {
+  /** Folder name, e.g. "hero-entrance-react-tailwind-gsap-ts". */
+  name: string;
+  options: ExportOptions;
+  /** Every file of a project that runs as it is: the animation first, then the rest. */
+  files: ExportFile[];
+  /** Path of the file that holds the animation, shown first in the code preview. */
+  main: string;
+  /** Features the engine can't express exactly. Empty means the export matches the preview. */
+  issues: CompatibilityIssue[];
+  /** Runtime packages to add to an existing project, exact versions, e.g. ["gsap@3.15.1"]. */
+  install: string[];
+  /** Does it run as it is, with nothing to install or build (Vanilla, plain CSS, JavaScript)? */
+  buildFree: boolean;
+  /** Hidden layers, and timelines they trigger, that the export leaves out (schema v7). */
+  leftOut: LeftOut;
+};
+export declare const DEFAULT_EXPORT_OPTIONS: ExportOptions;
+/** "vanilla-css-gsap-js": a target's id, used in folder and snapshot names. */
+export declare const targetId: (options: ExportOptions) => string;
+/**
+ * Class names carry the project's name (ADR 0014), so two exports on one page keep their own
+ * rules and re-exporting a project gives the same names: `ms-hero-entrance` for the stage,
+ * `ms-hero-entrance__headline` for a layer, `ms-hero-entrance--pin` for a pinned section.
+ * Element ids never contain "__" and slugs never contain "--", so the three can't collide.
+ */
+export declare const stageClass: (project: Project) => string;
+export declare const elementClass: (project: Project, id: string) => string;
+export declare const pinClass: (project: Project) => string;
+type CssOptions = {
+  /** A whole page centres the stage on the body; a component styles only itself. */
+  page: boolean;
+  /** Motion renders on its next frame, so its exports start elements at their first keyframe in CSS. */
+  startingState: boolean;
+};
+/** Plain CSS for the stage and every element, one class per element. */
+export declare function generateCss(project: Project, options: CssOptions): string;
+/**
+ * Format every file with Prettier (default settings, the ones a fresh project gets). Prettier's
+ * standalone build and plugins load on first use, so the editor only pays for them on export,
+ * and the large TypeScript parser only for TypeScript exports.
+ */
+export declare function formatBundle(bundle: ExportBundle): Promise<ExportBundle>;
+export declare const GSAP_VERSION: string;
+export declare const GSAP_CDN: string;
+/** @gsap/react's useGSAP hook, for React exports. */
+export declare const GSAP_REACT_VERSION = "2.1.2";
+export declare const MOTION_VERSION: string;
+export declare const MOTION_CDN: string;
+/** "Hero entrance" → "hero-entrance". */
+export declare const slug: (name: string) => string;
+/** "Hero entrance" → "HeroEntrance"; a name starting with a digit gets an "Animation" prefix. */
+export declare function componentName(name: string): string;
+/**
+ * Package versions written into exported package.json files. Engines are pinned exactly: parity
+ * is tested against these builds. Tooling takes the current minor and later patches. CI installs
+ * these same versions and builds every export target with them.
+ */
+export declare const VERSIONS: {
+  readonly gsap: string;
+  readonly "@gsap/react": "2.1.2";
+  readonly motion: string;
+  readonly react: "^19.3.1";
+  readonly "react-dom": "^19.3.1";
+  readonly "@types/react": "^19.3.3";
+  readonly "@types/react-dom": "^19.3.0";
+  readonly vite: "^8.4.1";
+  readonly "@vitejs/plugin-react": "^6.3.1";
+  readonly tailwindcss: "^4.3.5";
+  readonly "@tailwindcss/vite": "^4.3.5";
+  readonly typescript: "^7.0.2";
+  readonly astro: "^7.4.14";
+  readonly vue: "^3.5.47";
+  readonly "@vitejs/plugin-vue": "^6.1.1";
+  readonly "vue-tsc": "^3.4.1";
+  readonly svelte: "^5.60.2";
+  readonly "@sveltejs/vite-plugin-svelte": "^7.3.3";
+  readonly "svelte-check": "^4.7.9";
+  readonly serve: "^14.2.8";
+};
+/**
+ * The bundle as a ZIP: every file inside one folder named after the bundle, so unzipping gives
+ * `hero-entrance-react-css-gsap-js/package.json` and so on. Timestamps are fixed, so the same
+ * export always makes the same bytes.
+ */
+export declare function zipBundle(bundle: ExportBundle): Uint8Array<ArrayBuffer>;
+/** Every target: each framework × styling × engine × language in the adapter registry. */
+export declare const EXPORT_TARGETS: ExportOptions[];
+/**
+ * Generate an export: a project that runs as it is, with its package.json and README. The result
+ * is correct but unformatted; run formatBundle (async, loads Prettier) before showing or saving it.
+ * Hidden layers are left out, as `leftOut` lists (core's withoutHidden).
+ */
+export declare function exportProject(input: Project, options?: ExportOptions): ExportBundle;
+export type { Engine, ExportBundle, ExportFile, ExportOptions, FileLanguage, Framework, Language, Styling };

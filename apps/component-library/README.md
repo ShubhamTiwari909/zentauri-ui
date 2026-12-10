@@ -113,9 +113,10 @@ Root `pnpm format` runs Prettier once from the monorepo root (it is not wired th
 
 ## Environment variables
 
-| Variable               | Required | Description                                                                                                                                                             |
-| ---------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | No       | Public origin for canonical URLs, Open Graph URLs, and the sitemap. Defaults to `https://zentauri-ui.vercel.app` in production and `http://localhost:3000` in development. |
+| Variable                        | Required | Description                                                                                                                                                                |
+| ------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`          | No       | Public origin for canonical URLs, Open Graph URLs, and the sitemap. Defaults to `https://zentauri-ui.vercel.app` in production and `http://localhost:3000` in development. |
+| `NEXT_PUBLIC_MOTION_STUDIO_URL` | No       | Full public URL of the Motion Studio editor. Enables the link in Motion Lab.                                                                                               |
 
 ## Related documentation
 

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --filter='!@motion-studio/*'",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint -- --fix",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,json,md,mdx,yml,yaml,css,scss}\"",
@@ -15,7 +15,8 @@
     "release": "pnpm build && changeset publish",
     "check:tokens": "pnpm --filter @zentauri-ui/zentauri-components check:tokens",
     "update:test-health": "pnpm --filter @zentauri-ui/zentauri-components update:test-health",
-    "test:docs": "pnpm --filter component-library test"
+    "test:docs": "pnpm --filter component-library test",
+    "dev:studio": "turbo run dev --filter=@motion-studio/editor"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
@@ -31,11 +32,17 @@
     "overrides": {
       "human-id": "4.1.1",
       "@types/react": "19.2.14",
-      "@types/react-dom": "19.2.3"
+      "@types/react-dom": "19.2.3",
+      "@motion-studio/editor>@types/react": "^19.3.3",
+      "@motion-studio/editor>@types/react-dom": "^19.3.0",
+      "@motion-studio/example-react-app>@types/react": "^19.3.3",
+      "@motion-studio/example-react-app>@types/react-dom": "^19.3.0",
+      "@motion-studio/e2e>@types/react": "19.3.3",
+      "@motion-studio/e2e>@types/react-dom": "19.3.0"
     }
   },
   "packageManager": "pnpm@9.0.0",
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
   }
 }

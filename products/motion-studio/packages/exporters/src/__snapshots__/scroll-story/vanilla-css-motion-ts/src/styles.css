@@ -1,0 +1,189 @@
+.ms-scroll-story {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  max-width: none;
+  padding: 0;
+  overflow: clip;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.ms-scroll-story__backdrop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  box-sizing: border-box;
+  background-color: #f6f2ea;
+}
+
+.ms-scroll-story__heading {
+  position: absolute;
+  left: 120px;
+  top: 90px;
+  width: 900px;
+  height: 96px;
+  box-sizing: border-box;
+  margin: 0;
+  max-width: none;
+  color: #1f1a14;
+  font-family:
+    ui-serif, Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-align: start;
+  white-space: pre-wrap;
+  text-wrap-style: auto;
+  hyphens: manual;
+}
+
+.ms-scroll-story__underline {
+  position: absolute;
+  left: 120px;
+  top: 196px;
+  width: 720px;
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.ms-scroll-story__icons {
+  position: absolute;
+  left: 120px;
+  top: 300px;
+  width: 360px;
+  height: 96px;
+  box-sizing: border-box;
+}
+
+.ms-scroll-story__icon-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
+}
+
+.ms-scroll-story__icon-check {
+  position: absolute;
+  left: 132px;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
+}
+
+.ms-scroll-story__icon-star {
+  position: absolute;
+  left: 264px;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
+}
+
+.ms-scroll-story__panel {
+  position: absolute;
+  left: 120px;
+  top: 480px;
+  width: 620px;
+  height: 340px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 16px 40px -16px #1f1a1433;
+}
+
+.ms-scroll-story__chart {
+  position: absolute;
+  left: 160px;
+  top: 540px;
+  width: 540px;
+  height: 220px;
+  box-sizing: border-box;
+}
+
+.ms-scroll-story__chart-dot {
+  position: absolute;
+  left: 152px;
+  top: 732px;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  background-color: #2c5cff;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+}
+
+.ms-scroll-story__badge {
+  position: absolute;
+  left: 960px;
+  top: 540px;
+  width: 240px;
+  height: 240px;
+  box-sizing: border-box;
+  background-color: #2a52be;
+  border-radius: 50%;
+}
+
+.ms-scroll-story__badge-label {
+  position: absolute;
+  left: 960px;
+  top: 630px;
+  width: 240px;
+  height: 60px;
+  box-sizing: border-box;
+  margin: 0;
+  max-width: none;
+  color: #ffffff;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: pre-wrap;
+  text-wrap-style: auto;
+  hyphens: manual;
+}
+
+/* Starting state: the first keyframe, held until the animation takes over. */
+.ms-scroll-story__underline {
+  --ms-draw: 0;
+}
+
+.ms-scroll-story__icon-ring {
+  --ms-draw: 0;
+}
+
+.ms-scroll-story__icon-check {
+  --ms-draw: 0;
+}
+
+.ms-scroll-story__icon-star {
+  --ms-draw: 0;
+}
+
+.ms-scroll-story__panel {
+  transform: translate(0, 60px);
+}
+
+.ms-scroll-story__chart {
+  --ms-draw: 0;
+}
+
+.ms-scroll-story__chart-dot {
+  transform: translate(0, 0);
+}
+
+.ms-scroll-story__badge {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.ms-scroll-story__badge-label {
+  opacity: 0;
+}

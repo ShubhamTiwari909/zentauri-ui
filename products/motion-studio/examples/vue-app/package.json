@@ -1,0 +1,25 @@
+{
+  "name": "@motion-studio/example-vue-app",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A Vue app that renders an exported animation component on its events page.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node ../sync.mjs --check vue-app",
+    "check-types": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "motion": "15.0.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.1"
+  }
+}

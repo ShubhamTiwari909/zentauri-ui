@@ -1,0 +1,39 @@
+---
+title: An animation IDE for the web
+description: An open-source animation IDE in the browser. Design motion once, preview it the same way in GSAP and Motion, and export clean code for your stack.
+template: splash
+hero:
+  title: Motion Studio
+  tagline: Design web animation once, preview it the same way in GSAP and Motion, and export clean, working code for Vanilla, React, Vue, Svelte or Astro. No account and no backend.
+  image:
+    file: ../../assets/mark.svg
+  actions:
+    - text: Get started
+      link: /getting-started/
+      icon: right-arrow
+    - text: The project file format
+      link: /reference/project-file/
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <Card title="One schema, two engines" icon="random">
+    Animations are stored in Motion Studio's own engine-independent format. GSAP and Motion are
+    adapters around it, and a reference player checks both against the same values.
+  </Card>
+  <Card title="96 export targets" icon="rocket">
+    Vanilla, React, Vue, Svelte or Astro; plain CSS, Tailwind v4 or CSS Modules; GSAP, Motion, the
+    browser's Web Animations API or CSS keyframes; JavaScript or TypeScript. Each export is a
+    project that runs as it is.
+  </Card>
+  <Card title="Interactions built in" icon="puzzle">
+    Hover, click, scroll, in-view and pinned-scroll timelines, springs, stagger, SVG drawing and
+    morphing. Try them on the canvas before you export.
+  </Card>
+  <Card title="Local-first" icon="laptop">
+    Projects stay on your device and in `.motionstudio.json` files. The editor makes no network
+    requests, and a production build works offline.
+  </Card>
+</CardGrid>

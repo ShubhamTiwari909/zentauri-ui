@@ -1,0 +1,259 @@
+/*
+ * Shape shift: the animation, as CSS keyframes. The browser plays it with no
+ * script; selectors use the layers' data attributes, so it works whatever styles them.
+ */
+
+/* Plays on load. */
+@keyframes ms-shape-shift-load-1 {
+  0% {
+    d: path(
+      "M 100 20 L 110.44 20.68 L 120.71 22.73 L 130.61 26.09 L 140 30.72 L 148.70 36.53 L 156.57 43.43 L 163.47 51.30 L 169.28 60 L 173.91 69.39 L 177.27 79.29 L 179.32 89.56 L 180 100 L 179.32 110.44 L 177.27 120.71 L 173.91 130.61 L 169.28 140 L 163.47 148.70 L 156.57 156.57 L 148.70 163.47 L 140 169.28 L 130.61 173.91 L 120.71 177.27 L 110.44 179.32 L 100 180 L 89.56 179.32 L 79.29 177.27 L 69.39 173.91 L 60 169.28 L 51.30 163.47 L 43.43 156.57 L 36.53 148.70 L 30.72 140 L 26.09 130.61 L 22.73 120.71 L 20.68 110.44 L 20 100 L 20.68 89.56 L 22.73 79.29 L 26.09 69.39 L 30.72 60 L 36.53 51.30 L 43.43 43.43 L 51.30 36.53 L 60 30.72 L 69.39 26.09 L 79.29 22.73 L 89.56 20.68 Z"
+    );
+  }
+  16.6667% {
+    d: path(
+      "M 100 20 L 110.44 20.68 L 120.71 22.73 L 130.61 26.09 L 140 30.72 L 148.70 36.53 L 156.57 43.43 L 163.47 51.30 L 169.28 60 L 173.91 69.39 L 177.27 79.29 L 179.32 89.56 L 180 100 L 179.32 110.44 L 177.27 120.71 L 173.91 130.61 L 169.28 140 L 163.47 148.70 L 156.57 156.57 L 148.70 163.47 L 140 169.28 L 130.61 173.91 L 120.71 177.27 L 110.44 179.32 L 100 180 L 89.56 179.32 L 79.29 177.27 L 69.39 173.91 L 60 169.28 L 51.30 163.47 L 43.43 156.57 L 36.53 148.70 L 30.72 140 L 26.09 130.61 L 22.73 120.71 L 20.68 110.44 L 20 100 L 20.68 89.56 L 22.73 79.29 L 26.09 69.39 L 30.72 60 L 36.53 51.30 L 43.43 43.43 L 51.30 36.53 L 60 30.72 L 69.39 26.09 L 79.29 22.73 L 89.56 20.68 Z"
+    );
+    animation-timing-function: linear(
+      0,
+      0.00493,
+      0.01897,
+      0.04102,
+      0.07001,
+      0.10493,
+      0.14482,
+      0.18875,
+      0.23589,
+      0.28542,
+      0.33663,
+      0.38883,
+      0.44141,
+      0.49383,
+      0.54559,
+      0.59627,
+      0.64549,
+      0.69292,
+      0.7383,
+      0.7814,
+      0.82206,
+      0.86012,
+      0.89551,
+      0.92816,
+      0.95805,
+      0.98517,
+      1.00957,
+      1.03128,
+      1.0504,
+      1.067,
+      1.08119,
+      1.09309,
+      1.10284,
+      1.11055,
+      1.11638,
+      1.12046,
+      1.12294,
+      1.12397,
+      1.12369,
+      1.12225,
+      1.11977,
+      1.1164,
+      1.11226,
+      1.10747,
+      1.10214,
+      1.0964,
+      1.09033,
+      1.08402,
+      1.07758,
+      1.07106,
+      1.06455,
+      1.0581,
+      1.05177,
+      1.04561,
+      1.03967,
+      1.03397,
+      1.02854,
+      1.02342,
+      1.01861,
+      1.01412,
+      1.00998,
+      1.00618,
+      1.00272,
+      0.99961,
+      0.99682,
+      0.99437,
+      0.99222,
+      0.99038,
+      0.98883,
+      0.98755,
+      0.98653,
+      0.98574,
+      0.98518,
+      0.98482,
+      0.98464,
+      0.98463,
+      0.98478,
+      0.98505,
+      0.98544,
+      0.98593,
+      0.9865,
+      0.98715,
+      0.98785,
+      0.98859,
+      0.98936,
+      0.99016,
+      0.99097,
+      0.99177,
+      0.99258,
+      0.99337,
+      0.99414,
+      0.99488,
+      0.9956,
+      0.99628,
+      0.99693,
+      0.99753,
+      0.9981,
+      0.99863,
+      0.99911,
+      0.99955,
+      0.99995,
+      1.0003,
+      1.00062,
+      1.0009,
+      1.00113,
+      1.00134,
+      1.0015,
+      1.00164,
+      1.00174,
+      1.00182,
+      1.00187,
+      1.0019,
+      1.00191,
+      1.00189,
+      1.00186,
+      1.00182,
+      1.00176,
+      1.00169,
+      1.00162,
+      1.00153,
+      1.00144,
+      1.00135,
+      1.00125,
+      1.00115,
+      1.00105,
+      1
+    );
+  }
+  100% {
+    d: path(
+      "M 100 15 L 109.82 25.44 L 116.93 36.81 L 121.29 48.61 L 122.92 60.31 L 124.33 68.30 L 135.18 64.82 L 147.24 63.75 L 160.04 65.33 L 173.10 69.72 L 178.32 79.01 L 170.68 90.69 L 161.50 100 L 151.27 106.75 L 140.49 110.85 L 140.54 116.79 L 146.48 126.83 L 150.34 138.63 L 151.80 151.80 L 150.55 165.88 L 138.58 166.83 L 125.78 162.25 L 114.90 155.62 L 106.24 147.38 L 100 138 L 93.76 147.38 L 85.10 155.62 L 74.22 162.25 L 61.42 166.83 L 49.45 165.88 L 48.20 151.80 L 49.66 138.63 L 53.52 126.83 L 59.46 116.79 L 59.51 110.85 L 48.73 106.75 L 38.50 100 L 29.32 90.69 L 21.68 79.01 L 26.90 69.72 L 39.96 65.33 L 52.76 63.75 L 64.82 64.82 L 75.67 68.30 L 77.08 60.31 L 78.71 48.61 L 83.07 36.81 L 90.18 25.44 Z"
+    );
+  }
+}
+
+@keyframes ms-shape-shift-load-2 {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Pinned: the animation stays at the top of the window for 2 windows of scroll while this plays. It waits, paused, for the script. */
+@keyframes ms-shape-shift-story-1 {
+  0% {
+    rotate: 0deg;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    rotate: 45deg;
+  }
+}
+
+@keyframes ms-shape-shift-story-2 {
+  0% {
+    d: path("M 0 50 C 25 0, 75 100, 100 50");
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    d: path("M 0 50 C 25 100, 75 0, 100 50");
+  }
+}
+
+@keyframes ms-shape-shift-story-3 {
+  0% {
+    opacity: 0;
+  }
+  57.1429% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-shape-shift-story-4 {
+  0% {
+    translate: 0px 0px;
+  }
+  50% {
+    translate: 0px 0px;
+    animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+  }
+  100% {
+    translate: 0px -40px;
+  }
+}
+
+@keyframes ms-shape-shift-story-5 {
+  0% {
+    translate: -1440px 0px;
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+[data-ms-stage="shape-shift"] [data-ms-id="blob"] path {
+  animation: ms-shape-shift-load-1 1200ms linear 0ms both;
+}
+
+[data-ms-stage="shape-shift"] [data-ms-id="caption-one"] {
+  animation:
+    ms-shape-shift-load-2 500ms linear 0ms both,
+    ms-shape-shift-story-4 600ms linear 0ms both paused;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: replace, add;
+}
+
+[data-ms-stage="shape-shift"] [data-ms-id="blob"] {
+  animation: ms-shape-shift-story-1 1000ms linear 0ms both paused;
+}
+
+[data-ms-stage="shape-shift"] [data-ms-id="wave"] path {
+  animation: ms-shape-shift-story-2 1000ms linear 0ms both paused;
+}
+
+[data-ms-stage="shape-shift"] [data-ms-id="caption-two"] {
+  animation: ms-shape-shift-story-3 700ms linear 0ms both paused;
+}
+
+[data-ms-stage="shape-shift"] [data-ms-id="progress"] {
+  animation: ms-shape-shift-story-5 1000ms linear 0ms both paused;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: add;
+}
+
+/* Visitors who ask for reduced motion see the finished state at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-ms-stage="shape-shift"] [data-ms-id="blob"] path {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="shape-shift"] [data-ms-id="caption-one"] {
+    animation-duration: 0s, 600ms;
+    animation-delay: 0s, 0ms;
+  }
+}

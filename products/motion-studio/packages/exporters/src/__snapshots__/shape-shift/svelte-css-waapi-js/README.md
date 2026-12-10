@@ -1,0 +1,43 @@
+# Shape shift
+
+Exported from Motion Studio: a Svelte component, styled with plain CSS, animated with the Web Animations API, written in JavaScript. It starts when the component mounts. On unmount it stops every timeline and removes its listeners.
+
+## What plays
+
+- **Intro** plays once on load.
+- **Story** pins the animation to the top of the window for 2 windows of scroll, and plays across them.
+
+The page gives the animation a window's height of room above and below, so it can scroll in and out.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Copy `src/ShapeShift.svelte` and `src/scripts/shape-shift.js`.
+
+```svelte
+<script>
+  import ShapeShift from "./ShapeShift.svelte";
+</script>
+
+<ShapeShift />
+```
+
+## Files
+
+- `src/scripts/shape-shift.js`: The animation, an ES module. It exports `play(stage)`, which returns what stops it.
+- `src/ShapeShift.svelte`: The component, with its scoped styles. It plays once mounted and stops when it goes.
+- `src/main.js`: Mounts the component into the page.
+- `src/index.css`: Centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.js`: Vite, with Svelte.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation: interactions jump to their end or start, and scroll timelines show their end at once.

@@ -1,0 +1,15 @@
+{
+  "name": "@motion-studio/example-static-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A static site with an exported Vanilla animation pasted into its page.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "serve .",
+    "test": "node ../sync.mjs --check static-site"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}

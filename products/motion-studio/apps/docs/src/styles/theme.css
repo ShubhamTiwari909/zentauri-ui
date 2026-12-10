@@ -1,0 +1,52 @@
+/*
+ * The docs wear the editor's Nordlys palette (DESIGN.md): Polar Night panels, Frost White text and
+ * one Aurora Green accent. Dark mode uses the editor's own tokens. Light mode keeps the same hues,
+ * with a deeper green so links and accents read on white.
+ */
+:root {
+  --sl-font: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", monospace;
+
+  /* Polar Night (surface) as the page; Raised Night for the nav and sidebar. */
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #eef2f6;
+  --sl-color-gray-2: #c9cfd6;
+  --sl-color-gray-3: #989fa9;
+  --sl-color-gray-4: #4e5766;
+  --sl-color-gray-5: #2a3445;
+  --sl-color-gray-6: #131c2e;
+  --sl-color-black: #0b1426;
+
+  --sl-color-accent-low: #1c504c;
+  --sl-color-accent: #3df5a6;
+  --sl-color-accent-high: #9ffbd2;
+}
+
+:root[data-theme="light"] {
+  --sl-color-white: #0b1426;
+  --sl-color-gray-1: #131c2e;
+  --sl-color-gray-2: #2a3445;
+  --sl-color-gray-3: #4e5766;
+  --sl-color-gray-4: #8a929d;
+  --sl-color-gray-5: #c9cfd6;
+  --sl-color-gray-6: #eef2f6;
+  --sl-color-gray-7: #f6f8fa;
+  --sl-color-black: #ffffff;
+
+  --sl-color-accent-low: #c9f7e2;
+  --sl-color-accent: #128a5a;
+  --sl-color-accent-high: #0b5e3e;
+}
+
+/* Headings take the editor's condensed brand cut. */
+.sl-markdown-content :is(h1, h2, h3),
+h1#_top {
+  font-stretch: 90%;
+  letter-spacing: -0.005em;
+}
+
+/* Wide reference tables scroll inside the column instead of squeezing their cells. */
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
+}

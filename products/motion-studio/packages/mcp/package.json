@@ -1,0 +1,46 @@
+{
+  "name": "@motion-studio/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "An MCP server that lets AI clients create, validate and export Motion Studio animations.",
+  "keywords": [
+    "animation",
+    "mcp",
+    "model-context-protocol",
+    "motion-design"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "bin": {
+    "motion-studio-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "check-types": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@motion-studio/core": "workspace:*",
+    "@motion-studio/exporters": "workspace:*",
+    "@motion-studio/fixtures": "workspace:*",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "tsdown": "0.23.9",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

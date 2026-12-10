@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "mono",
+        "createdAt": "2026-12-08T08:07:28.497Z",
+        "reason": "Claude: sample-project content (a user's chosen font stack id in packages/fixtures), not editor UI typography"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "geometric",
+        "createdAt": "2026-12-08T08:07:28.535Z",
+        "reason": "Claude: sample-project content (a user's chosen font stack id in packages/fixtures), not editor UI typography"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "ui-sans-serif\")",
+        "createdAt": "2026-12-08T08:37:51.139Z",
+        "reason": "Claude: a Playwright assertion string checking exported Tailwind code (tests/e2e/specs/editing.spec.ts), not UI typography"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "rounded",
+        "createdAt": "2026-12-10T12:25:41.620Z",
+        "reason": "Claude: fixture content in packages/fixtures/src/tour/styles.ts demonstrates the user-selectable 'rounded' font stack from core's FONT_STACKS; not editor UI"
+      }
+    ]
+  }
+}

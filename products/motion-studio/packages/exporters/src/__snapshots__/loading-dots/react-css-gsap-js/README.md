@@ -1,0 +1,37 @@
+# Loading dots
+
+Exported from Motion Studio: a React component, styled with plain CSS, animated with GSAP 3.15.1, written in JavaScript. It plays when the component mounts; `useGSAP` reverts every style it set on unmount.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Install the engine: `npm install gsap@3.15.1 @gsap/react@2.1.2`
+2. Copy `src/LoadingDots.jsx` and `src/LoadingDots.css`.
+
+```jsx
+import LoadingDots from "./LoadingDots";
+
+export default function Page() {
+  return <LoadingDots />;
+}
+```
+
+## Files
+
+- `src/LoadingDots.jsx`: The component. It plays on mount and cleans up on unmount.
+- `src/LoadingDots.css`: The component's styles, one class per element.
+- `src/main.jsx`: Renders the component into the page.
+- `src/index.css`: Centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.js`: Vite, with React.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation.

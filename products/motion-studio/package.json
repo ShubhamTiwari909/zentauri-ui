@@ -1,0 +1,27 @@
+{
+  "name": "motion-studio",
+  "private": true,
+  "description": "Open-source visual web animation IDE. Design motion once, export code for your stack.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "format:studio": "prettier --write .",
+    "format:studio:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "svelte-check": "4.7.9",
+    "tsdown": "0.23.9",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vue-tsc": "3.4.1"
+  }
+}

@@ -14,3 +14,6 @@ apps/component-library/README.md
 
 # Generated VisualGuard capture protocol artifacts
 apps/component-library/visualguard/baselines/
+
+# Motion Studio uses its own formatter and excludes generated exports.
+products/motion-studio/

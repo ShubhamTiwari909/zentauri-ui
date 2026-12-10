@@ -1,0 +1,36 @@
+# Product card
+
+Exported from Motion Studio: a Svelte component, styled with plain CSS, animated with CSS keyframes, written in JavaScript. Its stylesheet plays it once on load, with no script.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Copy `src/ProductCard.svelte` and `src/ProductCard.animation.css`.
+
+```svelte
+<script>
+  import ProductCard from "./ProductCard.svelte";
+</script>
+
+<ProductCard />
+```
+
+## Files
+
+- `src/ProductCard.animation.css`: The animation, as CSS keyframes: the browser plays it, with no script for load timelines.
+- `src/ProductCard.svelte`: The component, with its scoped styles. It imports the stylesheet that plays it.
+- `src/main.js`: Mounts the component into the page.
+- `src/index.css`: Centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.js`: Vite, with Svelte.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation.

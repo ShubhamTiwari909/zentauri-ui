@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Driftwood · A travel journal</title>
+    <link rel="stylesheet" href="./site.css" />
+
+    <!-- From the Hero entrance export (Vanilla, CSS, GSAP, JavaScript), as its README says:
+         its stylesheet, the import map that loads GSAP, and the animation module. -->
+    <link rel="stylesheet" href="./exported/styles.css" />
+    <!-- motion-studio:importmap -->
+    <script type="importmap">
+      {
+        "imports": {
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+          "gsap/CustomEase": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/CustomEase.js"
+        }
+      }
+    </script>
+    <!-- /motion-studio:importmap -->
+    <script type="module" src="./exported/animation.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="./">Driftwood</a>
+      <nav aria-label="Main">
+        <a href="#journal">Journal</a>
+        <a href="#maps">Maps</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <!-- The element that holds the animation, pasted from the export's index.html. -->
+        <!-- motion-studio:hero-entrance -->
+        <section
+          class="ms-hero-entrance"
+          data-ms-stage="hero-entrance"
+          aria-label="Hero entrance"
+        >
+          <div
+            class="ms-hero-entrance__backdrop"
+            data-ms-id="backdrop"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="ms-hero-entrance__orb"
+            data-ms-id="orb"
+            aria-hidden="true"
+          ></div>
+          <p class="ms-hero-entrance__eyebrow" data-ms-id="eyebrow"
+            >New · Spring collection</p
+          >
+          <p class="ms-hero-entrance__headline" data-ms-id="headline"
+            >Explore the world</p
+          >
+          <div
+            class="ms-hero-entrance__cta"
+            data-ms-id="cta"
+            aria-hidden="true"
+          ></div>
+        </section>
+        <!-- /motion-studio:hero-entrance -->
+      </div>
+
+      <section class="features" id="journal">
+        <h2>Keep every trip in one place</h2>
+        <div class="feature-grid">
+          <article>
+            <h3>Write on the road</h3>
+            <p>Entries save as you type, with or without a signal, and sync when you're back online.</p>
+          </article>
+          <article id="maps">
+            <h3>Pin it to the map</h3>
+            <p>Every photo and note lands where it happened, so a trip reads as a route, not a list.</p>
+          </article>
+          <article id="pricing">
+            <h3>Share the good parts</h3>
+            <p>Turn a trip into a link for friends, and keep the rest of the journal to yourself.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Driftwood is a made-up product. This page shows an exported animation inside an ordinary site.</p>
+    </footer>
+  </body>
+</html>

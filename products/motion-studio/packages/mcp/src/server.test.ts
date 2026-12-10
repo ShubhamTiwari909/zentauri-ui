@@ -1,0 +1,320 @@
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { loadProject } from "@motion-studio/core";
+import { heroEntrance } from "@motion-studio/fixtures";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { createServer } from "./server";
+
+let dir: string;
+let client: Client;
+
+beforeAll(async () => {
+  dir = await mkdtemp(join(tmpdir(), "motion-studio-mcp-"));
+});
+
+afterAll(async () => {
+  await rm(dir, { recursive: true, force: true });
+});
+
+beforeEach(async () => {
+  const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
+  await createServer({ cwd: dir }).connect(serverSide);
+  client = new Client({ name: "test", version: "0.0.0" });
+  await client.connect(clientSide);
+});
+
+/** Call a tool and return its text, parsed as JSON when it is JSON. */
+async function call(name: string, args: Record<string, unknown> = {}) {
+  const result = (await client.callTool({ name, arguments: args })) as CallToolResult;
+  const text = result.content.map((part) => (part.type === "text" ? part.text : "")).join("");
+  let value: unknown = text;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    // Plain text.
+  }
+  return { value: value as any, isError: result.isError === true }; // eslint-disable-line @typescript-eslint/no-explicit-any
+}
+
+describe("the server", () => {
+  it("lists its tools, resources and prompts", async () => {
+    const { tools } = await client.listTools();
+    expect(tools.map((t) => t.name).sort()).toEqual(
+      [
+        "add_element",
+        "add_timeline",
+        "add_track",
+        "close_project",
+        "create_project",
+        "export_project",
+        "get_project",
+        "get_reference",
+        "get_sample",
+        "list_projects",
+        "list_samples",
+        "open_project_file",
+        "remove_element",
+        "remove_keyframe",
+        "remove_timeline",
+        "remove_track",
+        "save_project_file",
+        "set_keyframe",
+        "set_project",
+        "update_element",
+        "update_timeline",
+        "update_track",
+        "validate_project",
+      ].sort(),
+    );
+    const { resources } = await client.listResources();
+    expect(resources.map((r) => r.uri)).toEqual(
+      expect.arrayContaining([
+        "motion-studio://reference",
+        "motion-studio://guidance",
+        "motion-studio://schema/project.json",
+        "motion-studio://samples/tour-easing",
+        "motion-studio://samples/hero-entrance",
+      ]),
+    );
+    const { prompts } = await client.listPrompts();
+    expect(prompts.map((p) => p.name).sort()).toEqual(["design-animation", "learn-from-tour"]);
+  });
+
+  it("reads the reference by topic and as resources", async () => {
+    expect((await call("get_reference", { topic: "eases" })).value).toContain("spring");
+    expect((await call("get_reference", { topic: "json-schema" })).value.type).toBe("object");
+    const guidance = await client.readResource({ uri: "motion-studio://guidance" });
+    expect(guidance.contents[0]).toMatchObject({ mimeType: "text/markdown" });
+    const sample = await client.readResource({ uri: "motion-studio://samples/tour-stagger" });
+    const [contents] = sample.contents;
+    expect(contents && "text" in contents && loadProject(JSON.parse(contents.text)).ok).toBe(true);
+  });
+
+  it("gives prompts with the guidance and a tour sample", async () => {
+    const design = await client.getPrompt({
+      name: "design-animation",
+      arguments: { brief: "A pricing card that lifts on hover", target: "react-css-motion-ts" },
+    });
+    const text =
+      design.messages[0]!.content.type === "text" ? design.messages[0]!.content.text : "";
+    expect(text).toContain("A pricing card that lifts on hover");
+    expect(text).toContain('"react-css-motion-ts"');
+    expect(text).toContain("# Making good animation");
+
+    const tour = await client.getPrompt({
+      name: "learn-from-tour",
+      arguments: { sample: "tour-triggers" },
+    });
+    expect(tour.messages[1]!.content).toMatchObject({
+      type: "resource",
+      resource: { uri: "motion-studio://samples/tour-triggers" },
+    });
+  });
+
+  it("lists samples and opens one to edit", async () => {
+    const { value: samples } = await call("list_samples", { kind: "tour" });
+    expect(samples).toHaveLength(6);
+    const { value: opened } = await call("get_sample", { id: "hero-entrance", open: true });
+    expect(opened.projectId).toBe("hero-entrance");
+    expect((await call("list_projects")).value).toEqual([
+      expect.objectContaining({ projectId: "hero-entrance", name: heroEntrance.project.name }),
+    ]);
+  });
+
+  it("builds a project with the edit tools, reporting validation on every edit", async () => {
+    const { value: created } = await call("create_project", {
+      name: "Badge",
+      width: 400,
+      height: 200,
+    });
+    const projectId = created.projectId as string;
+    expect(projectId).toBe("badge");
+
+    const added = await call("add_element", {
+      projectId,
+      element: {
+        id: "badge",
+        name: "Badge",
+        type: "rect",
+        frame: { x: 100, y: 50, width: 200, height: 100 },
+        style: { backgroundColor: "#7c8cff", borderRadius: 50 },
+      },
+    });
+    expect(added.value.validation.valid).toBe(true);
+
+    await call("add_timeline", {
+      projectId,
+      timeline: { id: "intro", name: "Intro", trigger: { type: "load" } },
+    });
+    // A track whose keys are out of order: the edit goes through and validation says why it's wrong.
+    const bad = await call("add_track", {
+      projectId,
+      timelineId: "intro",
+      track: {
+        id: "badge-scale",
+        target: "badge",
+        property: "scale",
+        keyframes: [
+          { t: 300, v: 1 },
+          { t: 0, v: 0.9 },
+        ],
+      },
+    });
+    expect(bad.isError).toBe(false);
+    expect(bad.value.validation).toMatchObject({
+      valid: false,
+      issues: [expect.objectContaining({ message: "keyframe times must strictly increase" })],
+    });
+
+    await call("update_track", {
+      projectId,
+      timelineId: "intro",
+      trackId: "badge-scale",
+      changes: { keyframes: [{ t: 0, v: 0.9, ease: "easeOut" }] },
+    });
+    const fixed = await call("set_keyframe", {
+      projectId,
+      timelineId: "intro",
+      trackId: "badge-scale",
+      keyframe: { t: 300, v: 1 },
+    });
+    expect(fixed.value.validation).toMatchObject({ valid: true, summary: { loadDurationMs: 300 } });
+
+    const { value: project } = await call("get_project", { projectId });
+    expect(project.timelines[0].tracks[0].keyframes).toEqual([
+      { t: 0, v: 0.9, ease: "easeOut" },
+      { t: 300, v: 1 },
+    ]);
+  });
+
+  it("returns lookup mistakes as tool errors", async () => {
+    const missing = await call("get_project", { projectId: "nope" });
+    expect(missing).toMatchObject({ isError: true });
+    expect(missing.value).toContain('No open project "nope"');
+
+    await call("create_project", { name: "Empty" });
+    const noElement = await call("update_element", {
+      projectId: "empty",
+      elementId: "ghost",
+      changes: {},
+    });
+    expect(noElement).toMatchObject({
+      isError: true,
+      value: 'No element "ghost". Elements: none.',
+    });
+  });
+
+  it("validates a document passed inline", async () => {
+    const { value } = await call("validate_project", { project: { schemaVersion: 99 } });
+    expect(value).toMatchObject({
+      valid: false,
+      message: expect.stringContaining("newer than this editor supports"),
+    });
+  });
+
+  it("saves a file the editor opens, and opens it again", async () => {
+    await call("get_sample", { id: "loading-dots", open: true });
+    const saved = await call("save_project_file", { projectId: "loading-dots", path: "dots" });
+    expect(saved.value).toEqual({ saved: true, file: join(dir, "dots.motionstudio.json") });
+    const text = await readFile(join(dir, "dots.motionstudio.json"), "utf8");
+    expect(text.endsWith("}\n")).toBe(true);
+    expect(loadProject(JSON.parse(text)).ok).toBe(true);
+
+    // Saving over another existing file needs overwrite; saving back to its own file doesn't.
+    await call("create_project", { name: "Other" });
+    await call("add_element", {
+      projectId: "other",
+      element: { id: "a", name: "A", type: "rect", frame: { x: 0, y: 0, width: 1, height: 1 } },
+    });
+    const clash = await call("save_project_file", {
+      projectId: "other",
+      path: "dots.motionstudio.json",
+    });
+    expect(clash).toMatchObject({
+      isError: true,
+      value: expect.stringContaining("overwrite: true"),
+    });
+    expect((await call("save_project_file", { projectId: "loading-dots" })).value.saved).toBe(true);
+
+    const opened = await call("open_project_file", { path: "dots.motionstudio.json" });
+    expect(opened.value).toMatchObject({
+      projectId: "loading-dots-2",
+      validation: { valid: true },
+    });
+  });
+
+  it("opens an invalid or older file and refuses to save it until it's fixed", async () => {
+    const doc = {
+      schemaVersion: 1,
+      project: { name: "Old", width: 10, height: 10 },
+      elements: [],
+      timelines: [],
+    };
+    await writeFile(join(dir, "old.motionstudio.json"), JSON.stringify(doc));
+    const old = await call("open_project_file", { path: "old.motionstudio.json" });
+    expect(old.value.validation.valid).toBe(true);
+    expect(
+      (await call("get_project", { projectId: old.value.projectId })).value.schemaVersion,
+    ).toBe(7);
+
+    await writeFile(
+      join(dir, "broken.motionstudio.json"),
+      JSON.stringify({ ...doc, schemaVersion: 7, elements: [{ id: "X" }] }),
+    );
+    const broken = await call("open_project_file", { path: "broken.motionstudio.json" });
+    expect(broken.value.validation.valid).toBe(false);
+    const refused = await call("save_project_file", { projectId: broken.value.projectId });
+    expect(refused.isError).toBe(true);
+    expect(refused.value).toMatchObject({ saved: false });
+
+    await writeFile(join(dir, "not-json.motionstudio.json"), "{");
+    expect((await call("open_project_file", { path: "not-json.motionstudio.json" })).isError).toBe(
+      true,
+    );
+  });
+
+  it("exports to any target, returning the code or writing the files", async () => {
+    await call("get_sample", { id: "hero-entrance", open: true });
+    const inline = await call("export_project", {
+      projectId: "hero-entrance",
+      target: "react-tailwind-motion-ts",
+    });
+    expect(inline.value).toMatchObject({
+      target: "react-tailwind-motion-ts",
+      buildFree: false,
+      issues: [],
+    });
+    const main = inline.value.files.find((f: { path: string }) => f.path === inline.value.main);
+    expect(main.contents).toContain("motion");
+    expect(inline.value.files.filter((f: { contents?: string }) => f.contents)).toHaveLength(1);
+
+    const written = await call("export_project", {
+      projectId: "hero-entrance",
+      engine: "waapi",
+      outDir: "out",
+    });
+    expect(written.value).toMatchObject({ target: "vanilla-css-waapi-js", buildFree: true });
+    expect(await readdir(join(dir, "out"))).toContain("index.html");
+    // Writing into a folder that has files in it needs overwrite.
+    const again = await call("export_project", {
+      projectId: "hero-entrance",
+      engine: "waapi",
+      outDir: "out",
+    });
+    expect(again).toMatchObject({ isError: true, value: expect.stringContaining("isn't empty") });
+
+    const wrong = await call("export_project", {
+      projectId: "hero-entrance",
+      framework: "astro",
+      styling: "modules",
+    });
+    expect(wrong).toMatchObject({
+      isError: true,
+      value: expect.stringContaining("isn't an export target"),
+    });
+  });
+});
