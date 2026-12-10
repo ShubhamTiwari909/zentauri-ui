@@ -43,6 +43,14 @@ Use Playwright's `--with-deps` option when installing system dependencies on Lin
 4. Serve the editor at the root of its own origin so its service worker controls only Studio. The editor config revalidates the app shell and service worker and permits hashed assets to be cached as immutable. Check install, offline reload, update prompts, and opening and exporting a project on the intended domain.
 5. If users already have projects on another hostname, keep that hostname available while they download their `.motionstudio.json` files and import them into the new site. IndexedDB and installed PWAs are origin-specific. Roll back releases on the same origin so existing local projects stay accessible.
 
+### Verify the docs policy locally
+
+The docs send the same Content Security Policy in Astro preview and on Vercel. The build checks every page against the reviewed Starlight script hashes in `vercel.json`. If a Starlight upgrade changes the generated scripts, review the new markup before updating the hashes. Run the Chromium check after updating the policy or docs dependencies:
+
+```sh
+pnpm --filter @motion-studio/e2e exec playwright test --config playwright.docs.config.ts
+```
+
 ## Paid product assessment
 
 **Recommendation:** Use the local editor and portable code exports to attract frontend engineers, creative developers, and agencies. Sell a hosted workspace for keeping animation projects in sync, reviewing them, and letting coding agents work on the same projects. The current repo is ready for a local-first preview once the launch gates below are resolved. Accounts, subscriptions, storage, and authenticated remote MCP still need to be built.

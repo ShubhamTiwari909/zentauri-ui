@@ -1,12 +1,42 @@
 /**
- * After a build, checks that every link between the site's own pages, and every #anchor they
- * point to, resolves in dist/. Decision records are copied in from docs/adr, so this also catches
- * a guide linking to a record that was renamed.
+ * Checks internal links and verifies that the deployment CSP covers the inline scripts in dist/.
+ * The hash allowlist in vercel.json is reviewed when Starlight changes its emitted scripts.
  */
+import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { ELEMENT_NODE, parse, walkSync } from "ultrahtml";
+import hosting from "../vercel.json" with { type: "json" };
+
+const headers = hosting.headers.find(({ source }) => source === "/(.*)").headers;
+const policy = headers.find(({ key }) => key === "Content-Security-Policy").value;
+const scriptSources = policy
+  .split(";")
+  .map((directive) => directive.trim().split(/\s+/))
+  .find(([name]) => name === "script-src")
+  .slice(1);
+const inlineHashes = new Set(scriptSources.filter((source) => source.startsWith("'sha256-")));
+const seenHashes = new Set();
+const cspIssues = [];
+
+function checkCsp(html, url) {
+  // Hash the actual script text in built HTML. Browser parsing normalizes CRLF to LF.
+  walkSync(parse(html), (node) => {
+    if (node.type !== ELEMENT_NODE || node.children.length === 0) return;
+    if (node.name === "style") cspIssues.push(`${url} → unexpected inline stylesheet`);
+    if (node.name !== "script" || "src" in node.attributes) return;
+    const content = node.children
+      .map(({ value }) => value)
+      .join("")
+      .replace(/\r\n?/g, "\n");
+    const digest = `'sha256-${createHash("sha256").update(content).digest("base64")}'`;
+    if (!inlineHashes.has(digest)) cspIssues.push(`${url} → review inline script ${digest}`);
+    seenHashes.add(digest);
+  });
+}
 
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 
@@ -28,6 +58,7 @@ const pages = new Map();
 for (const file of await htmlFiles(DIST)) {
   const url = `/${relative(DIST, file).split(sep).join("/")}`.replace(/index\.html$/, "");
   const html = await readFile(file, "utf8");
+  checkCsp(html, url);
   pages.set(url, { html, ids: new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])) });
 }
 
@@ -57,3 +88,14 @@ if (broken.length > 0) {
   process.exit(1);
 }
 console.log(`Checked ${checked} links across ${pages.size} pages.`);
+
+for (const hash of inlineHashes) {
+  if (!seenHashes.has(hash)) cspIssues.push(`Remove unused script hash ${hash}`);
+}
+if (cspIssues.length > 0) {
+  console.error(
+    `Docs CSP mismatch. Review the built markup and update vercel.json:\n${[...new Set(cspIssues)].join("\n")}`,
+  );
+  process.exit(1);
+}
+console.log(`Checked ${seenHashes.size} reviewed inline script hashes across ${pages.size} pages.`);

@@ -1,10 +1,24 @@
 import starlight from "@astrojs/starlight";
 import { BRAND } from "@motion-studio/core";
 import { defineConfig } from "astro/config";
+import hosting from "./vercel.json" with { type: "json" };
 
 export default defineConfig({
   site: process.env.STUDIO_DOCS_SITE_URL,
+  build: { inlineStylesheets: "never" },
   integrations: [
+    {
+      name: "studio-docs-preview-headers",
+      hooks: {
+        "astro:config:setup": ({ command, updateConfig }) => {
+          if (command !== "preview") return;
+          const { headers } = hosting.headers.find(({ source }) => source === "/(.*)");
+          updateConfig({
+            server: { headers: Object.fromEntries(headers.map(({ key, value }) => [key, value])) },
+          });
+        },
+      },
+    },
     starlight({
       title: BRAND.name,
       description:

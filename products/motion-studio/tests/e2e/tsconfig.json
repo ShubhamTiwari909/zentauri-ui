@@ -4,5 +4,5 @@
     "lib": ["ES2023", "DOM"],
     "types": ["node"]
   },
-  "include": ["*.ts", "specs", "support"]
+  "include": ["*.ts", "docs", "specs", "support"]
 }
