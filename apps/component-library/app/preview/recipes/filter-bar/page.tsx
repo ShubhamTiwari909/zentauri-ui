@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   metadataBase: previewSeoMetadataBase,
   title: "Filter Bar Recipe · Zentauri UI",
   description: recipe.description,
-  alternates: { canonical: recipe.docsPath },
+  alternates: {
+    canonical: recipe.docsPath,
+    types: { "text/markdown": `${recipe.docsPath}.md` },
+  },
 };
 
 export default function FilterBarRecipePage() {

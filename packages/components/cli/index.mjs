@@ -647,6 +647,9 @@ function describeEntry(name, kind, registry) {
         vendorHooksCommand: `pnpm dlx @zentauri-ui/zentauri-components add hook ${usage.hookDependencies.join(" ")}`,
       }),
       vendorDependenciesCommand: `pnpm dlx @zentauri-ui/zentauri-components add ${usage.componentDependencies.join(" ")}`,
+      ...(usage.peerDependencies?.length && {
+        peerDependencies: usage.peerDependencies,
+      }),
       docsPath: usage.docsPath,
       example: usage.code,
     };
@@ -768,6 +771,10 @@ function printInfo(input, registry) {
     console.log(`Vendor dependencies: ${entry.vendorDependenciesCommand}`);
     if (entry.vendorHooksCommand)
       console.log(`Vendor hooks: ${entry.vendorHooksCommand}`);
+    if (entry.peerDependencies?.length)
+      console.log(
+        `Install peers: pnpm add ${entry.peerDependencies.join(" ")}`,
+      );
     console.log(`\n${entry.description}\n\n${entry.example}`);
     return;
   }
@@ -1678,9 +1685,12 @@ async function main() {
       const catalog = JSON.parse(
         readFileSync(join(__dirname, "props.json"), "utf8"),
       );
+      const propsSlug = name.startsWith("charts/")
+        ? name.slice("charts/".length)
+        : name;
       const props =
-        kind === "component" && Object.hasOwn(catalog.components, name)
-          ? catalog.components[name]
+        kind === "component" && Object.hasOwn(catalog.components, propsSlug)
+          ? catalog.components[propsSlug]
           : null;
       printJson({ ...describeEntry(name, kind, registry), props });
     } else {

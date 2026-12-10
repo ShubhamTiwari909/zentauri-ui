@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   metadataBase: previewSeoMetadataBase,
   title: "Agent Workspace Recipe · Zentauri UI",
   description: recipe.description,
-  alternates: { canonical: recipe.docsPath },
+  alternates: {
+    canonical: recipe.docsPath,
+    types: { "text/markdown": `${recipe.docsPath}.md` },
+  },
 };
 
 const components = [

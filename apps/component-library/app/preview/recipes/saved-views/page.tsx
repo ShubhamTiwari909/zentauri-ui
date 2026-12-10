@@ -7,7 +7,10 @@ const recipe = recipes["saved-views"];
 export const metadata: Metadata = {
   title: "Saved Views Recipe · Zentauri UI",
   description: recipe.description,
-  alternates: { canonical: recipe.docsPath },
+  alternates: {
+    canonical: recipe.docsPath,
+    types: { "text/markdown": `${recipe.docsPath}.md` },
+  },
 };
 
 export default function RecipePage() {

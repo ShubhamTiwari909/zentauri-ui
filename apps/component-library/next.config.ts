@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/preview/hooks/:slug([a-z0-9-]+).md",
+          destination: "/preview/hooks/markdown/:slug",
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
       {

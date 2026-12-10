@@ -10,10 +10,15 @@ const columns = [
 
 it("moves a card through the native select and announces the destination", () => {
   const onMove = vi.fn();
-  render(<KanbanBoard columns={columns} onMove={onMove} />);
+  render(
+    <KanbanBoard appearance="emerald" columns={columns} onMove={onMove} />,
+  );
   fireEvent.change(
     screen.getByRole("combobox", { name: "Move Review changes" }),
     { target: { value: "column:done" } },
+  );
+  expect(document.querySelector('[data-slot="kanban-board"]')).toHaveClass(
+    "[--_zui-appearance-accent:var(--zui-color-emerald,#047857)]",
   );
   expect(onMove).toHaveBeenCalledWith({
     cardId: "a-1",

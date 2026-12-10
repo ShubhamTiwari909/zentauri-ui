@@ -2,7 +2,11 @@
 
 import { useMemo, useRef, useState } from "react";
 import { cn } from "../../lib/utils";
-import { zuiActivityHeatmapLevels } from "../../design-system/activity-heatmap";
+import { activityHeatmapVariants } from "./variants";
+import {
+  zuiActivityHeatmapLevels,
+  zuiActivityHeatmapTintedLevels,
+} from "../../design-system/activity-heatmap";
 import type { ActivityDay, ActivityHeatmapProps } from "./types";
 
 const dayLength = 86_400_000;
@@ -43,6 +47,7 @@ function buildDays(
 }
 
 export function ActivityHeatmap({
+  appearance = "default",
   data,
   startDate,
   endDate,
@@ -61,6 +66,10 @@ export function ActivityHeatmap({
     [data, endDate, startDate],
   );
   const days = calendar ?? [];
+  const colors =
+    appearance && appearance !== "default"
+      ? zuiActivityHeatmapTintedLevels
+      : zuiActivityHeatmapLevels;
   const max = days.reduce((highest, day) => Math.max(highest, day.value), 0);
   const [active, setActive] = useState<string>();
   const cells = useRef(new Map<string, HTMLButtonElement>());
@@ -92,8 +101,12 @@ export function ActivityHeatmap({
   return (
     <div
       {...props}
-      className={cn("space-y-3", className)}
+      className={cn(
+        activityHeatmapVariants({ appearance: appearance ?? "default" }),
+        className,
+      )}
       data-slot="activity-heatmap"
+      data-appearance={appearance ?? "default"}
     >
       {days.length ? (
         <>
@@ -157,7 +170,7 @@ export function ActivityHeatmap({
                       }
                       className={cn(
                         "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-1 aria-pressed:ring-2 aria-pressed:ring-current",
-                        zuiActivityHeatmapLevels[intensity],
+                        colors[intensity],
                       )}
                       style={{ gridRow: row + 2, gridColumn: column }}
                       tabIndex={tabStop === day.date ? 0 : -1}
@@ -210,7 +223,7 @@ export function ActivityHeatmap({
             }
           >
             <span className="me-1">{labels?.less ?? "Less"}</span>
-            {zuiActivityHeatmapLevels.map((color) => (
+            {colors.map((color) => (
               <span
                 key={color}
                 className={cn("size-3 rounded-sm", color)}

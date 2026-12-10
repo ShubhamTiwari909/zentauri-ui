@@ -1,3 +1,7 @@
+import {
+  getRecipeInstallCommands,
+  type RecipeDocumentation,
+} from "@/lib/recipe-documentation";
 import CodeHighlight from "@/components/CodeHighlight";
 import type { ReactNode } from "react";
 import PreviewCodeShowcase from "@/components/code-showcase/PreviewCodeShowcase";
@@ -12,12 +16,7 @@ export function ProductRecipePreview({
   children,
 }: {
   title: string;
-  recipe: {
-    description: string;
-    code: string;
-    componentDependencies: string[];
-    hookDependencies?: string[];
-  };
+  recipe: RecipeDocumentation;
   children: ReactNode;
 }) {
   return (
@@ -44,13 +43,7 @@ export function ProductRecipePreview({
           </p>
           <CodeHighlight
             language="bash"
-            codeString={[
-              `pnpm dlx @zentauri-ui/zentauri-components add ${recipe.componentDependencies.join(" ")}`,
-              recipe.hookDependencies?.length &&
-                `pnpm dlx @zentauri-ui/zentauri-components add hook ${recipe.hookDependencies.join(" ")}`,
-            ]
-              .filter(Boolean)
-              .join("\n")}
+            codeString={getRecipeInstallCommands(recipe).join("\n")}
           />
         </Section>
       </PreviewPageShell>

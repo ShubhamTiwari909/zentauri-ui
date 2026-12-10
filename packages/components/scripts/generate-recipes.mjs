@@ -11,6 +11,7 @@ const recipes = {
     ],
     componentDependencies: ["animations/shared-layout-transition"],
     hookDependencies: ["usePanZoom", "usePrefersReducedMotion"],
+    peerDependencies: ["framer-motion", "react-icons"],
     docsPath: "/preview/recipes/gallery-lightbox",
     code: readFileSync(
       new URL("../cli/recipes/gallery-lightbox.tsx", import.meta.url),
@@ -23,6 +24,7 @@ const recipes = {
     tasks: ["saved views", "share URL filters", "save filters and sorting"],
     componentDependencies: ["data-table"],
     hookDependencies: ["useLocalStorage", "useQueryState"],
+    peerDependencies: ["react-icons"],
     docsPath: "/preview/recipes/saved-views",
     code: readFileSync(
       new URL("../cli/recipes/saved-views.tsx", import.meta.url),
@@ -35,6 +37,7 @@ const recipes = {
     tasks: ["support inbox", "split inbox", "notification detail pane"],
     componentDependencies: ["checkbox", "drawer", "resizable-panels"],
     hookDependencies: ["useMediaQuery", "useSelection"],
+    peerDependencies: ["react-icons"],
     docsPath: "/preview/recipes/inbox",
     code: readFileSync(
       new URL("../cli/recipes/inbox.tsx", import.meta.url),

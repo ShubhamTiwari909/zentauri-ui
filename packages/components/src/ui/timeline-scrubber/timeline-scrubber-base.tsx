@@ -21,6 +21,7 @@ function clock(value: number) {
 }
 
 export function TimelineScrubberBase({
+  appearance = "default",
   duration,
   value,
   onSeek,
@@ -79,8 +80,12 @@ export function TimelineScrubberBase({
   return (
     <div
       {...props}
-      className={cn(timelineScrubberVariants(), className)}
+      className={cn(
+        timelineScrubberVariants({ appearance: appearance ?? "default" }),
+        className,
+      )}
       data-slot="timeline-scrubber"
+      data-appearance={appearance ?? "default"}
     >
       {preview !== null && max > 0 && (
         <div

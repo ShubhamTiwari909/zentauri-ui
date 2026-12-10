@@ -255,17 +255,23 @@ function getObjectKeysFromExpression(checker, expression) {
  *
  * The prop type checker can tell us a prop named `appearance` exists, but the
  * cva config is the best source for display-friendly option lists and defaults.
- * This function walks `src/ui/<component>/variants.ts`, finds exported
+ * This function walks `src/<directory>/<component>/variants.ts`, finds exported
  * `*Variants` variables, and records the `variants` and `defaultVariants`
  * config blocks for later merging into prop rows.
  *
  * @param {ts.Program} program TypeScript program containing package sources.
  * @param {ts.TypeChecker} checker Active compiler type checker.
- * @param {string} componentName UI component slug.
+ * @param {string} componentName Component or chart slug.
+ * @param {"ui" | "charts"} [directory="ui"] Source directory containing the variant file.
  * @returns {Array<{ name: string, subcomponentName: string, variants: Record<string, string[]>, defaults: Record<string, string> }>} Variant metadata.
  */
-function readVariantDefinitions(program, checker, componentName) {
-  const variantsPath = join(srcDir, "ui", componentName, "variants.ts");
+function readVariantDefinitions(
+  program,
+  checker,
+  componentName,
+  directory = "ui",
+) {
+  const variantsPath = join(srcDir, directory, componentName, "variants.ts");
   const source = program.getSourceFile(variantsPath);
   if (!source) return [];
 
@@ -732,8 +738,8 @@ function readPropsFile({
   }
 
   const variantDefinitions =
-    sourceKind === "static" && directory === "ui"
-      ? readVariantDefinitions(program, checker, componentName)
+    sourceKind === "static"
+      ? readVariantDefinitions(program, checker, componentName, directory)
       : [];
 
   const subcomponents = [];

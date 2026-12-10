@@ -1,5 +1,19 @@
 # @zentauri-ui/zentauri-components Changelog
 
+## 3.2.0
+
+### Minor Changes
+
+- Add token-based appearance options to Kanban Board, Timeline Scrubber, and Activity Heatmap, with live controls in their previews.
+
+  Refresh the Inbox, Saved Views, and Gallery Lightbox recipes. The CLI reports recipe peer dependencies and chart prop metadata. If you copied these recipes into your project, review and apply the updates to your local source.
+
+## 3.1.0
+
+### Minor Changes
+
+- a126cc4: Add Kanban Board, Timeline Scrubber, Activity Heatmap, and ToolbarOverflow. Add useSelection, useQueryState, useOverflowItems, and usePanZoom. Data Table now supports shift-click range selection across visible rows. The Filter Bar recipe now preserves filters in shareable URLs. Explore the inbox, saved views, gallery lightbox, and animated list-to-board examples in the docs.
+
 ## 3.0.1
 
 ### Patch Changes

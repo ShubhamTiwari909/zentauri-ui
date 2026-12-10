@@ -69,7 +69,8 @@ export function previewSeoDocumentToMetadata(
     doc.canonicalPath === "/preview/typography"
       ? "/preview/components/typography.md"
       : doc.canonicalPath === "/preview/installation" ||
-          /^\/preview\/components\/[^/]+$/.test(doc.canonicalPath)
+          doc.canonicalPath === "/preview/charts/activity-heatmap" ||
+          /^\/preview\/(components|hooks)\/[^/]+$/.test(doc.canonicalPath)
         ? `${doc.canonicalPath}.md`
         : undefined;
 
