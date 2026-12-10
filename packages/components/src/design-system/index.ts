@@ -127,3 +127,7 @@ export * from "./reaction-bar";
 export * from "./wheel-picker";
 export * from "./short-video-feed";
 export * from "./visual-preset-picker";
+
+export * from "./kanban-board";
+export * from "./timeline-scrubber";
+export * from "./activity-heatmap";

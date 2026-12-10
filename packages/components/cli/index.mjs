@@ -642,6 +642,10 @@ function describeEntry(name, kind, registry) {
       addCommand: null,
       infoCommand,
       componentDependencies: usage.componentDependencies,
+      ...(usage.hookDependencies?.length && {
+        hookDependencies: usage.hookDependencies,
+        vendorHooksCommand: `pnpm dlx @zentauri-ui/zentauri-components add hook ${usage.hookDependencies.join(" ")}`,
+      }),
       vendorDependenciesCommand: `pnpm dlx @zentauri-ui/zentauri-components add ${usage.componentDependencies.join(" ")}`,
       docsPath: usage.docsPath,
       example: usage.code,
@@ -1140,7 +1144,8 @@ async function copyUiComponent(
     if (isChartEntry) {
       const relFromChartsRoot = relative(srcRoot, absSrc);
       return (
-        relFromChartsRoot.startsWith("shared/") ||
+        (componentName !== "charts/activity-heatmap" &&
+          relFromChartsRoot.startsWith("shared/")) ||
         relFromChartsRoot.startsWith(
           `${componentName.slice("charts/".length)}/`,
         )
@@ -1166,9 +1171,12 @@ async function copyUiComponent(
         uiAlias: config.aliases.ui,
         uiComponents: registry.uiComponents ?? [],
       });
-      const rewrittenCode = designSystemImportTarget
-        ? rewriteDesignSystemBarrelImports(code, designSystemImportTarget)
-        : code;
+      const rewrittenCode =
+        isChartEntry && designSystemImportTarget
+          ? code.replaceAll("../../design-system/", "../../../design-system/")
+          : designSystemImportTarget
+            ? rewriteDesignSystemBarrelImports(code, designSystemImportTarget)
+            : code;
       for (const h of uh) {
         usedHooks.add(h);
       }
@@ -1223,6 +1231,7 @@ async function copyHookFolder(hookName, config, configDir, packageRoot) {
  * Maps registry component names to their matching design-system token file.
  */
 function getDesignSystemEntryName(componentName) {
+  if (componentName === "charts/activity-heatmap") return "activity-heatmap";
   if (
     componentName.startsWith("charts/") ||
     componentName.startsWith("animations/")

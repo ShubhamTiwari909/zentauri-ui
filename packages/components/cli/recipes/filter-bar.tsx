@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { useQueryState } from "@zentauri-ui/zentauri-components/hooks/useQueryState";
 import { Button } from "@zentauri-ui/zentauri-components/ui/buttons";
 import {
   Combobox,
@@ -135,6 +136,36 @@ function localDateKey(date: Date) {
   return `${year}-${month}-${day}`;
 }
 
+function parseLocalDate(value: string | null) {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  const date = new Date(`${value}T00:00:00`);
+  return Number.isFinite(date.valueOf()) && localDateKey(date) === value
+    ? date
+    : undefined;
+}
+
+function readFilters(value: string): OrderFilters {
+  const params = new URLSearchParams(value);
+  const from = parseLocalDate(params.get("from"));
+  const to = parseLocalDate(params.get("to"));
+  return {
+    date: { from, to: from && to && to >= from ? to : undefined },
+    statuses: statuses.filter((status) =>
+      params.getAll("status").includes(status),
+    ),
+  };
+}
+
+function serializeFilters(filters: OrderFilters) {
+  const params = new URLSearchParams();
+  if (filters.date.from) {
+    params.set("from", localDateKey(filters.date.from));
+    if (filters.date.to) params.set("to", localDateKey(filters.date.to));
+  }
+  for (const status of filters.statuses) params.append("status", status);
+  return params.toString() || null;
+}
+
 function FilterChip({
   label,
   removeLabel,
@@ -171,7 +202,12 @@ function FilterChip({
 }
 
 export default function FilterableOrders() {
-  const [filters, setFilters] = useState<OrderFilters>(emptyFilters);
+  const [encodedFilters, setEncodedFilters] = useQueryState("orderFilters", {
+    history: "push",
+  });
+  const filters = readFilters(encodedFilters);
+  const setFilters = (next: OrderFilters) =>
+    setEncodedFilters(serializeFilters(next));
   const dateTrigger = useRef<HTMLButtonElement>(null);
   const statusTrigger = useRef<HTMLButtonElement>(null);
   const { date, statuses: selectedStatuses } = filters;
@@ -197,10 +233,7 @@ export default function FilterableOrders() {
             mode="range"
             value={date}
             onValueChange={(next) =>
-              setFilters((previous) => ({
-                ...previous,
-                date: next ?? emptyFilters.date,
-              }))
+              setFilters({ ...filters, date: next ?? emptyFilters.date })
             }
             today={sampleMonth}
             locale="en-US"
@@ -215,9 +248,7 @@ export default function FilterableOrders() {
           <Combobox
             multiple
             value={selectedStatuses}
-            onChange={(next) =>
-              setFilters((previous) => ({ ...previous, statuses: next }))
-            }
+            onChange={(next) => setFilters({ ...filters, statuses: next })}
           >
             <ComboboxTrigger
               size="sm"
@@ -284,10 +315,7 @@ export default function FilterableOrders() {
                 label={formatDatePickerValue(date, "en-US")}
                 removeLabel="Remove order date filter"
                 onRemove={() => {
-                  setFilters((previous) => ({
-                    ...previous,
-                    date: emptyFilters.date,
-                  }));
+                  setFilters({ ...filters, date: emptyFilters.date });
                   dateTrigger.current?.focus();
                 }}
               />
@@ -299,12 +327,12 @@ export default function FilterableOrders() {
                 label={status}
                 removeLabel={`Remove status ${status}`}
                 onRemove={() => {
-                  setFilters((previous) => ({
-                    ...previous,
-                    statuses: previous.statuses.filter(
+                  setFilters({
+                    ...filters,
+                    statuses: selectedStatuses.filter(
                       (value) => value !== status,
                     ),
-                  }));
+                  });
                   statusTrigger.current?.focus();
                 }}
               />

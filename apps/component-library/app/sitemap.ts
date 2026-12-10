@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/contact-us",
     "/visualguard",
+    "/preview/charts/activity-heatmap",
     ...getPreviewSeoPaths(),
     ...libraryGuideLinks.map(({ href }) => href),
     ...ANIMATION_PREVIEW_SLUGS.map((slug) => `/preview/animations/${slug}`),

@@ -2,6 +2,7 @@
 
 import { useCallback, useId, useMemo, useState } from "react";
 
+import { useSelection } from "../../hooks/useSelection";
 import { usePagination } from "../../hooks/usePagination";
 import { useTableFilter } from "../../hooks/useTableFilter";
 import { useTableSort } from "../../hooks/useTableSort";
@@ -112,17 +113,6 @@ function validateSearchOptions<TKey extends string>(
   }
 }
 
-function isSelected(selectedRowIds: readonly string[], rowId: string) {
-  return selectedRowIds.includes(rowId);
-}
-
-function toggleId(ids: readonly string[], id: string, checked: boolean) {
-  if (checked) {
-    return ids.includes(id) ? [...ids] : [...ids, id];
-  }
-  return ids.filter((item) => item !== id);
-}
-
 function textAlignClass(textAlign: "left" | "center" | "right" | undefined) {
   if (textAlign === "center") {
     return "text-center";
@@ -226,15 +216,6 @@ export function DataTableBase<TData, TKey extends string = string>(
     paginationAppearanceFor(resolvedAppearance);
   const columnPanelId = useId();
   const [columnPanelOpen, setColumnPanelOpen] = useState(false);
-
-  const [internalSelectedRowIds, setInternalSelectedRowIds] = useState(() => [
-    ...defaultSelectedRowIds,
-  ]);
-  const selectedIds = useMemo(
-    () => (selectedRowIds ? [...selectedRowIds] : internalSelectedRowIds),
-    [internalSelectedRowIds, selectedRowIds],
-  );
-  const isSelectionControlled = selectedRowIds !== undefined;
 
   const [internalVisibleColumnIds, setInternalVisibleColumnIds] = useState<
     TKey[]
@@ -366,41 +347,21 @@ export function DataTableBase<TData, TKey extends string = string>(
     ? (virtualList.virtualItems[0]?.start ?? 0)
     : 0;
 
-  const selectableRows = useMemo(
-    () =>
-      processedRows.map((entry) => ({
-        row: entry.row,
-        id: entry.id,
-      })),
-    [processedRows],
-  );
-  const selectedRows = useMemo(
-    () =>
-      keyedData
-        .filter((entry) => isSelected(selectedIds, entry.id))
-        .map((entry) => entry.row),
-    [keyedData, selectedIds],
-  );
-
-  const allVisibleSelected =
-    selectableRows.length > 0 &&
-    selectableRows.every((item) => isSelected(selectedIds, item.id));
-  const someVisibleSelected =
-    selectableRows.some((item) => isSelected(selectedIds, item.id)) &&
-    !allVisibleSelected;
-
-  const setSelectedIds = useCallback(
-    (nextIds: string[]) => {
-      if (!isSelectionControlled) {
-        setInternalSelectedRowIds(nextIds);
-      }
+  const selection = useSelection({
+    ids: processedRows.map((entry) => entry.id),
+    selectedIds: selectedRowIds,
+    defaultSelectedIds: defaultSelectedRowIds,
+    onSelectionChange: (nextIds) => {
+      const ids = new Set(nextIds);
       const nextRows = keyedData
-        .filter((entry) => nextIds.includes(entry.id))
+        .filter((entry) => ids.has(entry.id))
         .map((entry) => entry.row);
-      onRowSelectionChange?.(nextIds, nextRows);
+      onRowSelectionChange?.([...nextIds], nextRows);
     },
-    [keyedData, isSelectionControlled, onRowSelectionChange],
-  );
+  });
+  const selectedRows = keyedData
+    .filter((entry) => selection.isSelected(entry.id))
+    .map((entry) => entry.row);
 
   const setColumnVisible = useCallback(
     (columnId: TKey, checked: boolean) => {
@@ -447,7 +408,7 @@ export function DataTableBase<TData, TKey extends string = string>(
 
   const renderRow = (entry: KeyedRow, rowIndex: number) => {
     const { row, id: rowId } = entry;
-    const rowSelected = isSelected(selectedIds, rowId);
+    const rowSelected = selection.isSelected(rowId);
     const labelColumn = visibleColumns[0] ?? columns[0];
     const rowSelectionLabel = labelColumn
       ? String(getAccessorValue(row, labelColumn) ?? rowId)
@@ -460,9 +421,12 @@ export function DataTableBase<TData, TKey extends string = string>(
             <Checkbox
               aria-label={`Select ${rowSelectionLabel}`}
               checked={rowSelected}
-              onCheckedChange={(checked) => {
-                setSelectedIds(toggleId(selectedIds, rowId, checked));
+              onClick={(event) => {
+                if (!event.shiftKey) return;
+                event.preventDefault();
+                selection.toggle(rowId, true);
               }}
+              onCheckedChange={() => selection.toggle(rowId)}
             />
           </TableCell>
         ) : null}
@@ -509,15 +473,9 @@ export function DataTableBase<TData, TKey extends string = string>(
             <TableHead className="w-10">
               <Checkbox
                 aria-label="Select all rows"
-                checked={allVisibleSelected}
-                indeterminate={someVisibleSelected}
-                onCheckedChange={(checked) => {
-                  const visibleIds = selectableRows.map((item) => item.id);
-                  const nextIds = checked
-                    ? [...new Set([...selectedIds, ...visibleIds])]
-                    : selectedIds.filter((id) => !visibleIds.includes(id));
-                  setSelectedIds(nextIds);
-                }}
+                checked={selection.allSelected}
+                indeterminate={selection.isIndeterminate}
+                onCheckedChange={selection.toggleAll}
               />
             </TableHead>
           ) : null}

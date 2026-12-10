@@ -32,14 +32,16 @@ export default function ChartsHubPage({ seo }: { seo: PreviewSeoDocument }) {
         variant="plain"
         className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
       >
-        {CHART_PREVIEW_SLUGS.map((slug) => (
+        {["activity-heatmap" as const, ...CHART_PREVIEW_SLUGS].map((slug) => (
           <Link
             key={slug}
             href={`/preview/charts/${slug}`}
             className="rounded-2xl border border-white/10 bg-slate-950/60 p-5 shadow-lg shadow-slate-950/30 transition hover:border-cyan-400/35 hover:bg-white/4"
           >
             <Heading level={4} tone="primary">
-              {chartPreviewLabels[slug]}
+              {slug === "activity-heatmap"
+                ? "Activity Heatmap"
+                : chartPreviewLabels[slug]}
             </Heading>
             <Text className="mt-2 text-sm text-white" tone="default">
               Open preview

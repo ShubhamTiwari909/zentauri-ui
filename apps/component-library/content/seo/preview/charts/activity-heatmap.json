@@ -1,0 +1,45 @@
+{
+  "category": "Charts",
+  "title": "Activity Heatmap for React and Next.js",
+  "description": "Explore daily counts in a calendar grid. Select a cell or navigate between dates with the arrow keys.",
+  "keywords": [
+    "activity heatmap",
+    "contribution calendar",
+    "daily deployment activity",
+    "React",
+    "Next.js"
+  ],
+  "canonicalPath": "/preview/charts/activity-heatmap",
+  "og": {
+    "title": "Activity Heatmap · Zentauri UI",
+    "description": "Explore daily counts in a calendar grid. Select a cell or navigate between dates with the arrow keys.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Activity Heatmap · Zentauri UI",
+    "description": "Explore daily counts in a calendar grid. Select a cell or navigate between dates with the arrow keys.",
+    "card": "summary_large_image"
+  },
+  "headings": {
+    "h1": "Activity Heatmap",
+    "h2": ["Usage", "Common use cases", "FAQ"]
+  },
+  "intro": "Explore daily counts in a calendar grid. Select a cell or navigate between dates with the arrow keys.",
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Pass UTC calendar dates in YYYY-MM-DD format. Missing dates within the range render as zero. Supply onDaySelect for a controlled selection and optionally format each accessible label."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ],
+  "useCases": ["Review deployment activity", "Compare daily usage"],
+  "faqs": [
+    {
+      "question": "How are the intensity levels calculated?",
+      "answer": "Zero uses a separate color. Positive values are divided into four levels relative to the highest value in the displayed period. Date ranges can contain up to 3,660 days."
+    }
+  ]
+}

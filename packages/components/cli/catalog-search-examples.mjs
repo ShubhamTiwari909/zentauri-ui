@@ -5,6 +5,31 @@ function example(description, tasks, imports, jsx, options = {}) {
 }
 
 const examples = {
+  "charts/activity-heatmap": example(
+    "Chart dated activity in a keyboard-navigable heatmap.",
+    ["activity heatmap", "contribution calendar", "show daily activity"],
+    "ActivityHeatmap",
+    '<ActivityHeatmap data={[{ date: "2026-12-10", value: 7 }]} />',
+    { entry: "charts/activity-heatmap" },
+  ),
+  "kanban-board": example(
+    "Move cards between controlled workflow columns.",
+    ["kanban board", "task board", "move cards between columns"],
+    "KanbanBoard, type KanbanColumn, type KanbanMove",
+    "<KanbanBoard columns={columns} onMove={onMove} />",
+    {
+      params:
+        "{ columns, onMove }: { columns: KanbanColumn[]; onMove: (move: KanbanMove) => void }",
+    },
+  ),
+  "timeline-scrubber": example(
+    "Preview and seek through a timeline with chapter markers.",
+    ["timeline scrubber", "video seek bar", "chapter preview"],
+    "TimelineScrubber",
+    '<TimelineScrubber duration={90} value={time} onSeek={setTime} chapters={[{ time: 24, label: "Overview" }]} />',
+    { react: "useState", state: "const [time, setTime] = useState(0);" },
+  ),
+
   "input-group": example(
     "Place a prefix, suffix, or action inside a field that shares an outline.",
     [
@@ -1332,6 +1357,8 @@ const examples = {
       "keyboard navigable action toolbar",
       "group editor controls",
       "toolbar with grouped buttons",
+      "responsive toolbar overflow",
+      "move excess actions into a menu",
     ],
     "Toolbar, ToolbarGroup, ToolbarButton",
     `<Toolbar aria-label="Order actions">

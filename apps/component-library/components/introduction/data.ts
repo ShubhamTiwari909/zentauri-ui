@@ -1000,6 +1000,22 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Feedback",
   },
   {
+    id: "kanban-board",
+    name: "Kanban Board",
+    description:
+      "Organize and move tasks across project columns. Drag a card, use its Move control, or switch to a list while keeping the selected task in view.",
+    href: "/preview/components/kanban-board",
+    badge: "Data",
+  },
+  {
+    id: "timeline-scrubber",
+    name: "Timeline Scrubber",
+    description:
+      "Preview chapters and seek through recordings using a pointer or keyboard. Pointer changes commit when you release the control.",
+    href: "/preview/components/timeline-scrubber",
+    badge: "Media",
+  },
+  {
     id: "sortable-list",
     name: "Sortable list",
     description:

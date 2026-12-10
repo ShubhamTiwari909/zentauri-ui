@@ -88,7 +88,7 @@ for (const animation of animations) {
   peerHints[animation] = ["framer-motion"];
 }
 for (const chart of charts) {
-  peerHints[chart] = ["recharts"];
+  if (chart !== "charts/activity-heatmap") peerHints[chart] = ["recharts"];
 }
 
 const componentDependencies = {};

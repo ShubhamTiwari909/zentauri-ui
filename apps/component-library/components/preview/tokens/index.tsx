@@ -29,7 +29,7 @@ const componentCssVariableEntries = Object.entries(cssVariableReferences).map(
   ([slug, reference]) => ({
     slug,
     title: reference.title.replace(" CSS variables", ""),
-    href: `/preview/components/${slug}#zui-css-variables-${slug}`,
+    href: `/preview/${slug === "activity-heatmap" ? "charts" : "components"}/${slug}#zui-css-variables-${slug}`,
     variableCount:
       reference.lightVariables.length + reference.darkVariableCount,
   }),

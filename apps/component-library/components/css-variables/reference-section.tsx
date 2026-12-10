@@ -16,14 +16,16 @@ type CssVariableReferenceSectionProps = {
 };
 
 function getCssVariableReferenceSlug(canonicalPath: string) {
-  const componentPreviewPrefix = "/preview/components/";
+  const previewPrefix = ["/preview/components/", "/preview/charts/"].find(
+    (prefix) => canonicalPath.startsWith(prefix),
+  );
 
-  if (!canonicalPath.startsWith(componentPreviewPrefix)) {
+  if (!previewPrefix) {
     return null;
   }
 
   const slug = canonicalPath
-    .slice(componentPreviewPrefix.length)
+    .slice(previewPrefix.length)
     .split(/[?#]/)[0]
     .replace(/\/$/, "");
 

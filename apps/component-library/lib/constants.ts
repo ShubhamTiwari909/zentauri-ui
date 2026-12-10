@@ -1,5 +1,36 @@
 export const HOOK_PREVIEW_REGISTRY = [
   {
+    slug: "use-pan-zoom",
+    module: "usePanZoom",
+    name: "usePanZoom",
+    description: "Manage pan, zoom, reset, and fit for an image or viewport.",
+    intro: "Apply the returned transform with a top-left origin.",
+  },
+  {
+    slug: "use-overflow-items",
+    module: "useOverflowItems",
+    name: "useOverflowItems",
+    description: "Partition measured items by available width and priority.",
+    intro:
+      "The hook preserves original order and reserves space for the overflow trigger only when needed.",
+  },
+  {
+    slug: "use-query-state",
+    module: "useQueryState",
+    name: "useQueryState",
+    description: "Synchronize a string with a URL query parameter.",
+    intro:
+      "Use push history for distinct selections or replace history for transient changes.",
+  },
+  {
+    slug: "use-selection",
+    module: "useSelection",
+    name: "useSelection",
+    description:
+      "Track selection by ID across filtering, pagination, and Shift-click ranges.",
+    intro: "Pass only the displayed and selectable IDs in their current order.",
+  },
+  {
     slug: "use-scroll-anchor",
     module: "useScrollAnchor",
     name: "useScrollAnchor",

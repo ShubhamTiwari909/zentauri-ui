@@ -1,0 +1,45 @@
+{
+  "category": "Media",
+  "title": "Timeline Scrubber for React and Next.js",
+  "description": "Preview chapters and seek through recordings using a pointer or keyboard. Pointer changes commit when you release the control.",
+  "keywords": [
+    "timeline scrubber",
+    "video seek bar",
+    "chapter preview",
+    "React",
+    "Next.js"
+  ],
+  "canonicalPath": "/preview/components/timeline-scrubber",
+  "og": {
+    "title": "Timeline Scrubber · Zentauri UI",
+    "description": "Preview chapters and seek through recordings using a pointer or keyboard. Pointer changes commit when you release the control.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Timeline Scrubber · Zentauri UI",
+    "description": "Preview chapters and seek through recordings using a pointer or keyboard. Pointer changes commit when you release the control.",
+    "card": "summary_large_image"
+  },
+  "headings": {
+    "h1": "Timeline Scrubber",
+    "h2": ["Usage", "Common use cases", "FAQ"]
+  },
+  "intro": "Preview chapters and seek through recordings using a pointer or keyboard. Pointer changes commit when you release the control.",
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Pass the current position and a seek callback. Both the position and chapter times use seconds. Add chapter buttons when users need direct access to named sections."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ],
+  "useCases": ["Navigate recording chapters", "Replay events in a trace"],
+  "faqs": [
+    {
+      "question": "When does the scrubber commit a seek?",
+      "answer": "A pointer seek commits when you release the control. Arrow keys operate the native range input and seek immediately."
+    }
+  ]
+}

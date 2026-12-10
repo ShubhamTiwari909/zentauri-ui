@@ -708,10 +708,16 @@ function readPropsForNode(node, checker, variantDefinition, componentName) {
  * @param {{ program: ts.Program, checker: ts.TypeChecker, componentName: string, sourceKind: "static" | "animated" }} params Extraction inputs.
  * @returns {Array<{ name: string, displayName: string, propsType: string, source: string, props: Array<Record<string, unknown>> }>} Subcomponent manifest entries.
  */
-function readPropsFile({ program, checker, componentName, sourceKind }) {
+function readPropsFile({
+  program,
+  checker,
+  componentName,
+  sourceKind,
+  directory = "ui",
+}) {
   const typeFile = join(
     srcDir,
-    "ui",
+    directory,
     componentName,
     sourceKind === "animated" ? "animated/types.ts" : "types.ts",
   );
@@ -726,7 +732,7 @@ function readPropsFile({ program, checker, componentName, sourceKind }) {
   }
 
   const variantDefinitions =
-    sourceKind === "static"
+    sourceKind === "static" && directory === "ui"
       ? readVariantDefinitions(program, checker, componentName)
       : [];
 
@@ -853,6 +859,7 @@ export function buildPropsManifest() {
   );
   const componentNames = [
     ...new Set([
+      ...readTsupList("chartEntryNames"),
       ...uiComponentNames,
       ...uiAnimatedComponentNames,
       "permission",
@@ -873,6 +880,11 @@ export function buildPropsManifest() {
               checker,
               componentName,
               sourceKind: "static",
+              directory:
+                uiComponentNames.includes(componentName) ||
+                uiAnimatedComponentNames.has(componentName)
+                  ? "ui"
+                  : "charts",
             }),
             ...(uiAnimatedComponentNames.has(componentName)
               ? readPropsFile({
@@ -898,7 +910,7 @@ export function buildPropsManifest() {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     version: 1,
     generatedFrom:
-      "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames and packages/components/src/permission/index.ts",
+      "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames + chartEntryNames and packages/components/src/permission/index.ts",
     components,
   };
 }

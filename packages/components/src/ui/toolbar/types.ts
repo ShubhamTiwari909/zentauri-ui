@@ -52,3 +52,19 @@ export type ToolbarSeparatorProps = Omit<
   /** Decorative by default; false exposes separator semantics and orientation. */
   decorative?: boolean;
 };
+
+export type ToolbarOverflowAction = {
+  id: string;
+  label: string;
+  priority?: number;
+  disabled?: boolean;
+  onAction: () => void;
+};
+
+export type ToolbarOverflowProps = Omit<
+  ToolbarProps,
+  "children" | "orientation" | "wrap"
+> & {
+  actions: readonly ToolbarOverflowAction[];
+  overflowLabel?: string;
+};

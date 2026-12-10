@@ -1,3 +1,6 @@
+import PreviewCodeShowcase from "@/components/code-showcase/PreviewCodeShowcase";
+import OverflowDemo from "@/components/preview/product-patterns/overflow-demo";
+import { productPatternSources } from "@/components/preview/product-patterns/demo-sources";
 import { PreviewPageShell } from "@/components/common/preview-page-shell";
 import { Section } from "@/components/common/Section";
 import { PreviewHeroSeoBlock } from "@/components/preview/seo/hero-seo-block";
@@ -83,6 +86,12 @@ export default function ToolbarPreviewPage({
         >
           WAI toolbar accessibility guidance
         </a>
+      </Section>
+      <Section variant="themed-panel" className="space-y-4">
+        <h2 className="text-xl font-semibold">Responsive action overflow</h2>
+        <PreviewCodeShowcase code={productPatternSources.overflow}>
+          <OverflowDemo />
+        </PreviewCodeShowcase>
       </Section>
       <PreviewApiSection slug="toolbar" />
       <ToolbarInstallationSection />

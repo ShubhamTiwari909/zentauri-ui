@@ -1,6 +1,46 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "gallery-lightbox": {
+    description:
+      "Expand a gallery thumbnail into a keyboard-accessible viewer using a shared layout transition.",
+    tasks: [
+      "gallery lightbox",
+      "image zoom transition",
+      "thumbnail to lightbox",
+    ],
+    componentDependencies: ["animations/shared-layout-transition"],
+    hookDependencies: ["usePanZoom", "usePrefersReducedMotion"],
+    docsPath: "/preview/recipes/gallery-lightbox",
+    code: readFileSync(
+      new URL("../cli/recipes/gallery-lightbox.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
+  "saved-views": {
+    description:
+      "Save named order filters and sorting, with shareable URLs and browser history.",
+    tasks: ["saved views", "share URL filters", "save filters and sorting"],
+    componentDependencies: ["data-table"],
+    hookDependencies: ["useLocalStorage", "useQueryState"],
+    docsPath: "/preview/recipes/saved-views",
+    code: readFileSync(
+      new URL("../cli/recipes/saved-views.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
+  inbox: {
+    description:
+      "Compose a responsive support inbox with unread filters, bulk selection and a persistent detail pane.",
+    tasks: ["support inbox", "split inbox", "notification detail pane"],
+    componentDependencies: ["checkbox", "drawer", "resizable-panels"],
+    hookDependencies: ["useMediaQuery", "useSelection"],
+    docsPath: "/preview/recipes/inbox",
+    code: readFileSync(
+      new URL("../cli/recipes/inbox.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "agent-workspace": {
     description:
       "Compose a responsive agent workspace with streaming chat, file attachments, human approval of tool calls, and linked sources.",
@@ -27,7 +67,7 @@ const recipes = {
   },
   "filter-bar": {
     description:
-      "Filter an orders table by an inclusive date range and multiple statuses. Remove individual filters, clear all, and preserve filters when no orders match.",
+      "Filter an orders table by an inclusive date range and multiple statuses. Remove individual filters, clear all, and share the active filters through the URL.",
     tasks: [
       "filter bar",
       "filterable orders table",
@@ -40,6 +80,7 @@ const recipes = {
       "filter table by date and status",
     ],
     componentDependencies: ["buttons", "combobox", "data-table", "date-picker"],
+    hookDependencies: ["useQueryState"],
     docsPath: "/preview/recipes/filter-bar",
     code: readFileSync(
       new URL("../cli/recipes/filter-bar.tsx", import.meta.url),
