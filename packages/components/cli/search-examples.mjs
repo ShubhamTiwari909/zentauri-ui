@@ -3,9 +3,56 @@ import { catalogSearchExamples } from "./catalog-search-examples.mjs";
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
   ...catalogSearchExamples,
+  usePanZoom: {
+    tasks: ["zoom to fit", "pan image", "canvas zoom state"],
+    description: "Manage scale and translation for content in a viewport.",
+    code: `"use client";
+import { usePanZoom } from "@zentauri-ui/zentauri-components/hooks/usePanZoom";
+
+export default function Example() {
+  const { transform, zoomBy } = usePanZoom();
+  return <button onClick={() => zoomBy(1.25)}>Zoom {transform.scale.toFixed(2)}</button>;
+}`,
+  },
+  useOverflowItems: {
+    tasks: ["hide overflow items", "prioritize responsive actions"],
+    description: "Partition measured items by available width.",
+    code: `"use client";
+import { useOverflowItems } from "@zentauri-ui/zentauri-components/hooks/useOverflowItems";
+
+export default function Example() {
+  const { overflow } = useOverflowItems({ items: [{ id: "edit", width: 72 }], availableWidth: 60, overflowWidth: 32 });
+  return <p>{overflow.length} hidden actions</p>;
+}`,
+  },
+  useQueryState: {
+    tasks: ["sync filter with url", "query parameter state"],
+    description:
+      "Synchronize state with a URL query parameter and browser history.",
+    code: `"use client";
+import { useQueryState } from "@zentauri-ui/zentauri-components/hooks/useQueryState";
+
+export default function Example() {
+  const [filter, setFilter] = useQueryState("filter", { history: "push" });
+  return <input value={filter} onChange={(event) => setFilter(event.target.value || null)} />;
+}`,
+  },
+  useSelection: {
+    tasks: ["shift click range selection", "select all visible rows"],
+    description:
+      "Select a range, toggle visible IDs, or retain selections across pages.",
+    code: `"use client";
+import { useSelection } from "@zentauri-ui/zentauri-components/hooks/useSelection";
+
+export default function Example() {
+  const selection = useSelection({ ids: ["a", "b"] });
+  return <button onClick={selection.toggleAll}>Select visible</button>;
+}`,
+  },
   typography: {
     tasks: ["semantic headings", "typography scale", "style text"],
-    description: "Render semantic headings and text with token-based typography.",
+    description:
+      "Render semantic headings and text with token-based typography.",
     code: `import { Heading, Text } from "@zentauri-ui/zentauri-components/ui/typography";
 
 export default function Example() {

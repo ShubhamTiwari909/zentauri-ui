@@ -49,6 +49,7 @@ const uiComponentNames = [
   "image-compare",
   "inputs",
   "json-viewer",
+  "kanban-board",
   "kbd",
   "log-viewer",
   "marquee",
@@ -118,6 +119,7 @@ const uiComponentNames = [
   "timezone-select",
   "time-travel-inspector",
   "timeline",
+  "timeline-scrubber",
   "toast",
   "wizard",
   "toggle",
@@ -133,6 +135,7 @@ const uiComponentNames = [
 ] as const;
 
 const chartEntryNames = [
+  "activity-heatmap",
   "area",
   "bar",
   "bubble",
@@ -248,6 +251,10 @@ const uiAnimatedComponentNames = [
 ] as const;
 
 const hooksEntryNames = [
+  "useSelection",
+  "useQueryState",
+  "useOverflowItems",
+  "usePanZoom",
   "useAbortableTask",
   "useAutosave",
   "useEventSource",

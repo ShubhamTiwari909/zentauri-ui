@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import recipes from "@zentauri-ui/zentauri-components/recipes.json";
 
 import { ANIMATION_PREVIEW_SLUGS } from "@/lib/animations-preview-registry";
-import { CHART_PREVIEW_SLUGS } from "@/lib/charts-preview-registry";
+import { ALL_CHART_PREVIEW_SLUGS } from "@/lib/charts-preview-registry";
 import { HOOK_PREVIEW_SLUGS } from "@/lib/hook-preview-registry";
 import { libraryGuideLinks } from "@/lib/library-guides";
 import { previewSeoMetadataBase } from "@/lib/preview-seo";
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getPreviewSeoPaths(),
     ...libraryGuideLinks.map(({ href }) => href),
     ...ANIMATION_PREVIEW_SLUGS.map((slug) => `/preview/animations/${slug}`),
-    ...CHART_PREVIEW_SLUGS.map((slug) => `/preview/charts/${slug}`),
+    ...ALL_CHART_PREVIEW_SLUGS.map((slug) => `/preview/charts/${slug}`),
     ...HOOK_PREVIEW_SLUGS.map((slug) => `/preview/hooks/${slug}`),
     ...TYPOGRAPHY_SECTION_SLUGS.map((slug) => `/preview/typography/${slug}`),
     ...Object.values(recipes).map(({ docsPath }) => docsPath),

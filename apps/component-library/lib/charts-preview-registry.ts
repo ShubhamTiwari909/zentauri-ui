@@ -22,6 +22,11 @@ export const CHART_PREVIEW_SLUGS = [
   "pie",
 ] as const;
 
+export const ALL_CHART_PREVIEW_SLUGS = [
+  "activity-heatmap",
+  ...CHART_PREVIEW_SLUGS,
+] as const;
+
 export type ChartPreviewSlug = (typeof CHART_PREVIEW_SLUGS)[number];
 
 export const chartPreviewLabels: Record<ChartPreviewSlug, string> = {

@@ -31,7 +31,7 @@ export default function FilterBarRecipePage() {
           <p className="mt-3 max-w-2xl text-sm leading-6 sm:text-base">
             Filter November orders by date and status. Try an inclusive date
             range, select multiple statuses, and remove individual filters or
-            clear them all.
+            clear them all. Copy the page URL to share the current filters.
           </p>
         </Section>
         <Section variant="themed-panel" className="min-w-0 space-y-4">
@@ -72,7 +72,8 @@ export default function FilterBarRecipePage() {
             codeString={`pnpm dlx @zentauri-ui/zentauri-components info filter-bar --json
 
 # Copy the component dependencies after initializing the CLI
-pnpm dlx @zentauri-ui/zentauri-components add ${recipe.componentDependencies.join(" ")}`}
+pnpm dlx @zentauri-ui/zentauri-components add ${recipe.componentDependencies.join(" ")}
+pnpm dlx @zentauri-ui/zentauri-components add hook ${recipe.hookDependencies.join(" ")}`}
           />
         </Section>
       </PreviewPageShell>

@@ -1,5 +1,9 @@
 "use client";
 
+import SelectionExample from "./examples/use-selection";
+import QueryStateExample from "./examples/use-query-state";
+import OverflowItemsExample from "./examples/use-overflow-items";
+import PanZoomExample from "./examples/use-pan-zoom";
 import ScrollAnchorExample from "./examples/use-scroll-anchor";
 import AbortableTaskExample from "./examples/use-abortable-task";
 import AutosaveExample from "./examples/use-autosave";
@@ -81,6 +85,14 @@ type HookDemoRouterProps = {
 
 export function HookDemoRouter({ slug }: HookDemoRouterProps) {
   switch (slug) {
+    case "use-selection":
+      return <SelectionExample />;
+    case "use-query-state":
+      return <QueryStateExample />;
+    case "use-overflow-items":
+      return <OverflowItemsExample />;
+    case "use-pan-zoom":
+      return <PanZoomExample />;
     case "use-scroll-anchor":
       return <ScrollAnchorExample />;
     case "use-abortable-task":

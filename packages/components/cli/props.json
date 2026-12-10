@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "version": 1,
-  "generatedFrom": "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames and packages/components/src/permission/index.ts",
+  "generatedFrom": "packages/components/tsup.config.ts uiComponentNames + uiAnimatedComponentNames + chartEntryNames and packages/components/src/permission/index.ts",
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -583,6 +583,128 @@
               "type": "'md' | 'sm' | 'lg' | null | undefined",
               "required": false,
               "group": "behavior",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
+    "activity-heatmap": {
+      "slug": "activity-heatmap",
+      "subcomponents": [
+        {
+          "name": "static:ActivityHeatmap",
+          "displayName": "ActivityHeatmap",
+          "propsType": "ActivityHeatmapProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "data",
+              "type": "readonly ActivityDay[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "endDate",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Inclusive end date. Omit to end at the last data point.",
+              "deprecated": false
+            },
+            {
+              "name": "formatDay",
+              "type": "((day: ActivityDay) => string) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "labels",
+              "type": "{ less?: string; more?: string; empty?: string; rangeTooLarge?: string; legend?: (formattedMaximum: string) => string; } | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Override the default English legend and empty-state strings.",
+              "deprecated": false
+            },
+            {
+              "name": "locale",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onDaySelect",
+              "type": "((day: ActivityDay) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "selectedDate",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "startDate",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Inclusive start date. Omit to start at the first data point.",
+              "deprecated": false
+            },
+            {
+              "name": "weekStartsOn",
+              "type": "0 | 1 | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Sunday is 0, Monday is 1.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
               "deprecated": false
             }
           ]
@@ -18203,6 +18325,75 @@
         }
       ]
     },
+    "kanban-board": {
+      "slug": "kanban-board",
+      "subcomponents": [
+        {
+          "name": "static:KanbanBoard",
+          "displayName": "KanbanBoard",
+          "propsType": "KanbanBoardProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "columns",
+              "type": "readonly KanbanColumn<T>[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onMove",
+              "type": "(move: KanbanMove) => void",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "renderCard",
+              "type": "((card: T) => ReactNode) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "kbd": {
       "slug": "kbd",
       "subcomponents": [
@@ -33601,6 +33792,112 @@
         }
       ]
     },
+    "timeline-scrubber": {
+      "slug": "timeline-scrubber",
+      "subcomponents": [
+        {
+          "name": "static:TimelineScrubber",
+          "displayName": "TimelineScrubber",
+          "propsType": "TimelineScrubberProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "group": "controlled",
+              "description": "Controlled playhead position. Update it immediately when starting an asynchronous seek.",
+              "deprecated": false
+            },
+            {
+              "name": "chapters",
+              "type": "readonly TimelineChapter[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "required": true,
+              "group": "behavior",
+              "description": "Duration and positions use seconds.",
+              "deprecated": false
+            },
+            {
+              "name": "formatTime",
+              "type": "((time: number) => string) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "onSeek",
+              "type": "(time: number) => void",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "renderPreview",
+              "type": "((time: number, chapter?: TimelineChapter) => ReactNode) | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "step",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "timezone-select": {
       "slug": "timezone-select",
       "subcomponents": [
@@ -35000,6 +35297,93 @@
             {
               "name": "onClick",
               "type": "MouseEventHandler<HTMLAnchorElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "static:ToolbarOverflow",
+          "displayName": "ToolbarOverflow",
+          "propsType": "ToolbarOverflowProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "actions",
+              "type": "readonly ToolbarOverflowAction[]",
+              "required": true,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "appearance",
+              "type": "'default' | 'blue' | 'cyan' | 'green' | 'lime' | 'red' | 'slate' | 'zinc' | 'sky' | 'rose' | 'purple' | 'pink' | 'orange' | 'yellow' | 'teal' | 'indigo' | 'emerald' | 'gradient-blue' | 'gradient-green' | 'gradient-purple' | 'gradient-pink' | 'gradient-orange' | 'subtle' | 'contrast' | 'glass' | 'gray' | null | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Disable all managed items. Native disabled items are skipped.",
+              "deprecated": false
+            },
+            {
+              "name": "loop",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Wrap arrow navigation at the first and last items. Defaults to true.",
+              "deprecated": false
+            },
+            {
+              "name": "overflowLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "size",
+              "type": "'md' | 'sm' | 'lg' | null | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
               "required": false,
               "group": "dom",
               "deprecated": false

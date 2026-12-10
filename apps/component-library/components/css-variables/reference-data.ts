@@ -122,6 +122,18 @@ function referenceFromDesignSystem(
 }
 
 export const cssVariableReferences = {
+  "activity-heatmap": referenceFromDesignSystem(
+    "activity-heatmap",
+    "Explore daily counts in a calendar grid. Select a cell or navigate between dates with the arrow keys.",
+  ),
+  "timeline-scrubber": referenceFromDesignSystem(
+    "timeline-scrubber",
+    "Preview chapters and seek through recordings using a pointer or keyboard. Pointer changes commit when you release the control.",
+  ),
+  "kanban-board": referenceFromDesignSystem(
+    "kanban-board",
+    "Organize and move tasks across project columns. Drag a card, use its Move control, or switch to a list while keeping the selected task in view.",
+  ),
   "glass-shatter": referenceFromDesignSystem(
     "glass-shatter",
     "Fragment a surface into glass shards and restore it with a button.",

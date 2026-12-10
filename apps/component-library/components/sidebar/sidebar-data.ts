@@ -55,6 +55,9 @@ const sidebarRecipeGroup: SidebarNavGroup = {
   items: [
     { title: "Agent Workspace", href: "/preview/recipes/agent-workspace" },
     { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
+    { title: "Gallery Lightbox", href: "/preview/recipes/gallery-lightbox" },
+    { title: "Inbox", href: "/preview/recipes/inbox" },
+    { title: "Saved Views", href: "/preview/recipes/saved-views" },
   ],
 };
 
@@ -136,6 +139,7 @@ export const sidebarAnimationsData: SidebarNavGroup[] = [
 ];
 
 const chartsSidebarItems = [
+  { title: "Activity Heatmap", href: "/preview/charts/activity-heatmap" },
   {
     title: "Line",
     href: "/preview/charts/line",
@@ -535,6 +539,14 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
       {
         title: "Slide to Complete",
         href: "/preview/components/slide-to-complete",
+      },
+      {
+        title: "Kanban Board",
+        href: "/preview/components/kanban-board",
+      },
+      {
+        title: "Timeline Scrubber",
+        href: "/preview/components/timeline-scrubber",
       },
       {
         title: "Sortable list",

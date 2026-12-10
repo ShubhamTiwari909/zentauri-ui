@@ -1,0 +1,24 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { expect, it, vi } from "vitest";
+import { ActivityHeatmap } from ".";
+
+it("fills missing dates across leap day and moves focus with the keyboard", () => {
+  const onDaySelect = vi.fn();
+  render(
+    <ActivityHeatmap
+      data={[
+        { date: "2024-02-28", value: 8 },
+        { date: "2024-03-01", value: 3 },
+      ]}
+      formatDay={({ date, value }) => `${date} count ${value}`}
+      onDaySelect={onDaySelect}
+    />,
+  );
+  const first = screen.getByRole("button", { name: "2024-02-28 count 8" });
+  const leap = screen.getByRole("button", { name: "2024-02-29 count 0" });
+  first.focus();
+  fireEvent.keyDown(first, { key: "ArrowDown" });
+  expect(leap).toHaveFocus();
+  fireEvent.click(leap);
+  expect(onDaySelect).toHaveBeenCalledWith({ date: "2024-02-29", value: 0 });
+});

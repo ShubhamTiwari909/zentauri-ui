@@ -1,3 +1,5 @@
+import timelineScrubber from "@/content/seo/preview/components/timeline-scrubber.json";
+import kanbanBoard from "@/content/seo/preview/components/kanban-board.json";
 import electricBorder from "@/content/seo/preview/components/electric-border.json";
 import glassShatter from "@/content/seo/preview/components/glass-shatter.json";
 import silkPage from "@/content/seo/preview/components/silk-page.json";
@@ -265,6 +267,8 @@ const previewSeoRegistry = {
   tooltip: tooltip as PreviewSeoDocument,
   "tree-view": treeView as PreviewSeoDocument,
   "typing-indicator": typingIndicator as PreviewSeoDocument,
+  "kanban-board": kanbanBoard as PreviewSeoDocument,
+  "timeline-scrubber": timelineScrubber as PreviewSeoDocument,
   "sortable-list": sortableList as PreviewSeoDocument,
   typography: typography as PreviewSeoDocument,
   wizard: wizard as PreviewSeoDocument,

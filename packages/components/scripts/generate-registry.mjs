@@ -88,7 +88,9 @@ for (const animation of animations) {
   peerHints[animation] = ["framer-motion"];
 }
 for (const chart of charts) {
-  peerHints[chart] = ["recharts"];
+  const source = readTreeText(join(root, "src", chart));
+  if (/from\s+["'](?:recharts|\.\.\/shared)/.test(source))
+    peerHints[chart] = ["recharts"];
 }
 
 const componentDependencies = {};

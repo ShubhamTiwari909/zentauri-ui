@@ -42,11 +42,17 @@ it("includes a CSS variable reference for every themeable catalog component", ()
     .filter((href) => href !== "/preview/components/permission")
     .sort();
   const referencePaths = Object.keys(cssVariableReferences)
-    .filter((slug) => slug !== "typography")
+    .filter((slug) => slug !== "typography" && slug !== "activity-heatmap")
     .map((slug) => `/preview/components/${slug}`)
     .sort();
 
   expect(referencePaths).toEqual(catalogPaths);
+  const { container } = render(
+    <CssVariableReferenceSection canonicalPath="/preview/charts/activity-heatmap" />,
+  );
+  expect(
+    container.querySelector("#zui-css-variables-activity-heatmap"),
+  ).toHaveTextContent("Activity Heatmap CSS variables");
 });
 
 it("renders component variables and their dark overrides from the design system", () => {

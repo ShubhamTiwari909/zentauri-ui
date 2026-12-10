@@ -1,0 +1,45 @@
+{
+  "category": "Data",
+  "title": "Kanban Board for React and Next.js",
+  "description": "Organize and move tasks across project columns. Drag a card, use its Move control, or switch to a list while keeping the selected task in view.",
+  "keywords": [
+    "kanban",
+    "task board",
+    "move card between columns",
+    "React",
+    "Next.js"
+  ],
+  "canonicalPath": "/preview/components/kanban-board",
+  "og": {
+    "title": "Kanban Board · Zentauri UI",
+    "description": "Organize and move tasks across project columns. Drag a card, use its Move control, or switch to a list while keeping the selected task in view.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Kanban Board · Zentauri UI",
+    "description": "Organize and move tasks across project columns. Drag a card, use its Move control, or switch to a list while keeping the selected task in view.",
+    "card": "summary_large_image"
+  },
+  "headings": {
+    "h1": "Kanban Board",
+    "h2": ["Usage", "Common use cases", "FAQ"]
+  },
+  "intro": "Organize and move tasks across project columns. Drag a card, use its Move control, or switch to a list while keeping the selected task in view.",
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Pass ordered columns with stable card IDs and update the column data when onMove fires. The Move control supports keyboard and touch input, and the demo preserves the selected task during the list-to-board transition."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ],
+  "useCases": ["Plan a sprint", "Move requests through review"],
+  "faqs": [
+    {
+      "question": "How do I move a card with the keyboard?",
+      "answer": "Open its Move control, then select a column or move the card up or down. Keep globally unique card IDs to restore focus after a move."
+    }
+  ]
+}

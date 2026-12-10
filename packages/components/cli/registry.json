@@ -56,6 +56,7 @@
     "input-group",
     "inputs",
     "json-viewer",
+    "kanban-board",
     "kbd",
     "liquid-glass",
     "log-viewer",
@@ -114,6 +115,7 @@
     "time-field",
     "time-travel-inspector",
     "timeline",
+    "timeline-scrubber",
     "timezone-select",
     "toast",
     "toggle",
@@ -185,6 +187,7 @@
     "world-clock"
   ],
   "charts": [
+    "charts/activity-heatmap",
     "charts/area",
     "charts/bar",
     "charts/bubble",
@@ -259,6 +262,7 @@
     "card",
     "carousel",
     "change-impact-explorer",
+    "charts/activity-heatmap",
     "charts/area",
     "charts/bar",
     "charts/bubble",
@@ -304,6 +308,7 @@
     "input-group",
     "inputs",
     "json-viewer",
+    "kanban-board",
     "kbd",
     "liquid-glass",
     "log-viewer",
@@ -363,6 +368,7 @@
     "time-field",
     "time-travel-inspector",
     "timeline",
+    "timeline-scrubber",
     "timezone-select",
     "toast",
     "toggle",
@@ -462,15 +468,19 @@
     "useMediaQuery",
     "useNetworkStatus",
     "useNumberFormat",
+    "useOverflowItems",
     "usePageVisibility",
     "usePagination",
+    "usePanZoom",
     "usePrefersColorScheme",
     "usePrefersReducedMotion",
     "usePrevious",
+    "useQueryState",
     "useRelativeTime",
     "useResizeObserver",
     "useScrollAnchor",
     "useScrollPosition",
+    "useSelection",
     "useSessionStorage",
     "useTableFilter",
     "useTableSort",
@@ -536,6 +546,9 @@
     "tool-run-card": [
       "buttons",
       "json-viewer"
+    ],
+    "toolbar": [
+      "popover"
     ]
   },
   "peerHints": {

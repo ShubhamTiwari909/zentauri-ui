@@ -104,6 +104,9 @@ const componentSlugs = [
   "decrypted-text",
   "divider",
   "drawer",
+  "kanban-board",
+  "timeline-scrubber",
+  "activity-heatmap",
   "dropdown",
   "dynamic-stepper",
   "electric-border",
@@ -706,6 +709,9 @@ function initializeModels(): void {
 
     // 3. Distribute the parsed result to whichever components claim it.
     for (const spec of specs) {
+      // TimelineScrubber has its own prefix and token reference.
+      if (spec.slug === "timeline" && nameMatchesStem(name, "TimelineScrubber"))
+        continue;
       const accumulator = accumulators.get(spec.slug)!;
 
       // Variables: any export under one of the component's stems contributes.

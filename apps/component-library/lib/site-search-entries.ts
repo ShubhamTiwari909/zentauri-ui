@@ -363,6 +363,22 @@ const navKeywords: Record<string, readonly string[]> = {
     "Emphasis",
     "Small",
   ],
+  "/preview/charts/activity-heatmap": [
+    "contribution calendar",
+    "daily deployment activity",
+  ],
+  "/preview/components/kanban-board": [
+    "kanban",
+    "task board",
+    "move card between columns",
+  ],
+  "/preview/components/timeline-scrubber": [
+    "video seek bar",
+    "chapter preview",
+  ],
+  "/preview/recipes/inbox": ["support inbox", "notification detail pane"],
+  "/preview/recipes/saved-views": ["save filters", "share filtered orders"],
+  "/preview/recipes/gallery-lightbox": ["image zoom", "thumbnail to lightbox"],
   "/preview/charts": ["charts", "data visualization", "recharts", "catalog"],
   "https://github.com/ShubhamTiwari909/zentauri-ui": [
     "github",
