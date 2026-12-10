@@ -31,7 +31,7 @@ export default function RichTextFieldPreview({
         <CodeHighlight
           language="bash"
           codeString={`pnpm add @zentauri-ui/zentauri-components
-pnpm add react-icons @tiptap/core@^3.35.2 @tiptap/extension-link@^3.35.2 @tiptap/pm@^3.35.2 @tiptap/react@^3.35.2 @tiptap/starter-kit@^3.35.2 @tiptap/static-renderer@^3.35.2 @tiptap/extension-mathematics@^3.35.2 @tiptap/extension-code-block-lowlight@^3.35.2 katex@^0.16.47 lowlight@^3.3.0
+pnpm add react-icons @tiptap/core@^3.35.2 @tiptap/extension-link@^3.35.2 @tiptap/pm@^3.35.2 @tiptap/react@^3.35.2 @tiptap/starter-kit@^3.35.2 @tiptap/static-renderer@^3.35.2 @tiptap/extension-mathematics@^3.35.2 @tiptap/extension-code-block-lowlight@^3.35.2 katex@^0.18.10 lowlight@^3.3.0
 
 # Or copy the source after initializing the CLI
 pnpm dlx @zentauri-ui/zentauri-components add rich-text-field`}

@@ -64,7 +64,7 @@
     },
     {
       "heading": "Inline and block equations",
-      "body": "Install @tiptap/extension-mathematics and katex@^0.16.47, and import \"katex/dist/katex.min.css\" once in your app. In the full toolbar, choose Inline equation or Block equation, enter LaTeX, and apply. To revise an equation, select it and choose its toolbar action again. Custom tool lists accept inlineMath and blockMath. The JSON stores nodes such as {\"type\":\"inlineMath\",\"attrs\":{\"latex\":\"x^2\"}}. Use blockMath for a display equation. Both the preview and HTML export typeset LaTeX, and plain-text export retains the formula source."
+      "body": "Install @tiptap/extension-mathematics and katex@^0.18.10, and import \"katex/dist/katex.min.css\" once in your app. In the full toolbar, choose Inline equation or Block equation, enter LaTeX, and apply. To revise an equation, select it and choose its toolbar action again. Custom tool lists accept inlineMath and blockMath. The JSON stores nodes such as {\"type\":\"inlineMath\",\"attrs\":{\"latex\":\"x^2\"}}. Use blockMath for a display equation. Both the preview and HTML export typeset LaTeX, and plain-text export retains the formula source."
     },
     {
       "heading": "Code blocks and syntax highlighting",
