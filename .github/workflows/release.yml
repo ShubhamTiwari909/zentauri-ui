@@ -32,11 +32,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Read package version
+        id: package-version
+        run: echo "version=$(node -p 'require("./packages/components/package.json").version')" >> "$GITHUB_OUTPUT"
+
       - name: Create release PR or publish
         uses: changesets/action@v1
         with:
           version: pnpm version-packages
-          publish: pnpm release
+          # Zentauri UI 3.2.0 is published to npm manually.
+          publish: ${{ steps.package-version.outputs.version != '3.2.0' && 'pnpm release' || '' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -647,6 +647,9 @@ function describeEntry(name, kind, registry) {
         vendorHooksCommand: `pnpm dlx @zentauri-ui/zentauri-components add hook ${usage.hookDependencies.join(" ")}`,
       }),
       vendorDependenciesCommand: `pnpm dlx @zentauri-ui/zentauri-components add ${usage.componentDependencies.join(" ")}`,
+      ...(usage.peerDependencies?.length && {
+        peerDependencies: usage.peerDependencies,
+      }),
       docsPath: usage.docsPath,
       example: usage.code,
     };

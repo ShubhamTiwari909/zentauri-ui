@@ -1,3 +1,5 @@
+import type { VariantProps } from "class-variance-authority";
+import type { kanbanBoardVariants } from "./variants";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
 export type KanbanCard = { id: string; title: string };
@@ -16,8 +18,9 @@ export type KanbanMove = {
 export type KanbanBoardProps<T extends KanbanCard = KanbanCard> = Omit<
   ComponentPropsWithRef<"div">,
   "children"
-> & {
-  columns: readonly KanbanColumn<T>[];
-  onMove: (move: KanbanMove) => void;
-  renderCard?: (card: T) => ReactNode;
-};
+> &
+  VariantProps<typeof kanbanBoardVariants> & {
+    columns: readonly KanbanColumn<T>[];
+    onMove: (move: KanbanMove) => void;
+    renderCard?: (card: T) => ReactNode;
+  };

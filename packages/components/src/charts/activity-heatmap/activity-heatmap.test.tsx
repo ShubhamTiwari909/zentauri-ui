@@ -6,6 +6,7 @@ it("fills missing dates across leap day and moves focus with the keyboard", () =
   const onDaySelect = vi.fn();
   render(
     <ActivityHeatmap
+      appearance="emerald"
       data={[
         { date: "2024-02-28", value: 8 },
         { date: "2024-03-01", value: 3 },
@@ -13,6 +14,9 @@ it("fills missing dates across leap day and moves focus with the keyboard", () =
       formatDay={({ date, value }) => `${date} count ${value}`}
       onDaySelect={onDaySelect}
     />,
+  );
+  expect(document.querySelector('[data-slot="activity-heatmap"]')).toHaveClass(
+    "[--_zui-appearance-accent:var(--zui-color-emerald,#047857)]",
   );
   const first = screen.getByRole("button", { name: "2024-02-28 count 8" });
   const leap = screen.getByRole("button", { name: "2024-02-29 count 0" });

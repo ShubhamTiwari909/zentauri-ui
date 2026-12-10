@@ -1,3 +1,18 @@
+import { getHookDemoFullSource } from "@/components/preview/hooks/demo-full-sources";
+import {
+  HOOK_PREVIEW_SLUGS,
+  getHookPreviewEntry,
+  hookImportPath,
+  isHookPreviewSlug,
+  type HookPreviewSlug,
+} from "@/lib/hook-preview-registry";
+import { getHookPreviewSeo } from "@/lib/hook-preview-seo";
+import recipes from "@zentauri-ui/zentauri-components/recipes.json";
+import activityHeatmap from "@/content/seo/preview/charts/activity-heatmap.json";
+import {
+  getRecipeInstallCommands,
+  type RecipeDocumentation,
+} from "@/lib/recipe-documentation";
 import registry from "../../../packages/components/cli/registry.json";
 import { searchExamples } from "../../../packages/components/cli/search-examples.mjs";
 import {
@@ -21,6 +36,8 @@ import {
 
 type UsageExample = { code: string; packageImport?: string };
 const usageExamples: Record<string, UsageExample | undefined> = searchExamples;
+const recipeDocs: Record<string, RecipeDocumentation> = recipes;
+const heatmapSeo = activityHeatmap as PreviewSeoDocument;
 const componentPrefix = "/preview/components/";
 const packageName = "@zentauri-ui/zentauri-components";
 const summary =
@@ -90,13 +107,16 @@ function renderComponentMarkdown(
   doc: PreviewSeoDocument,
   headingLevel = 1,
 ) {
-  const usage = usageExamples[slug];
-  const hasStaticEntry = registry.uiComponents.includes(slug);
-  const hasAnimatedEntry = registry.animatedComponents.includes(slug);
+  const chart = doc.canonicalPath.startsWith("/preview/charts/");
+  const cliEntry = chart ? `charts/${slug}` : slug;
+  const usage = usageExamples[cliEntry];
+  const hasStaticEntry = chart || registry.uiComponents.includes(slug);
+  const hasAnimatedEntry = !chart && registry.animatedComponents.includes(slug);
   const packageImport =
     usage?.packageImport ??
-    `${packageName}/ui/${slug}${hasStaticEntry ? "" : "/animated"}`;
-  const peers = (registry.peerHints as Record<string, string[]>)[slug] ?? [];
+    `${packageName}/${chart ? cliEntry : `ui/${slug}${hasStaticEntry ? "" : "/animated"}`}`;
+  const peers =
+    (registry.peerHints as Record<string, string[]>)[cliEntry] ?? [];
   const props = getComponentProps(slug);
   const heading = "#".repeat(headingLevel);
   const section = `${heading}#`;
@@ -109,13 +129,13 @@ function renderComponentMarkdown(
       : []),
     ...(hasStaticEntry || hasAnimatedEntry
       ? [
-          `- Vendor the source: \`pnpm dlx ${packageName} add ${hasStaticEntry ? "" : "--animated "}${slug}\`.`,
+          `- Vendor the source: \`pnpm dlx ${packageName} add ${hasStaticEntry ? "" : "--animated "}${cliEntry}\`.`,
         ]
       : []),
-    `- Inspect the CLI entry: \`pnpm dlx ${packageName} info ${slug} --json\`.`,
+    `- Inspect the CLI entry: \`pnpm dlx ${packageName} info ${cliEntry} --json\`.`,
     ...(peers.length
       ? [
-          `- Package peers for this component or its optional features: \`${peers.join("\`, \`")}\`.`,
+          `- Package peers for this component or its optional features: \`${peers.join("`, `")}\`.`,
         ]
       : []),
   ];
@@ -181,6 +201,72 @@ export function getComponentMarkdown(markdown: string) {
   }
 }
 
+export function getActivityHeatmapMarkdown() {
+  return {
+    body: renderComponentMarkdown("activity-heatmap", heatmapSeo),
+    canonicalPath: heatmapSeo.canonicalPath,
+  };
+}
+
+function recipeTitle(name: string) {
+  return name.replace(
+    /(^|-)([a-z])/g,
+    (_, separator, letter) => `${separator ? " " : ""}${letter.toUpperCase()}`,
+  );
+}
+
+export function recipeMarkdownParams() {
+  return Object.keys(recipeDocs).map((slug) => ({ markdown: `${slug}.md` }));
+}
+
+export function getRecipeMarkdown(markdown: string, headingLevel = 1) {
+  if (!markdown.endsWith(".md")) return;
+  const slug = markdown.slice(0, -3);
+  if (!Object.hasOwn(recipeDocs, slug)) return;
+  const recipe = recipeDocs[slug]!;
+  const heading = "#".repeat(headingLevel);
+  return {
+    body: [
+      `${heading} ${recipeTitle(slug)}`,
+      recipe.description,
+      `[Interactive documentation](${siteUrl(recipe.docsPath)})`,
+      `${heading}# Installation`,
+      `Copy this recipe into a project with [Zentauri UI installed](${siteUrl("/preview/installation.md")}). To vendor its dependencies and use local import aliases, run these commands.`,
+      fencedCode("sh", getRecipeInstallCommands(recipe).join("\n")),
+      `${heading}# Example`,
+      fencedCode("tsx", recipe.code),
+    ].join("\n\n"),
+    canonicalPath: recipe.docsPath,
+  };
+}
+
+function renderHookMarkdown(slug: HookPreviewSlug, headingLevel = 1) {
+  const { module, name } = getHookPreviewEntry(slug);
+  const doc = getHookPreviewSeo(slug);
+  const heading = "#".repeat(headingLevel);
+  return [
+    `${heading} ${name}`,
+    doc.description,
+    doc.intro,
+    `[Interactive documentation](${siteUrl(doc.canonicalPath)})`,
+    `${heading}# Installation`,
+    `[Install Zentauri UI](${siteUrl("/preview/installation.md")}) or vendor this hook with \`pnpm dlx ${packageName} add hook ${module}\`.`,
+    fencedCode("tsx", `import { ${name} } from "${hookImportPath(module)}";`),
+    ...documentSections(doc, headingLevel + 1),
+    `${heading}# Example`,
+    "This is the interactive demo source. Adjust imports for documentation-only wrappers when copying it into your app.",
+    fencedCode("tsx", getHookDemoFullSource(slug)),
+  ].join("\n\n");
+}
+
+export function getHookMarkdown(slug: string) {
+  if (!isHookPreviewSlug(slug)) return;
+  return {
+    body: renderHookMarkdown(slug),
+    canonicalPath: `/preview/hooks/${slug}`,
+  };
+}
+
 export function renderInstallationMarkdown(headingLevel = 1) {
   const heading = "#".repeat(headingLevel);
   const doc = getPreviewSeo("installation");
@@ -221,6 +307,26 @@ export function renderLlmsIndex() {
     groups.set(category, links);
   }
 
+  const chartLinks = groups.get("Charts") ?? [];
+  groups.set("Charts", [
+    ...chartLinks,
+    `- [${heatmapSeo.headings.h1}](${siteUrl(`${heatmapSeo.canonicalPath}.md`)}): ${heatmapSeo.description}`,
+  ]);
+  groups.set(
+    "Hooks",
+    HOOK_PREVIEW_SLUGS.map((slug) => {
+      const hook = getHookPreviewEntry(slug);
+      return `- [${hook.name}](${siteUrl(`/preview/hooks/${slug}.md`)}): ${hook.description}`;
+    }),
+  );
+  groups.set(
+    "Recipes",
+    Object.entries(recipeDocs).map(
+      ([slug, recipe]) =>
+        `- [${recipeTitle(slug)}](${siteUrl(`${recipe.docsPath}.md`)}): ${recipe.description}`,
+    ),
+  );
+
   return [
     "# Zentauri UI",
     `> ${summary}`,
@@ -258,6 +364,11 @@ export function renderLlmsFull() {
     ...Array.from(componentDocs)
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([slug, doc]) => renderComponentMarkdown(slug, doc, 2)),
+    renderComponentMarkdown("activity-heatmap", heatmapSeo, 2),
+    ...HOOK_PREVIEW_SLUGS.map((slug) => renderHookMarkdown(slug, 2)),
+    ...recipeMarkdownParams().map(
+      ({ markdown }) => getRecipeMarkdown(markdown, 2)!.body,
+    ),
   ].join("\n\n");
 }
 

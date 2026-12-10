@@ -16,6 +16,7 @@ import {
 } from "./variants";
 
 export function KanbanBoardBase<T extends KanbanCard>({
+  appearance = "default",
   columns,
   onMove,
   renderCard,
@@ -69,8 +70,12 @@ export function KanbanBoardBase<T extends KanbanCard>({
   return (
     <div
       {...props}
-      className={cn(kanbanBoardVariants(), className)}
+      className={cn(
+        kanbanBoardVariants({ appearance: appearance ?? "default" }),
+        className,
+      )}
       data-slot="kanban-board"
+      data-appearance={appearance ?? "default"}
     >
       {columns.map((column, columnIndex) => (
         <section

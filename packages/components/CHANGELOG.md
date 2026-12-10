@@ -1,5 +1,13 @@
 # @zentauri-ui/zentauri-components Changelog
 
+## 3.2.0
+
+### Minor Changes
+
+- Add token-based appearance options to Kanban Board, Timeline Scrubber, and Activity Heatmap, with live controls in their previews.
+
+  Refresh the Inbox, Saved Views, and Gallery Lightbox recipes, and document their source vendoring commands.
+
 ## 3.1.0
 
 ### Minor Changes

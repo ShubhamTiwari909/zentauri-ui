@@ -5,6 +5,8 @@ import { flushSync } from "react-dom";
 import { usePrefersReducedMotion } from "@zentauri-ui/zentauri-components/hooks/usePrefersReducedMotion";
 import {
   KanbanBoard,
+  kanbanBoardAppearances,
+  type KanbanBoardAppearance,
   type KanbanColumn,
   type KanbanMove,
 } from "@zentauri-ui/zentauri-components/ui/kanban-board";
@@ -31,6 +33,8 @@ const initialColumns: KanbanColumn[] = [
 ];
 
 export default function KanbanDemo() {
+  const [appearance, setAppearance] =
+    useState<KanbanBoardAppearance>("default");
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [columns, setColumns] = useState(initialColumns);
   const [board, setBoard] = useState(true);
@@ -83,6 +87,23 @@ export default function KanbanDemo() {
 
   return (
     <div className="space-y-4">
+      <label className="flex w-fit flex-wrap items-center gap-2 text-sm font-medium">
+        Appearance
+        <select
+          disabled={!board}
+          value={appearance}
+          onChange={(event) =>
+            setAppearance(event.target.value as KanbanBoardAppearance)
+          }
+          className="min-h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm font-normal capitalize text-slate-900 dark:border-white/15 dark:bg-slate-900 dark:text-slate-100"
+        >
+          {kanbanBoardAppearances.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      </label>
       <div className="flex gap-2" role="group" aria-label="Layout">
         <button
           type="button"
@@ -103,6 +124,7 @@ export default function KanbanDemo() {
       </div>
       {board ? (
         <KanbanBoard
+          appearance={appearance}
           aria-label="Project tasks"
           columns={columns}
           onMove={move}
