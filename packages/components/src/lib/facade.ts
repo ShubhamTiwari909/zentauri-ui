@@ -132,6 +132,7 @@ const componentSlugs = [
   "short-video-feed",
   "visual-preset-picker",
   "number-field",
+  "rich-text-field",
   "color-picker",
   "conversation-thread",
   "prompt-composer",

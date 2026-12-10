@@ -89,6 +89,7 @@
     "relative-time",
     "request-timeline-viewer",
     "resizable-panels",
+    "rich-text-field",
     "scroll-area",
     "scroll-expand",
     "search",
@@ -341,6 +342,7 @@
     "relative-time",
     "request-timeline-viewer",
     "resizable-panels",
+    "rich-text-field",
     "scroll-area",
     "scroll-expand",
     "search",
@@ -526,6 +528,10 @@
     "reaction-bar": [
       "popover"
     ],
+    "rich-text-field": [
+      "buttons",
+      "field"
+    ],
     "search": [
       "inputs"
     ],
@@ -675,6 +681,19 @@
     ],
     "request-timeline-viewer": [
       "framer-motion"
+    ],
+    "rich-text-field": [
+      "react-icons",
+      "katex",
+      "lowlight",
+      "@tiptap/core",
+      "@tiptap/extension-code-block-lowlight",
+      "@tiptap/extension-link",
+      "@tiptap/extension-mathematics",
+      "@tiptap/pm",
+      "@tiptap/react",
+      "@tiptap/starter-kit",
+      "@tiptap/static-renderer"
     ],
     "secret-reveal": [
       "framer-motion"

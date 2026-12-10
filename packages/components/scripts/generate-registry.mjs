@@ -47,6 +47,12 @@ function detectUiPeerHints(componentName) {
   if (/import\s*\(["']@google\/model-viewer["']\)/.test(text)) {
     hints.push("@google/model-viewer", "three");
   }
+  if (/from\s+["']katex["']/.test(text)) hints.push("katex");
+  if (/from\s+["']lowlight["']/.test(text)) hints.push("lowlight");
+  const tiptap = [
+    ...text.matchAll(/from\s+["'](@tiptap\/[^/"']+)(?:\/[^"']+)?["']/g),
+  ];
+  hints.push(...[...new Set(tiptap.map((match) => match[1]))].sort());
   return hints;
 }
 
