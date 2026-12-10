@@ -81,6 +81,11 @@ export function ActivityHeatmap({
     [locale],
   );
 
+  const weekdays = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }),
+    [locale],
+  );
   return (
     <div
       {...props}
@@ -94,16 +99,32 @@ export function ActivityHeatmap({
               className="grid w-max grid-flow-col gap-1"
               style={{
                 gridTemplateRows: "1.25rem repeat(7, 1.125rem)",
+                gridTemplateColumns: "max-content",
                 gridAutoColumns: "1.125rem",
               }}
             >
+              {[1, 3, 5].map((weekday) => (
+                <span
+                  key={weekday}
+                  aria-hidden="true"
+                  className="me-1 text-xs leading-[1.125rem]"
+                  style={{
+                    gridRow: ((weekday - weekStartsOn + 7) % 7) + 2,
+                    gridColumn: 1,
+                  }}
+                >
+                  {weekdays.format(new Date(Date.UTC(2024, 0, 7 + weekday)))}
+                </span>
+              ))}
               {days.map((day, index) => {
                 const row = (offset + index) % 7;
-                const column = Math.floor((offset + index) / 7) + 1;
+                const column = Math.floor((offset + index) / 7) + 2;
                 const date = new Date(timestamp(day.date));
                 const showMonth =
-                  (index === 0 || date.getUTCDate() <= 7) &&
-                  (row === 0 || index === 0);
+                  index === 0 ||
+                  (row === 0 &&
+                    date.getUTCDate() <= 7 &&
+                    day.date.slice(0, 7) !== days[0]?.date.slice(0, 7));
                 const intensity =
                   day.value === 0 ? 0 : Math.ceil((day.value / max) * 4);
                 const name =

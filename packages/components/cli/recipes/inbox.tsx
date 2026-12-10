@@ -194,7 +194,9 @@ export default function Inbox() {
                 <p className="mb-2 text-sm opacity-75">{detail?.from}</p>
                 <p>{detail?.body}</p>
               </DrawerBody>
-              <DrawerClose className="m-4">Close message</DrawerClose>
+              <DrawerClose className="m-4" aria-label="Close message">
+                Close
+              </DrawerClose>
             </DrawerContent>
           </Drawer>
         </>
