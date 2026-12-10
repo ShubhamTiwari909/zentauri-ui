@@ -61,9 +61,11 @@ function ViewerButton({
       aria-label={label}
       title={label}
       autoFocus={autoFocus}
-      disabled={disabled}
-      onClick={onClick}
-      className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-zinc-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 disabled:opacity-35 disabled:hover:bg-transparent"
+      aria-disabled={disabled}
+      onClick={() => {
+        if (!disabled) onClick();
+      }}
+      className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-zinc-200 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 aria-disabled:opacity-35 aria-disabled:hover:bg-transparent aria-disabled:hover:text-zinc-200"
     >
       {children}
     </button>

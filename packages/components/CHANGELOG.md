@@ -6,7 +6,7 @@
 
 - Add token-based appearance options to Kanban Board, Timeline Scrubber, and Activity Heatmap, with live controls in their previews.
 
-  Refresh the Inbox, Saved Views, and Gallery Lightbox recipes, and document their source vendoring commands.
+  Refresh the Inbox, Saved Views, and Gallery Lightbox recipes. The CLI reports recipe peer dependencies and chart prop metadata. If you copied these recipes into your project, review and apply the updates to your local source.
 
 ## 3.1.0
 

@@ -58,7 +58,7 @@ const primary =
   "inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 disabled:opacity-50 dark:bg-indigo-400 dark:text-slate-950 dark:hover:bg-indigo-300";
 
 export default function SavedViews({
-  preserveHistoryState = true,
+  preserveHistoryState = false,
 }: { preserveHistoryState?: boolean } = {}) {
   const [state, setState] = useQueryState("orders", {
     history: "push",

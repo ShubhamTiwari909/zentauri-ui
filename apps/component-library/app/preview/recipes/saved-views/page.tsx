@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function RecipePage() {
   return (
     <ProductRecipePreview title="Saved Views" recipe={recipe}>
-      <Demo preserveHistoryState={false} />
+      <Demo />
     </ProductRecipePreview>
   );
 }

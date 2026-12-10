@@ -771,6 +771,10 @@ function printInfo(input, registry) {
     console.log(`Vendor dependencies: ${entry.vendorDependenciesCommand}`);
     if (entry.vendorHooksCommand)
       console.log(`Vendor hooks: ${entry.vendorHooksCommand}`);
+    if (entry.peerDependencies?.length)
+      console.log(
+        `Install peers: pnpm add ${entry.peerDependencies.join(" ")}`,
+      );
     console.log(`\n${entry.description}\n\n${entry.example}`);
     return;
   }

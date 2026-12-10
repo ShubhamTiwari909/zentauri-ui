@@ -11,7 +11,7 @@ const recipes = {
     ],
     componentDependencies: ["animations/shared-layout-transition"],
     hookDependencies: ["usePanZoom", "usePrefersReducedMotion"],
-    peerDependencies: ["react-icons"],
+    peerDependencies: ["framer-motion", "react-icons"],
     docsPath: "/preview/recipes/gallery-lightbox",
     code: readFileSync(
       new URL("../cli/recipes/gallery-lightbox.tsx", import.meta.url),

@@ -255,14 +255,14 @@ function getObjectKeysFromExpression(checker, expression) {
  *
  * The prop type checker can tell us a prop named `appearance` exists, but the
  * cva config is the best source for display-friendly option lists and defaults.
- * This function walks `src/ui/<component>/variants.ts`, finds exported
+ * This function walks `src/<directory>/<component>/variants.ts`, finds exported
  * `*Variants` variables, and records the `variants` and `defaultVariants`
  * config blocks for later merging into prop rows.
  *
  * @param {ts.Program} program TypeScript program containing package sources.
  * @param {ts.TypeChecker} checker Active compiler type checker.
  * @param {string} componentName Component or chart slug.
- * @param {"ui" | "charts"} directory Source directory containing the variant file.
+ * @param {"ui" | "charts"} [directory="ui"] Source directory containing the variant file.
  * @returns {Array<{ name: string, subcomponentName: string, variants: Record<string, string[]>, defaults: Record<string, string> }>} Variant metadata.
  */
 function readVariantDefinitions(
