@@ -1,6 +1,6 @@
 {
-  "sourceRevision": "9d509db2f89bdebca6605d67db9ec16862ccfe96",
-  "sourceDescription": "PR #208 removes the site palette picker and makes Anthracite the only site palette.",
+  "sourceRevision": "d5317cac22de17e34b4d4f0ed46546bc5ce37c71",
+  "sourceDescription": "PR #211 alphabetizes documentation sidebar entries within each group.",
   "visualguard": "3.1.0",
   "playwright": "1.58.2",
   "image": "mcr.microsoft.com/playwright:v1.58.2-jammy@sha256:4698a73749c5848d3f5fcd42a2174d172fcad2b2283e087843b115424303a565",
@@ -8,11 +8,11 @@
   "node": "24.13.0",
   "locale": "en-US",
   "timezone": "UTC",
-  "reviewStatus": "Captured 76 cases and 88 complete reference sets in the pinned Linux ARM64 environment. Reviewed the removal of the desktop picker row and the mobile header picker, including the unchanged component preview theme controls.",
-  "verifiedOn": "2026-12-10",
+  "reviewStatus": "Refreshed 42 desktop reference sets in the pinned Linux ARM64 environment after reviewing the sidebar order. Retained the 46 existing mobile and narrow reference sets.",
+  "verifiedOn": "2026-12-11",
   "casesPassed": 76,
   "checkpoints": 88,
   "githubWorkflow": "Typography visual coverage fetches the pinned reference revision and runs the complete comparison matrix on pull requests.",
-  "baselineRevision": "d32e20a006fd78be31f48a7342eabe05e79b904b",
-  "previousBaselineRevision": "57db017a903e60bdbfe82872d557c1b0a31d8dac"
+  "baselineRevision": "ec06a854e5a9356d8ebaa2965d58655236cca861",
+  "previousBaselineRevision": "d32e20a006fd78be31f48a7342eabe05e79b904b"
 }
