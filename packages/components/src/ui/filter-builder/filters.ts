@@ -22,7 +22,8 @@ export function parseFilterGroup(
   json: string,
   fields: readonly FilterField[],
 ): FilterGroup | null {
-  if (json.length > 8_000) return null;
+  // Allow JSON escape sequences for every character in a full tree.
+  if (json.length > 32_000) return null;
   const fieldMap = new Map(fields.map((field) => [field.id, field]));
   const ids = new Set<string>();
 
@@ -62,7 +63,6 @@ export function parseFilterGroup(
       typeof node.field !== "string" ||
       !("value" in node) ||
       typeof node.value !== "string" ||
-      node.value.length > 200 ||
       !("operator" in node)
     )
       return false;
@@ -70,9 +70,10 @@ export function parseFilterGroup(
     return Boolean(
       field &&
       operatorsFor(field).some((operator) => operator === node.operator) &&
-      (node.value === "" ||
-        !field.options ||
-        field.options.some((option) => option.value === node.value)),
+      (field.options
+        ? node.value === "" ||
+          field.options.some((option) => option.value === node.value)
+        : node.value.length <= 200),
     );
   }
 

@@ -79,6 +79,29 @@ it("evaluates AND and OR groups while ignoring unfinished rules", () => {
 it("rejects invalid serialized trees and values outside the configured field", () => {
   expect(parseFilterGroup(JSON.stringify(tree), fields)).toEqual(tree);
   expect(parseFilterGroup("invalid JSON", fields)).toBeNull();
+  const choice = "project/".repeat(30);
+  const configuredFields: FilterField[] = [
+    {
+      id: "path",
+      label: "Path",
+      options: [{ value: choice, label: "Project" }],
+    },
+  ];
+  const choiceTree: FilterGroup = {
+    ...emptyFilterGroup,
+    children: [
+      {
+        id: "path",
+        kind: "rule",
+        field: "path",
+        operator: "equals",
+        value: choice,
+      },
+    ],
+  };
+  expect(
+    parseFilterGroup(JSON.stringify(choiceTree), configuredFields),
+  ).toEqual(choiceTree);
   expect(
     parseFilterGroup(JSON.stringify({ ...tree, children: [tree] }), fields),
   ).toBeNull();

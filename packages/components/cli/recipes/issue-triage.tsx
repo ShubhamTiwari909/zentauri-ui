@@ -305,25 +305,39 @@ function IssueWorkspace() {
       {saved.length > 0 && (
         <label className="grid max-w-xs gap-1 text-sm">
           Saved views
-          <select
-            value=""
-            className="h-9 rounded-md border border-current/30 bg-transparent px-2"
-            onChange={(event) => {
-              const selected = saved.find(
-                (item) => item.name === event.target.value,
-              );
-              if (!selected) return;
-              setQuery(selected.filters || null);
-              setView(selected.layout === "board" ? "board" : null);
-            }}
-          >
-            <option value="">Apply a saved view</option>
-            {saved.map((item) => (
-              <option key={item.name} value={item.name}>
-                {item.name}
-              </option>
-            ))}
-          </select>
+          <span className="relative block min-w-0">
+            <select
+              value=""
+              className="h-9 w-full appearance-none rounded-md border border-current/30 bg-transparent ps-2 pe-8 focus-visible:outline-2 focus-visible:outline-offset-2 forced-colors:appearance-auto forced-colors:pe-2"
+              onChange={(event) => {
+                const selected = saved.find(
+                  (item) => item.name === event.target.value,
+                );
+                if (!selected) return;
+                setQuery(selected.filters || null);
+                setView(selected.layout === "board" ? "board" : null);
+              }}
+            >
+              <option value="">Apply a saved view</option>
+              {saved.map((item) => (
+                <option key={item.name} value={item.name}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none absolute end-2.5 top-1/2 size-3.5 -translate-y-1/2 forced-colors:hidden"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </span>
         </label>
       )}
       <p role="status" className="text-sm opacity-75">
