@@ -5,7 +5,8 @@
   "outputDirectory": "dist",
   "git": {
     "deploymentEnabled": {
-      "codex/motion-studio-migration": false
+      "codex/motion-studio-migration": false,
+      "main": false
     }
   },
   "headers": [

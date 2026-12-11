@@ -32,6 +32,8 @@ Use Playwright's `--with-deps` option when installing system dependencies on Lin
 
 ### Separate Vercel projects and domains
 
+Automatic Vercel deployments from `main` are paused in the repository's project configurations for the migration. Re-enable them only when a production deployment is authorized.
+
 | Surface       | Vercel project root                  | Framework | Output |
 | ------------- | ------------------------------------ | --------- | ------ |
 | Studio editor | `products/motion-studio/apps/editor` | Vite      | `dist` |
