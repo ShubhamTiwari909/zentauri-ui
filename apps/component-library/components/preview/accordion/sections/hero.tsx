@@ -19,7 +19,7 @@ export function AccordionHeroSection({ seo }: { seo: PreviewSeoDocument }) {
           defaultValue="item-1"
           appearance="separated"
           size="md"
-          className="p-0 [&_[data-slot=accordion-item]]:px-4 [&_[data-slot=accordion-content]]:text-site-dark-ink/75"
+          className="p-0 [&_[data-slot=accordion-item]]:px-4 [&_[data-slot=accordion-content]]:text-slate-700 dark:[&_[data-slot=accordion-content]]:text-site-dark-ink/75"
         >
           <AccordionItem value="item-1">
             <AccordionTrigger>Shipping</AccordionTrigger>

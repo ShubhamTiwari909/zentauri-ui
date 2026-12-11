@@ -183,17 +183,17 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
       <ModalContent
         size="lg"
         position="top"
-        className="top-4 flex max-h-[calc(100dvh-2rem)] max-w-xl flex-col overflow-hidden rounded-2xl border-white/15 bg-site-dark p-0 text-site-dark-ink shadow-2xl shadow-black/50 outline-none sm:top-[14vh] sm:max-h-[72dvh] dark:border-white/15 dark:bg-site-dark"
+        className="top-4 flex max-h-[calc(100dvh-2rem)] max-w-xl flex-col overflow-hidden rounded-2xl border-slate-900/15 bg-white p-0 text-slate-900 shadow-2xl shadow-black/50 outline-none sm:top-[14vh] sm:max-h-[72dvh] dark:border-white/15 dark:bg-site-dark dark:text-site-dark-ink"
       >
         <ModalHeader className="sr-only">
           <ModalTitle>Search documentation</ModalTitle>
         </ModalHeader>
         <ModalBody className="flex min-h-0 flex-col text-inherit">
-          <div className="relative shrink-0 border-b border-white/10 p-3 pe-14">
+          <div className="relative shrink-0 border-b border-slate-900/10 p-3 pe-14 dark:border-white/10">
             <SearchBar
               ref={inputRef}
               ring={false}
-              inputClassName="h-12 border-transparent bg-transparent text-base text-site-dark-ink focus-visible:ring-1 focus-visible:ring-white/25 dark:border-transparent dark:bg-transparent dark:text-site-dark-ink"
+              inputClassName="h-12 border-transparent bg-transparent text-base text-slate-900 focus-visible:ring-1 focus-visible:ring-slate-900/25 dark:focus-visible:ring-white/25 dark:border-transparent dark:bg-transparent dark:text-site-dark-ink"
               id={`${listboxId}-input`}
               name="site-search"
               type="search"
@@ -210,12 +210,12 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
               comboboxExpanded={hasSuggestions}
               onKeyDown={handleSearchKeyDown}
             />
-            <ModalClose className="right-3 top-5 size-8 rounded-lg text-site-dark-ink/70">
+            <ModalClose className="right-3 top-5 size-8 rounded-lg text-slate-700 hover:bg-slate-900/5 focus-visible:ring-slate-900/30 dark:text-site-dark-ink/70 dark:hover:bg-white/10 dark:focus-visible:ring-white/30">
               <FiX className="size-4" aria-hidden />
             </ModalClose>
           </div>
           <SearchSuggestionList
-            className="min-h-0 max-h-none px-2 py-2 [&_[data-slot=search-suggestion-group]]:bg-site-dark"
+            className="min-h-0 max-h-none px-2 py-2 [&_[data-slot=search-suggestion-group]]:bg-white dark:[&_[data-slot=search-suggestion-group]]:bg-site-dark"
             listboxId={listboxId}
             items={suggestionItems}
             activeId={highlightedId}
@@ -229,7 +229,7 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
           />
           <div
             aria-hidden
-            className="hidden shrink-0 items-center gap-5 border-t border-white/10 px-4 py-3 text-xs text-site-dark-ink/60 sm:flex"
+            className="hidden shrink-0 items-center gap-5 border-t border-slate-900/10 px-4 py-3 text-xs text-slate-600 dark:border-white/10 dark:text-site-dark-ink/60 sm:flex"
           >
             <span>↑ ↓ Navigate</span>
             <span>↵ Open</span>
