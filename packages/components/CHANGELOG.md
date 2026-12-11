@@ -1,5 +1,15 @@
 # @zentauri-ui/zentauri-components Changelog
 
+## 3.3.0
+
+### Minor Changes
+
+- Add Rich Text Field with configurable formatting, H1–H6, text size and color, KaTeX equations, and code highlighting with a language picker. Store and validate versioned JSON, render it with the server-compatible RichTextContent component, or export HTML or plain text. The docs include Edit, Preview, and JSON tabs and a Markdown route.
+
+### Patch Changes
+
+- Fix Gallery Lightbox slides displaying blank when navigating between images.
+
 ## 3.2.0
 
 ### Minor Changes
