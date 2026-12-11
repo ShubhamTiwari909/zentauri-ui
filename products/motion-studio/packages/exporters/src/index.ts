@@ -1,5 +1,6 @@
 import { withoutHidden, type Project } from "@motion-studio/core";
 import { checkCompatibility } from "@motion-studio/engines";
+import { separateImages } from "./image-assets";
 import { slug } from "./naming";
 import { generateReadme } from "./readme";
 import { allTargets, installPackages, projectLayout, targetFor } from "./targets";
@@ -16,6 +17,8 @@ export {
   type Engine,
   type ExportBundle,
   type ExportFile,
+  type ExportImageAsset,
+  type ExportImageAssets,
   type ExportOptions,
   type FileLanguage,
   type Framework,
@@ -37,21 +40,32 @@ export function exportProject(
   input: Project,
   options: ExportOptions = DEFAULT_EXPORT_OPTIONS,
 ): ExportBundle {
-  const { project, leftOut } = withoutHidden(input);
+  const { project: visible, leftOut } = withoutHidden(input);
   const target = targetFor(options);
-  const name = `${slug(project.project.name)}-${targetId(options)}`;
+  const projectSlug = slug(visible.project.name);
+  const name = `${projectSlug}-${targetId(options)}`;
+  const separate =
+    options.images === "separate"
+      ? separateImages(
+          visible,
+          `assets/motion-studio-${projectSlug}`,
+          target.framework.buildFree?.(target) ?? false,
+        )
+      : undefined;
+  const project = separate?.project ?? visible;
   const layout = projectLayout(project, target, name);
   const install = installPackages(target, layout);
   const readme = {
     path: "README.md",
     language: "markdown" as const,
-    contents: generateReadme(project, target, layout, install),
+    contents: generateReadme(project, target, layout, install, separate?.imageAssets),
   };
   return {
     name,
     options,
     main: layout.main,
     files: [...layout.files.map(({ note: _note, ...file }) => file), readme],
+    ...(separate && { imageAssets: separate.imageAssets }),
     issues: checkCompatibility(project, target.engine.info),
     install,
     buildFree: layout.buildFree,

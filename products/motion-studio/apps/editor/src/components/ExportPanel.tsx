@@ -10,6 +10,7 @@ import {
   type Engine,
   type ExportBundle,
   type ExportFile,
+  type ExportImageAsset,
   type ExportOptions,
   type Framework,
   type Language,
@@ -43,6 +44,11 @@ const ENGINES: { id: Engine; label: string }[] = [
   { id: "waapi", label: "Web Animations" },
   { id: "keyframes", label: "CSS keyframes" },
 ];
+type ImageMode = NonNullable<ExportOptions["images"]>;
+const IMAGES: { id: ImageMode; label: string }[] = [
+  { id: "embedded", label: "Embed in code" },
+  { id: "separate", label: "Separate assets" },
+];
 const LANGUAGES: { id: Language; label: string }[] = [
   { id: "js", label: "JavaScript" },
   { id: "ts", label: "TypeScript" },
@@ -64,6 +70,7 @@ function loadOptions(): ExportOptions {
       styling: supports(framework, styling) ? styling : "css",
       engine: pick(ENGINES, saved?.engine, DEFAULT_EXPORT_OPTIONS.engine),
       language: pick(LANGUAGES, saved?.language, DEFAULT_EXPORT_OPTIONS.language),
+      images: pick(IMAGES, saved?.images, "embedded"),
     };
   } catch {
     return DEFAULT_EXPORT_OPTIONS;
@@ -134,8 +141,10 @@ const baseName = (path: string) => path.split("/").at(-1)!;
 const folderOf = (path: string) => path.split("/").slice(0, -1).join("/");
 
 /** Files by folder, the project root first, then folders in path order. */
-function folders(files: ExportFile[]) {
-  const groups = new Map<string, ExportFile[]>();
+type ExportEntry = ExportFile | ExportImageAsset;
+
+function folders(files: ExportEntry[]) {
+  const groups = new Map<string, ExportEntry[]>();
   const sorted = [...files].sort((a, b) => {
     const depth = folderOf(a.path).localeCompare(folderOf(b.path));
     return depth !== 0 ? depth : a.path.localeCompare(b.path);
@@ -202,10 +211,13 @@ export function ExportPanel({ project }: { project: Project }) {
   const ready = result?.project === project && result.options === options ? result : null;
   const bundle = ready?.bundle ?? null;
   // The animation leads: animation.js for Vanilla, the component for React, the script elsewhere.
-  const file =
-    bundle?.files.find((candidate) => candidate.path === active) ??
-    bundle?.files.find((candidate) => candidate.path === bundle.main) ??
-    bundle?.files[0];
+  const files: ExportEntry[] = [...(bundle?.files ?? []), ...(bundle?.imageAssets?.files ?? [])];
+  const entry =
+    files.find((candidate) => candidate.path === active) ??
+    files.find((candidate) => candidate.path === bundle?.main) ??
+    files[0];
+  const file = entry && "contents" in entry ? entry : undefined;
+  const asset = entry && "bytes" in entry ? entry : undefined;
   const blocked = bundle?.issues.some((issue) => issue.support === "none") ?? false;
   const plays = {
     gsap: "GSAP plays",
@@ -278,6 +290,13 @@ export function ExportPanel({ project }: { project: Project }) {
           options={LANGUAGES}
           onChange={(language) => choose({ language })}
         />
+        <Choice
+          label="Images"
+          name="export-images"
+          value={options.images ?? "embedded"}
+          options={IMAGES}
+          onChange={(images) => choose({ images })}
+        />
       </div>
 
       <p className="shrink-0 border-b border-rule px-4 py-2.5 text-label">
@@ -301,6 +320,12 @@ export function ExportPanel({ project }: { project: Project }) {
             )}
           </span>
         )}
+        {!!bundle?.imageAssets?.kept.length && (
+          <span className="block text-ink-soft">
+            Original image sources kept for {spoken(bundle.imageAssets.kept)}. Only supported
+            embedded images are saved as files.
+          </span>
+        )}
         {bundle && bundle.leftOut.layers.length > 0 && (
           <span className="block text-ink-soft">
             Hidden, so not exported: {spoken(bundle.leftOut.layers)}.
@@ -313,7 +338,7 @@ export function ExportPanel({ project }: { project: Project }) {
       <div className="grid min-h-0 flex-1 grid-cols-[13rem_minmax(0,1fr)]">
         <nav aria-label="Files" className="min-h-0 overflow-y-auto border-r border-rule py-2">
           <div role="tablist" aria-orientation="vertical" aria-label="Files">
-            {folders(bundle?.files ?? []).map(([folder, files]) => (
+            {folders(files).map(([folder, files]) => (
               <div key={folder || "root"} className="mb-1">
                 {folder && (
                   <p className="truncate px-4 pt-2 pb-1 font-mono text-label text-ink-soft">
@@ -321,7 +346,7 @@ export function ExportPanel({ project }: { project: Project }) {
                   </p>
                 )}
                 {files.map((candidate) => {
-                  const selected = candidate.path === file?.path;
+                  const selected = candidate.path === entry?.path;
                   return (
                     <button
                       key={candidate.path}
@@ -352,24 +377,32 @@ export function ExportPanel({ project }: { project: Project }) {
 
         <div className="flex min-h-0 flex-col">
           <div className="flex h-9 shrink-0 items-center gap-1 border-b border-rule pr-2 pl-4">
-            <span className="truncate font-mono text-label text-ink">{file?.path ?? ""}</span>
-            {file && (
+            <span className="truncate font-mono text-label text-ink">{entry?.path ?? ""}</span>
+            {entry && (
               <div className="ml-auto flex shrink-0 items-center gap-1">
+                {file && (
+                  <button
+                    type="button"
+                    onClick={() => void copy(file)}
+                    className="flex h-7 items-center gap-1.5 rounded-control px-2 text-label font-semibold hover:bg-row-hover"
+                  >
+                    {copied === file.path ? (
+                      <Check size={13} strokeWidth={2} aria-hidden />
+                    ) : (
+                      <Copy size={13} strokeWidth={1.75} aria-hidden />
+                    )}
+                    {copied === file.path ? "Copied" : "Copy"}
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => void copy(file)}
-                  className="flex h-7 items-center gap-1.5 rounded-control px-2 text-label font-semibold hover:bg-row-hover"
-                >
-                  {copied === file.path ? (
-                    <Check size={13} strokeWidth={2} aria-hidden />
-                  ) : (
-                    <Copy size={13} strokeWidth={1.75} aria-hidden />
-                  )}
-                  {copied === file.path ? "Copied" : "Copy"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => download(baseName(file.path), file.contents, "text/plain")}
+                  onClick={() =>
+                    download(
+                      baseName(entry.path),
+                      "bytes" in entry ? entry.bytes : entry.contents,
+                      "bytes" in entry ? entry.mimeType : "text/plain",
+                    )
+                  }
                   className="flex h-7 items-center gap-1.5 rounded-control px-2 text-label font-semibold hover:bg-row-hover"
                 >
                   <Download size={13} strokeWidth={1.75} aria-hidden />
@@ -380,11 +413,16 @@ export function ExportPanel({ project }: { project: Project }) {
           </div>
           <div
             role="tabpanel"
-            aria-label={file?.path ?? "Loading"}
+            aria-label={entry?.path ?? "Loading"}
             className="min-h-0 flex-1 overflow-auto bg-raised"
           >
             {!ready ? (
               <p className="p-4 text-ink-soft">Formatting with Prettier…</p>
+            ) : asset ? (
+              <p className="p-4 text-label text-ink-soft">
+                Image asset ·{" "}
+                <span className="font-mono">{asset.bytes.byteLength.toLocaleString()} bytes</span>
+              </p>
             ) : (
               <div className="flex min-w-fit py-3 font-mono text-label leading-5 [font-variant-ligatures:none]">
                 <pre
@@ -419,7 +457,7 @@ export function ExportPanel({ project }: { project: Project }) {
           className="ml-auto flex h-8 shrink-0 items-center gap-2 rounded-control bg-accent px-3 text-label font-semibold text-surface hover:bg-accent/85 disabled:opacity-50"
         >
           <FileArchive size={14} strokeWidth={1.75} aria-hidden />
-          Download ZIP · {bundle?.files.length ?? ""} files
+          Download ZIP · {bundle ? files.length : ""} files
         </button>
       </div>
     </aside>

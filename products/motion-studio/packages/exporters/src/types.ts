@@ -13,6 +13,7 @@ export type ExportOptions = {
   styling: Styling;
   engine: Engine;
   language: Language;
+  images?: "embedded" | "separate";
 };
 
 export type FileLanguage =
@@ -25,12 +26,25 @@ export type ExportFile = {
   contents: string;
 };
 
+export type ExportImageAsset = {
+  path: string;
+  mimeType: string;
+  bytes: Uint8Array<ArrayBuffer>;
+};
+
+export type ExportImageAssets = {
+  files: ExportImageAsset[];
+  /** Image layers whose original sources are retained in the generated code. */
+  kept: string[];
+};
+
 export type ExportBundle = {
   /** Folder name, e.g. "hero-entrance-react-tailwind-gsap-ts". */
   name: string;
   options: ExportOptions;
   /** Every file of a project that runs as it is: the animation first, then the rest. */
   files: ExportFile[];
+  imageAssets?: ExportImageAssets;
   /** Path of the file that holds the animation, shown first in the code preview. */
   main: string;
   /** Features the engine can't express exactly. Empty means the export matches the preview. */

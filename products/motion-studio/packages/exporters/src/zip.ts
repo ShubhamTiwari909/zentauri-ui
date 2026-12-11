@@ -12,6 +12,9 @@ export function zipBundle(bundle: ExportBundle): Uint8Array<ArrayBuffer> {
   for (const file of bundle.files) {
     files[`${bundle.name}/${file.path}`] = [strToU8(file.contents), { mtime }];
   }
+  for (const asset of bundle.imageAssets?.files ?? []) {
+    files[`${bundle.name}/${asset.path}`] = [asset.bytes, { mtime }];
+  }
   // A copy backed by a plain ArrayBuffer, which Blob accepts.
   return new Uint8Array(zipSync(files, { level: 6 }));
 }

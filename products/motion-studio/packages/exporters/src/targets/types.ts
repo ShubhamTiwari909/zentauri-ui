@@ -140,6 +140,8 @@ export type FrameworkAdapter = {
   readonly stylings: readonly Styling[];
   /** Every file of a project that runs as it is, except package.json and the README. */
   layout(project: Project, target: Target): ProjectLayout;
+  /** Whether this target serves files without a bundler. */
+  buildFree?(target: Target): boolean;
   /** package.json's scripts and packages. */
   manifest(target: Target, layout: ProjectLayout): Manifest;
   /** README lines showing the export used in another project's code, if it's a component. */

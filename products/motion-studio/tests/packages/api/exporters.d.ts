@@ -11,6 +11,7 @@ type ExportOptions = {
   styling: Styling;
   engine: Engine;
   language: Language;
+  images?: "embedded" | "separate";
 };
 type FileLanguage = "html" | "css" | "js" | "jsx" | "ts" | "tsx" | "astro" | "vue" | "svelte" | "json" | "markdown";
 type ExportFile = {
@@ -19,12 +20,23 @@ type ExportFile = {
   language: FileLanguage;
   contents: string;
 };
+type ExportImageAsset = {
+  path: string;
+  mimeType: string;
+  bytes: Uint8Array<ArrayBuffer>;
+};
+type ExportImageAssets = {
+  files: ExportImageAsset[];
+  /** Image layers whose original sources are retained in the generated code. */
+  kept: string[];
+};
 type ExportBundle = {
   /** Folder name, e.g. "hero-entrance-react-tailwind-gsap-ts". */
   name: string;
   options: ExportOptions;
   /** Every file of a project that runs as it is: the animation first, then the rest. */
   files: ExportFile[];
+  imageAssets?: ExportImageAssets;
   /** Path of the file that holds the animation, shown first in the code preview. */
   main: string;
   /** Features the engine can't express exactly. Empty means the export matches the preview. */
@@ -113,4 +125,4 @@ export declare const EXPORT_TARGETS: ExportOptions[];
  * Hidden layers are left out, as `leftOut` lists (core's withoutHidden).
  */
 export declare function exportProject(input: Project, options?: ExportOptions): ExportBundle;
-export type { Engine, ExportBundle, ExportFile, ExportOptions, FileLanguage, Framework, Language, Styling };
+export type { Engine, ExportBundle, ExportFile, ExportImageAsset, ExportImageAssets, ExportOptions, FileLanguage, Framework, Language, Styling };

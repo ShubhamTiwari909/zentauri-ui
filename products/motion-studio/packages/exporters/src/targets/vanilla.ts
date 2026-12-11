@@ -10,7 +10,9 @@ import {
   viteScripts,
   viteTsconfig,
 } from "./shared";
-import type { FrameworkAdapter } from "./types";
+import type { FrameworkAdapter, Target } from "./types";
+
+const buildFree = ({ styling, ts }: Target) => styling.buildFree && !ts;
 
 /**
  * Vanilla (ADR 0003, 0007): a page with an ES module. With plain CSS and JavaScript it runs as it
@@ -22,6 +24,7 @@ export const vanilla: FrameworkAdapter = {
   scriptFreeLabel: "plain HTML",
   runtime: "module",
   stylings: ["css", "tailwind"],
+  buildFree,
 
   layout(project, target) {
     const { styling, engine, ts, options } = target;
@@ -55,7 +58,7 @@ export const vanilla: FrameworkAdapter = {
           : " It also holds each element's first keyframe."
         : "";
 
-    if (!styling.utilities && styling.buildFree && !ts) {
+    if (!styling.utilities && buildFree(target)) {
       // An engine with nothing to load (the Web Animations API) needs no import map.
       const map = engine.importMap(project);
       const imports =
