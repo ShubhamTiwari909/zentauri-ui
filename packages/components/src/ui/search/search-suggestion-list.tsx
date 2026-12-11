@@ -54,7 +54,7 @@ export function SearchSuggestionList({
       data-slot="search-suggestion-list"
       aria-label="Search results"
       className={cn(
-        "flex max-h-[min(50vh,360px)] flex-col gap-1 overflow-y-auto pr-1",
+        "flex max-h-[min(50vh,360px)] flex-col gap-1 overflow-y-auto scroll-pt-8 pr-1",
         className,
       )}
     >

@@ -144,7 +144,7 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
 
   const handleSearchKeyDown = useCallback(
     (event: KeyboardEvent<HTMLInputElement>) => {
-      if (suggestionItems.length === 0) {
+      if (event.nativeEvent.isComposing || suggestionItems.length === 0) {
         return;
       }
       const currentId = highlightedId ?? suggestionItems[0].id;
@@ -198,7 +198,10 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
               name="site-search"
               type="search"
               value={query}
-              onValueChange={setQuery}
+              onValueChange={(value) => {
+                setQuery(value);
+                setUserActiveId(undefined);
+              }}
               placeholder="Search pages, components, hooks…"
               leadingSlot={<FiSearch aria-hidden />}
               aria-label="Search documentation"
