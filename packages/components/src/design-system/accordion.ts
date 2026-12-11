@@ -160,7 +160,7 @@ export const zuiAccordionItemAppearances = {
 } as const;
 
 export const zuiAccordionTriggerBase =
-  "flex w-full items-center justify-between gap-3 py-3 text-left font-medium text-[color:var(--zui-accordion-trigger-fg,var(--zui-fg,oklch(27.9%_0.041_260.031)))] dark:text-[color:var(--zui-accordion-trigger-fg-dark,var(--zui-fg-dark,oklch(92.9%_0.013_255.508)))] outline-none transition hover:text-[color:var(--zui-accordion-trigger-fg-hover,oklch(20.8%_0.042_265.755))] dark:hover:text-[color:var(--zui-accordion-trigger-fg-hover-dark,#ffffff)] focus-visible:ring-2 focus-visible:ring-[var(--zui-accordion-trigger-ring-focus,var(--zui-focus-ring,#0000004d))] dark:focus-visible:ring-[var(--zui-accordion-trigger-ring-focus-dark,var(--zui-focus-ring-dark,#ffffff4d))]";
+  "flex w-full items-center justify-between gap-4 rounded-lg py-3 text-start font-semibold tracking-tight cursor-pointer after:size-2 after:shrink-0 after:me-1 after:rotate-45 after:border-b-2 after:border-e-2 after:border-current after:opacity-65 after:transition-transform motion-reduce:after:transition-none aria-expanded:after:rotate-225 text-[color:var(--zui-accordion-trigger-fg,var(--zui-fg,oklch(27.9%_0.041_260.031)))] dark:text-[color:var(--zui-accordion-trigger-fg-dark,var(--zui-fg-dark,oklch(92.9%_0.013_255.508)))] outline-none transition-colors hover:text-[color:var(--zui-accordion-trigger-fg-hover,oklch(20.8%_0.042_265.755))] dark:hover:text-[color:var(--zui-accordion-trigger-fg-hover-dark,#ffffff)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--zui-accordion-trigger-ring-focus,var(--zui-focus-ring,#0000004d))] dark:focus-visible:ring-[var(--zui-accordion-trigger-ring-focus-dark,var(--zui-focus-ring-dark,#ffffff4d))]";
 
 export const zuiAccordionTriggerSizes = {
   sm: "py-2 text-sm",
@@ -168,7 +168,7 @@ export const zuiAccordionTriggerSizes = {
   lg: "py-4 text-base",
 } as const;
 
-export const zuiAccordionContentBase = "pb-3 text-sm";
+export const zuiAccordionContentBase = "pb-3 text-sm leading-relaxed";
 
 export const zuiAccordionContentSizes = {
   sm: "pb-2 text-xs",

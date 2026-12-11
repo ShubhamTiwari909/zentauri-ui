@@ -5,14 +5,21 @@ import {
 } from "@/lib/animations-preview-registry";
 import { SidebarNavGroup } from "./types";
 
-const hookSidebarItems = [...HOOK_PREVIEW_REGISTRY]
-  .sort((a, b) => a.name.localeCompare(b.name))
-  .map((hook) => ({
-    title: hook.name,
-    href: `/preview/hooks/${hook.slug}`,
+function sortSidebarItems(groups: SidebarNavGroup[]): SidebarNavGroup[] {
+  return groups.map((group) => ({
+    ...group,
+    items: [...group.items].sort((a, b) =>
+      a.title.localeCompare(b.title, "en"),
+    ),
   }));
+}
 
-const sidebarGettingStartedData: SidebarNavGroup[] = [
+const hookSidebarItems = HOOK_PREVIEW_REGISTRY.map(({ name, slug }) => ({
+  title: name,
+  href: `/preview/hooks/${slug}`,
+}));
+
+const sidebarGettingStartedData: SidebarNavGroup[] = sortSidebarItems([
   {
     title: "Getting Started",
     showCount: false,
@@ -47,9 +54,9 @@ const sidebarGettingStartedData: SidebarNavGroup[] = [
       },
     ],
   },
-];
+]);
 
-const sidebarRecipeGroup: SidebarNavGroup = {
+export const sidebarRecipeGroup: SidebarNavGroup = {
   title: "Recipes",
   showCount: false,
   items: [
@@ -105,7 +112,7 @@ const typographySidebarItems = [
   },
 ];
 
-export const sidebarTypographyData: SidebarNavGroup[] = [
+export const sidebarTypographyData: SidebarNavGroup[] = sortSidebarItems([
   ...sidebarGettingStartedData,
   {
     title: "Typography",
@@ -113,30 +120,30 @@ export const sidebarTypographyData: SidebarNavGroup[] = [
     showCount: true,
   },
   sidebarRecipeGroup,
-];
+]);
 
-export const sidebarHooksData: SidebarNavGroup[] = [
+export const sidebarHooksData: SidebarNavGroup[] = sortSidebarItems([
   ...sidebarRouteDataShared,
   {
     title: "Hooks",
     items: [...hookSidebarItems],
     showCount: true,
   },
-];
+]);
 
 const animationsSidebarItems = ANIMATION_PREVIEW_SLUGS.map((slug) => ({
   title: animationPreviewLabels[slug],
   href: `/preview/animations/${slug}`,
 }));
 
-export const sidebarAnimationsData: SidebarNavGroup[] = [
+export const sidebarAnimationsData: SidebarNavGroup[] = sortSidebarItems([
   ...sidebarRouteDataShared,
   {
     title: "Animations",
     items: [...animationsSidebarItems],
     showCount: true,
   },
-];
+]);
 
 const chartsSidebarItems = [
   { title: "Activity Heatmap", href: "/preview/charts/activity-heatmap" },
@@ -178,16 +185,16 @@ const chartsSidebarItems = [
   },
 ];
 
-export const sidebarChartsData: SidebarNavGroup[] = [
+export const sidebarChartsData: SidebarNavGroup[] = sortSidebarItems([
   ...sidebarRouteDataShared,
   {
     title: "Charts",
     items: [...chartsSidebarItems],
     showCount: true,
   },
-];
+]);
 
-export const sidebarComponentGroups: SidebarNavGroup[] = [
+export const sidebarComponentGroups: SidebarNavGroup[] = sortSidebarItems([
   {
     title: "Motion Lab",
     showCount: true,
@@ -679,7 +686,7 @@ export const sidebarComponentGroups: SidebarNavGroup[] = [
       },
     ],
   },
-];
+]);
 
 export const sidebarComponentsData: SidebarNavGroup[] = [
   ...sidebarRouteDataShared,

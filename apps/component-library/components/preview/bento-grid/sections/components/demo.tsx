@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "../responsive-grid.module.css";
 import { useState } from "react";
 
 import { BentoGrid } from "@zentauri-ui/zentauri-components/ui/bento-grid";
@@ -49,8 +50,8 @@ export function BentoGridDemo({
 
   if (animation === "none") {
     return (
-      <div className="w-full">
-        <BentoGrid cols={cols} gap={gap}>
+      <div className={styles.container}>
+        <BentoGrid className={styles.grid} cols={cols} gap={gap}>
           <BentoGrid.Item id="a" span={span} appearance={appearance}>
             <Tile title="Featured" body={`span ${span}`} />
           </BentoGrid.Item>
@@ -69,9 +70,14 @@ export function BentoGridDemo({
   }
 
   return (
-    <div className="w-full">
+    <div className={styles.container}>
       {toggleButton}
-      <BentoGridAnimated cols={cols} gap={gap} animation={animation}>
+      <BentoGridAnimated
+        className={styles.grid}
+        cols={cols}
+        gap={gap}
+        animation={animation}
+      >
         <BentoGridAnimated.Item
           key="a"
           id="a"

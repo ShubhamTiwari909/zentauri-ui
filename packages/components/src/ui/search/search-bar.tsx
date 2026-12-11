@@ -38,7 +38,7 @@ export const SearchBar = function SearchBar({
     >
       {leadingSlot ? (
         <span
-          className="pointer-events-none absolute left-3 top-1/2 z-1 flex -translate-y-1/2 text-slate-900 dark:text-slate-200 [&_svg]:size-4"
+          className="pointer-events-none absolute start-3 top-1/2 z-1 flex -translate-y-1/2 text-[color:var(--zui-fg-muted,#475569)] dark:text-[color:var(--zui-fg-muted-dark,#cbd5e1)] [&_svg]:size-[1.125rem]"
           aria-hidden
         >
           {leadingSlot}
@@ -56,7 +56,7 @@ export const SearchBar = function SearchBar({
         data-slot="search-bar-input"
         className={cn(
           inputVariants({ appearance, size: inputSize, ring, as: "input" }),
-          leadingSlot ? "pl-10" : null,
+          leadingSlot ? "ps-10" : null,
           inputClassName,
           "[&::-webkit-search-cancel-button]:hidden",
         )}
