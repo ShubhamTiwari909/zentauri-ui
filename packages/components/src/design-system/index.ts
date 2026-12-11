@@ -53,6 +53,7 @@ export * from "./modal";
 export * from "./network-status";
 export * from "./number-field";
 export * from "./rich-text-field";
+export * from "./filter-builder";
 export * from "./color-picker";
 export * from "./conversation-thread";
 export * from "./prompt-composer";

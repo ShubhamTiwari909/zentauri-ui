@@ -1,0 +1,55 @@
+{
+  "category": "Forms",
+  "title": "Filter Builder for React and Next.js",
+  "description": "Build a controlled tree of filter rules and nested AND or OR groups with text and choice fields.",
+  "keywords": [
+    "React filter builder",
+    "nested filters",
+    "AND OR query builder"
+  ],
+  "og": {
+    "title": "Filter Builder \u00b7 Zentauri UI",
+    "description": "Build a controlled tree of filter rules and nested AND or OR groups with text and choice fields.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Filter Builder \u00b7 Zentauri UI",
+    "description": "Build a controlled tree of filter rules and nested AND or OR groups with text and choice fields.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/filter-builder",
+  "headings": {
+    "h1": "Filter Builder",
+    "h2": [
+      "Create rules and groups",
+      "Apply and store filters",
+      "Common use cases",
+      "FAQ"
+    ]
+  },
+  "intro": "Build a controlled tree of filter rules and nested AND or OR groups with text and choice fields.",
+  "useCases": [
+    "Combine issue status and priority rules.",
+    "Save named views or store filters in a shareable URL."
+  ],
+  "faqs": [
+    {
+      "question": "Can I filter records on the server?",
+      "answer": "Yes. Validate the saved tree against the allowed fields, then use it to build your application query."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Create rules and groups",
+      "body": "Pass fields with an id and label. Add options to render a choice field with exact comparisons. Text fields also support Contains. Use All rules for AND and Any rule for OR. Each group can contain up to eight children. The builder supports three group levels and sixteen total nodes."
+    },
+    {
+      "heading": "Apply and store filters",
+      "body": "Pass the filter tree to matchesFilter with a function that reads a field from a record. Comparisons ignore case and surrounding spaces. Empty groups and blank rules are ignored. Store the controlled value as JSON and call parseFilterGroup with the allowed fields when restoring it from a URL or saved view. An invalid value returns null. For server code, import both helpers from @zentauri-ui/zentauri-components/ui/filter-builder/filters. The tree can also be translated to your own server query."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

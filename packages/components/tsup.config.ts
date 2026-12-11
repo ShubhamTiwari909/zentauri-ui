@@ -64,6 +64,7 @@ const uiComponentNames = [
   "bottom-navigation",
   "number-field",
   "rich-text-field",
+  "filter-builder",
   "color-picker",
   "conversation-thread",
   "prompt-composer",
@@ -361,6 +362,7 @@ export default defineConfig({
     // Keep pure graph helpers outside the directories marked as client entries.
     "graphs/change-impact-explorer": "src/ui/change-impact-explorer/graph.ts",
     "typography/reading-time": "src/ui/typography/reading-time.ts",
+    "ui/filter-builder/filters": "src/ui/filter-builder/filters.ts",
     "ui/rich-text-field/document": "src/ui/rich-text-field/document.ts",
     "ui/rich-text-field/content": "src/ui/rich-text-field/content.tsx",
     ...uiEntries,

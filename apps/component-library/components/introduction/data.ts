@@ -2,6 +2,13 @@ import { ComponentHighlight } from "./types";
 
 export const componentsData: ComponentHighlight[] = [
   {
+    id: "filter-builder",
+    name: "Filter Builder",
+    description:
+      "Compose nested filters with typed fields and AND or OR groups.",
+    href: "/preview/components/filter-builder",
+  },
+  {
     id: "glass-shatter",
     name: "Glass Shatter",
     description:

@@ -12,6 +12,10 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "Detail Panel":
+    "Open a record in a drawer with a scrollable body and persistent actions.",
+  "Issue Triage":
+    "Share a filtered workspace and edit issues from a table or board.",
   "Agent Workspace":
     "Compose an AI workspace with a conversation, tools, and source citations.",
   "Filter Bar": "Build shareable filters that stay in sync with the URL.",

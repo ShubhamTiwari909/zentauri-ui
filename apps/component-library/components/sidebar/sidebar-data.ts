@@ -62,6 +62,8 @@ export const sidebarRecipeGroup: SidebarNavGroup = {
   items: [
     { title: "Agent Workspace", href: "/preview/recipes/agent-workspace" },
     { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
+    { title: "Detail Panel", href: "/preview/recipes/detail-panel" },
+    { title: "Issue Triage", href: "/preview/recipes/issue-triage" },
     { title: "Gallery Lightbox", href: "/preview/recipes/gallery-lightbox" },
     { title: "Inbox", href: "/preview/recipes/inbox" },
     { title: "Saved Views", href: "/preview/recipes/saved-views" },
@@ -215,6 +217,7 @@ export const sidebarComponentGroups: SidebarNavGroup[] = sortSidebarItems([
     title: "Components",
     showCount: true,
     items: [
+      { title: "Filter Builder", href: "/preview/components/filter-builder" },
       {
         title: "Accordion",
         href: "/preview/components/accordion",

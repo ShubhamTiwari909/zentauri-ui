@@ -83,6 +83,11 @@
       "import": "./dist/typography/reading-time.mjs",
       "require": "./dist/typography/reading-time.js"
     },
+    "./ui/filter-builder/filters": {
+      "types": "./dist/ui/filter-builder/filters.d.ts",
+      "import": "./dist/ui/filter-builder/filters.mjs",
+      "require": "./dist/ui/filter-builder/filters.js"
+    },
     "./ui/rich-text-field/document": {
       "types": "./dist/ui/rich-text-field/document.d.ts",
       "import": "./dist/ui/rich-text-field/document.mjs",

@@ -3,6 +3,32 @@ import { catalogSearchExamples } from "./catalog-search-examples.mjs";
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
   ...catalogSearchExamples,
+  "filter-builder": {
+    tasks: [
+      "nested filters",
+      "filter builder",
+      "combine AND OR rules",
+      "advanced query builder",
+    ],
+    description: "Edit a controlled tree of filter rules and AND/OR groups.",
+    code: `"use client";
+import { useState } from "react";
+import { FilterBuilder, emptyFilterGroup, matchesFilter } from "@zentauri-ui/zentauri-components/ui/filter-builder";
+
+const fields = [{ id: "title", label: "Title" }];
+const issues = ["Restore saved filters", "Review mobile spacing"];
+
+export default function IssueFilters() {
+  const [filters, setFilters] = useState(emptyFilterGroup);
+  const visible = issues.filter(title => matchesFilter(filters, () => title));
+  return (
+    <div>
+      <FilterBuilder fields={fields} value={filters} onValueChange={setFilters} />
+      <ul>{visible.map(title => <li key={title}>{title}</li>)}</ul>
+    </div>
+  );
+}`,
+  },
   "rich-text-field": {
     tasks: [
       "rich text editor",

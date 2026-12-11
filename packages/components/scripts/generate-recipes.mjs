@@ -1,6 +1,55 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "detail-panel": {
+    description:
+      "Open a record in a keyboard-accessible side drawer with a scrollable body and persistent actions.",
+    tasks: ["open record details", "detail panel", "record drawer"],
+    componentDependencies: ["buttons", "drawer"],
+    docsPath: "/preview/recipes/detail-panel",
+    code: readFileSync(
+      new URL("../cli/recipes/detail-panel.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
+  "issue-triage": {
+    description:
+      "Triage issues in a table or board, share filters through the URL, save named views locally, and edit a rich text description. Copy Detail Panel alongside this file as detail-panel.tsx.",
+    tasks: [
+      "issue triage",
+      "issue tracker",
+      "switch between table and board",
+      "edit issue details",
+    ],
+    componentDependencies: [
+      "buttons",
+      "drawer",
+      "filter-builder",
+      "data-table",
+      "kanban-board",
+      "rich-text-field",
+    ],
+    hookDependencies: ["useLocalStorage", "useQueryState"],
+    peerDependencies: [
+      "framer-motion",
+      "react-icons",
+      "@tiptap/core",
+      "@tiptap/extension-code-block-lowlight",
+      "@tiptap/extension-link",
+      "@tiptap/extension-mathematics",
+      "@tiptap/pm",
+      "@tiptap/react",
+      "@tiptap/starter-kit",
+      "@tiptap/static-renderer",
+      "katex",
+      "lowlight",
+    ],
+    docsPath: "/preview/recipes/issue-triage",
+    code: readFileSync(
+      new URL("../cli/recipes/issue-triage.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "gallery-lightbox": {
     description:
       "Expand a gallery thumbnail into a keyboard-accessible viewer using a shared layout transition.",

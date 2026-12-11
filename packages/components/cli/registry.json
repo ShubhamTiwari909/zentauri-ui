@@ -43,6 +43,7 @@
     "empty-state",
     "field",
     "file-upload",
+    "filter-builder",
     "flashlight-mode",
     "follow-text",
     "gauge",
@@ -296,6 +297,7 @@
     "empty-state",
     "field",
     "file-upload",
+    "filter-builder",
     "flashlight-mode",
     "follow-text",
     "gauge",
@@ -514,6 +516,9 @@
       "popover"
     ],
     "dynamic-stepper": [
+      "buttons"
+    ],
+    "filter-builder": [
       "buttons"
     ],
     "month-picker": [

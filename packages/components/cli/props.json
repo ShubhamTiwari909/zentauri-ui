@@ -15527,6 +15527,56 @@
         }
       ]
     },
+    "filter-builder": {
+      "slug": "filter-builder",
+      "subcomponents": [
+        {
+          "name": "static:FilterBuilder",
+          "displayName": "FilterBuilder",
+          "propsType": "FilterBuilderProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "onValueChange",
+              "type": "(value: FilterGroup) => void",
+              "required": true,
+              "group": "controlled",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "FilterGroup",
+              "required": true,
+              "group": "controlled",
+              "description": "The controlled tree of filter groups and rules.",
+              "deprecated": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "fields",
+              "type": "readonly FilterField[]",
+              "required": true,
+              "group": "behavior",
+              "description": "Fields available to each rule. Fields with options use exact comparisons.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "flashlight-mode": {
       "slug": "flashlight-mode",
       "subcomponents": [
