@@ -1,0 +1,203 @@
+// The browser's own animation engine, the Web Animations API: there is nothing to install.
+
+/** One layer's animation: it holds its first and last keyframes before and after it plays. */
+const animate = (
+  target: Element,
+  keyframes: Keyframe[],
+  length: number,
+  delay = 0,
+  composite: CompositeOperation = "replace",
+) =>
+  target.animate(keyframes, {
+    duration: length,
+    delay,
+    fill: "both",
+    composite,
+  });
+
+/**
+ * A timeline: its layers' animations, paused, each padded to the timeline's length so they
+ * play, reverse and seek as one.
+ */
+function group(duration: number, animations: Animation[]) {
+  for (const animation of animations) {
+    const { delay = 0, duration: length = 0 } = animation.effect!.getTiming();
+    animation.effect!.updateTiming({
+      endDelay: duration - Number(delay) - Number(length),
+    });
+    animation.pause();
+  }
+  return {
+    duration,
+    get time() {
+      return Number(animations[0]?.currentTime ?? 0);
+    },
+    get rate() {
+      return animations[0]?.playbackRate ?? 1;
+    },
+    seek(time: number) {
+      for (const animation of animations) animation.currentTime = time;
+    },
+    play(rate = 1) {
+      for (const animation of animations) {
+        animation.playbackRate = rate;
+        animation.play();
+      }
+    },
+    pause() {
+      for (const animation of animations) animation.pause();
+    },
+    cancel() {
+      for (const animation of animations) animation.cancel();
+    },
+  };
+}
+
+type Timeline = ReturnType<typeof group>;
+
+const stage = document.querySelector<HTMLElement>(
+  '[data-ms-stage="event-ticket"]',
+)!;
+const el = (id: string) =>
+  stage.querySelector<HTMLElement>(`[data-ms-id="${id}"]`)!;
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export const timeline = group(1400, [
+  animate(
+    el("glow"),
+    [
+      { offset: 0, scale: 0.6, easing: "cubic-bezier(0, 0, 0.58, 1)" },
+      { offset: 1, scale: 1 },
+    ],
+    1200,
+  ),
+  animate(
+    el("glow"),
+    [
+      { offset: 0, opacity: 0, easing: "cubic-bezier(0, 0, 0.58, 1)" },
+      { offset: 1, opacity: 1 },
+    ],
+    800,
+  ),
+  animate(
+    el("ticket"),
+    [
+      {
+        offset: 0,
+        translate: "0px 120px",
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
+      { offset: 1, translate: "0px 0px" },
+    ],
+    800,
+    0,
+    "add",
+  ),
+  animate(
+    el("ticket"),
+    [
+      { offset: 0, opacity: 0, easing: "cubic-bezier(0, 0, 0.58, 1)" },
+      { offset: 1, opacity: 1 },
+    ],
+    400,
+  ),
+  animate(
+    el("ticket"),
+    [
+      { offset: 0, rotate: "4deg", easing: "cubic-bezier(0, 0, 0.58, 1)" },
+      { offset: 1, rotate: "-4deg" },
+    ],
+    900,
+  ),
+  animate(
+    el("title"),
+    [
+      { offset: 0, translate: "0px 16px" },
+      {
+        offset: 0.375,
+        translate: "0px 16px",
+        easing: "cubic-bezier(0, 0, 0.58, 1)",
+      },
+      { offset: 1, translate: "0px 0px" },
+    ],
+    800,
+    0,
+    "add",
+  ),
+  ...[
+    "title__0",
+    "title__1",
+    "title__2",
+    "title__3",
+    "title__4",
+    "title__5",
+    "title__6",
+    "title__7",
+    "title__8",
+    "title__9",
+    "title__10",
+  ].map((id, i) =>
+    animate(
+      el(id),
+      [
+        { offset: 0, opacity: 0 },
+        { offset: 0.5, opacity: 0, easing: "cubic-bezier(0, 0, 0.58, 1)" },
+        { offset: 1, opacity: 1 },
+      ],
+      600,
+      [0, 40, 80, 120, 160, 200, 240, 280, 320, 360, 400][i],
+    ),
+  ),
+  animate(
+    el("eyebrow"),
+    [
+      { offset: 0, opacity: 0 },
+      { offset: 0.571429, opacity: 0 },
+      { offset: 1, opacity: 1 },
+    ],
+    700,
+  ),
+  animate(
+    el("seat"),
+    [
+      { offset: 0, scale: 0 },
+      { offset: 0.7, scale: 0, easing: "cubic-bezier(0, 0, 0.58, 1)" },
+      { offset: 1, scale: 1 },
+    ],
+    1000,
+  ),
+  animate(
+    el("seat"),
+    [
+      { offset: 0, backgroundColor: "#241b3d" },
+      {
+        offset: 0.714286,
+        backgroundColor: "#241b3d",
+        easing: "cubic-bezier(0.42, 0, 0.58, 1)",
+      },
+      { offset: 1, backgroundColor: "#ff6a3d" },
+    ],
+    1400,
+  ),
+  animate(
+    el("seat-label"),
+    [
+      { offset: 0, opacity: 0 },
+      { offset: 0.809524, opacity: 0, easing: "cubic-bezier(0, 0, 0.58, 1)" },
+      { offset: 1, opacity: 1 },
+    ],
+    1050,
+  ),
+]);
+
+// Respect reduced motion: show the finished state without animating.
+if (reduced) {
+  timeline.seek(timeline.duration);
+} else {
+  timeline.play();
+}
+
+/** Stop the animation: the elements go back to their own styles. */
+export function destroy() {
+  timeline.cancel();
+}

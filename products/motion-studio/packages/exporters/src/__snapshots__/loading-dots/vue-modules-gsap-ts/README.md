@@ -1,0 +1,41 @@
+# Loading dots
+
+Exported from Motion Studio: a Vue component, styled with CSS Modules, animated with GSAP 3.15.1, written in TypeScript. It plays when the component mounts, and on unmount stops and removes every style it set.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`, after type-checking; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Install the engine: `npm install gsap@3.15.1`
+2. Copy `src/LoadingDots.vue` and `src/scripts/loading-dots.ts`.
+3. Your bundler needs CSS Modules, which Vite and most other bundlers support.
+
+```vue
+<script setup>
+import LoadingDots from "./LoadingDots.vue";
+</script>
+
+<template>
+  <LoadingDots />
+</template>
+```
+
+## Files
+
+- `src/scripts/loading-dots.ts`: The animation, an ES module. It exports `play(stage)`, which returns what stops it.
+- `src/LoadingDots.vue`: The component, with its CSS module. It plays once mounted and stops before unmounting.
+- `src/main.ts`: Mounts the component into the page.
+- `src/index.css`: Centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.ts`: Vite, with Vue.
+- `tsconfig.json`: TypeScript settings, strict. vue-tsc checks the components too.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation.

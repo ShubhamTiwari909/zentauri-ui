@@ -1,0 +1,147 @@
+/*
+ * Loading dots: the animation, as CSS keyframes. The browser plays it with no
+ * script; selectors use the layers' data attributes, so it works whatever styles them.
+ */
+
+/* Plays on load. */
+@keyframes ms-loading-dots-load-1 {
+  0% {
+    translate: 0px 0px;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  50% {
+    translate: 0px -40px;
+    animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ms-loading-dots-load-2 {
+  0% {
+    translate: 0px 0px;
+  }
+  20% {
+    translate: 0px 0px;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  60% {
+    translate: 0px -40px;
+    animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ms-loading-dots-load-3 {
+  0% {
+    translate: 0px 0px;
+  }
+  33.3333% {
+    translate: 0px 0px;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  66.6667% {
+    translate: 0px -40px;
+    animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ms-loading-dots-load-4 {
+  0% {
+    background-color: #7c8cff;
+  }
+  20% {
+    background-color: #7c8cff;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  60% {
+    background-color: #ff7ab6;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    background-color: #7c8cff;
+  }
+}
+
+@keyframes ms-loading-dots-load-5 {
+  0% {
+    scale: 1;
+  }
+  33.3333% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  66.6667% {
+    scale: 1.25;
+    animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes ms-loading-dots-load-6 {
+  0% {
+    opacity: 0.4;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  50% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+
+[data-ms-stage="loading-dots"] [data-ms-id="dot-1"] {
+  animation: ms-loading-dots-load-1 600ms linear 0ms both;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: add;
+}
+
+[data-ms-stage="loading-dots"] [data-ms-id="dot-2"] {
+  animation:
+    ms-loading-dots-load-2 750ms linear 0ms both,
+    ms-loading-dots-load-4 750ms linear 0ms both;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: add, replace;
+}
+
+[data-ms-stage="loading-dots"] [data-ms-id="dot-3"] {
+  animation:
+    ms-loading-dots-load-3 900ms linear 0ms both,
+    ms-loading-dots-load-5 900ms linear 0ms both;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: add, replace;
+}
+
+[data-ms-stage="loading-dots"] [data-ms-id="label"] {
+  animation: ms-loading-dots-load-6 1200ms linear 0ms both;
+}
+
+/* Visitors who ask for reduced motion see the finished state at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-ms-stage="loading-dots"] [data-ms-id="dot-1"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="loading-dots"] [data-ms-id="dot-2"] {
+    animation-duration: 0s, 0s;
+    animation-delay: 0s, 0s;
+  }
+  [data-ms-stage="loading-dots"] [data-ms-id="dot-3"] {
+    animation-duration: 0s, 0s;
+    animation-delay: 0s, 0s;
+  }
+  [data-ms-stage="loading-dots"] [data-ms-id="label"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}

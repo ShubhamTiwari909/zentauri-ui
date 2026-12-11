@@ -1,0 +1,118 @@
+.ms-product-card {
+  position: relative;
+  width: 1440px;
+  height: 900px;
+  max-width: none;
+  padding: 0;
+  overflow: clip;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.ms-product-card__backdrop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  box-sizing: border-box;
+  background-color: #eef1f6;
+}
+
+.ms-product-card__card {
+  position: absolute;
+  left: 460px;
+  top: 140px;
+  width: 520px;
+  height: 620px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 24px;
+}
+
+.ms-product-card__photo {
+  position: absolute;
+  left: 492px;
+  top: 172px;
+  width: 456px;
+  height: 300px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: 50% 65%;
+  filter: brightness(1.05) saturate(1.15) grayscale(var(--ms-grayscale, 0));
+}
+
+.ms-product-card__title {
+  position: absolute;
+  left: 492px;
+  top: 504px;
+  width: 360px;
+  height: 48px;
+  box-sizing: border-box;
+  margin: 0;
+  max-width: none;
+  color: #10131a;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-align: start;
+  white-space: pre-wrap;
+  text-wrap-style: auto;
+  hyphens: manual;
+}
+
+.ms-product-card__was-price {
+  position: absolute;
+  left: 492px;
+  top: 568px;
+  width: 120px;
+  height: 32px;
+  box-sizing: border-box;
+  margin: 0;
+  max-width: none;
+  color: #8b93a5;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-align: start;
+  white-space: pre-wrap;
+  text-wrap-style: auto;
+  hyphens: manual;
+  text-decoration-line: line-through;
+}
+
+.ms-product-card__badge {
+  position: absolute;
+  left: 836px;
+  top: 584px;
+  width: 112px;
+  height: 112px;
+  box-sizing: border-box;
+  background-color: #ff5a3c;
+  border-radius: 50%;
+}
+
+.ms-product-card__price {
+  position: absolute;
+  left: 852px;
+  top: 622px;
+  width: 80px;
+  height: 36px;
+  box-sizing: border-box;
+  margin: 0;
+  max-width: none;
+  color: #ffffff;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-align: start;
+  white-space: pre-wrap;
+  text-wrap-style: auto;
+  hyphens: manual;
+}

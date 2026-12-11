@@ -1,0 +1,19 @@
+{
+  "name": "hero-entrance-vanilla-css-motion-ts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hero entrance, exported from Motion Studio.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "motion": "15.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

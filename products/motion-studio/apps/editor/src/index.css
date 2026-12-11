@@ -1,0 +1,94 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+/*
+ * Nordlys: a polar-night instrument panel. Panels in Polar Night, text in Frost White, and one
+ * Aurora Green accent for keys, selection, focus and the primary action. The playhead and current
+ * time are Frost White; errors are Aurora Rose. Every other tone is Polar Night mixed toward
+ * Frost White (or black, for the well), so the panel reads as one material.
+ */
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", monospace;
+
+  --color-surface: #0b1426;
+  --color-well: #030712;
+  --color-raised: #131c2e;
+  --color-row-hover: #1b2436;
+  --color-rule: #2a3445;
+  --color-rule-faint: #1d2638;
+  --color-rule-strong: #4e5766;
+  --color-ink: #eef2f6;
+  --color-ink-soft: #989fa9;
+  --color-accent: #3df5a6;
+  --color-accent-tint: #1c504c;
+  /* Frost White, reserved for time: the playhead, its flag and the current-time readout. */
+  --color-time: #eef2f6;
+  /* Aurora Rose: errors, invalid fields, compatibility warnings and destructive hovers only. */
+  --color-error: #ff7a93;
+
+  --radius-control: 3px;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1rem;
+  --text-body: 0.8125rem;
+  --text-body--line-height: 1.25rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* Native controls (selects, checkboxes, colour pickers, scrollbars) draw for a dark panel. */
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-accent);
+    accent-color: var(--color-accent);
+  }
+
+  ::selection {
+    background: var(--color-accent-tint);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rule-strong) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility label-caps {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 650;
+  font-stretch: 78%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}

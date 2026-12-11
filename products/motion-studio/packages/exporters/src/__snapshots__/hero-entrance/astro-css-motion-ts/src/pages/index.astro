@@ -1,0 +1,29 @@
+---
+import HeroEntrance from "../components/HeroEntrance.astro";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hero entrance</title>
+  </head>
+  <body>
+    <HeroEntrance />
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+  }
+</style>

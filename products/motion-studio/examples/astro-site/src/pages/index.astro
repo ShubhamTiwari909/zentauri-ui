@@ -1,0 +1,54 @@
+---
+import Article from "../layouts/Article.astro";
+// Copied from the Scroll story export (Astro, CSS, GSAP, TypeScript), as its README says,
+// with its script beside it in src/exported/scripts.
+import ScrollStory from "../exported/components/ScrollStory.astro";
+---
+
+<Article title="How a chart learns to draw itself">
+  <section>
+    <p>
+      A chart that appears all at once asks the reader to take it in all at once. A chart that
+      draws as you reach it gives each part a moment: the axis first, then the line, then the
+      point that matters.
+    </p>
+    <p>
+      The figure below is an animation exported from Motion Studio. Its underline and icons draw
+      in when the page loads. Scroll on, and the chart's line draws with your scroll while its
+      panel rises; the badge pops when it comes into view.
+    </p>
+    <p>
+      Nothing about it is special to this site. The component and its script were copied in as
+      they were exported, and placed in the middle of this article like any other figure.
+    </p>
+  </section>
+
+  <div class="figure">
+    <ScrollStory />
+  </div>
+
+  <section>
+    <h2>Why scroll, not time</h2>
+    <p>
+      Tying the line to the scroll hands the pace to the reader. Someone skimming sees the line
+      finish as they pass; someone reading closely can stop half-way and see the chart half-drawn,
+      exactly where the text is.
+    </p>
+    <p>
+      Readers who ask their system for reduced motion see the finished chart straight away, and
+      the article reads the same.
+    </p>
+    <p>
+      The rest of this page is here to give the figure room to scroll past the top of the window,
+      as a real article would.
+    </p>
+  </section>
+
+  <section>
+    <h2>Further reading</h2>
+    <p>
+      The Motion Studio docs describe scroll timelines, in-view timelines and pinned scroll, and
+      how each one is exported for GSAP and Motion.
+    </p>
+  </section>
+</Article>

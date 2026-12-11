@@ -1,0 +1,37 @@
+# Event ticket
+
+Exported from Motion Studio: a Svelte component, styled with Tailwind CSS v4 utility classes, animated with CSS keyframes, written in JavaScript. Its stylesheet plays it once on load, with no script.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Copy `src/EventTicket.svelte` and `src/EventTicket.animation.css`.
+2. Your project needs Tailwind CSS v4: the classes are standard utilities and arbitrary values.
+
+```svelte
+<script>
+  import EventTicket from "./EventTicket.svelte";
+</script>
+
+<EventTicket />
+```
+
+## Files
+
+- `src/EventTicket.animation.css`: The animation, as CSS keyframes: the browser plays it, with no script for load timelines.
+- `src/EventTicket.svelte`: The component, styled with Tailwind utility classes. It imports the stylesheet that plays it.
+- `src/main.js`: Mounts the component into the page.
+- `src/index.css`: Loads Tailwind and centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.js`: Vite, with Svelte and Tailwind.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation.

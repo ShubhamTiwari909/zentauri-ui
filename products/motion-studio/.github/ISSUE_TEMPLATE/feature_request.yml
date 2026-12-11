@@ -1,0 +1,31 @@
+name: Feature request
+description: Something you'd like to animate, preview or export that Motion Studio can't do yet.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you're trying to do
+      description: The animation or the result you're after, and where it will run. This matters more than the control you'd like.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What happens today
+      description: How you'd do it now, or where Motion Studio stops you.
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: Optional. In the editor, in the project file, or in exported code.
+  - type: checkboxes
+    id: targets
+    attributes:
+      label: Export targets it matters for
+      options:
+        - label: Vanilla
+        - label: React
+        - label: Astro
+        - label: GSAP
+        - label: Motion

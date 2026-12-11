@@ -1,0 +1,82 @@
+name: Bug report
+description: Something in the editor, a preview or an export doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a security problem, don't open an issue: follow SECURITY.md instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - The editor (layers, canvas, inspector, timeline)
+        - A preview (the Reference, GSAP or Motion engine plays it differently)
+        - Try mode
+        - An export (the code, or how it runs)
+        - The offline app (installing, updates)
+        - The docs
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Starting from a sample or a new project, if you can.
+      placeholder: |
+        1. Open the Pricing card sample
+        2. Select …
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Export framework
+      description: For export problems.
+      options: ["Not an export problem", "Vanilla", "React", "Astro"]
+  - type: dropdown
+    id: styling
+    attributes:
+      label: Export styling
+      options: ["Not an export problem", "CSS", "Tailwind v4"]
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine
+      description: The export's engine, or the preview that misbehaves.
+      options: ["Not engine-specific", "Reference", "GSAP", "Motion"]
+  - type: dropdown
+    id: language
+    attributes:
+      label: Export language
+      options: ["Not an export problem", "JavaScript", "TypeScript"]
+  - type: textarea
+    id: project-file
+    attributes:
+      label: Project file
+      description: |
+        Attach a `.motionstudio.json` that shows the problem (Save in the editor downloads one), or paste the smallest part of it that does. Remove anything private first, including embedded images.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      placeholder: Chrome 140 on macOS 26
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Which editor
+      options:
+        - Running locally with pnpm dev
+        - A production build
+        - Other (say where in the description)

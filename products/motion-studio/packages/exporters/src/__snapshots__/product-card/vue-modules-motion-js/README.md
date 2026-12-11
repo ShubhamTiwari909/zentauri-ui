@@ -1,0 +1,40 @@
+# Product card
+
+Exported from Motion Studio: a Vue component, styled with CSS Modules, animated with Motion 15.0.1, written in JavaScript. It plays when the component mounts, and on unmount stops and returns elements to their starting state.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Install the engine: `npm install motion@15.0.1`
+2. Copy `src/ProductCard.vue` and `src/scripts/product-card.js`.
+3. Your bundler needs CSS Modules, which Vite and most other bundlers support.
+
+```vue
+<script setup>
+import ProductCard from "./ProductCard.vue";
+</script>
+
+<template>
+  <ProductCard />
+</template>
+```
+
+## Files
+
+- `src/scripts/product-card.js`: The animation, an ES module. It exports `play(stage)`, which returns what stops it.
+- `src/ProductCard.vue`: The component, with its CSS module. It plays once mounted and stops before unmounting.
+- `src/main.js`: Mounts the component into the page.
+- `src/index.css`: Centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.js`: Vite, with Vue.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation.

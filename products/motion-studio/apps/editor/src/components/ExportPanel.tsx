@@ -1,0 +1,427 @@
+import type { Project } from "@motion-studio/core";
+import {
+  DEFAULT_EXPORT_OPTIONS,
+  EXPORT_TARGETS,
+  exportProject,
+  formatBundle,
+  GSAP_VERSION,
+  MOTION_VERSION,
+  zipBundle,
+  type Engine,
+  type ExportBundle,
+  type ExportFile,
+  type ExportOptions,
+  type Framework,
+  type Language,
+  type Styling,
+} from "@motion-studio/exporters";
+import { Check, Copy, Download, FileArchive, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useSessionStore } from "../state/session-store";
+
+const FRAMEWORKS: { id: Framework; label: string }[] = [
+  { id: "vanilla", label: "Vanilla" },
+  { id: "react", label: "React" },
+  { id: "vue", label: "Vue" },
+  { id: "svelte", label: "Svelte" },
+  { id: "astro", label: "Astro" },
+];
+const STYLINGS: { id: Styling; label: string }[] = [
+  { id: "css", label: "CSS" },
+  { id: "tailwind", label: "Tailwind v4" },
+  { id: "modules", label: "CSS Modules" },
+];
+
+/** Does the framework export with this styling? CSS Modules suit React and Vue (ADR 0021). */
+const supports = (framework: Framework, styling: Styling) =>
+  EXPORT_TARGETS.some((target) => target.framework === framework && target.styling === styling);
+const frameworkName = (framework: Framework) =>
+  FRAMEWORKS.find((option) => option.id === framework)?.label ?? framework;
+const ENGINES: { id: Engine; label: string }[] = [
+  { id: "gsap", label: `GSAP ${GSAP_VERSION}` },
+  { id: "motion", label: `Motion ${MOTION_VERSION}` },
+  { id: "waapi", label: "Web Animations" },
+  { id: "keyframes", label: "CSS keyframes" },
+];
+const LANGUAGES: { id: Language; label: string }[] = [
+  { id: "js", label: "JavaScript" },
+  { id: "ts", label: "TypeScript" },
+];
+
+/** The last export choices, remembered on this device (a preference, not part of the project). */
+const OPTIONS_KEY = "motion-studio:export-options";
+function loadOptions(): ExportOptions {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(OPTIONS_KEY) ?? "null",
+    ) as Partial<ExportOptions> | null;
+    const pick = <T extends string>(list: { id: T }[], value: T | undefined, fallback: T) =>
+      list.some((option) => option.id === value) ? value! : fallback;
+    const framework = pick(FRAMEWORKS, saved?.framework, DEFAULT_EXPORT_OPTIONS.framework);
+    const styling = pick(STYLINGS, saved?.styling, DEFAULT_EXPORT_OPTIONS.styling);
+    return {
+      framework,
+      styling: supports(framework, styling) ? styling : "css",
+      engine: pick(ENGINES, saved?.engine, DEFAULT_EXPORT_OPTIONS.engine),
+      language: pick(LANGUAGES, saved?.language, DEFAULT_EXPORT_OPTIONS.language),
+    };
+  } catch {
+    return DEFAULT_EXPORT_OPTIONS;
+  }
+}
+
+function Choice<T extends string>({
+  label,
+  name,
+  value,
+  options,
+  onChange,
+  unavailable = () => null,
+}: {
+  label: string;
+  name: string;
+  value: T;
+  options: { id: T; label: string }[];
+  onChange: (value: T) => void;
+  /** Why an option can't be chosen with the other choices, or null when it can. */
+  unavailable?: (id: T) => string | null;
+}) {
+  return (
+    <fieldset className="contents">
+      <legend className="sr-only">{label}</legend>
+      <span className="label-caps" aria-hidden>
+        {label}
+      </span>
+      <div className="flex w-fit overflow-hidden rounded-control border border-rule">
+        {options.map((option, index) => {
+          const reason = unavailable(option.id);
+          return (
+            <label
+              key={option.id}
+              title={reason ?? undefined}
+              className={`relative cursor-pointer px-3 py-1 text-label font-semibold text-ink hover:bg-row-hover has-checked:bg-ink has-checked:text-surface has-disabled:cursor-not-allowed has-disabled:text-ink-soft/50 has-disabled:hover:bg-transparent has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent ${
+                index > 0 ? "border-l border-rule" : ""
+              }`}
+            >
+              <input
+                type="radio"
+                name={name}
+                value={option.id}
+                checked={value === option.id}
+                disabled={reason !== null}
+                onChange={() => onChange(option.id)}
+                className="sr-only"
+              />
+              {option.label}
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+function download(name: string, data: BlobPart, type: string) {
+  const url = URL.createObjectURL(new Blob([data], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+const baseName = (path: string) => path.split("/").at(-1)!;
+const folderOf = (path: string) => path.split("/").slice(0, -1).join("/");
+
+/** Files by folder, the project root first, then folders in path order. */
+function folders(files: ExportFile[]) {
+  const groups = new Map<string, ExportFile[]>();
+  const sorted = [...files].sort((a, b) => {
+    const depth = folderOf(a.path).localeCompare(folderOf(b.path));
+    return depth !== 0 ? depth : a.path.localeCompare(b.path);
+  });
+  for (const file of sorted) {
+    const folder = folderOf(file.path);
+    groups.set(folder, [...(groups.get(folder) ?? []), file]);
+  }
+  return [...groups];
+}
+
+type Result = {
+  project: Project;
+  options: ExportOptions;
+  bundle: ExportBundle;
+  formatted: boolean;
+};
+
+/**
+ * The export side sheet: a runnable project for the current animation, formatted with Prettier.
+ * Browse its files, copy or download one, or download the whole project as a ZIP. Esc closes
+ * it. It doesn't block the editor.
+ */
+/** Names as a sentence lists them: "A", "A and B", "A, B and C". */
+const spoken = (names: string[]) =>
+  names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+
+export function ExportPanel({ project }: { project: Project }) {
+  const setExportOpen = useSessionStore((state) => state.setExportOpen);
+  const [result, setResult] = useState<Result | null>(null);
+  const [options, setOptions] = useState<ExportOptions>(loadOptions);
+  const [active, setActive] = useState<string | null>(null);
+  const [copied, setCopied] = useState<string | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const raw = exportProject(project, options);
+    formatBundle(raw)
+      .then((bundle) => !cancelled && setResult({ project, options, bundle, formatted: true }))
+      .catch(() => !cancelled && setResult({ project, options, bundle: raw, formatted: false }));
+    return () => {
+      cancelled = true;
+    };
+  }, [project, options]);
+
+  const choose = (next: Partial<ExportOptions>) => {
+    const merged = { ...options, ...next };
+    // A framework that doesn't take the current styling (CSS Modules) falls back to plain CSS.
+    if (!supports(merged.framework, merged.styling)) merged.styling = "css";
+    setOptions(merged);
+    setActive(null);
+    localStorage.setItem(OPTIONS_KEY, JSON.stringify(merged));
+  };
+
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setExportOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [setExportOpen]);
+
+  // A result for an older version of the project counts as still formatting.
+  const ready = result?.project === project && result.options === options ? result : null;
+  const bundle = ready?.bundle ?? null;
+  // The animation leads: animation.js for Vanilla, the component for React, the script elsewhere.
+  const file =
+    bundle?.files.find((candidate) => candidate.path === active) ??
+    bundle?.files.find((candidate) => candidate.path === bundle.main) ??
+    bundle?.files[0];
+  const blocked = bundle?.issues.some((issue) => issue.support === "none") ?? false;
+  const plays = {
+    gsap: "GSAP plays",
+    motion: "Motion plays",
+    waapi: "The browser's Web Animations API plays",
+    keyframes: "CSS keyframes play",
+  }[options.engine];
+  const lines = file?.contents.replace(/\n$/, "").split("\n") ?? [];
+  const buildFree = bundle?.buildFree ?? false;
+
+  const copy = async (target: ExportFile) => {
+    await navigator.clipboard.writeText(target.contents);
+    setCopied(target.path);
+    setTimeout(() => setCopied((current) => (current === target.path ? null : current)), 1600);
+  };
+
+  return (
+    <aside
+      aria-labelledby="export-heading"
+      className="absolute inset-y-0 right-0 z-20 flex w-[min(50rem,100%)] flex-col border-l border-rule bg-surface"
+    >
+      <div className="flex h-10 shrink-0 items-center border-b border-rule px-4">
+        <h2 id="export-heading" className="font-semibold">
+          Export{" "}
+          {bundle && <span className="font-mono text-label text-ink-soft">· {bundle.name}/</span>}
+        </h2>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={() => setExportOpen(false)}
+          aria-label="Close export"
+          title="Close (Esc)"
+          className="ml-auto grid size-7 place-items-center rounded-control hover:bg-row-hover"
+        >
+          <X size={14} strokeWidth={1.75} aria-hidden />
+        </button>
+      </div>
+
+      <div className="grid shrink-0 grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 border-b border-rule px-4 py-3">
+        <Choice
+          label="Framework"
+          name="export-framework"
+          value={options.framework}
+          options={FRAMEWORKS}
+          onChange={(framework) => choose({ framework })}
+        />
+        <Choice
+          label="Styling"
+          name="export-styling"
+          value={options.styling}
+          options={STYLINGS}
+          onChange={(styling) => choose({ styling })}
+          unavailable={(styling) =>
+            supports(options.framework, styling)
+              ? null
+              : `${frameworkName(options.framework)} exports use CSS or Tailwind; CSS Modules are for React and Vue.`
+          }
+        />
+        <Choice
+          label="Engine"
+          name="export-engine"
+          value={options.engine}
+          options={ENGINES}
+          onChange={(engine) => choose({ engine })}
+        />
+        <Choice
+          label="Language"
+          name="export-language"
+          value={options.language}
+          options={LANGUAGES}
+          onChange={(language) => choose({ language })}
+        />
+      </div>
+
+      <p className="shrink-0 border-b border-rule px-4 py-2.5 text-label">
+        {bundle && bundle.issues.length > 0 ? (
+          bundle.issues.map((issue) => (
+            <span key={issue.feature} className="block text-error">
+              {issue.message}
+            </span>
+          ))
+        ) : (
+          <span className="text-ink-soft">
+            {plays} everything in this project as the preview shows it.
+            {(options.engine === "waapi" || options.engine === "keyframes") &&
+              " There is nothing to install."}
+            {bundle && bundle.install.length > 0 && (
+              <>
+                {" "}
+                To add it to an existing project:{" "}
+                <code className="font-mono text-ink">npm install {bundle.install.join(" ")}</code>
+              </>
+            )}
+          </span>
+        )}
+        {bundle && bundle.leftOut.layers.length > 0 && (
+          <span className="block text-ink-soft">
+            Hidden, so not exported: {spoken(bundle.leftOut.layers)}.
+            {bundle.leftOut.timelines.length > 0 &&
+              ` ${spoken(bundle.leftOut.timelines)} ${bundle.leftOut.timelines.length === 1 ? "is" : "are"} left out too, as a hidden layer triggers ${bundle.leftOut.timelines.length === 1 ? "it" : "them"}.`}
+          </span>
+        )}
+      </p>
+
+      <div className="grid min-h-0 flex-1 grid-cols-[13rem_minmax(0,1fr)]">
+        <nav aria-label="Files" className="min-h-0 overflow-y-auto border-r border-rule py-2">
+          <div role="tablist" aria-orientation="vertical" aria-label="Files">
+            {folders(bundle?.files ?? []).map(([folder, files]) => (
+              <div key={folder || "root"} className="mb-1">
+                {folder && (
+                  <p className="truncate px-4 pt-2 pb-1 font-mono text-label text-ink-soft">
+                    {folder}/
+                  </p>
+                )}
+                {files.map((candidate) => {
+                  const selected = candidate.path === file?.path;
+                  return (
+                    <button
+                      key={candidate.path}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-label={candidate.path}
+                      title={candidate.path}
+                      onClick={() => setActive(candidate.path)}
+                      style={{ paddingLeft: 16 + (folder ? 12 : 0) }}
+                      className={`flex h-7 w-full items-center truncate pr-3 text-left font-mono text-label ${
+                        selected
+                          ? "text-accent ring-1 ring-accent ring-inset"
+                          : "text-ink hover:bg-row-hover"
+                      }`}
+                    >
+                      {baseName(candidate.path)}
+                      {candidate.path === bundle?.main && (
+                        <span className="ml-auto pl-2 label-caps text-accent">Main</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </nav>
+
+        <div className="flex min-h-0 flex-col">
+          <div className="flex h-9 shrink-0 items-center gap-1 border-b border-rule pr-2 pl-4">
+            <span className="truncate font-mono text-label text-ink">{file?.path ?? ""}</span>
+            {file && (
+              <div className="ml-auto flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => void copy(file)}
+                  className="flex h-7 items-center gap-1.5 rounded-control px-2 text-label font-semibold hover:bg-row-hover"
+                >
+                  {copied === file.path ? (
+                    <Check size={13} strokeWidth={2} aria-hidden />
+                  ) : (
+                    <Copy size={13} strokeWidth={1.75} aria-hidden />
+                  )}
+                  {copied === file.path ? "Copied" : "Copy"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => download(baseName(file.path), file.contents, "text/plain")}
+                  className="flex h-7 items-center gap-1.5 rounded-control px-2 text-label font-semibold hover:bg-row-hover"
+                >
+                  <Download size={13} strokeWidth={1.75} aria-hidden />
+                  Download
+                </button>
+              </div>
+            )}
+          </div>
+          <div
+            role="tabpanel"
+            aria-label={file?.path ?? "Loading"}
+            className="min-h-0 flex-1 overflow-auto bg-raised"
+          >
+            {!ready ? (
+              <p className="p-4 text-ink-soft">Formatting with Prettier…</p>
+            ) : (
+              <div className="flex min-w-fit py-3 font-mono text-label leading-5 [font-variant-ligatures:none]">
+                <pre
+                  aria-hidden
+                  className="sticky left-0 shrink-0 border-r border-rule-faint bg-raised pr-3 pl-4 text-right text-ink-soft/70 select-none"
+                >
+                  {lines.map((_, index) => index + 1).join("\n")}
+                </pre>
+                <pre className="pr-4 pl-3 text-ink">
+                  <code>{file?.contents}</code>
+                </pre>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-3 border-t border-rule px-4 py-3">
+        <p className="text-label text-ink-soft">
+          {ready && !ready.formatted
+            ? "Prettier didn't load, so these files are unformatted. They still run."
+            : buildFree
+              ? "Unzip and run npm run dev, or serve the folder with any static server. Nothing to build."
+              : "Unzip, then npm install and npm run dev. The README explains how to use it in your own project."}
+        </p>
+        <button
+          type="button"
+          disabled={!bundle || blocked}
+          onClick={() =>
+            bundle && download(`${bundle.name}.zip`, zipBundle(bundle), "application/zip")
+          }
+          className="ml-auto flex h-8 shrink-0 items-center gap-2 rounded-control bg-accent px-3 text-label font-semibold text-surface hover:bg-accent/85 disabled:opacity-50"
+        >
+          <FileArchive size={14} strokeWidth={1.75} aria-hidden />
+          Download ZIP · {bundle?.files.length ?? ""} files
+        </button>
+      </div>
+    </aside>
+  );
+}

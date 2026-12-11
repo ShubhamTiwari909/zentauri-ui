@@ -1,0 +1,58 @@
+{
+  "name": "@motion-studio/exporters",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Turns Motion Studio projects into runnable Vanilla, React or Astro code with CSS or Tailwind, GSAP or Motion, JavaScript or TypeScript.",
+  "keywords": [
+    "animation",
+    "code-generation",
+    "gsap",
+    "motion",
+    "react",
+    "astro",
+    "tailwind"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "eslint src",
+    "test": "vitest run",
+    "check-types": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@motion-studio/core": "workspace:*",
+    "@motion-studio/engines": "workspace:*",
+    "fflate": "^0.8.4",
+    "prettier": "^3.10.2"
+  },
+  "devDependencies": {
+    "@motion-studio/fixtures": "workspace:*",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "tsdown": "0.23.9",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

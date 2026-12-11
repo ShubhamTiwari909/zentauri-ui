@@ -1,0 +1,2447 @@
+import { z } from "zod";
+/**
+ * Product identity in one place. "Motion Studio" is a working name until the
+ * name and trademark check is done, so nothing else should hard-code it.
+ */
+export declare const BRAND: {
+  readonly name: "Motion Studio";
+  readonly projectFileExtension: ".motionstudio.json";
+};
+/**
+ * The closed list of animatable properties in schema v0 (ADR 0001).
+ * Units are fixed per property in v0, so tracks carry no unit field.
+ * Transforms always compose in TRANSFORM_ORDER, whatever order tracks appear in.
+ */
+export declare const PROPERTIES: {
+  readonly opacity: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 1;
+  };
+  readonly x: {
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly default: 0;
+  };
+  readonly y: {
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly default: 0;
+  };
+  readonly scale: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly default: 1;
+  };
+  readonly rotate: {
+    readonly kind: "number";
+    readonly unit: "deg";
+    readonly default: 0;
+  };
+  readonly backgroundColor: {
+    readonly kind: "color";
+    readonly default: "#00000000";
+  };
+  /** How much of a path's stroke is drawn, 0 to 1 (schema v5). Paths only. */
+  readonly draw: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 1;
+  };
+  /**
+   * A path's outline, as SVG path data (schema v5): keys morph number by number, so every key of
+   * a track shares one template (the same commands and point count). Paths only.
+   */
+  readonly shape: {
+    readonly kind: "path";
+    readonly default: "";
+  };
+  /**
+   * Filters (schema v6), for any layer. Each animates its own CSS variable, which the layer's
+   * filter reads (FILTER_VARS), so the four can play on independent keys.
+   */
+  readonly blur: {
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly min: 0;
+    readonly max: 200;
+    readonly default: 0;
+  };
+  readonly brightness: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 3;
+    readonly default: 1;
+  };
+  readonly saturate: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 3;
+    readonly default: 1;
+  };
+  readonly grayscale: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 0;
+  };
+  /**
+   * Progress along a path layer (schema v6), 0 at its start to 1 at its end; the track names the
+   * path. It plays as X and Y (and Rotate when the layer turns with the path): see path-follow.
+   */
+  readonly along: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 0;
+  };
+};
+type PropertySpec = {
+  kind: "number";
+  unit: "px" | "deg" | "none";
+  min?: number;
+  max?: number;
+  default: number;
+} | {
+  kind: "color";
+  default: string;
+} | {
+  kind: "path";
+  default: string;
+};
+type AnimatableProperty = keyof typeof PROPERTIES;
+export declare const ANIMATABLE_PROPERTIES: [AnimatableProperty, ...AnimatableProperty[]];
+/** The animatable filters, and the CSS variable each one plays through. */
+export declare const FILTER_VARS: {
+  readonly blur: "--ms-blur";
+  readonly brightness: "--ms-brightness";
+  readonly saturate: "--ms-saturate";
+  readonly grayscale: "--ms-grayscale";
+};
+type FilterProperty = keyof typeof FILTER_VARS;
+export declare const isFilterProperty: (property: string) => property is FilterProperty;
+/** translate → rotate → scale, fixed so every engine composes transforms identically. */
+export declare const TRANSFORM_ORDER: readonly ["x", "y", "rotate", "scale"];
+/** Current schema version. Bump only with a migration in migrate.ts. */
+export declare const SCHEMA_VERSION = 7;
+/** v0 accepts hex colours only: #rgb, #rrggbb or #rrggbbaa. Interpolated in sRGB. */
+export declare const ColorSchema: z.ZodString;
+/**
+ * A damped spring (schema v4), in Motion's terms. The segment follows the spring's motion in
+ * real time from its start key toward its end key, and lands on the end key when the segment
+ * ends. A segment shorter than the spring's settle time cuts the last of the settle short.
+ */
+export declare const SpringSchema: z.ZodObject<{
+  type: z.ZodLiteral<"spring">;
+  stiffness: z.ZodNumber;
+  damping: z.ZodNumber;
+  mass: z.ZodNumber;
+}, z.core.$strict>;
+/**
+ * Easing for the segment that STARTS at a keyframe (matches CSS keyframes and Motion's ease[]).
+ * A preset name, cubic-bezier control points [x1, y1, x2, y2] with x in [0, 1], or a spring.
+ */
+export declare const EaseSchema: z.ZodUnion<readonly [z.ZodEnum<{
+  linear: "linear";
+  easeIn: "easeIn";
+  easeOut: "easeOut";
+  easeInOut: "easeInOut";
+}>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+  type: z.ZodLiteral<"spring">;
+  stiffness: z.ZodNumber;
+  damping: z.ZodNumber;
+  mass: z.ZodNumber;
+}, z.core.$strict>]>;
+export declare const KeyframeSchema: z.ZodObject<{
+  t: z.ZodNumber;
+  v: z.ZodUnion<readonly [z.ZodNumber, z.ZodString, z.ZodString]>;
+  ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
+    linear: "linear";
+    easeIn: "easeIn";
+    easeOut: "easeOut";
+    easeInOut: "easeInOut";
+  }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+    type: z.ZodLiteral<"spring">;
+    stiffness: z.ZodNumber;
+    damping: z.ZodNumber;
+    mass: z.ZodNumber;
+  }, z.core.$strict>]>>;
+}, z.core.$strict>;
+/**
+ * Stagger (schema v4): a track on a group animates each of the group's children instead of the
+ * group, child i delayed by `each` × its distance from the origin child (Motion's definition).
+ */
+export declare const StaggerSchema: z.ZodObject<{
+  each: z.ZodNumber;
+  from: z.ZodEnum<{
+    center: "center";
+    first: "first";
+    last: "last";
+  }>;
+  by: z.ZodOptional<z.ZodEnum<{
+    letter: "letter";
+    word: "word";
+    line: "line";
+  }>>;
+}, z.core.$strict>;
+export declare const TrackSchema: z.ZodObject<{
+  id: z.ZodString;
+  target: z.ZodString;
+  property: z.ZodEnum<{
+    opacity: "opacity";
+    x: "x";
+    y: "y";
+    scale: "scale";
+    rotate: "rotate";
+    backgroundColor: "backgroundColor";
+    draw: "draw";
+    shape: "shape";
+    blur: "blur";
+    brightness: "brightness";
+    saturate: "saturate";
+    grayscale: "grayscale";
+    along: "along";
+  }>;
+  keyframes: z.ZodArray<z.ZodObject<{
+    t: z.ZodNumber;
+    v: z.ZodUnion<readonly [z.ZodNumber, z.ZodString, z.ZodString]>;
+    ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
+      linear: "linear";
+      easeIn: "easeIn";
+      easeOut: "easeOut";
+      easeInOut: "easeInOut";
+    }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+      type: z.ZodLiteral<"spring">;
+      stiffness: z.ZodNumber;
+      damping: z.ZodNumber;
+      mass: z.ZodNumber;
+    }, z.core.$strict>]>>;
+  }, z.core.$strict>>;
+  stagger: z.ZodOptional<z.ZodObject<{
+    each: z.ZodNumber;
+    from: z.ZodEnum<{
+      center: "center";
+      first: "first";
+      last: "last";
+    }>;
+    by: z.ZodOptional<z.ZodEnum<{
+      letter: "letter";
+      word: "word";
+      line: "line";
+    }>>;
+  }, z.core.$strict>>;
+  path: z.ZodOptional<z.ZodObject<{
+    target: z.ZodString;
+    orient: z.ZodDefault<z.ZodBoolean>;
+  }, z.core.$strict>>;
+}, z.core.$strict>;
+export declare const TriggerSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  type: z.ZodLiteral<"load">;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"hover">;
+  target: z.ZodString;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"click">;
+  target: z.ZodString;
+  action: z.ZodDefault<z.ZodEnum<{
+    toggle: "toggle";
+    restart: "restart";
+  }>>;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"scroll">;
+  target: z.ZodString;
+  start: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  end: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"view">;
+  target: z.ZodString;
+  inset: z.ZodDefault<z.ZodNumber>;
+  once: z.ZodDefault<z.ZodBoolean>;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"pin">;
+  length: z.ZodDefault<z.ZodNumber>;
+}, z.core.$strict>], "type">;
+/** A named point in time on a timeline (schema v2). Exports carry markers as engine labels. */
+export declare const MarkerSchema: z.ZodObject<{
+  id: z.ZodString;
+  t: z.ZodNumber;
+  label: z.ZodString;
+}, z.core.$strict>;
+export declare const TimelineSchema: z.ZodObject<{
+  id: z.ZodString;
+  name: z.ZodString;
+  trigger: z.ZodDiscriminatedUnion<[z.ZodObject<{
+    type: z.ZodLiteral<"load">;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"hover">;
+    target: z.ZodString;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"click">;
+    target: z.ZodString;
+    action: z.ZodDefault<z.ZodEnum<{
+      toggle: "toggle";
+      restart: "restart";
+    }>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"scroll">;
+    target: z.ZodString;
+    start: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    end: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"view">;
+    target: z.ZodString;
+    inset: z.ZodDefault<z.ZodNumber>;
+    once: z.ZodDefault<z.ZodBoolean>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"pin">;
+    length: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>], "type">;
+  tracks: z.ZodArray<z.ZodObject<{
+    id: z.ZodString;
+    target: z.ZodString;
+    property: z.ZodEnum<{
+      opacity: "opacity";
+      x: "x";
+      y: "y";
+      scale: "scale";
+      rotate: "rotate";
+      backgroundColor: "backgroundColor";
+      draw: "draw";
+      shape: "shape";
+      blur: "blur";
+      brightness: "brightness";
+      saturate: "saturate";
+      grayscale: "grayscale";
+      along: "along";
+    }>;
+    keyframes: z.ZodArray<z.ZodObject<{
+      t: z.ZodNumber;
+      v: z.ZodUnion<readonly [z.ZodNumber, z.ZodString, z.ZodString]>;
+      ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
+        linear: "linear";
+        easeIn: "easeIn";
+        easeOut: "easeOut";
+        easeInOut: "easeInOut";
+      }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+        type: z.ZodLiteral<"spring">;
+        stiffness: z.ZodNumber;
+        damping: z.ZodNumber;
+        mass: z.ZodNumber;
+      }, z.core.$strict>]>>;
+    }, z.core.$strict>>;
+    stagger: z.ZodOptional<z.ZodObject<{
+      each: z.ZodNumber;
+      from: z.ZodEnum<{
+        center: "center";
+        first: "first";
+        last: "last";
+      }>;
+      by: z.ZodOptional<z.ZodEnum<{
+        letter: "letter";
+        word: "word";
+        line: "line";
+      }>>;
+    }, z.core.$strict>>;
+    path: z.ZodOptional<z.ZodObject<{
+      target: z.ZodString;
+      orient: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+  markers: z.ZodDefault<z.ZodArray<z.ZodObject<{
+    id: z.ZodString;
+    t: z.ZodNumber;
+    label: z.ZodString;
+  }, z.core.$strict>>>;
+}, z.core.$strict>;
+/** How a layer's colours mix with what's behind it (schema v6), as CSS mix-blend-mode. */
+export declare const BLEND_MODES: readonly ["multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"];
+export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  type: z.ZodLiteral<"text">;
+  content: z.ZodString;
+  id: z.ZodString;
+  name: z.ZodString;
+  frame: z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    width: z.ZodNumber;
+    height: z.ZodNumber;
+    rotation: z.ZodOptional<z.ZodNumber>;
+  }, z.core.$strict>;
+  style: z.ZodDefault<z.ZodObject<{
+    backgroundColor: z.ZodOptional<z.ZodString>;
+    color: z.ZodOptional<z.ZodString>;
+    borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    opacity: z.ZodOptional<z.ZodNumber>;
+    fontSize: z.ZodOptional<z.ZodNumber>;
+    fontWeight: z.ZodOptional<z.ZodNumber>;
+    fontFamily: z.ZodOptional<z.ZodEnum<{
+      system: "system";
+      humanist: "humanist";
+      geometric: "geometric";
+      rounded: "rounded";
+      serif: "serif";
+      mono: "mono";
+    }>>;
+    letterSpacing: z.ZodOptional<z.ZodNumber>;
+    lineHeight: z.ZodOptional<z.ZodNumber>;
+    textAlign: z.ZodOptional<z.ZodEnum<{
+      left: "left";
+      center: "center";
+      right: "right";
+    }>>;
+    borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+    borderStyle: z.ZodOptional<z.ZodEnum<{
+      solid: "solid";
+      dashed: "dashed";
+      dotted: "dotted";
+    }>>;
+    gradient: z.ZodOptional<z.ZodObject<{
+      type: z.ZodEnum<{
+        linear: "linear";
+        radial: "radial";
+      }>;
+      angle: z.ZodDefault<z.ZodNumber>;
+      stops: z.ZodArray<z.ZodObject<{
+        color: z.ZodString;
+        at: z.ZodNumber;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      blur: z.ZodNumber;
+      spread: z.ZodDefault<z.ZodNumber>;
+      color: z.ZodString;
+      inset: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>>;
+    stroke: z.ZodOptional<z.ZodString>;
+    strokeWidth: z.ZodOptional<z.ZodNumber>;
+    strokeLinecap: z.ZodOptional<z.ZodEnum<{
+      butt: "butt";
+      round: "round";
+      square: "square";
+    }>>;
+    fill: z.ZodOptional<z.ZodString>;
+    fontStyle: z.ZodOptional<z.ZodEnum<{
+      normal: "normal";
+      italic: "italic";
+    }>>;
+    textDecoration: z.ZodOptional<z.ZodEnum<{
+      underline: "underline";
+      "line-through": "line-through";
+    }>>;
+    textTransform: z.ZodOptional<z.ZodEnum<{
+      uppercase: "uppercase";
+      lowercase: "lowercase";
+      capitalize: "capitalize";
+    }>>;
+    verticalAlign: z.ZodOptional<z.ZodEnum<{
+      top: "top";
+      middle: "middle";
+      bottom: "bottom";
+    }>>;
+    padding: z.ZodOptional<z.ZodNumber>;
+    objectFit: z.ZodOptional<z.ZodEnum<{
+      fill: "fill";
+      cover: "cover";
+      contain: "contain";
+    }>>;
+    objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    filter: z.ZodOptional<z.ZodObject<{
+      blur: z.ZodOptional<z.ZodNumber>;
+      brightness: z.ZodOptional<z.ZodNumber>;
+      contrast: z.ZodOptional<z.ZodNumber>;
+      saturate: z.ZodOptional<z.ZodNumber>;
+      grayscale: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>>;
+    backdropBlur: z.ZodOptional<z.ZodNumber>;
+    blendMode: z.ZodOptional<z.ZodEnum<{
+      color: "color";
+      multiply: "multiply";
+      screen: "screen";
+      overlay: "overlay";
+      darken: "darken";
+      lighten: "lighten";
+      "color-dodge": "color-dodge";
+      "color-burn": "color-burn";
+      "hard-light": "hard-light";
+      "soft-light": "soft-light";
+      difference: "difference";
+      exclusion: "exclusion";
+      hue: "hue";
+      saturation: "saturation";
+      luminosity: "luminosity";
+    }>>;
+    outline: z.ZodOptional<z.ZodObject<{
+      width: z.ZodNumber;
+      color: z.ZodString;
+      style: z.ZodDefault<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      offset: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+  parentId: z.ZodOptional<z.ZodString>;
+  locked: z.ZodOptional<z.ZodLiteral<true>>;
+  hidden: z.ZodOptional<z.ZodLiteral<true>>;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"rect">;
+  id: z.ZodString;
+  name: z.ZodString;
+  frame: z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    width: z.ZodNumber;
+    height: z.ZodNumber;
+    rotation: z.ZodOptional<z.ZodNumber>;
+  }, z.core.$strict>;
+  style: z.ZodDefault<z.ZodObject<{
+    backgroundColor: z.ZodOptional<z.ZodString>;
+    color: z.ZodOptional<z.ZodString>;
+    borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    opacity: z.ZodOptional<z.ZodNumber>;
+    fontSize: z.ZodOptional<z.ZodNumber>;
+    fontWeight: z.ZodOptional<z.ZodNumber>;
+    fontFamily: z.ZodOptional<z.ZodEnum<{
+      system: "system";
+      humanist: "humanist";
+      geometric: "geometric";
+      rounded: "rounded";
+      serif: "serif";
+      mono: "mono";
+    }>>;
+    letterSpacing: z.ZodOptional<z.ZodNumber>;
+    lineHeight: z.ZodOptional<z.ZodNumber>;
+    textAlign: z.ZodOptional<z.ZodEnum<{
+      left: "left";
+      center: "center";
+      right: "right";
+    }>>;
+    borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+    borderStyle: z.ZodOptional<z.ZodEnum<{
+      solid: "solid";
+      dashed: "dashed";
+      dotted: "dotted";
+    }>>;
+    gradient: z.ZodOptional<z.ZodObject<{
+      type: z.ZodEnum<{
+        linear: "linear";
+        radial: "radial";
+      }>;
+      angle: z.ZodDefault<z.ZodNumber>;
+      stops: z.ZodArray<z.ZodObject<{
+        color: z.ZodString;
+        at: z.ZodNumber;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      blur: z.ZodNumber;
+      spread: z.ZodDefault<z.ZodNumber>;
+      color: z.ZodString;
+      inset: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>>;
+    stroke: z.ZodOptional<z.ZodString>;
+    strokeWidth: z.ZodOptional<z.ZodNumber>;
+    strokeLinecap: z.ZodOptional<z.ZodEnum<{
+      butt: "butt";
+      round: "round";
+      square: "square";
+    }>>;
+    fill: z.ZodOptional<z.ZodString>;
+    fontStyle: z.ZodOptional<z.ZodEnum<{
+      normal: "normal";
+      italic: "italic";
+    }>>;
+    textDecoration: z.ZodOptional<z.ZodEnum<{
+      underline: "underline";
+      "line-through": "line-through";
+    }>>;
+    textTransform: z.ZodOptional<z.ZodEnum<{
+      uppercase: "uppercase";
+      lowercase: "lowercase";
+      capitalize: "capitalize";
+    }>>;
+    verticalAlign: z.ZodOptional<z.ZodEnum<{
+      top: "top";
+      middle: "middle";
+      bottom: "bottom";
+    }>>;
+    padding: z.ZodOptional<z.ZodNumber>;
+    objectFit: z.ZodOptional<z.ZodEnum<{
+      fill: "fill";
+      cover: "cover";
+      contain: "contain";
+    }>>;
+    objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    filter: z.ZodOptional<z.ZodObject<{
+      blur: z.ZodOptional<z.ZodNumber>;
+      brightness: z.ZodOptional<z.ZodNumber>;
+      contrast: z.ZodOptional<z.ZodNumber>;
+      saturate: z.ZodOptional<z.ZodNumber>;
+      grayscale: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>>;
+    backdropBlur: z.ZodOptional<z.ZodNumber>;
+    blendMode: z.ZodOptional<z.ZodEnum<{
+      color: "color";
+      multiply: "multiply";
+      screen: "screen";
+      overlay: "overlay";
+      darken: "darken";
+      lighten: "lighten";
+      "color-dodge": "color-dodge";
+      "color-burn": "color-burn";
+      "hard-light": "hard-light";
+      "soft-light": "soft-light";
+      difference: "difference";
+      exclusion: "exclusion";
+      hue: "hue";
+      saturation: "saturation";
+      luminosity: "luminosity";
+    }>>;
+    outline: z.ZodOptional<z.ZodObject<{
+      width: z.ZodNumber;
+      color: z.ZodString;
+      style: z.ZodDefault<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      offset: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+  parentId: z.ZodOptional<z.ZodString>;
+  locked: z.ZodOptional<z.ZodLiteral<true>>;
+  hidden: z.ZodOptional<z.ZodLiteral<true>>;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"ellipse">;
+  id: z.ZodString;
+  name: z.ZodString;
+  frame: z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    width: z.ZodNumber;
+    height: z.ZodNumber;
+    rotation: z.ZodOptional<z.ZodNumber>;
+  }, z.core.$strict>;
+  style: z.ZodDefault<z.ZodObject<{
+    backgroundColor: z.ZodOptional<z.ZodString>;
+    color: z.ZodOptional<z.ZodString>;
+    borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    opacity: z.ZodOptional<z.ZodNumber>;
+    fontSize: z.ZodOptional<z.ZodNumber>;
+    fontWeight: z.ZodOptional<z.ZodNumber>;
+    fontFamily: z.ZodOptional<z.ZodEnum<{
+      system: "system";
+      humanist: "humanist";
+      geometric: "geometric";
+      rounded: "rounded";
+      serif: "serif";
+      mono: "mono";
+    }>>;
+    letterSpacing: z.ZodOptional<z.ZodNumber>;
+    lineHeight: z.ZodOptional<z.ZodNumber>;
+    textAlign: z.ZodOptional<z.ZodEnum<{
+      left: "left";
+      center: "center";
+      right: "right";
+    }>>;
+    borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+    borderStyle: z.ZodOptional<z.ZodEnum<{
+      solid: "solid";
+      dashed: "dashed";
+      dotted: "dotted";
+    }>>;
+    gradient: z.ZodOptional<z.ZodObject<{
+      type: z.ZodEnum<{
+        linear: "linear";
+        radial: "radial";
+      }>;
+      angle: z.ZodDefault<z.ZodNumber>;
+      stops: z.ZodArray<z.ZodObject<{
+        color: z.ZodString;
+        at: z.ZodNumber;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      blur: z.ZodNumber;
+      spread: z.ZodDefault<z.ZodNumber>;
+      color: z.ZodString;
+      inset: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>>;
+    stroke: z.ZodOptional<z.ZodString>;
+    strokeWidth: z.ZodOptional<z.ZodNumber>;
+    strokeLinecap: z.ZodOptional<z.ZodEnum<{
+      butt: "butt";
+      round: "round";
+      square: "square";
+    }>>;
+    fill: z.ZodOptional<z.ZodString>;
+    fontStyle: z.ZodOptional<z.ZodEnum<{
+      normal: "normal";
+      italic: "italic";
+    }>>;
+    textDecoration: z.ZodOptional<z.ZodEnum<{
+      underline: "underline";
+      "line-through": "line-through";
+    }>>;
+    textTransform: z.ZodOptional<z.ZodEnum<{
+      uppercase: "uppercase";
+      lowercase: "lowercase";
+      capitalize: "capitalize";
+    }>>;
+    verticalAlign: z.ZodOptional<z.ZodEnum<{
+      top: "top";
+      middle: "middle";
+      bottom: "bottom";
+    }>>;
+    padding: z.ZodOptional<z.ZodNumber>;
+    objectFit: z.ZodOptional<z.ZodEnum<{
+      fill: "fill";
+      cover: "cover";
+      contain: "contain";
+    }>>;
+    objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    filter: z.ZodOptional<z.ZodObject<{
+      blur: z.ZodOptional<z.ZodNumber>;
+      brightness: z.ZodOptional<z.ZodNumber>;
+      contrast: z.ZodOptional<z.ZodNumber>;
+      saturate: z.ZodOptional<z.ZodNumber>;
+      grayscale: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>>;
+    backdropBlur: z.ZodOptional<z.ZodNumber>;
+    blendMode: z.ZodOptional<z.ZodEnum<{
+      color: "color";
+      multiply: "multiply";
+      screen: "screen";
+      overlay: "overlay";
+      darken: "darken";
+      lighten: "lighten";
+      "color-dodge": "color-dodge";
+      "color-burn": "color-burn";
+      "hard-light": "hard-light";
+      "soft-light": "soft-light";
+      difference: "difference";
+      exclusion: "exclusion";
+      hue: "hue";
+      saturation: "saturation";
+      luminosity: "luminosity";
+    }>>;
+    outline: z.ZodOptional<z.ZodObject<{
+      width: z.ZodNumber;
+      color: z.ZodString;
+      style: z.ZodDefault<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      offset: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+  parentId: z.ZodOptional<z.ZodString>;
+  locked: z.ZodOptional<z.ZodLiteral<true>>;
+  hidden: z.ZodOptional<z.ZodLiteral<true>>;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"group">;
+  id: z.ZodString;
+  name: z.ZodString;
+  frame: z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    width: z.ZodNumber;
+    height: z.ZodNumber;
+    rotation: z.ZodOptional<z.ZodNumber>;
+  }, z.core.$strict>;
+  style: z.ZodDefault<z.ZodObject<{
+    backgroundColor: z.ZodOptional<z.ZodString>;
+    color: z.ZodOptional<z.ZodString>;
+    borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    opacity: z.ZodOptional<z.ZodNumber>;
+    fontSize: z.ZodOptional<z.ZodNumber>;
+    fontWeight: z.ZodOptional<z.ZodNumber>;
+    fontFamily: z.ZodOptional<z.ZodEnum<{
+      system: "system";
+      humanist: "humanist";
+      geometric: "geometric";
+      rounded: "rounded";
+      serif: "serif";
+      mono: "mono";
+    }>>;
+    letterSpacing: z.ZodOptional<z.ZodNumber>;
+    lineHeight: z.ZodOptional<z.ZodNumber>;
+    textAlign: z.ZodOptional<z.ZodEnum<{
+      left: "left";
+      center: "center";
+      right: "right";
+    }>>;
+    borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+    borderStyle: z.ZodOptional<z.ZodEnum<{
+      solid: "solid";
+      dashed: "dashed";
+      dotted: "dotted";
+    }>>;
+    gradient: z.ZodOptional<z.ZodObject<{
+      type: z.ZodEnum<{
+        linear: "linear";
+        radial: "radial";
+      }>;
+      angle: z.ZodDefault<z.ZodNumber>;
+      stops: z.ZodArray<z.ZodObject<{
+        color: z.ZodString;
+        at: z.ZodNumber;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      blur: z.ZodNumber;
+      spread: z.ZodDefault<z.ZodNumber>;
+      color: z.ZodString;
+      inset: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>>;
+    stroke: z.ZodOptional<z.ZodString>;
+    strokeWidth: z.ZodOptional<z.ZodNumber>;
+    strokeLinecap: z.ZodOptional<z.ZodEnum<{
+      butt: "butt";
+      round: "round";
+      square: "square";
+    }>>;
+    fill: z.ZodOptional<z.ZodString>;
+    fontStyle: z.ZodOptional<z.ZodEnum<{
+      normal: "normal";
+      italic: "italic";
+    }>>;
+    textDecoration: z.ZodOptional<z.ZodEnum<{
+      underline: "underline";
+      "line-through": "line-through";
+    }>>;
+    textTransform: z.ZodOptional<z.ZodEnum<{
+      uppercase: "uppercase";
+      lowercase: "lowercase";
+      capitalize: "capitalize";
+    }>>;
+    verticalAlign: z.ZodOptional<z.ZodEnum<{
+      top: "top";
+      middle: "middle";
+      bottom: "bottom";
+    }>>;
+    padding: z.ZodOptional<z.ZodNumber>;
+    objectFit: z.ZodOptional<z.ZodEnum<{
+      fill: "fill";
+      cover: "cover";
+      contain: "contain";
+    }>>;
+    objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    filter: z.ZodOptional<z.ZodObject<{
+      blur: z.ZodOptional<z.ZodNumber>;
+      brightness: z.ZodOptional<z.ZodNumber>;
+      contrast: z.ZodOptional<z.ZodNumber>;
+      saturate: z.ZodOptional<z.ZodNumber>;
+      grayscale: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>>;
+    backdropBlur: z.ZodOptional<z.ZodNumber>;
+    blendMode: z.ZodOptional<z.ZodEnum<{
+      color: "color";
+      multiply: "multiply";
+      screen: "screen";
+      overlay: "overlay";
+      darken: "darken";
+      lighten: "lighten";
+      "color-dodge": "color-dodge";
+      "color-burn": "color-burn";
+      "hard-light": "hard-light";
+      "soft-light": "soft-light";
+      difference: "difference";
+      exclusion: "exclusion";
+      hue: "hue";
+      saturation: "saturation";
+      luminosity: "luminosity";
+    }>>;
+    outline: z.ZodOptional<z.ZodObject<{
+      width: z.ZodNumber;
+      color: z.ZodString;
+      style: z.ZodDefault<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      offset: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+  parentId: z.ZodOptional<z.ZodString>;
+  locked: z.ZodOptional<z.ZodLiteral<true>>;
+  hidden: z.ZodOptional<z.ZodLiteral<true>>;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"path">;
+  d: z.ZodString;
+  viewBox: z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>;
+  id: z.ZodString;
+  name: z.ZodString;
+  frame: z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    width: z.ZodNumber;
+    height: z.ZodNumber;
+    rotation: z.ZodOptional<z.ZodNumber>;
+  }, z.core.$strict>;
+  style: z.ZodDefault<z.ZodObject<{
+    backgroundColor: z.ZodOptional<z.ZodString>;
+    color: z.ZodOptional<z.ZodString>;
+    borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    opacity: z.ZodOptional<z.ZodNumber>;
+    fontSize: z.ZodOptional<z.ZodNumber>;
+    fontWeight: z.ZodOptional<z.ZodNumber>;
+    fontFamily: z.ZodOptional<z.ZodEnum<{
+      system: "system";
+      humanist: "humanist";
+      geometric: "geometric";
+      rounded: "rounded";
+      serif: "serif";
+      mono: "mono";
+    }>>;
+    letterSpacing: z.ZodOptional<z.ZodNumber>;
+    lineHeight: z.ZodOptional<z.ZodNumber>;
+    textAlign: z.ZodOptional<z.ZodEnum<{
+      left: "left";
+      center: "center";
+      right: "right";
+    }>>;
+    borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+    borderStyle: z.ZodOptional<z.ZodEnum<{
+      solid: "solid";
+      dashed: "dashed";
+      dotted: "dotted";
+    }>>;
+    gradient: z.ZodOptional<z.ZodObject<{
+      type: z.ZodEnum<{
+        linear: "linear";
+        radial: "radial";
+      }>;
+      angle: z.ZodDefault<z.ZodNumber>;
+      stops: z.ZodArray<z.ZodObject<{
+        color: z.ZodString;
+        at: z.ZodNumber;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      blur: z.ZodNumber;
+      spread: z.ZodDefault<z.ZodNumber>;
+      color: z.ZodString;
+      inset: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>>;
+    stroke: z.ZodOptional<z.ZodString>;
+    strokeWidth: z.ZodOptional<z.ZodNumber>;
+    strokeLinecap: z.ZodOptional<z.ZodEnum<{
+      butt: "butt";
+      round: "round";
+      square: "square";
+    }>>;
+    fill: z.ZodOptional<z.ZodString>;
+    fontStyle: z.ZodOptional<z.ZodEnum<{
+      normal: "normal";
+      italic: "italic";
+    }>>;
+    textDecoration: z.ZodOptional<z.ZodEnum<{
+      underline: "underline";
+      "line-through": "line-through";
+    }>>;
+    textTransform: z.ZodOptional<z.ZodEnum<{
+      uppercase: "uppercase";
+      lowercase: "lowercase";
+      capitalize: "capitalize";
+    }>>;
+    verticalAlign: z.ZodOptional<z.ZodEnum<{
+      top: "top";
+      middle: "middle";
+      bottom: "bottom";
+    }>>;
+    padding: z.ZodOptional<z.ZodNumber>;
+    objectFit: z.ZodOptional<z.ZodEnum<{
+      fill: "fill";
+      cover: "cover";
+      contain: "contain";
+    }>>;
+    objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    filter: z.ZodOptional<z.ZodObject<{
+      blur: z.ZodOptional<z.ZodNumber>;
+      brightness: z.ZodOptional<z.ZodNumber>;
+      contrast: z.ZodOptional<z.ZodNumber>;
+      saturate: z.ZodOptional<z.ZodNumber>;
+      grayscale: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>>;
+    backdropBlur: z.ZodOptional<z.ZodNumber>;
+    blendMode: z.ZodOptional<z.ZodEnum<{
+      color: "color";
+      multiply: "multiply";
+      screen: "screen";
+      overlay: "overlay";
+      darken: "darken";
+      lighten: "lighten";
+      "color-dodge": "color-dodge";
+      "color-burn": "color-burn";
+      "hard-light": "hard-light";
+      "soft-light": "soft-light";
+      difference: "difference";
+      exclusion: "exclusion";
+      hue: "hue";
+      saturation: "saturation";
+      luminosity: "luminosity";
+    }>>;
+    outline: z.ZodOptional<z.ZodObject<{
+      width: z.ZodNumber;
+      color: z.ZodString;
+      style: z.ZodDefault<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      offset: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+  parentId: z.ZodOptional<z.ZodString>;
+  locked: z.ZodOptional<z.ZodLiteral<true>>;
+  hidden: z.ZodOptional<z.ZodLiteral<true>>;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"image">;
+  src: z.ZodString;
+  alt: z.ZodString;
+  id: z.ZodString;
+  name: z.ZodString;
+  frame: z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    width: z.ZodNumber;
+    height: z.ZodNumber;
+    rotation: z.ZodOptional<z.ZodNumber>;
+  }, z.core.$strict>;
+  style: z.ZodDefault<z.ZodObject<{
+    backgroundColor: z.ZodOptional<z.ZodString>;
+    color: z.ZodOptional<z.ZodString>;
+    borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    opacity: z.ZodOptional<z.ZodNumber>;
+    fontSize: z.ZodOptional<z.ZodNumber>;
+    fontWeight: z.ZodOptional<z.ZodNumber>;
+    fontFamily: z.ZodOptional<z.ZodEnum<{
+      system: "system";
+      humanist: "humanist";
+      geometric: "geometric";
+      rounded: "rounded";
+      serif: "serif";
+      mono: "mono";
+    }>>;
+    letterSpacing: z.ZodOptional<z.ZodNumber>;
+    lineHeight: z.ZodOptional<z.ZodNumber>;
+    textAlign: z.ZodOptional<z.ZodEnum<{
+      left: "left";
+      center: "center";
+      right: "right";
+    }>>;
+    borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+    borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+    borderStyle: z.ZodOptional<z.ZodEnum<{
+      solid: "solid";
+      dashed: "dashed";
+      dotted: "dotted";
+    }>>;
+    gradient: z.ZodOptional<z.ZodObject<{
+      type: z.ZodEnum<{
+        linear: "linear";
+        radial: "radial";
+      }>;
+      angle: z.ZodDefault<z.ZodNumber>;
+      stops: z.ZodArray<z.ZodObject<{
+        color: z.ZodString;
+        at: z.ZodNumber;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      blur: z.ZodNumber;
+      spread: z.ZodDefault<z.ZodNumber>;
+      color: z.ZodString;
+      inset: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>>;
+    stroke: z.ZodOptional<z.ZodString>;
+    strokeWidth: z.ZodOptional<z.ZodNumber>;
+    strokeLinecap: z.ZodOptional<z.ZodEnum<{
+      butt: "butt";
+      round: "round";
+      square: "square";
+    }>>;
+    fill: z.ZodOptional<z.ZodString>;
+    fontStyle: z.ZodOptional<z.ZodEnum<{
+      normal: "normal";
+      italic: "italic";
+    }>>;
+    textDecoration: z.ZodOptional<z.ZodEnum<{
+      underline: "underline";
+      "line-through": "line-through";
+    }>>;
+    textTransform: z.ZodOptional<z.ZodEnum<{
+      uppercase: "uppercase";
+      lowercase: "lowercase";
+      capitalize: "capitalize";
+    }>>;
+    verticalAlign: z.ZodOptional<z.ZodEnum<{
+      top: "top";
+      middle: "middle";
+      bottom: "bottom";
+    }>>;
+    padding: z.ZodOptional<z.ZodNumber>;
+    objectFit: z.ZodOptional<z.ZodEnum<{
+      fill: "fill";
+      cover: "cover";
+      contain: "contain";
+    }>>;
+    objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    filter: z.ZodOptional<z.ZodObject<{
+      blur: z.ZodOptional<z.ZodNumber>;
+      brightness: z.ZodOptional<z.ZodNumber>;
+      contrast: z.ZodOptional<z.ZodNumber>;
+      saturate: z.ZodOptional<z.ZodNumber>;
+      grayscale: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>>;
+    backdropBlur: z.ZodOptional<z.ZodNumber>;
+    blendMode: z.ZodOptional<z.ZodEnum<{
+      color: "color";
+      multiply: "multiply";
+      screen: "screen";
+      overlay: "overlay";
+      darken: "darken";
+      lighten: "lighten";
+      "color-dodge": "color-dodge";
+      "color-burn": "color-burn";
+      "hard-light": "hard-light";
+      "soft-light": "soft-light";
+      difference: "difference";
+      exclusion: "exclusion";
+      hue: "hue";
+      saturation: "saturation";
+      luminosity: "luminosity";
+    }>>;
+    outline: z.ZodOptional<z.ZodObject<{
+      width: z.ZodNumber;
+      color: z.ZodString;
+      style: z.ZodDefault<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      offset: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+  parentId: z.ZodOptional<z.ZodString>;
+  locked: z.ZodOptional<z.ZodLiteral<true>>;
+  hidden: z.ZodOptional<z.ZodLiteral<true>>;
+}, z.core.$strict>], "type">;
+export declare const ProjectSchema: z.ZodObject<{
+  schemaVersion: z.ZodLiteral<7>;
+  project: z.ZodObject<{
+    name: z.ZodString;
+    width: z.ZodNumber;
+    height: z.ZodNumber;
+  }, z.core.$strict>;
+  elements: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+    type: z.ZodLiteral<"text">;
+    content: z.ZodString;
+    id: z.ZodString;
+    name: z.ZodString;
+    frame: z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      width: z.ZodNumber;
+      height: z.ZodNumber;
+      rotation: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>;
+    style: z.ZodDefault<z.ZodObject<{
+      backgroundColor: z.ZodOptional<z.ZodString>;
+      color: z.ZodOptional<z.ZodString>;
+      borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      opacity: z.ZodOptional<z.ZodNumber>;
+      fontSize: z.ZodOptional<z.ZodNumber>;
+      fontWeight: z.ZodOptional<z.ZodNumber>;
+      fontFamily: z.ZodOptional<z.ZodEnum<{
+        system: "system";
+        humanist: "humanist";
+        geometric: "geometric";
+        rounded: "rounded";
+        serif: "serif";
+        mono: "mono";
+      }>>;
+      letterSpacing: z.ZodOptional<z.ZodNumber>;
+      lineHeight: z.ZodOptional<z.ZodNumber>;
+      textAlign: z.ZodOptional<z.ZodEnum<{
+        left: "left";
+        center: "center";
+        right: "right";
+      }>>;
+      borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+      borderStyle: z.ZodOptional<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      gradient: z.ZodOptional<z.ZodObject<{
+        type: z.ZodEnum<{
+          linear: "linear";
+          radial: "radial";
+        }>;
+        angle: z.ZodDefault<z.ZodNumber>;
+        stops: z.ZodArray<z.ZodObject<{
+          color: z.ZodString;
+          at: z.ZodNumber;
+        }, z.core.$strict>>;
+      }, z.core.$strict>>;
+      shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodDefault<z.ZodNumber>;
+        color: z.ZodString;
+        inset: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>>;
+      stroke: z.ZodOptional<z.ZodString>;
+      strokeWidth: z.ZodOptional<z.ZodNumber>;
+      strokeLinecap: z.ZodOptional<z.ZodEnum<{
+        butt: "butt";
+        round: "round";
+        square: "square";
+      }>>;
+      fill: z.ZodOptional<z.ZodString>;
+      fontStyle: z.ZodOptional<z.ZodEnum<{
+        normal: "normal";
+        italic: "italic";
+      }>>;
+      textDecoration: z.ZodOptional<z.ZodEnum<{
+        underline: "underline";
+        "line-through": "line-through";
+      }>>;
+      textTransform: z.ZodOptional<z.ZodEnum<{
+        uppercase: "uppercase";
+        lowercase: "lowercase";
+        capitalize: "capitalize";
+      }>>;
+      verticalAlign: z.ZodOptional<z.ZodEnum<{
+        top: "top";
+        middle: "middle";
+        bottom: "bottom";
+      }>>;
+      padding: z.ZodOptional<z.ZodNumber>;
+      objectFit: z.ZodOptional<z.ZodEnum<{
+        fill: "fill";
+        cover: "cover";
+        contain: "contain";
+      }>>;
+      objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+      filter: z.ZodOptional<z.ZodObject<{
+        blur: z.ZodOptional<z.ZodNumber>;
+        brightness: z.ZodOptional<z.ZodNumber>;
+        contrast: z.ZodOptional<z.ZodNumber>;
+        saturate: z.ZodOptional<z.ZodNumber>;
+        grayscale: z.ZodOptional<z.ZodNumber>;
+      }, z.core.$strict>>;
+      backdropBlur: z.ZodOptional<z.ZodNumber>;
+      blendMode: z.ZodOptional<z.ZodEnum<{
+        color: "color";
+        multiply: "multiply";
+        screen: "screen";
+        overlay: "overlay";
+        darken: "darken";
+        lighten: "lighten";
+        "color-dodge": "color-dodge";
+        "color-burn": "color-burn";
+        "hard-light": "hard-light";
+        "soft-light": "soft-light";
+        difference: "difference";
+        exclusion: "exclusion";
+        hue: "hue";
+        saturation: "saturation";
+        luminosity: "luminosity";
+      }>>;
+      outline: z.ZodOptional<z.ZodObject<{
+        width: z.ZodNumber;
+        color: z.ZodString;
+        style: z.ZodDefault<z.ZodEnum<{
+          solid: "solid";
+          dashed: "dashed";
+          dotted: "dotted";
+        }>>;
+        offset: z.ZodDefault<z.ZodNumber>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    parentId: z.ZodOptional<z.ZodString>;
+    locked: z.ZodOptional<z.ZodLiteral<true>>;
+    hidden: z.ZodOptional<z.ZodLiteral<true>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"rect">;
+    id: z.ZodString;
+    name: z.ZodString;
+    frame: z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      width: z.ZodNumber;
+      height: z.ZodNumber;
+      rotation: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>;
+    style: z.ZodDefault<z.ZodObject<{
+      backgroundColor: z.ZodOptional<z.ZodString>;
+      color: z.ZodOptional<z.ZodString>;
+      borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      opacity: z.ZodOptional<z.ZodNumber>;
+      fontSize: z.ZodOptional<z.ZodNumber>;
+      fontWeight: z.ZodOptional<z.ZodNumber>;
+      fontFamily: z.ZodOptional<z.ZodEnum<{
+        system: "system";
+        humanist: "humanist";
+        geometric: "geometric";
+        rounded: "rounded";
+        serif: "serif";
+        mono: "mono";
+      }>>;
+      letterSpacing: z.ZodOptional<z.ZodNumber>;
+      lineHeight: z.ZodOptional<z.ZodNumber>;
+      textAlign: z.ZodOptional<z.ZodEnum<{
+        left: "left";
+        center: "center";
+        right: "right";
+      }>>;
+      borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+      borderStyle: z.ZodOptional<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      gradient: z.ZodOptional<z.ZodObject<{
+        type: z.ZodEnum<{
+          linear: "linear";
+          radial: "radial";
+        }>;
+        angle: z.ZodDefault<z.ZodNumber>;
+        stops: z.ZodArray<z.ZodObject<{
+          color: z.ZodString;
+          at: z.ZodNumber;
+        }, z.core.$strict>>;
+      }, z.core.$strict>>;
+      shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodDefault<z.ZodNumber>;
+        color: z.ZodString;
+        inset: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>>;
+      stroke: z.ZodOptional<z.ZodString>;
+      strokeWidth: z.ZodOptional<z.ZodNumber>;
+      strokeLinecap: z.ZodOptional<z.ZodEnum<{
+        butt: "butt";
+        round: "round";
+        square: "square";
+      }>>;
+      fill: z.ZodOptional<z.ZodString>;
+      fontStyle: z.ZodOptional<z.ZodEnum<{
+        normal: "normal";
+        italic: "italic";
+      }>>;
+      textDecoration: z.ZodOptional<z.ZodEnum<{
+        underline: "underline";
+        "line-through": "line-through";
+      }>>;
+      textTransform: z.ZodOptional<z.ZodEnum<{
+        uppercase: "uppercase";
+        lowercase: "lowercase";
+        capitalize: "capitalize";
+      }>>;
+      verticalAlign: z.ZodOptional<z.ZodEnum<{
+        top: "top";
+        middle: "middle";
+        bottom: "bottom";
+      }>>;
+      padding: z.ZodOptional<z.ZodNumber>;
+      objectFit: z.ZodOptional<z.ZodEnum<{
+        fill: "fill";
+        cover: "cover";
+        contain: "contain";
+      }>>;
+      objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+      filter: z.ZodOptional<z.ZodObject<{
+        blur: z.ZodOptional<z.ZodNumber>;
+        brightness: z.ZodOptional<z.ZodNumber>;
+        contrast: z.ZodOptional<z.ZodNumber>;
+        saturate: z.ZodOptional<z.ZodNumber>;
+        grayscale: z.ZodOptional<z.ZodNumber>;
+      }, z.core.$strict>>;
+      backdropBlur: z.ZodOptional<z.ZodNumber>;
+      blendMode: z.ZodOptional<z.ZodEnum<{
+        color: "color";
+        multiply: "multiply";
+        screen: "screen";
+        overlay: "overlay";
+        darken: "darken";
+        lighten: "lighten";
+        "color-dodge": "color-dodge";
+        "color-burn": "color-burn";
+        "hard-light": "hard-light";
+        "soft-light": "soft-light";
+        difference: "difference";
+        exclusion: "exclusion";
+        hue: "hue";
+        saturation: "saturation";
+        luminosity: "luminosity";
+      }>>;
+      outline: z.ZodOptional<z.ZodObject<{
+        width: z.ZodNumber;
+        color: z.ZodString;
+        style: z.ZodDefault<z.ZodEnum<{
+          solid: "solid";
+          dashed: "dashed";
+          dotted: "dotted";
+        }>>;
+        offset: z.ZodDefault<z.ZodNumber>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    parentId: z.ZodOptional<z.ZodString>;
+    locked: z.ZodOptional<z.ZodLiteral<true>>;
+    hidden: z.ZodOptional<z.ZodLiteral<true>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"ellipse">;
+    id: z.ZodString;
+    name: z.ZodString;
+    frame: z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      width: z.ZodNumber;
+      height: z.ZodNumber;
+      rotation: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>;
+    style: z.ZodDefault<z.ZodObject<{
+      backgroundColor: z.ZodOptional<z.ZodString>;
+      color: z.ZodOptional<z.ZodString>;
+      borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      opacity: z.ZodOptional<z.ZodNumber>;
+      fontSize: z.ZodOptional<z.ZodNumber>;
+      fontWeight: z.ZodOptional<z.ZodNumber>;
+      fontFamily: z.ZodOptional<z.ZodEnum<{
+        system: "system";
+        humanist: "humanist";
+        geometric: "geometric";
+        rounded: "rounded";
+        serif: "serif";
+        mono: "mono";
+      }>>;
+      letterSpacing: z.ZodOptional<z.ZodNumber>;
+      lineHeight: z.ZodOptional<z.ZodNumber>;
+      textAlign: z.ZodOptional<z.ZodEnum<{
+        left: "left";
+        center: "center";
+        right: "right";
+      }>>;
+      borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+      borderStyle: z.ZodOptional<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      gradient: z.ZodOptional<z.ZodObject<{
+        type: z.ZodEnum<{
+          linear: "linear";
+          radial: "radial";
+        }>;
+        angle: z.ZodDefault<z.ZodNumber>;
+        stops: z.ZodArray<z.ZodObject<{
+          color: z.ZodString;
+          at: z.ZodNumber;
+        }, z.core.$strict>>;
+      }, z.core.$strict>>;
+      shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodDefault<z.ZodNumber>;
+        color: z.ZodString;
+        inset: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>>;
+      stroke: z.ZodOptional<z.ZodString>;
+      strokeWidth: z.ZodOptional<z.ZodNumber>;
+      strokeLinecap: z.ZodOptional<z.ZodEnum<{
+        butt: "butt";
+        round: "round";
+        square: "square";
+      }>>;
+      fill: z.ZodOptional<z.ZodString>;
+      fontStyle: z.ZodOptional<z.ZodEnum<{
+        normal: "normal";
+        italic: "italic";
+      }>>;
+      textDecoration: z.ZodOptional<z.ZodEnum<{
+        underline: "underline";
+        "line-through": "line-through";
+      }>>;
+      textTransform: z.ZodOptional<z.ZodEnum<{
+        uppercase: "uppercase";
+        lowercase: "lowercase";
+        capitalize: "capitalize";
+      }>>;
+      verticalAlign: z.ZodOptional<z.ZodEnum<{
+        top: "top";
+        middle: "middle";
+        bottom: "bottom";
+      }>>;
+      padding: z.ZodOptional<z.ZodNumber>;
+      objectFit: z.ZodOptional<z.ZodEnum<{
+        fill: "fill";
+        cover: "cover";
+        contain: "contain";
+      }>>;
+      objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+      filter: z.ZodOptional<z.ZodObject<{
+        blur: z.ZodOptional<z.ZodNumber>;
+        brightness: z.ZodOptional<z.ZodNumber>;
+        contrast: z.ZodOptional<z.ZodNumber>;
+        saturate: z.ZodOptional<z.ZodNumber>;
+        grayscale: z.ZodOptional<z.ZodNumber>;
+      }, z.core.$strict>>;
+      backdropBlur: z.ZodOptional<z.ZodNumber>;
+      blendMode: z.ZodOptional<z.ZodEnum<{
+        color: "color";
+        multiply: "multiply";
+        screen: "screen";
+        overlay: "overlay";
+        darken: "darken";
+        lighten: "lighten";
+        "color-dodge": "color-dodge";
+        "color-burn": "color-burn";
+        "hard-light": "hard-light";
+        "soft-light": "soft-light";
+        difference: "difference";
+        exclusion: "exclusion";
+        hue: "hue";
+        saturation: "saturation";
+        luminosity: "luminosity";
+      }>>;
+      outline: z.ZodOptional<z.ZodObject<{
+        width: z.ZodNumber;
+        color: z.ZodString;
+        style: z.ZodDefault<z.ZodEnum<{
+          solid: "solid";
+          dashed: "dashed";
+          dotted: "dotted";
+        }>>;
+        offset: z.ZodDefault<z.ZodNumber>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    parentId: z.ZodOptional<z.ZodString>;
+    locked: z.ZodOptional<z.ZodLiteral<true>>;
+    hidden: z.ZodOptional<z.ZodLiteral<true>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"group">;
+    id: z.ZodString;
+    name: z.ZodString;
+    frame: z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      width: z.ZodNumber;
+      height: z.ZodNumber;
+      rotation: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>;
+    style: z.ZodDefault<z.ZodObject<{
+      backgroundColor: z.ZodOptional<z.ZodString>;
+      color: z.ZodOptional<z.ZodString>;
+      borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      opacity: z.ZodOptional<z.ZodNumber>;
+      fontSize: z.ZodOptional<z.ZodNumber>;
+      fontWeight: z.ZodOptional<z.ZodNumber>;
+      fontFamily: z.ZodOptional<z.ZodEnum<{
+        system: "system";
+        humanist: "humanist";
+        geometric: "geometric";
+        rounded: "rounded";
+        serif: "serif";
+        mono: "mono";
+      }>>;
+      letterSpacing: z.ZodOptional<z.ZodNumber>;
+      lineHeight: z.ZodOptional<z.ZodNumber>;
+      textAlign: z.ZodOptional<z.ZodEnum<{
+        left: "left";
+        center: "center";
+        right: "right";
+      }>>;
+      borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+      borderStyle: z.ZodOptional<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      gradient: z.ZodOptional<z.ZodObject<{
+        type: z.ZodEnum<{
+          linear: "linear";
+          radial: "radial";
+        }>;
+        angle: z.ZodDefault<z.ZodNumber>;
+        stops: z.ZodArray<z.ZodObject<{
+          color: z.ZodString;
+          at: z.ZodNumber;
+        }, z.core.$strict>>;
+      }, z.core.$strict>>;
+      shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodDefault<z.ZodNumber>;
+        color: z.ZodString;
+        inset: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>>;
+      stroke: z.ZodOptional<z.ZodString>;
+      strokeWidth: z.ZodOptional<z.ZodNumber>;
+      strokeLinecap: z.ZodOptional<z.ZodEnum<{
+        butt: "butt";
+        round: "round";
+        square: "square";
+      }>>;
+      fill: z.ZodOptional<z.ZodString>;
+      fontStyle: z.ZodOptional<z.ZodEnum<{
+        normal: "normal";
+        italic: "italic";
+      }>>;
+      textDecoration: z.ZodOptional<z.ZodEnum<{
+        underline: "underline";
+        "line-through": "line-through";
+      }>>;
+      textTransform: z.ZodOptional<z.ZodEnum<{
+        uppercase: "uppercase";
+        lowercase: "lowercase";
+        capitalize: "capitalize";
+      }>>;
+      verticalAlign: z.ZodOptional<z.ZodEnum<{
+        top: "top";
+        middle: "middle";
+        bottom: "bottom";
+      }>>;
+      padding: z.ZodOptional<z.ZodNumber>;
+      objectFit: z.ZodOptional<z.ZodEnum<{
+        fill: "fill";
+        cover: "cover";
+        contain: "contain";
+      }>>;
+      objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+      filter: z.ZodOptional<z.ZodObject<{
+        blur: z.ZodOptional<z.ZodNumber>;
+        brightness: z.ZodOptional<z.ZodNumber>;
+        contrast: z.ZodOptional<z.ZodNumber>;
+        saturate: z.ZodOptional<z.ZodNumber>;
+        grayscale: z.ZodOptional<z.ZodNumber>;
+      }, z.core.$strict>>;
+      backdropBlur: z.ZodOptional<z.ZodNumber>;
+      blendMode: z.ZodOptional<z.ZodEnum<{
+        color: "color";
+        multiply: "multiply";
+        screen: "screen";
+        overlay: "overlay";
+        darken: "darken";
+        lighten: "lighten";
+        "color-dodge": "color-dodge";
+        "color-burn": "color-burn";
+        "hard-light": "hard-light";
+        "soft-light": "soft-light";
+        difference: "difference";
+        exclusion: "exclusion";
+        hue: "hue";
+        saturation: "saturation";
+        luminosity: "luminosity";
+      }>>;
+      outline: z.ZodOptional<z.ZodObject<{
+        width: z.ZodNumber;
+        color: z.ZodString;
+        style: z.ZodDefault<z.ZodEnum<{
+          solid: "solid";
+          dashed: "dashed";
+          dotted: "dotted";
+        }>>;
+        offset: z.ZodDefault<z.ZodNumber>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    parentId: z.ZodOptional<z.ZodString>;
+    locked: z.ZodOptional<z.ZodLiteral<true>>;
+    hidden: z.ZodOptional<z.ZodLiteral<true>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"path">;
+    d: z.ZodString;
+    viewBox: z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>;
+    id: z.ZodString;
+    name: z.ZodString;
+    frame: z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      width: z.ZodNumber;
+      height: z.ZodNumber;
+      rotation: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>;
+    style: z.ZodDefault<z.ZodObject<{
+      backgroundColor: z.ZodOptional<z.ZodString>;
+      color: z.ZodOptional<z.ZodString>;
+      borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      opacity: z.ZodOptional<z.ZodNumber>;
+      fontSize: z.ZodOptional<z.ZodNumber>;
+      fontWeight: z.ZodOptional<z.ZodNumber>;
+      fontFamily: z.ZodOptional<z.ZodEnum<{
+        system: "system";
+        humanist: "humanist";
+        geometric: "geometric";
+        rounded: "rounded";
+        serif: "serif";
+        mono: "mono";
+      }>>;
+      letterSpacing: z.ZodOptional<z.ZodNumber>;
+      lineHeight: z.ZodOptional<z.ZodNumber>;
+      textAlign: z.ZodOptional<z.ZodEnum<{
+        left: "left";
+        center: "center";
+        right: "right";
+      }>>;
+      borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+      borderStyle: z.ZodOptional<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      gradient: z.ZodOptional<z.ZodObject<{
+        type: z.ZodEnum<{
+          linear: "linear";
+          radial: "radial";
+        }>;
+        angle: z.ZodDefault<z.ZodNumber>;
+        stops: z.ZodArray<z.ZodObject<{
+          color: z.ZodString;
+          at: z.ZodNumber;
+        }, z.core.$strict>>;
+      }, z.core.$strict>>;
+      shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodDefault<z.ZodNumber>;
+        color: z.ZodString;
+        inset: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>>;
+      stroke: z.ZodOptional<z.ZodString>;
+      strokeWidth: z.ZodOptional<z.ZodNumber>;
+      strokeLinecap: z.ZodOptional<z.ZodEnum<{
+        butt: "butt";
+        round: "round";
+        square: "square";
+      }>>;
+      fill: z.ZodOptional<z.ZodString>;
+      fontStyle: z.ZodOptional<z.ZodEnum<{
+        normal: "normal";
+        italic: "italic";
+      }>>;
+      textDecoration: z.ZodOptional<z.ZodEnum<{
+        underline: "underline";
+        "line-through": "line-through";
+      }>>;
+      textTransform: z.ZodOptional<z.ZodEnum<{
+        uppercase: "uppercase";
+        lowercase: "lowercase";
+        capitalize: "capitalize";
+      }>>;
+      verticalAlign: z.ZodOptional<z.ZodEnum<{
+        top: "top";
+        middle: "middle";
+        bottom: "bottom";
+      }>>;
+      padding: z.ZodOptional<z.ZodNumber>;
+      objectFit: z.ZodOptional<z.ZodEnum<{
+        fill: "fill";
+        cover: "cover";
+        contain: "contain";
+      }>>;
+      objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+      filter: z.ZodOptional<z.ZodObject<{
+        blur: z.ZodOptional<z.ZodNumber>;
+        brightness: z.ZodOptional<z.ZodNumber>;
+        contrast: z.ZodOptional<z.ZodNumber>;
+        saturate: z.ZodOptional<z.ZodNumber>;
+        grayscale: z.ZodOptional<z.ZodNumber>;
+      }, z.core.$strict>>;
+      backdropBlur: z.ZodOptional<z.ZodNumber>;
+      blendMode: z.ZodOptional<z.ZodEnum<{
+        color: "color";
+        multiply: "multiply";
+        screen: "screen";
+        overlay: "overlay";
+        darken: "darken";
+        lighten: "lighten";
+        "color-dodge": "color-dodge";
+        "color-burn": "color-burn";
+        "hard-light": "hard-light";
+        "soft-light": "soft-light";
+        difference: "difference";
+        exclusion: "exclusion";
+        hue: "hue";
+        saturation: "saturation";
+        luminosity: "luminosity";
+      }>>;
+      outline: z.ZodOptional<z.ZodObject<{
+        width: z.ZodNumber;
+        color: z.ZodString;
+        style: z.ZodDefault<z.ZodEnum<{
+          solid: "solid";
+          dashed: "dashed";
+          dotted: "dotted";
+        }>>;
+        offset: z.ZodDefault<z.ZodNumber>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    parentId: z.ZodOptional<z.ZodString>;
+    locked: z.ZodOptional<z.ZodLiteral<true>>;
+    hidden: z.ZodOptional<z.ZodLiteral<true>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"image">;
+    src: z.ZodString;
+    alt: z.ZodString;
+    id: z.ZodString;
+    name: z.ZodString;
+    frame: z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      width: z.ZodNumber;
+      height: z.ZodNumber;
+      rotation: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strict>;
+    style: z.ZodDefault<z.ZodObject<{
+      backgroundColor: z.ZodOptional<z.ZodString>;
+      color: z.ZodOptional<z.ZodString>;
+      borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      opacity: z.ZodOptional<z.ZodNumber>;
+      fontSize: z.ZodOptional<z.ZodNumber>;
+      fontWeight: z.ZodOptional<z.ZodNumber>;
+      fontFamily: z.ZodOptional<z.ZodEnum<{
+        system: "system";
+        humanist: "humanist";
+        geometric: "geometric";
+        rounded: "rounded";
+        serif: "serif";
+        mono: "mono";
+      }>>;
+      letterSpacing: z.ZodOptional<z.ZodNumber>;
+      lineHeight: z.ZodOptional<z.ZodNumber>;
+      textAlign: z.ZodOptional<z.ZodEnum<{
+        left: "left";
+        center: "center";
+        right: "right";
+      }>>;
+      borderWidth: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
+      borderColor: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodTuple<[z.ZodString, z.ZodString, z.ZodString, z.ZodString], null>]>>;
+      borderStyle: z.ZodOptional<z.ZodEnum<{
+        solid: "solid";
+        dashed: "dashed";
+        dotted: "dotted";
+      }>>;
+      gradient: z.ZodOptional<z.ZodObject<{
+        type: z.ZodEnum<{
+          linear: "linear";
+          radial: "radial";
+        }>;
+        angle: z.ZodDefault<z.ZodNumber>;
+        stops: z.ZodArray<z.ZodObject<{
+          color: z.ZodString;
+          at: z.ZodNumber;
+        }, z.core.$strict>>;
+      }, z.core.$strict>>;
+      shadows: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodDefault<z.ZodNumber>;
+        color: z.ZodString;
+        inset: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>>;
+      stroke: z.ZodOptional<z.ZodString>;
+      strokeWidth: z.ZodOptional<z.ZodNumber>;
+      strokeLinecap: z.ZodOptional<z.ZodEnum<{
+        butt: "butt";
+        round: "round";
+        square: "square";
+      }>>;
+      fill: z.ZodOptional<z.ZodString>;
+      fontStyle: z.ZodOptional<z.ZodEnum<{
+        normal: "normal";
+        italic: "italic";
+      }>>;
+      textDecoration: z.ZodOptional<z.ZodEnum<{
+        underline: "underline";
+        "line-through": "line-through";
+      }>>;
+      textTransform: z.ZodOptional<z.ZodEnum<{
+        uppercase: "uppercase";
+        lowercase: "lowercase";
+        capitalize: "capitalize";
+      }>>;
+      verticalAlign: z.ZodOptional<z.ZodEnum<{
+        top: "top";
+        middle: "middle";
+        bottom: "bottom";
+      }>>;
+      padding: z.ZodOptional<z.ZodNumber>;
+      objectFit: z.ZodOptional<z.ZodEnum<{
+        fill: "fill";
+        cover: "cover";
+        contain: "contain";
+      }>>;
+      objectPosition: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+      filter: z.ZodOptional<z.ZodObject<{
+        blur: z.ZodOptional<z.ZodNumber>;
+        brightness: z.ZodOptional<z.ZodNumber>;
+        contrast: z.ZodOptional<z.ZodNumber>;
+        saturate: z.ZodOptional<z.ZodNumber>;
+        grayscale: z.ZodOptional<z.ZodNumber>;
+      }, z.core.$strict>>;
+      backdropBlur: z.ZodOptional<z.ZodNumber>;
+      blendMode: z.ZodOptional<z.ZodEnum<{
+        color: "color";
+        multiply: "multiply";
+        screen: "screen";
+        overlay: "overlay";
+        darken: "darken";
+        lighten: "lighten";
+        "color-dodge": "color-dodge";
+        "color-burn": "color-burn";
+        "hard-light": "hard-light";
+        "soft-light": "soft-light";
+        difference: "difference";
+        exclusion: "exclusion";
+        hue: "hue";
+        saturation: "saturation";
+        luminosity: "luminosity";
+      }>>;
+      outline: z.ZodOptional<z.ZodObject<{
+        width: z.ZodNumber;
+        color: z.ZodString;
+        style: z.ZodDefault<z.ZodEnum<{
+          solid: "solid";
+          dashed: "dashed";
+          dotted: "dotted";
+        }>>;
+        offset: z.ZodDefault<z.ZodNumber>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    parentId: z.ZodOptional<z.ZodString>;
+    locked: z.ZodOptional<z.ZodLiteral<true>>;
+    hidden: z.ZodOptional<z.ZodLiteral<true>>;
+  }, z.core.$strict>], "type">>;
+  timelines: z.ZodArray<z.ZodObject<{
+    id: z.ZodString;
+    name: z.ZodString;
+    trigger: z.ZodDiscriminatedUnion<[z.ZodObject<{
+      type: z.ZodLiteral<"load">;
+    }, z.core.$strict>, z.ZodObject<{
+      type: z.ZodLiteral<"hover">;
+      target: z.ZodString;
+    }, z.core.$strict>, z.ZodObject<{
+      type: z.ZodLiteral<"click">;
+      target: z.ZodString;
+      action: z.ZodDefault<z.ZodEnum<{
+        toggle: "toggle";
+        restart: "restart";
+      }>>;
+    }, z.core.$strict>, z.ZodObject<{
+      type: z.ZodLiteral<"scroll">;
+      target: z.ZodString;
+      start: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+      end: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    }, z.core.$strict>, z.ZodObject<{
+      type: z.ZodLiteral<"view">;
+      target: z.ZodString;
+      inset: z.ZodDefault<z.ZodNumber>;
+      once: z.ZodDefault<z.ZodBoolean>;
+    }, z.core.$strict>, z.ZodObject<{
+      type: z.ZodLiteral<"pin">;
+      length: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>], "type">;
+    tracks: z.ZodArray<z.ZodObject<{
+      id: z.ZodString;
+      target: z.ZodString;
+      property: z.ZodEnum<{
+        opacity: "opacity";
+        x: "x";
+        y: "y";
+        scale: "scale";
+        rotate: "rotate";
+        backgroundColor: "backgroundColor";
+        draw: "draw";
+        shape: "shape";
+        blur: "blur";
+        brightness: "brightness";
+        saturate: "saturate";
+        grayscale: "grayscale";
+        along: "along";
+      }>;
+      keyframes: z.ZodArray<z.ZodObject<{
+        t: z.ZodNumber;
+        v: z.ZodUnion<readonly [z.ZodNumber, z.ZodString, z.ZodString]>;
+        ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
+          linear: "linear";
+          easeIn: "easeIn";
+          easeOut: "easeOut";
+          easeInOut: "easeInOut";
+        }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+          type: z.ZodLiteral<"spring">;
+          stiffness: z.ZodNumber;
+          damping: z.ZodNumber;
+          mass: z.ZodNumber;
+        }, z.core.$strict>]>>;
+      }, z.core.$strict>>;
+      stagger: z.ZodOptional<z.ZodObject<{
+        each: z.ZodNumber;
+        from: z.ZodEnum<{
+          center: "center";
+          first: "first";
+          last: "last";
+        }>;
+        by: z.ZodOptional<z.ZodEnum<{
+          letter: "letter";
+          word: "word";
+          line: "line";
+        }>>;
+      }, z.core.$strict>>;
+      path: z.ZodOptional<z.ZodObject<{
+        target: z.ZodString;
+        orient: z.ZodDefault<z.ZodBoolean>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    markers: z.ZodDefault<z.ZodArray<z.ZodObject<{
+      id: z.ZodString;
+      t: z.ZodNumber;
+      label: z.ZodString;
+    }, z.core.$strict>>>;
+  }, z.core.$strict>>;
+  extensions: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+}, z.core.$strict>;
+type Ease = z.infer<typeof EaseSchema>;
+type SpringEase = z.infer<typeof SpringSchema>;
+type Stagger = z.infer<typeof StaggerSchema>;
+type Trigger = z.infer<typeof TriggerSchema>;
+type Keyframe = z.infer<typeof KeyframeSchema>;
+type Track = z.infer<typeof TrackSchema>;
+type Timeline = z.infer<typeof TimelineSchema>;
+type Marker = z.infer<typeof MarkerSchema>;
+type MotionElement = z.infer<typeof ElementSchema>;
+type Project = z.infer<typeof ProjectSchema>;
+/** Input shape before defaults are applied (e.g. element style may be omitted). */
+type ProjectInput = z.input<typeof ProjectSchema>;
+export declare class ProjectLoadError extends Error {
+  readonly issues: readonly z.core.$ZodIssue[];
+  constructor(message: string, issues?: readonly z.core.$ZodIssue[]);
+}
+type LoadResult = {
+  ok: true;
+  project: Project;
+} | {
+  ok: false;
+  error: ProjectLoadError;
+};
+/** Migrate any supported older version to the current one, then validate. Never throws. */
+export declare function loadProject(input: unknown): LoadResult;
+type EasingFunction = (progress: number) => number;
+/**
+ * Presets are the CSS cubic-bezier definitions (ADR 0002). Adapters must reproduce these
+ * curves exactly; an engine's own "easeOut" is not the same curve.
+ */
+export declare const PRESET_CURVES: {
+  readonly easeIn: readonly [0.42, 0, 1, 1];
+  readonly easeOut: readonly [0, 0, 0.58, 1];
+  readonly easeInOut: readonly [0.42, 0, 0.58, 1];
+};
+/**
+ * A cubic-bezier timing function, as CSS defines it: control points (0,0), (x1,y1), (x2,y2), (1,1).
+ * Solves x(s) = progress for the curve parameter s (Newton, falling back to bisection), returns y(s).
+ */
+export declare function cubicBezier(x1: number, y1: number, x2: number, y2: number): EasingFunction;
+/** A spring's parameters, without the schema's type tag. */
+type SpringParams = Pick<SpringEase, "stiffness" | "damping" | "mass">;
+/**
+ * A damped spring's position from 0 toward 1 at `t` seconds, starting at rest: the closed-form
+ * solution of m·x'' + c·x' + k·(x − 1) = 0 with x(0) = 0 and x'(0) = 0. Under-, critically and
+ * over-damped springs each have their own form. The exported code carries this same function,
+ * so every engine draws the same curve.
+ */
+export declare function springPosition({ stiffness, damping, mass }: SpringParams, t: number): number;
+/**
+ * The spring as an easing over a segment `durationSeconds` long. It runs in real time, so the
+ * curve doesn't stretch with the segment; at the segment's end it lands on 1.
+ */
+export declare function springEasing(params: SpringParams, durationSeconds: number): EasingFunction;
+/** Within this distance of the target (as a fraction of the travel), a spring counts as settled. */
+export declare const SPRING_REST = 0.001;
+/**
+ * When a spring settles, in ms: the moment after which it stays within SPRING_REST of its target.
+ * Scans in 1 ms steps up to 10 s; a spring still moving then reports 10 000.
+ */
+export declare function springSettleTime(params: SpringParams): number;
+/** The most a spring overshoots its target, as a fraction of the travel (0 for no bounce). */
+export declare function springOvershoot(params: SpringParams): number;
+export declare const isSpring: (ease: Ease | undefined) => ease is SpringEase;
+/**
+ * The easing function for a keyframe's ease. A missing ease is linear. A spring needs the
+ * segment's length (ms), since it runs in real time.
+ */
+export declare function resolveEase(ease: Ease | undefined, segmentMs?: number): EasingFunction;
+type Rgba = readonly [r: number, g: number, b: number, a: number];
+/** Exact at both ends: lerp(a, b, 0) === a and lerp(a, b, 1) === b. */
+export declare const lerp: (from: number, to: number, progress: number) => number;
+/** Parse #rgb, #rrggbb or #rrggbbaa into 0–255 channels. The schema guarantees the format. */
+export declare function parseHex(hex: string): Rgba;
+/** #rrggbb when fully opaque, #rrggbbaa otherwise. Lowercase. */
+export declare function formatHex([r, g, b, a]: Rgba): string;
+/** Channel-wise interpolation in gamma-encoded sRGB, alpha included (ADR 0001). */
+export declare function mixColor(from: string, to: string, progress: number): string;
+/** Path data split into its numbers and the template around them ("M # # L # #"). */
+export declare function pathTemplate(d: string): {
+  template: string;
+  numbers: number[];
+};
+/**
+ * Morph between two paths that share a template, number by number (schema v5), as GSAP and
+ * Motion interpolate path strings. Numbers keep three decimals. Paths that don't share a
+ * template hold the earlier one.
+ */
+export declare function mixPath(from: string, to: string, progress: number): string;
+type PropertyValue = number | string;
+/** The animated values of one element at one moment. Properties with no track are absent. */
+type ElementValues = Partial<Record<AnimatableProperty, PropertyValue>>;
+/** Element id → its animated values. Elements with no tracks are absent. */
+type FrameValues = Map<string, ElementValues>;
+/**
+ * A track's value at time t (ms). Before the first key it holds the first value; after the last
+ * key it holds the last. Between two keys, the ease on the earlier key shapes the segment.
+ */
+export declare function sampleTrack(track: Track, t: number): PropertyValue;
+/**
+ * Each child's delay in ms for a staggered track over `count` children: `each` × the child's
+ * distance from the origin (the first, last or middle child). Motion's stagger uses the same rule.
+ */
+export declare function staggerDelays(stagger: Stagger, count: number): number[];
+/**
+ * Which properties play on each element, across every timeline, with a staggered track counted
+ * on the layers it moves. Static styles that a track takes over (filters) read this.
+ */
+export declare function animatedByElement(project: Project): Map<string, Set<AnimatableProperty>>;
+/**
+ * The project with every staggered track replaced by one track per child of its group, each with
+ * its keys delayed by that child's stagger delay. Delays can fall between milliseconds.
+ */
+export declare function expandStagger(project: Project): Project;
+export declare const isInteractive: (timeline: Timeline) => boolean;
+/**
+ * The last key across a timeline's tracks, in ms, stagger delays included when the project is
+ * given. An empty timeline lasts 0 ms.
+ */
+export declare function timelineDuration(timeline: Timeline, project?: Project): number;
+/** Load timelines start together on load, so the page's animation lasts as long as the longest. */
+export declare function projectDuration(project: Project): number;
+/** How long playback runs: the load timelines, or one interaction timeline when it is active. */
+export declare function playbackDuration(project: Project, active?: string): number;
+type SampleOptions = {
+  /**
+   * The timeline being played or edited. When it is an interaction (hover or click), it plays at
+   * t and load timelines show their finished state; otherwise load timelines play at t. Other
+   * interaction timelines rest at their start.
+   */
+  active?: string | undefined;
+  /**
+   * Each timeline's own time in ms, by id, as on a live page where every trigger keeps its own
+   * clock (the editor's Try mode). Overrides `active`; a timeline not listed rests at its start.
+   */
+  times?: Readonly<Record<string, number>> | undefined;
+};
+/** Every animated element's values at time t (ms). */
+export declare function sampleProject(project: Project, t: number, options?: SampleOptions): FrameValues;
+/** Where an element sits in the window: its top (px from the window's top) and its height. */
+type ViewportRect = {
+  top: number;
+  height: number;
+};
+/**
+ * A scroll timeline's progress, 0 to 1, for where its target sits in a window `viewport` px tall.
+ * Scrolling moves every point the same distance, so progress is linear in scroll between the
+ * start and end points (ADR 0009). Exports reproduce this with GSAP ScrollTrigger and Motion.
+ */
+export declare function scrollProgress(points: {
+  start: readonly [number, number];
+  end: readonly [number, number];
+}, rect: ViewportRect, viewport: number): number;
+/** Is any part of the target inside the window, less `inset` of its height at top and bottom? */
+export declare function isInView(inset: number, rect: ViewportRect, viewport: number): boolean;
+/**
+ * A pinned timeline's progress, 0 to 1: from when its section's top reaches the window's top to
+ * when its bottom reaches the window's bottom. `rect` is the section (the stage's pin wrapper).
+ */
+export declare function pinProgress(rect: ViewportRect, viewport: number): number;
+/**
+ * The playback contract every engine adapter implements (plan, Module D). It exposes time and
+ * transport only, never engine internals.
+ */
+interface AnimationPlayer {
+  /** Current time in ms, 0 to duration. */
+  readonly time: number;
+  readonly duration: number;
+  readonly playing: boolean;
+  readonly speed: number;
+  readonly loop: boolean;
+  /** Start playing. From the end of a non-looping run, starts again at 0. */
+  play(): void;
+  pause(): void;
+  /** Continue from the current time without rewinding. */
+  resume(): void;
+  /** Seek to 0 and play. */
+  restart(): void;
+  /** Jump to a time in ms, clamped to 0–duration. Keeps the playing state. */
+  seek(ms: number): void;
+  /** Playback rate; 1 is real time. Must be greater than 0. */
+  setSpeed(speed: number): void;
+  setLoop(loop: boolean): void;
+  /** Called after every time or state change. Returns an unsubscribe function. */
+  subscribe(listener: (player: AnimationPlayer) => void): () => void;
+  destroy(): void;
+}
+/** A frame clock. The default uses requestAnimationFrame; tests pass a manual one. */
+interface Ticker {
+  now(): number;
+  request(callback: (now: number) => void): number;
+  cancel(handle: number): void;
+}
+/** requestAnimationFrame where it exists (browsers), a 60 Hz timeout elsewhere (Node, workers). */
+export declare const animationFrameTicker: Ticker;
+type ReferencePlayerOptions = {
+  duration: number;
+  loop?: boolean;
+  speed?: number;
+  ticker?: Ticker;
+};
+/**
+ * The reference player: a headless clock over a project's duration. It owns time only; callers
+ * sample the project at `player.time` (see sampleProject). Engines are checked against it.
+ */
+export declare function createReferencePlayer(options: ReferencePlayerOptions): AnimationPlayer;
+/**
+ * How an element looks where the project doesn't say. The editor canvas and every exporter use
+ * these, so the preview and the exported page start from the same defaults.
+ */
+export declare const RENDER_DEFAULTS: {
+  readonly fontFamily: "ui-sans-serif, system-ui, sans-serif";
+  readonly lineHeight: 1.1;
+  /** Text keeps its line breaks and wraps at its frame's width (schema v3). */
+  readonly whiteSpace: "pre-wrap";
+};
+/**
+ * Font choices in v3 are system font stacks, so exports need no font files and render well on
+ * every platform. Custom web fonts come later.
+ */
+export declare const FONT_STACKS: {
+  readonly system: {
+    readonly label: "System sans";
+    readonly css: "ui-sans-serif, system-ui, sans-serif";
+  };
+  readonly humanist: {
+    readonly label: "Humanist";
+    readonly css: "Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif";
+  };
+  readonly geometric: {
+    readonly label: "Geometric";
+    readonly css: "Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif";
+  };
+  readonly rounded: {
+    readonly label: "Rounded";
+    readonly css: "ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT', sans-serif";
+  };
+  readonly serif: {
+    readonly label: "Serif";
+    readonly css: "ui-serif, Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif";
+  };
+  readonly mono: {
+    readonly label: "Monospace";
+    readonly css: "ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace";
+  };
+};
+type FontStackId = keyof typeof FONT_STACKS;
+export declare const FONT_STACK_IDS: [FontStackId, ...FontStackId[]];
+type CssDeclaration = readonly [property: string, value: string];
+type Style = MotionElement["style"];
+/**
+ * "blur(4px) brightness(1.2)": the set filters in schema order, or null when none are set. An
+ * animated filter reads its CSS variable instead, falling back to the static value (or to no
+ * change), so a track can play it while the others stay put: `brightness(var(--ms-brightness, 1))`.
+ */
+export declare function filterCss(filter: Style["filter"], animated?: ReadonlySet<string>): string | null;
+/**
+ * An element's static look as CSS declarations: frame, fill, gradient, border, radius, shadow and
+ * typography. Animated values (opacity, transforms, fill colour over time) and static rotation are
+ * applied on top by whichever engine plays the project. The editor canvas and every exporter use
+ * this one function, so the preview and the export can't disagree about how an element looks.
+ */
+export declare function staticCss(element: MotionElement,
+/** The properties some track animates on this element: animated filters read variables. */
+animated?: ReadonlySet<string>): CssDeclaration[];
+/** "background-color" → "backgroundColor", for React style objects. */
+export declare const camelCss: (property: string) => string;
+/**
+ * A path's SVG presentation: stroke, width, cap and fill, as attributes for its <path>. The
+ * stroke keeps its width however the frame stretches the path. `pathLength` 1 and a dash of 1 let
+ * the `draw` property reveal it through `--ms-draw`.
+ */
+export declare function pathAttributes(element: Extract<MotionElement, {
+  type: "path";
+}>): [string, string][];
+/** The path's revealed length follows the element's --ms-draw (1 when nothing animates it). */
+export declare const PATH_DASH_OFFSET = "calc(1 - var(--ms-draw, 1))";
+/**
+ * Groups (schema v3). Elements stay a flat list; `parentId` builds the tree. Among siblings, array
+ * order is stacking order: later draws on top. A child's frame is relative to its group.
+ */
+export declare function childrenOf(project: Project, parentId: string | undefined): MotionElement[];
+export declare function descendantsOf(project: Project, id: string): MotionElement[];
+/** Ancestors from the nearest group outward. */
+export declare function ancestorsOf(project: Project, id: string): MotionElement[];
+/** The element's top-left on the artboard: its frame plus every group's offset (no transforms). */
+export declare function artboardOrigin(project: Project, id: string): {
+  x: number;
+  y: number;
+};
+/**
+ * The project as engines play it. Static rotation (frame.rotation) folds into rotate tracks: a
+ * rotate track's values gain the element's rotation, and a rotated element without one gets a
+ * held track in a load timeline. Engines then own every transform, so a static rotation never
+ * fights an animated one. A staggered rotate track folds its children's rotation when they all
+ * share it; otherwise it becomes one track per child, each with its own.
+ */
+export declare function resolveForPlayback(input: Project): Project;
+/**
+ * Split text (Phase 9): a staggered track on a text layer animates its letters, words or lines in
+ * turn, as a staggered track on a group animates its layers. The pieces are made from the text
+ * when it plays, so they are not stored in the project: each piece's id is the layer's id, "__"
+ * (which an id can't contain) and its number, counting only pieces, never the whitespace between.
+ * Lines (schema v7) are the text's own line breaks, so every renderer agrees on them; a line too
+ * long for the box still wraps inside its piece.
+ */
+type SplitBy = "letter" | "word" | "line";
+type TextRun = {
+  kind: "space";
+  text: string;
+} | {
+  kind: "word";
+  text: string;
+  pieces: {
+    text: string;
+    index: number;
+  }[];
+};
+export declare const pieceId: (elementId: string, index: number) => string;
+/**
+ * The text as runs of words and the whitespace between them. Whitespace keeps its exact
+ * characters, line breaks included, so the text wraps and breaks as it did unsplit. Each word
+ * holds its pieces: one per letter, or the word itself. Split by line, each line is one "word"
+ * run with one piece, and only line breaks are whitespace runs.
+ */
+export declare function splitText(content: string, by: SplitBy): TextRun[];
+/** How a text layer is split, from the staggered tracks that play on it; undefined when it isn't. */
+export declare function textSplit(project: Project, elementId: string): SplitBy | undefined;
+/** The ids a staggered track on `targetId` animates: a group's layers, or a text's pieces. */
+export declare function staggerChildren(project: Project, targetId: string): string[];
+/** Is this text layer split into pieces? */
+export declare const isSplit: (project: Project, element: MotionElement) => boolean;
+/**
+ * SVG path geometry for following a path (Phase 9), with no DOM: path data is parsed, its first
+ * outline flattened into points (curves and arcs subdivided finely), and measured, so a fraction
+ * of its length gives a point and the direction of travel there.
+ */
+type Point = {
+  x: number;
+  y: number;
+};
+/** The path's first outline as points, in its own coordinates. */
+export declare function flattenPath(d: string): Point[];
+/** A polyline measured along its length. */
+type MeasuredPath = {
+  points: Point[];
+  lengths: number[];
+  total: number;
+};
+export declare function measure(points: Point[]): MeasuredPath;
+/** The point a fraction of the way along, and the direction of travel there in degrees. */
+export declare function pointAlong(path: MeasuredPath, fraction: number): {
+  point: Point;
+  angle: number;
+};
+/**
+ * Following a path (Phase 9). An `along` track plays a layer's progress along a path layer, from
+ * 0 at its start to 1 at its end, with ordinary keys and eases. Engines know nothing of paths: for
+ * playback the track becomes X and Y tracks (and Rotate, when the layer turns with the path),
+ * sampled every ALONG_STEP_MS through the track's own eases and joined by straight steps. The
+ * reference player, both live previews and every export play those same tracks.
+ *
+ * The path may move, turn, scale or change shape while the layer follows it (schema v7), in the
+ * tracks that play alongside: the same timeline, or any load timeline when it is one. Each sample
+ * then places the point on the path as the path is at that moment, about its centre as CSS
+ * transforms it; the path's own rotation counts too.
+ */
+export declare const ALONG_STEP_MS = 25;
+/** The path layer's first outline, mapped from its viewBox onto its frame as it's drawn. */
+export declare function pathInFrame(path: Extract<MotionElement, {
+  type: "path";
+}>): MeasuredPath;
+/**
+ * X, Y and Rotate tracks for one along track: offsets that put the layer's centre on the path.
+ * `alongside` holds the tracks that play with it, so a path that moves is followed as it moves.
+ */
+export declare function bakeAlongTrack(project: Project, track: Track, alongside?: Track[]): Track[];
+/** The project with every along track replaced by the X, Y and Rotate tracks it plays as. */
+export declare function bakeAlong(project: Project): Project;
+/** The canvas can't select or move this layer: it, or a group around it, is locked. */
+export declare const isLocked: (project: Project, id: string) => boolean;
+/** This layer isn't drawn or exported: it, or a group around it, is hidden. */
+export declare const isHidden: (project: Project, id: string) => boolean;
+type LeftOut = {
+  /** Names of the hidden layers left out, outermost only: a hidden group stands for its layers. */
+  layers: string[];
+  /** Names of timelines left out because their trigger is a hidden layer. */
+  timelines: string[];
+};
+/**
+ * The project as exports and Try mode show it: hidden layers, everything inside them and their
+ * tracks are left out. A timeline that a hidden layer triggers or measures is left out too, since
+ * nothing on the page could start it. Two things are kept as the editor plays them:
+ * - a layer following a hidden path still follows it, so a path can be an invisible guide;
+ * - a group's stagger keeps every child's delay, as if the hidden ones were still there.
+ * A project with nothing hidden comes back unchanged.
+ */
+export declare function withoutHidden(input: Project): {
+  project: Project;
+  leftOut: LeftOut;
+};
+export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };

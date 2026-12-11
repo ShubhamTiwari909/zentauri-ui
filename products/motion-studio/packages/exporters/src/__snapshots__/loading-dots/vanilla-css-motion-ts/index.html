@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loading dots</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <style>
+      /* The page around the animation. Your own page doesn't need these rules. */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+    </style>
+    <script type="module" src="/src/animation.ts"></script>
+  </head>
+  <body>
+    <section
+      class="ms-loading-dots"
+      data-ms-stage="loading-dots"
+      aria-label="Loading dots"
+    >
+      <div
+        class="ms-loading-dots__backdrop"
+        data-ms-id="backdrop"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="ms-loading-dots__dot-1"
+        data-ms-id="dot-1"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="ms-loading-dots__dot-2"
+        data-ms-id="dot-2"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="ms-loading-dots__dot-3"
+        data-ms-id="dot-3"
+        aria-hidden="true"
+      ></div>
+      <p class="ms-loading-dots__label" data-ms-id="label">Loading</p>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+/*
+ * Hero entrance: the animation, as CSS keyframes. The browser plays it with no
+ * script; selectors use the layers' data attributes, so it works whatever styles them.
+ */
+
+/* Registered so it blends smoothly instead of jumping. */
+@property --ms-blur {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Plays on load. */
+@keyframes ms-hero-entrance-load-1 {
+  0% {
+    scale: 0.6;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes ms-hero-entrance-load-2 {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-hero-entrance-load-3 {
+  0% {
+    opacity: 0;
+  }
+  23.0769% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-hero-entrance-load-4 {
+  0% {
+    opacity: 0;
+  }
+  26.3158% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-hero-entrance-load-5 {
+  0% {
+    --ms-blur: 12;
+  }
+  29.4118% {
+    --ms-blur: 12;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    --ms-blur: 0;
+  }
+}
+
+@keyframes ms-hero-entrance-load-6 {
+  0% {
+    translate: 0px 48px;
+  }
+  23.8095% {
+    translate: 0px 48px;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ms-hero-entrance-load-7 {
+  0% {
+    opacity: 0;
+  }
+  54.5455% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-hero-entrance-load-8 {
+  0% {
+    background-color: #16130f;
+  }
+  68.75% {
+    background-color: #16130f;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    background-color: #ff6a3d;
+  }
+}
+
+[data-ms-stage="hero-entrance"] [data-ms-id="orb"] {
+  animation:
+    ms-hero-entrance-load-1 1200ms linear 0ms both,
+    ms-hero-entrance-load-2 600ms linear 0ms both;
+}
+
+[data-ms-stage="hero-entrance"] [data-ms-id="eyebrow"] {
+  animation: ms-hero-entrance-load-3 650ms linear 0ms both;
+}
+
+[data-ms-stage="hero-entrance"] [data-ms-id="headline"] {
+  animation:
+    ms-hero-entrance-load-4 950ms linear 0ms both,
+    ms-hero-entrance-load-5 850ms linear 0ms both,
+    ms-hero-entrance-load-6 1050ms linear 0ms both;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: replace, replace, add;
+}
+
+[data-ms-stage="hero-entrance"] [data-ms-id="cta"] {
+  animation:
+    ms-hero-entrance-load-7 1100ms linear 0ms both,
+    ms-hero-entrance-load-8 1600ms linear 0ms both;
+}
+
+/* Visitors who ask for reduced motion see the finished state at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-ms-stage="hero-entrance"] [data-ms-id="orb"] {
+    animation-duration: 0s, 0s;
+    animation-delay: 0s, 0s;
+  }
+  [data-ms-stage="hero-entrance"] [data-ms-id="eyebrow"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="hero-entrance"] [data-ms-id="headline"] {
+    animation-duration: 0s, 0s, 0s;
+    animation-delay: 0s, 0s, 0s;
+  }
+  [data-ms-stage="hero-entrance"] [data-ms-id="cta"] {
+    animation-duration: 0s, 0s;
+    animation-delay: 0s, 0s;
+  }
+}

@@ -37,7 +37,6 @@ yarn-error.log*
 .DS_Store
 *.pem
 .playwright-mcp
-.nvmrc
 # VisualGuard run evidence (reviewed baselines remain tracked)
 .visualguard/
 visualguard-results/

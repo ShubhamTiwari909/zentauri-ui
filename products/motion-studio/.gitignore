@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+.impeccable/config.local.json
+.impeccable/review/
+**/.impeccable/hook.cache.json
+.build/
+.astro/
+# Vitest browser mode screenshots and attachments
+.vitest/

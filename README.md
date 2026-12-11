@@ -7,11 +7,11 @@ Zentauri UI is a **pnpm + Turborepo** monorepo for a **React component library**
 
 [Browse components](https://zentauri-ui.vercel.app/preview/components) · [Install Zentauri UI](https://zentauri-ui.vercel.app/preview/installation) · [Try Motion Lab](https://zentauri-ui.vercel.app/#motion-lab)
 
-| Workflow | Zentauri UI | shadcn/ui | daisyUI |
-| --- | --- | --- | --- |
-| Add UI | Install the React package or vendor individual components with the CLI | Copy component source from a registry with the CLI | Install a Tailwind plugin and use semantic CSS classes |
-| Theme | Override component and appearance CSS variables | Customize semantic theme tokens in your app | Configure plugin themes |
-| Explore | React components, hooks, charts, and Motion Lab effects | React components, charts, blocks, and community registries | CSS components and themes for framework-independent markup |
+| Workflow | Zentauri UI                                                            | shadcn/ui                                                  | daisyUI                                                    |
+| -------- | ---------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| Add UI   | Install the React package or vendor individual components with the CLI | Copy component source from a registry with the CLI         | Install a Tailwind plugin and use semantic CSS classes     |
+| Theme    | Override component and appearance CSS variables                        | Customize semantic theme tokens in your app                | Configure plugin themes                                    |
+| Explore  | React components, hooks, charts, and Motion Lab effects                | React components, charts, blocks, and community registries | CSS components and themes for framework-independent markup |
 
 [Zentauri UI installation](https://zentauri-ui.vercel.app/preview/installation) · [shadcn/ui documentation](https://ui.shadcn.com/docs) · [daisyUI documentation](https://daisyui.com/docs/v5/)
 
@@ -42,6 +42,8 @@ pnpm dlx @zentauri-ui/zentauri-components add buttons
 | `packages/eslint-config`     | `@repo/eslint-config`              | Shared ESLint presets (`base`, `next-js`, `react-internal`)                                 |
 | `packages/typescript-config` | `@repo/typescript-config`          | Shared `tsconfig` fragments for apps and packages                                           |
 
+Motion Studio is a separate visual animation editor, with its own docs and local MCP server. Run `pnpm dev:studio` to open the editor on port 5173. See the [Motion Studio workspace](products/motion-studio/README.md) and [deployment guide](docs/plans/motion-studio-migration.md).
+
 Shared tooling: **TypeScript**, **Prettier**, **Turborepo**, **ESLint** (in the app that runs `lint`). The component package uses **Vitest** and Testing Library for unit tests.
 
 ---
@@ -56,7 +58,7 @@ package-level coverage snapshot, see
 
 ## Prerequisites
 
-1. **Node.js** — **v18 or newer** (see root `package.json` → `engines.node`). A current LTS (20+) is a sensible default.
+1. **Node.js** — **v24** (see `.nvmrc` and the root `engines.node`).
 2. **pnpm** — The repo pins **`pnpm@9.0.0`** via the root `packageManager` field. Use that version so installs and lockfile behavior match CI and other contributors.
 
 ### Installing pnpm 9 with Corepack (recommended)

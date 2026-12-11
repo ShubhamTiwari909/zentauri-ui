@@ -345,6 +345,14 @@ export function MotionLab() {
           Ten interactive experiments built for this site. These effects are
           included in the Zentauri UI package.
         </p>
+        {process.env.NEXT_PUBLIC_MOTION_STUDIO_URL && (
+          <a
+            href={process.env.NEXT_PUBLIC_MOTION_STUDIO_URL}
+            className="w-fit text-sm underline underline-offset-4"
+          >
+            Open Motion Studio
+          </a>
+        )}
       </header>
       <div className={styles.instrument}>
         <ol className={styles.effectList} aria-label="Choose an effect">
