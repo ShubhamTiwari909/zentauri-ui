@@ -10,12 +10,13 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useRouter } from "next/navigation";
-import { FiSearch } from "react-icons/fi";
+import { FiSearch, FiX } from "react-icons/fi";
 
 import {
   Modal,
   ModalBody,
   ModalContent,
+  ModalClose,
   ModalHeader,
   ModalTitle,
 } from "@zentauri-ui/zentauri-components/ui/modal";
@@ -115,7 +116,7 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
       return;
     }
     const node = document.getElementById(activeDescendantId);
-    node?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    node?.scrollIntoView({ block: "nearest", behavior: "instant" });
   }, [activeDescendantId, open]);
 
   const entryById = useMemo(() => {
@@ -182,33 +183,36 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
       <ModalContent
         size="lg"
         position="top"
-        appearance="sky"
-        className="top-24 max-h-[min(90vh,640px)]"
+        className="top-4 flex max-h-[calc(100dvh-2rem)] max-w-xl flex-col overflow-hidden rounded-2xl border-white/15 bg-site-dark p-0 text-site-dark-ink shadow-2xl shadow-black/50 outline-none sm:top-[14vh] sm:max-h-[72dvh] dark:border-white/15 dark:bg-site-dark"
       >
         <ModalHeader className="sr-only">
-          <ModalTitle className="">Search documentation</ModalTitle>
+          <ModalTitle>Search documentation</ModalTitle>
         </ModalHeader>
-        <ModalBody className="space-y-4">
-          <SearchBar
-            ref={inputRef}
-            className=""
-            inputClassName=""
-            id={`${listboxId}-input`}
-            name="site-search"
-            type="search"
-            value={query}
-            onValueChange={setQuery}
-            placeholder="Search pages, components, hooks…"
-            leadingSlot={<FiSearch aria-hidden />}
-            aria-label="Search documentation"
-            comboboxListboxId={listboxId}
-            comboboxActiveOptionId={activeDescendantId}
-            comboboxExpanded={hasSuggestions}
-            onKeyDown={handleSearchKeyDown}
-          />
+        <ModalBody className="flex min-h-0 flex-col text-inherit">
+          <div className="relative shrink-0 border-b border-white/10 p-3 pe-14">
+            <SearchBar
+              ref={inputRef}
+              ring={false}
+              inputClassName="h-12 border-transparent bg-transparent text-base text-site-dark-ink focus-visible:ring-1 focus-visible:ring-white/25 dark:border-transparent dark:bg-transparent dark:text-site-dark-ink"
+              id={`${listboxId}-input`}
+              name="site-search"
+              type="search"
+              value={query}
+              onValueChange={setQuery}
+              placeholder="Search pages, components, hooks…"
+              leadingSlot={<FiSearch aria-hidden />}
+              aria-label="Search documentation"
+              comboboxListboxId={listboxId}
+              comboboxActiveOptionId={activeDescendantId}
+              comboboxExpanded={hasSuggestions}
+              onKeyDown={handleSearchKeyDown}
+            />
+            <ModalClose className="right-3 top-5 size-8 rounded-lg text-site-dark-ink/70">
+              <FiX className="size-4" aria-hidden />
+            </ModalClose>
+          </div>
           <SearchSuggestionList
-            className=""
-            listClassName=""
+            className="min-h-0 max-h-none px-2 py-2 [&_[data-slot=search-suggestion-group]]:bg-site-dark"
             listboxId={listboxId}
             items={suggestionItems}
             activeId={highlightedId}
@@ -220,6 +224,14 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
                 : "No matches."
             }
           />
+          <div
+            aria-hidden
+            className="hidden shrink-0 items-center gap-5 border-t border-white/10 px-4 py-3 text-xs text-site-dark-ink/60 sm:flex"
+          >
+            <span>↑ ↓ Navigate</span>
+            <span>↵ Open</span>
+            <span className="ms-auto">Esc Close</span>
+          </div>
         </ModalBody>
       </ModalContent>
     </Modal>

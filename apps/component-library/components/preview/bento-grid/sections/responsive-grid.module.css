@@ -1,0 +1,17 @@
+.container {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+@container (width < 32rem) {
+  .grid {
+    /* The component sets desktop tracks inline from the Columns control. */
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .grid > [data-slot="bento-grid-item"] {
+    grid-column: 1;
+    grid-row: auto;
+    overflow-wrap: anywhere;
+  }
+}

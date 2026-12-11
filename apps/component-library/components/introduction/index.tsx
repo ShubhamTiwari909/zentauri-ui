@@ -5,13 +5,50 @@ import { PreviewSeoDoc } from "@/components/preview/seo/seo-doc";
 import type { PreviewSeoDocument } from "@/lib/preview-seo";
 import { useIntroduction } from "./use-introduction";
 import { Section } from "@/components/common/Section";
-import { sidebarComponentGroups } from "@/components/sidebar/sidebar-data";
+import type { ComponentHighlight } from "./types";
+import {
+  sidebarComponentGroups,
+  sidebarRecipeGroup,
+} from "@/components/sidebar/sidebar-data";
+
+const recipeDescriptions = {
+  "Agent Workspace":
+    "Compose an AI workspace with a conversation, tools, and source citations.",
+  "Filter Bar": "Build shareable filters that stay in sync with the URL.",
+  "Gallery Lightbox":
+    "Open images in a keyboard-friendly viewer with zoom and navigation.",
+  Inbox: "Group messages and let users triage their unread items.",
+  "Saved Views":
+    "Save filter and sort settings and switch between named views.",
+};
+
+const recipeCards: ComponentHighlight[] = sidebarRecipeGroup.items.map(
+  ({ title, href }) => ({
+    id: href,
+    name: title,
+    href,
+    description: recipeDescriptions[title as keyof typeof recipeDescriptions],
+  }),
+);
 
 export default function IntroductionPage({ seo }: { seo: PreviewSeoDocument }) {
   const { components } = useIntroduction();
   const catalogGroups = sidebarComponentGroups.map(({ title, items }) => {
     const hrefs = new Set(items.map(({ href }) => href));
-    return { title, cards: components.filter(({ href }) => hrefs.has(href)) };
+    return {
+      title,
+      cards: components
+        .filter(({ href }) => hrefs.has(href))
+        .sort((a, b) => a.name.localeCompare(b.name, "en")),
+    };
+  });
+
+  const motionLabIndex = catalogGroups.findIndex(
+    ({ title }) => title === "Motion Lab",
+  );
+  catalogGroups.splice(motionLabIndex + 1, 0, {
+    title: "Recipes",
+    cards: recipeCards,
   });
 
   return (
