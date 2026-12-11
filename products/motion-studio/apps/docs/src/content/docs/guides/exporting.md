@@ -18,6 +18,12 @@ That makes 96 targets. CSS Modules can't be picked with Vanilla, Svelte or Astro
 
 The panel lists the export's files. The file that holds the animation opens first and is tagged **Main**. Each file can be copied or downloaded on its own, and **Download ZIP** downloads the whole project. Under the choices, a line says whether the engine plays the project exactly as previewed, and gives the `npm install` command for adding the animation to a project you already have.
 
+## Image files
+
+Choose **Separate assets** under **Images** to include supported embedded images as files in the ZIP. Build-based exports put them under `public/assets/`. Build-free HTML exports use paths relative to the page. The default **Embed in code** keeps the original image source in the generated markup.
+
+External URLs, unsupported image files, and SVGs that may load external content or execute code keep their original sources. Motion Studio lists those layers in the export panel.
+
 ## What you get
 
 Every export is a complete project that runs as it is, with a README that says how to run it and how to use it in your own project. For a project with interactions, the README also lists each timeline and what starts it.

@@ -1,3 +1,4 @@
+import type { ExportImageAssets } from "./types";
 import { isInteractive, type Project, type Timeline } from "@motion-studio/core";
 import type { ProjectLayout, Target } from "./targets/types";
 
@@ -107,6 +108,7 @@ export function generateReadme(
   target: Target,
   layout: ProjectLayout,
   install: string[],
+  imageAssets?: ExportImageAssets,
 ): string {
   const interactive = project.timelines.some(isInteractive);
   const cleanup = target.engine.cleanup(target.framework.runtime, interactive);
@@ -151,9 +153,24 @@ export function generateReadme(
     ``,
     ...useItElsewhere(project, target, layout, install),
     ``,
+    ...(imageAssets && imageAssets.files.length > 0
+      ? [
+          `## Images`,
+          ``,
+          layout.buildFree
+            ? `Copy the image assets alongside the HTML and keep their relative paths.`
+            : `Copy the image assets under your project's public directory, preserving their paths. The animation loads them from the site's root.`,
+          ``,
+        ]
+      : []),
+    ...(imageAssets?.kept.length
+      ? [`External or unsupported image sources are retained as written in the generated code.`, ``]
+      : []),
     `## Files`,
     ``,
     ...layout.files.map((file) => `- \`${file.path}\`: ${file.note}`),
+    ...(imageAssets?.files.map((asset) => `- \`${asset.path}\`: An image used by the animation.`) ??
+      []),
     ``,
     interactive
       ? `Visitors who ask for reduced motion see the finished state without animation: interactions jump to their end or start, and scroll timelines show their end at once.`
