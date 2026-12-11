@@ -41,8 +41,8 @@ jobs:
         uses: changesets/action@v1
         with:
           version: pnpm version-packages
-          # Zentauri UI 3.2.0 and 3.3.0 are published to npm manually.
-          publish: ${{ steps.package-version.outputs.version != '3.2.0' && steps.package-version.outputs.version != '3.3.0' && 'pnpm release' || '' }}
+          # Zentauri UI 3.2.0, 3.3.0, and 3.3.1 are published to npm manually.
+          publish: ${{ steps.package-version.outputs.version != '3.2.0' && steps.package-version.outputs.version != '3.3.0' && steps.package-version.outputs.version != '3.3.1' && 'pnpm release' || '' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

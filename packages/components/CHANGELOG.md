@@ -1,5 +1,11 @@
 # @zentauri-ui/zentauri-components Changelog
 
+## 3.3.1
+
+### Patch Changes
+
+- Refresh Accordion disclosure styling with clearer state indicators and improved spacing. Refine SearchBar and SearchSuggestionList with direction-aware alignment, clearer result groups, and more visible keyboard selection. The docs alphabetize navigation and catalog cards, add five recipe cards after Motion Lab, and fix the Bento Grid preview at narrow widths.
+
 ## 3.3.0
 
 ### Minor Changes
