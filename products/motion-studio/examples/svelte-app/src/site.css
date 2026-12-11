@@ -1,0 +1,84 @@
+/*
+ * The site's own styles, with the element selectors an ordinary site has. The exported component
+ * must look the same here as on its own page.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eef1ee;
+  color: #2b2620;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+p {
+  letter-spacing: 0.01em;
+  text-align: justify;
+}
+
+section {
+  padding-block: 3rem;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #ddd5c8;
+  font-family: system-ui, sans-serif;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.intro {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+.switch {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid #cfc6b8;
+  border-radius: 0.5rem;
+}
+
+.switch button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  font:
+    600 0.875rem system-ui,
+    sans-serif;
+}
+
+.switch button[aria-pressed="true"] {
+  background: #2b2620;
+  color: #fff;
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: #e1e7e2;
+}
+
+.details {
+  padding: 3rem;
+}

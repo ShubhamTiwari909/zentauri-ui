@@ -1,0 +1,37 @@
+# Product card
+
+Exported from Motion Studio: a React component, styled with plain CSS, animated with the Web Animations API, written in TypeScript. It plays when the component mounts and stops on unmount.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`, after type-checking; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Copy `src/ProductCard.tsx` and `src/ProductCard.css`.
+
+```jsx
+import ProductCard from "./ProductCard";
+
+export default function Page() {
+  return <ProductCard />;
+}
+```
+
+## Files
+
+- `src/ProductCard.tsx`: The component. It plays on mount and cleans up on unmount.
+- `src/ProductCard.css`: The component's styles, one class per element.
+- `src/main.tsx`: Renders the component into the page.
+- `src/index.css`: Centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.ts`: Vite, with React.
+- `tsconfig.json`: TypeScript settings, strict.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation.

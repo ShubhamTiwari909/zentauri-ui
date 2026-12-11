@@ -1,0 +1,23 @@
+{
+  "name": "event-ticket-vue-tailwind-waapi-ts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Event ticket, exported from Motion Studio.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.1"
+  }
+}

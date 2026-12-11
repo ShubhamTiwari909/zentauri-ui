@@ -1,0 +1,16 @@
+node_modules
+dist
+.turbo
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+.impeccable
+**/.impeccable
+**/__snapshots__/**
+# Copies of exported code, kept identical to the exports (examples/sync.mjs).
+examples/*/exported/**
+examples/*/src/exported/**
+examples/static-site/index.html
+# The API reports: the published declaration files exactly as built (tests/packages).
+tests/packages/api/**

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/*
+ * The app's own base styles, as a typical Tailwind app sets them. The exported component must
+ * look the same inside this app as it does on its own page.
+ */
+@layer base {
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2 {
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    letter-spacing: 0.01em;
+    text-align: justify;
+  }
+
+  section {
+    padding-block: 3rem;
+  }
+}

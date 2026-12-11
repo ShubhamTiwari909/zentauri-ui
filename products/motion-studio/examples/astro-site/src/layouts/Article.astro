@@ -1,0 +1,105 @@
+---
+/**
+ * The site's article layout, styled as a typical blog is: element selectors for its typography
+ * and sections. The exported animation must look the same inside it as on its own page.
+ */
+type Props = { title: string };
+const { title } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Ledger Notes</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="/">Ledger Notes</a>
+    </header>
+    <main>
+      <article>
+        <h1>{title}</h1>
+        <slot />
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Ledger Notes is a made-up blog. This page shows an exported scroll animation in an ordinary article.</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: Charter, "Bitstream Charter", Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: #1c1917;
+    background: #fafaf9;
+  }
+
+  h1,
+  h2 {
+    font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    margin: 0 auto 1.25em;
+    max-width: 38rem;
+    letter-spacing: 0.005em;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  section {
+    padding: 2rem 1.25rem;
+    margin: 0 auto;
+    max-width: 44rem;
+  }
+
+  article > h1 {
+    max-width: 38rem;
+    margin: 3rem auto 1.5rem;
+    padding: 0 1.25rem;
+  }
+
+  .site-header,
+  .site-footer {
+    padding: 1rem 1.25rem;
+    border-color: #e7e5e4;
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .site-header {
+    border-bottom-width: 1px;
+  }
+
+  .site-footer {
+    border-top-width: 1px;
+    color: #57534e;
+  }
+
+  .logo {
+    font-weight: 700;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The exported stage is a fixed 1440 × 900 artboard: centre it, and crop it on narrow windows. */
+  .figure {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    margin: 3rem 0;
+  }
+</style>

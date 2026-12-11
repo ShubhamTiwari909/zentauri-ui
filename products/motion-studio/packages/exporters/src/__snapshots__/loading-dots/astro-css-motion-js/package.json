@@ -1,0 +1,16 @@
+{
+  "name": "loading-dots-astro-css-motion-js",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Loading dots, exported from Motion Studio.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "motion": "15.0.1"
+  }
+}

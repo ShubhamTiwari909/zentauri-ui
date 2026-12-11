@@ -1,0 +1,34 @@
+# Product card
+
+Exported from Motion Studio: an Astro component, styled with plain CSS, animated with the Web Animations API, written in JavaScript. It plays once on load. `destroy()` stops it, and the elements go back to their own styles.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Copy `src/components/ProductCard.astro` and `src/scripts/product-card.js`.
+
+```astro
+---
+import ProductCard from "../components/ProductCard.astro";
+---
+
+<ProductCard />
+```
+
+## Files
+
+- `src/scripts/product-card.js`: The animation, an ES module the component loads. It exports `timeline` and `destroy()`.
+- `src/components/ProductCard.astro`: The component: the markup, its scoped styles and the script that plays it.
+- `src/pages/index.astro`: The page, which renders the component.
+- `astro.config.mjs`: Astro's settings (the defaults).
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation.

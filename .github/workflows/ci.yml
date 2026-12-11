@@ -27,7 +27,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
@@ -54,6 +54,9 @@ jobs:
 
       - name: Docs app tests and component rollout
         run: pnpm --filter component-library test
+
+      - name: Motion Studio unit tests
+        run: pnpm exec turbo run test --filter='@motion-studio/*'
 
       - name: Build
         run: pnpm exec turbo run build

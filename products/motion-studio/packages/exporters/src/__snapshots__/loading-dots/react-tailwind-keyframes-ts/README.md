@@ -1,0 +1,38 @@
+# Loading dots
+
+Exported from Motion Studio: a React component, styled with Tailwind CSS v4 utility classes, animated with CSS keyframes, written in TypeScript. Its stylesheet plays it once on load, with no script.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`, after type-checking; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Copy `src/LoadingDots.tsx` and `src/LoadingDots.animation.css`.
+2. Your project needs Tailwind CSS v4: the classes are standard utilities and arbitrary values.
+
+```jsx
+import LoadingDots from "./LoadingDots";
+
+export default function Page() {
+  return <LoadingDots />;
+}
+```
+
+## Files
+
+- `src/LoadingDots.tsx`: The component, styled with Tailwind utility classes. It imports the stylesheet that plays it.
+- `src/LoadingDots.animation.css`: The animation, as CSS keyframes: the browser plays it, with no script for load timelines.
+- `src/main.tsx`: Renders the component into the page.
+- `src/index.css`: Loads Tailwind and centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.ts`: Vite, with React and Tailwind.
+- `tsconfig.json`: TypeScript settings, strict.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation.

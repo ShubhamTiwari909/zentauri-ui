@@ -1,0 +1,22 @@
+{
+  "name": "@motion-studio/example-astro-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "An Astro site with an exported scroll animation in the middle of an article.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "tsc --noEmit && astro build",
+    "preview": "astro preview",
+    "test": "node ../sync.mjs --check astro-site",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "gsap": "3.15.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@motion-studio/package-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Packs the npm packages, installs them in a fresh project with npm, and tests them as users get them.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test:packages": "vitest run",
+    "check-types": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@motion-studio/core": "workspace:*",
+    "@motion-studio/engines": "workspace:*",
+    "@motion-studio/exporters": "workspace:*",
+    "@motion-studio/fixtures": "workspace:*",
+    "@types/node": "^26.6.11",
+    "jsdom": "^31.0.1",
+    "publint": "0.3.25",
+    "typescript": "~6.0.3",
+    "typescript7": "npm:typescript@7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

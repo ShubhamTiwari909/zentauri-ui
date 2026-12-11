@@ -1,0 +1,743 @@
+import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { BRAND } from "@motion-studio/core";
+import {
+  DEFAULT_EXPORT_OPTIONS,
+  EXPORT_TARGETS,
+  exportProject,
+  formatBundle,
+  targetId,
+  type ExportOptions,
+} from "@motion-studio/exporters";
+import { z } from "zod";
+import packageJson from "../package.json" with { type: "json" };
+import {
+  FileError,
+  projectPath,
+  readProjectFile,
+  resolvePath,
+  writeBundle,
+  writeProjectFile,
+} from "./files";
+import {
+  GUIDANCE,
+  projectJsonSchema,
+  REFERENCE,
+  REFERENCE_TOPICS,
+  SCHEMA_SUMMARY,
+} from "./reference";
+import { getSample, listSamples, SAMPLE_IDS, TOUR_IDS } from "./samples";
+import { report, validate } from "./validate";
+import {
+  addElement,
+  addTimeline,
+  addTrack,
+  EditError,
+  newDraft,
+  removeElement,
+  removeKeyframe,
+  removeTimeline,
+  removeTrack,
+  setKeyframe,
+  toDraft,
+  updateElement,
+  updateTimeline,
+  updateTrack,
+  Workspace,
+  type Draft,
+} from "./workspace";
+
+export type ServerOptions = {
+  /** Root for local file access and relative paths. Defaults to the process's working directory. */
+  cwd?: string;
+};
+
+const INSTRUCTIONS = `${BRAND.name} designs web animation as a JSON project (${BRAND.projectFileExtension}) and exports it as code for many stacks.
+Workflow: read get_reference (start with "overview" and "guidance"), look at a sample or the feature tour (list_samples, get_sample), create_project, add elements, timelines, tracks and keyframes, validate_project and fix every issue it reports, then save_project_file for the editor and export_project for code.
+Edits work on open projects by projectId and may leave a project invalid between steps: every edit returns the validation, with the schema's messages verbatim.`;
+
+const text = (value: unknown): CallToolResult => ({
+  content: [
+    { type: "text", text: typeof value === "string" ? value : JSON.stringify(value, null, 2) },
+  ],
+});
+
+const failure = (message: string): CallToolResult => ({
+  content: [{ type: "text", text: message }],
+  isError: true,
+});
+
+/** Run a tool, turning the errors it expects into tool errors the model can read and act on. */
+async function run(body: () => unknown): Promise<CallToolResult> {
+  try {
+    return text(await body());
+  } catch (error) {
+    if (error instanceof EditError || error instanceof FileError) return failure(error.message);
+    throw error;
+  }
+}
+
+const object = z.record(z.string(), z.unknown());
+const projectId = z
+  .string()
+  .describe("The open project's id, from create_project, get_sample or open_project_file.");
+const changes = object.describe(
+  "Fields to change. A field set to null is removed; any other value replaces the field.",
+);
+
+const read = { readOnlyHint: true, openWorldHint: false } as const;
+const edit = {
+  readOnlyHint: false,
+  destructiveHint: false,
+  idempotentHint: false,
+  openWorldHint: false,
+} as const;
+
+export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpServer {
+  const server = new McpServer(
+    { name: "motion-studio", title: BRAND.name, version: packageJson.version },
+    { instructions: INSTRUCTIONS },
+  );
+  const workspace = new Workspace();
+
+  /** Apply an edit to an open project and report it with the project's validation. */
+  const editProject = (id: string, change: (draft: Draft) => string) =>
+    run(() => {
+      const { draft } = workspace.get(id);
+      const next = structuredClone(draft);
+      const summary = change(next);
+      workspace.replace(id, next);
+      return { projectId: id, change: summary, validation: report(validate(next)) };
+    });
+
+  /* ------------------------------------------------------------ reference */
+
+  server.registerTool(
+    "get_reference",
+    {
+      title: "Read the project format reference",
+      description:
+        'What a project can contain and how to animate well, by topic: overview, elements, styles, properties, eases, stagger, triggers, rules, exports, guidance. "all" is every topic; "json-schema" is the project\'s JSON Schema.',
+      inputSchema: {
+        topic: z.enum([...REFERENCE_TOPICS, "all", "json-schema"]).default("overview"),
+      },
+      annotations: read,
+    },
+    ({ topic }) =>
+      run(() =>
+        topic === "all"
+          ? `${SCHEMA_SUMMARY}\n\n${GUIDANCE}`
+          : topic === "json-schema"
+            ? projectJsonSchema()
+            : REFERENCE[topic],
+      ),
+  );
+
+  /* ------------------------------------------------------------ samples */
+
+  server.registerTool(
+    "list_samples",
+    {
+      title: "List sample projects",
+      description:
+        'The sample projects ("sample": finished pieces) and the feature tour ("tour": every option, each layer labelled with its setting), with the triggers, properties, eases and stagger each one uses.',
+      inputSchema: { kind: z.enum(["sample", "tour"]).optional() },
+      annotations: read,
+    },
+    ({ kind }) => run(() => listSamples(kind)),
+  );
+
+  server.registerTool(
+    "get_sample",
+    {
+      title: "Get a sample project",
+      description:
+        "A sample or tour project as a complete project file, to learn from. With open: true it also opens a copy to edit, and returns its projectId.",
+      inputSchema: { id: z.enum(SAMPLE_IDS), open: z.boolean().default(false) },
+      annotations: read,
+    },
+    ({ id, open }) =>
+      run(() => {
+        const project = getSample(id);
+        if (!open) return project;
+        return { projectId: workspace.open(toDraft(project), id), project };
+      }),
+  );
+
+  /* ------------------------------------------------------------ projects */
+
+  server.registerTool(
+    "create_project",
+    {
+      title: "Create a project",
+      description: "Open a new, empty project: an artboard with no elements or timelines.",
+      inputSchema: {
+        name: z.string().min(1),
+        width: z.number().int().positive().default(1280).describe("Artboard width in px."),
+        height: z.number().int().positive().default(720).describe("Artboard height in px."),
+      },
+      annotations: edit,
+    },
+    ({ name, width, height }) =>
+      run(() => {
+        const draft = newDraft(name, width, height);
+        return { projectId: workspace.open(draft, name), project: draft };
+      }),
+  );
+
+  server.registerTool(
+    "list_projects",
+    {
+      title: "List open projects",
+      description:
+        "The projects open in this session, with their ids and the files they came from.",
+      annotations: read,
+    },
+    () => run(() => workspace.list()),
+  );
+
+  server.registerTool(
+    "get_project",
+    {
+      title: "Get a project",
+      description: "An open project's whole document, as it stands (it may be invalid mid-edit).",
+      inputSchema: { projectId },
+      annotations: read,
+    },
+    ({ projectId: id }) => run(() => workspace.get(id).draft),
+  );
+
+  server.registerTool(
+    "set_project",
+    {
+      title: "Replace a project's document",
+      description:
+        "Replace an open project's whole document with `project`, or open it as a new project when projectId is left out. Returns the validation.",
+      inputSchema: { projectId: projectId.optional(), project: object },
+      annotations: edit,
+    },
+    ({ projectId: id, project }) =>
+      run(() => {
+        const draft = toDraft(project);
+        let opened = id;
+        if (opened === undefined) {
+          const name = typeof draft.project?.name === "string" ? draft.project.name : "project";
+          opened = workspace.open(draft, name);
+        } else {
+          workspace.get(opened);
+          workspace.replace(opened, draft);
+        }
+        return { projectId: opened, validation: report(validate(draft)) };
+      }),
+  );
+
+  server.registerTool(
+    "close_project",
+    {
+      title: "Close a project",
+      description: "Forget an open project. Unsaved changes are lost.",
+      inputSchema: { projectId },
+      annotations: { ...edit, destructiveHint: true },
+    },
+    ({ projectId: id }) =>
+      run(() => {
+        workspace.get(id);
+        workspace.close(id);
+        return `Closed "${id}".`;
+      }),
+  );
+
+  server.registerTool(
+    "validate_project",
+    {
+      title: "Validate a project",
+      description:
+        "Check an open project (projectId) or any document (project) against the schema, migrating older versions. Reports every issue with the schema's message verbatim, its JSON path and its place by id; when valid, a summary with each timeline's duration.",
+      inputSchema: { projectId: projectId.optional(), project: object.optional() },
+      annotations: read,
+    },
+    ({ projectId: id, project }) =>
+      run(() => {
+        if (project !== undefined) return report(validate(project));
+        if (id === undefined) throw new EditError("Pass a projectId or a project to validate.");
+        return report(validate(workspace.get(id).draft));
+      }),
+  );
+
+  /* ------------------------------------------------------------ elements */
+
+  server.registerTool(
+    "add_element",
+    {
+      title: "Add an element",
+      description:
+        'Add a layer: { id, name, type: "text" | "rect" | "ellipse" | "group" | "path" | "image", frame: { x, y, width, height }, style?, parentId?, and content (text), d and viewBox (path) or src and alt (image) }. It goes on top of the stack, or at `index` (0 is the bottom).',
+      inputSchema: { projectId, element: object, index: z.number().int().optional() },
+      annotations: edit,
+    },
+    ({ projectId: id, element, index }) =>
+      editProject(id, (draft) => addElement(draft, element, index)),
+  );
+
+  server.registerTool(
+    "update_element",
+    {
+      title: "Update an element",
+      description:
+        "Change a layer's fields. `frame` and `style` merge field by field (null removes one); other fields are replaced. Changing `id` renames every reference to it. `index` moves it in the stack (0 is the bottom).",
+      inputSchema: {
+        projectId,
+        elementId: z.string(),
+        changes: changes.default({}),
+        index: z.number().int().optional(),
+      },
+      annotations: edit,
+    },
+    ({ projectId: id, elementId, changes: fields, index }) =>
+      editProject(id, (draft) => updateElement(draft, elementId, fields, index)),
+  );
+
+  server.registerTool(
+    "remove_element",
+    {
+      title: "Remove an element",
+      description:
+        "Remove a layer, the layers inside it, the tracks that animate or follow any of them, and the timelines they trigger.",
+      inputSchema: { projectId, elementId: z.string() },
+      annotations: { ...edit, destructiveHint: true },
+    },
+    ({ projectId: id, elementId }) => editProject(id, (draft) => removeElement(draft, elementId)),
+  );
+
+  /* ------------------------------------------------------------ timelines */
+
+  server.registerTool(
+    "add_timeline",
+    {
+      title: "Add a timeline",
+      description:
+        'Add a timeline: { id, name, trigger: { type: "load" } (or hover, click, scroll, view, pin with their fields), tracks?: [], markers?: [] }.',
+      inputSchema: { projectId, timeline: object },
+      annotations: edit,
+    },
+    ({ projectId: id, timeline }) => editProject(id, (draft) => addTimeline(draft, timeline)),
+  );
+
+  server.registerTool(
+    "update_timeline",
+    {
+      title: "Update a timeline",
+      description:
+        "Change a timeline's id, name, trigger or markers. Each field given replaces the old one (a new trigger replaces the whole trigger).",
+      inputSchema: { projectId, timelineId: z.string(), changes },
+      annotations: edit,
+    },
+    ({ projectId: id, timelineId, changes: fields }) =>
+      editProject(id, (draft) => updateTimeline(draft, timelineId, fields)),
+  );
+
+  server.registerTool(
+    "remove_timeline",
+    {
+      title: "Remove a timeline",
+      description: "Remove a timeline and its tracks.",
+      inputSchema: { projectId, timelineId: z.string() },
+      annotations: { ...edit, destructiveHint: true },
+    },
+    ({ projectId: id, timelineId }) =>
+      editProject(id, (draft) => removeTimeline(draft, timelineId)),
+  );
+
+  /* ------------------------------------------------------------ tracks */
+
+  server.registerTool(
+    "add_track",
+    {
+      title: "Add a track",
+      description:
+        "Add a track to a timeline: { id, target: element id, property, keyframes: [{ t, v, ease? }], stagger?, path? }. Keyframes can also be added one by one with set_keyframe.",
+      inputSchema: { projectId, timelineId: z.string(), track: object },
+      annotations: edit,
+    },
+    ({ projectId: id, timelineId, track }) =>
+      editProject(id, (draft) => addTrack(draft, timelineId, track)),
+  );
+
+  server.registerTool(
+    "update_track",
+    {
+      title: "Update a track",
+      description:
+        "Change a track's id, target, property, keyframes (the whole list), stagger or path. Each field given replaces the old one; null removes stagger or path.",
+      inputSchema: { projectId, timelineId: z.string(), trackId: z.string(), changes },
+      annotations: edit,
+    },
+    ({ projectId: id, timelineId, trackId, changes: fields }) =>
+      editProject(id, (draft) => updateTrack(draft, timelineId, trackId, fields)),
+  );
+
+  server.registerTool(
+    "remove_track",
+    {
+      title: "Remove a track",
+      description: "Remove a track from a timeline.",
+      inputSchema: { projectId, timelineId: z.string(), trackId: z.string() },
+      annotations: { ...edit, destructiveHint: true },
+    },
+    ({ projectId: id, timelineId, trackId }) =>
+      editProject(id, (draft) => removeTrack(draft, timelineId, trackId)),
+  );
+
+  /* ------------------------------------------------------------ keyframes */
+
+  server.registerTool(
+    "set_keyframe",
+    {
+      title: "Set a keyframe",
+      description:
+        "Add a key { t, v, ease? } to a track, or replace the key at the same time. Keys are kept in time order. `ease` shapes the segment that starts at this key.",
+      inputSchema: {
+        projectId,
+        timelineId: z.string(),
+        trackId: z.string(),
+        keyframe: object.describe(
+          "{ t: whole ms, v: number, hex colour or path data, ease?: preset, [x1, y1, x2, y2] or spring }",
+        ),
+      },
+      annotations: edit,
+    },
+    ({ projectId: id, timelineId, trackId, keyframe }) =>
+      editProject(id, (draft) => setKeyframe(draft, timelineId, trackId, keyframe)),
+  );
+
+  server.registerTool(
+    "remove_keyframe",
+    {
+      title: "Remove a keyframe",
+      description: "Remove the key at time t (ms) from a track.",
+      inputSchema: { projectId, timelineId: z.string(), trackId: z.string(), t: z.number() },
+      annotations: { ...edit, destructiveHint: true },
+    },
+    ({ projectId: id, timelineId, trackId, t }) =>
+      editProject(id, (draft) => removeKeyframe(draft, timelineId, trackId, t)),
+  );
+
+  /* ------------------------------------------------------------ files */
+
+  server.registerTool(
+    "open_project_file",
+    {
+      title: "Open a project file",
+      description: `Open a ${BRAND.projectFileExtension} file (file access is restricted to ${cwd}). Older schema versions are migrated. An invalid file still opens, with its issues, so it can be fixed.`,
+      inputSchema: { path: z.string() },
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    ({ path }) =>
+      run(async () => {
+        const file = await resolvePath(cwd, path);
+        const doc = await readProjectFile(file);
+        if (
+          !doc ||
+          typeof doc !== "object" ||
+          !Object.hasOwn(doc, "schemaVersion") ||
+          !["project", "elements", "timelines"].some((field) => Object.hasOwn(doc, field))
+        ) {
+          throw new FileError(`${file} does not look like a Motion Studio project.`);
+        }
+        const validation = validate(doc);
+        // A valid file opens migrated to the current version, defaults filled in.
+        const draft = toDraft(validation.ok ? validation.project : doc);
+        const name = typeof draft.project?.name === "string" ? draft.project.name : "project";
+        return {
+          projectId: workspace.open(draft, name, file),
+          file,
+          validation: report(validation),
+        };
+      }),
+  );
+
+  server.registerTool(
+    "save_project_file",
+    {
+      title: "Save a project file",
+      description: `Save an open project as a ${BRAND.projectFileExtension} file that the editor opens (File → Open). Saves to the file it was opened from when path is left out. Only a valid project is saved. An existing file other than the one it was opened from is replaced only with overwrite: true.`,
+      inputSchema: {
+        projectId,
+        path: z.string().optional(),
+        overwrite: z.boolean().default(false),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+    },
+    ({ projectId: id, path, overwrite }) =>
+      run(async () => {
+        const entry = workspace.get(id);
+        if (path === undefined && entry.file === undefined) {
+          throw new EditError("This project has no file yet: pass a path.");
+        }
+        const file =
+          path === undefined ? await resolvePath(cwd, entry.file!) : await projectPath(cwd, path);
+        const validation = validate(entry.draft);
+        if (!validation.ok) {
+          throw new EditError(
+            JSON.stringify(
+              {
+                saved: false,
+                reason: "The project isn't valid; fix these first.",
+                ...report(validation),
+              },
+              null,
+              2,
+            ),
+          );
+        }
+        await writeProjectFile(file, validation.project, {
+          overwrite: overwrite || file === entry.file,
+        });
+        workspace.setFile(id, file);
+        return { saved: true, file };
+      }),
+  );
+
+  /* ------------------------------------------------------------ export */
+
+  const option = <T extends string>(values: T[]) => z.enum(values as [T, ...T[]]).optional();
+  const unique = <K extends keyof ExportOptions>(key: K) => [
+    ...new Set(EXPORT_TARGETS.map((t) => t[key])),
+  ];
+
+  server.registerTool(
+    "export_project",
+    {
+      title: "Export a project as code",
+      description:
+        'Generate a runnable project for one export target, formatted with Prettier: pass `target` ("react-tailwind-motion-ts") or any of framework, styling, engine and language (the rest default to vanilla, css, gsap, js). With outDir, writes the files there; otherwise returns them (`contents`: "main" returns the animation file only, "all" every file). Reports engine issues, packages to install and hidden layers left out.',
+      inputSchema: {
+        projectId,
+        target: z.string().optional().describe('A target id, "framework-styling-engine-language".'),
+        framework: option(unique("framework")),
+        styling: option(unique("styling")),
+        engine: option(unique("engine")),
+        language: option(unique("language")),
+        outDir: z.string().optional().describe(`Folder within ${cwd} to write the export into.`),
+        overwrite: z
+          .boolean()
+          .default(false)
+          .describe("Write into a folder that already has files."),
+        contents: z.enum(["none", "main", "all"]).optional(),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    },
+    (args) =>
+      run(async () => {
+        const options: ExportOptions = args.target
+          ? (EXPORT_TARGETS.find((t) => targetId(t) === args.target) ??
+            (() => {
+              throw new EditError(
+                `No export target "${args.target}". Targets look like "vanilla-css-gsap-js"; get_reference with topic "exports" lists them all.`,
+              );
+            })())
+          : {
+              framework: args.framework ?? DEFAULT_EXPORT_OPTIONS.framework,
+              styling: args.styling ?? DEFAULT_EXPORT_OPTIONS.styling,
+              engine: args.engine ?? DEFAULT_EXPORT_OPTIONS.engine,
+              language: args.language ?? DEFAULT_EXPORT_OPTIONS.language,
+            };
+        if (!EXPORT_TARGETS.some((t) => targetId(t) === targetId(options))) {
+          throw new EditError(
+            `"${targetId(options)}" isn't an export target (CSS Modules are for React and Vue). get_reference with topic "exports" lists them all.`,
+          );
+        }
+        const validation = validate(workspace.get(args.projectId).draft);
+        if (!validation.ok) {
+          throw new EditError(
+            JSON.stringify(
+              {
+                exported: false,
+                reason: "The project isn't valid; fix these first.",
+                ...report(validation),
+              },
+              null,
+              2,
+            ),
+          );
+        }
+        const bundle = await formatBundle(exportProject(validation.project, options));
+        const written = args.outDir
+          ? await writeBundle(cwd, await resolvePath(cwd, args.outDir), bundle, {
+              overwrite: args.overwrite,
+            })
+          : undefined;
+        const contents = args.contents ?? (written ? "none" : "main");
+        return {
+          target: targetId(options),
+          name: bundle.name,
+          main: bundle.main,
+          buildFree: bundle.buildFree,
+          install: bundle.install,
+          issues: bundle.issues,
+          leftOut: bundle.leftOut,
+          ...(written && { outDir: resolvePath(cwd, args.outDir!), written }),
+          files: bundle.files.map((file) => ({
+            path: file.path,
+            language: file.language,
+            bytes: Buffer.byteLength(file.contents),
+            ...((contents === "all" || (contents === "main" && file.path === bundle.main)) && {
+              contents: file.contents,
+            }),
+          })),
+        };
+      }),
+  );
+
+  /* ------------------------------------------------------------ resources */
+
+  server.registerResource(
+    "reference",
+    "motion-studio://reference",
+    {
+      title: `${BRAND.name} project format`,
+      description:
+        "The schema summary: elements, styles, properties, eases, stagger, triggers, rules and export targets.",
+      mimeType: "text/markdown",
+    },
+    (uri) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: SCHEMA_SUMMARY }] }),
+  );
+
+  server.registerResource(
+    "guidance",
+    "motion-studio://guidance",
+    {
+      title: "Making good animation",
+      description: "The workflow, motion-design guidance and the feature tour as worked examples.",
+      mimeType: "text/markdown",
+    },
+    (uri) => ({ contents: [{ uri: uri.href, mimeType: "text/markdown", text: GUIDANCE }] }),
+  );
+
+  server.registerResource(
+    "project-schema",
+    "motion-studio://schema/project.json",
+    {
+      title: "Project JSON Schema",
+      description:
+        "The project file's JSON Schema (input form). Cross-file rules are checked by validate_project.",
+      mimeType: "application/schema+json",
+    },
+    (uri) => ({
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: "application/schema+json",
+          text: JSON.stringify(projectJsonSchema(), null, 2),
+        },
+      ],
+    }),
+  );
+
+  server.registerResource(
+    "sample",
+    new ResourceTemplate("motion-studio://samples/{id}", {
+      list: () => ({
+        resources: listSamples().map((sample) => ({
+          uri: `motion-studio://samples/${sample.id}`,
+          name: sample.id,
+          title: sample.name,
+          description: `${sample.kind === "tour" ? "Feature tour" : "Sample"}: ${sample.about ?? sample.name}`,
+          mimeType: "application/json",
+        })),
+      }),
+      complete: { id: (value) => SAMPLE_IDS.filter((id) => id.startsWith(value)) },
+    }),
+    {
+      title: "Sample projects",
+      description: "The samples and feature tour as project files.",
+      mimeType: "application/json",
+    },
+    (uri, { id }) => ({
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: "application/json",
+          text: JSON.stringify(getSample(String(id)), null, 2),
+        },
+      ],
+    }),
+  );
+
+  /* ------------------------------------------------------------ prompts */
+
+  server.registerPrompt(
+    "design-animation",
+    {
+      title: "Design an animation",
+      description: `Make a ${BRAND.name} animation from a brief, validate it, save it and export it.`,
+      argsSchema: {
+        brief: z.string().describe("What to animate and how it should feel."),
+        target: z
+          .string()
+          .optional()
+          .describe('Export target, e.g. "react-css-motion-ts". Optional.'),
+        file: z
+          .string()
+          .optional()
+          .describe(`Where to save the ${BRAND.projectFileExtension} file. Optional.`),
+      },
+    },
+    ({ brief, target, file }) => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: [
+              `Design a ${BRAND.name} animation for this brief:\n\n${brief}`,
+              "Follow the guidance and use the reference below. Look at the closest feature tour sample with get_sample before you start. Build the project with create_project and the element, timeline, track and keyframe tools; validate_project after each step and fix every issue before moving on.",
+              file
+                ? `When it's valid, save it with save_project_file to ${file}.`
+                : "When it's valid, save it with save_project_file so it opens in the editor.",
+              target
+                ? `Then export it with export_project to the "${target}" target and report any engine issues.`
+                : "Then ask which stack to export it for, or export the build-free vanilla-css-gsap-js target.",
+              GUIDANCE,
+              SCHEMA_SUMMARY,
+            ].join("\n\n"),
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    "learn-from-tour",
+    {
+      title: "Learn from a feature tour sample",
+      description:
+        "Walk through one feature tour sample: what each labelled layer shows and the settings that make it.",
+      argsSchema: { sample: z.enum(TOUR_IDS) },
+    },
+    ({ sample }) => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: `Here is the ${BRAND.name} feature tour sample "${sample}". Each demonstration has a label layer and, below it, a "-setting" text layer quoting the setting that makes it. Explain how each setting produces its motion, pointing at the tracks and triggers involved, so the same patterns can be reused in new projects.\n\n${REFERENCE.guidance}`,
+          },
+        },
+        {
+          role: "user",
+          content: {
+            type: "resource",
+            resource: {
+              uri: `motion-studio://samples/${sample}`,
+              mimeType: "application/json",
+              text: JSON.stringify(getSample(sample), null, 2),
+            },
+          },
+        },
+      ],
+    }),
+  );
+
+  return server;
+}

@@ -19,6 +19,45 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "test": {
+      "outputs": []
+    },
+    "test:browser": {
+      "outputs": [],
+      "cache": false
+    },
+    "test:packages": {
+      "outputs": [],
+      "dependsOn": ["^build"]
+    },
+    "test:e2e": {
+      "outputs": ["playwright-report/**", "test-results/**"],
+      "dependsOn": ["^build"],
+      "env": ["CI", "E2E_MATRIX"],
+      "cache": false
+    },
+    "component-library#build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": ["NEXT_PUBLIC_MOTION_STUDIO_URL"]
+    },
+    "@motion-studio/docs#build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*",
+        "$TURBO_ROOT$/products/motion-studio/docs/adr/**"
+      ],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": ["STUDIO_DOCS_SITE_URL", "STUDIO_EDITOR_URL"]
+    },
+    "@motion-studio/editor#build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": ["VITE_STUDIO_DOCS_URL"]
     }
   }
 }

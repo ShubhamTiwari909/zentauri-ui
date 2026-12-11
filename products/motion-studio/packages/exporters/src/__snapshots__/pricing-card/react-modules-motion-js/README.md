@@ -1,0 +1,44 @@
+# Pricing card
+
+Exported from Motion Studio: a React component, styled with CSS Modules, animated with Motion 15.0.1, written in JavaScript. It starts when the component mounts, and stops and removes its listeners on unmount.
+
+## What plays
+
+- **Intro** plays once on load.
+- **Lift** plays while the pointer is over Plan card, and reverses when it leaves.
+- **Choose** plays when Choose plan is clicked, and back on the next click. Enter and Space press it too.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Install the engine: `npm install motion@15.0.1`
+2. Copy `src/PricingCard.jsx` and `src/PricingCard.module.css`.
+3. Your bundler needs CSS Modules, which Vite and most other bundlers support.
+
+```jsx
+import PricingCard from "./PricingCard";
+
+export default function Page() {
+  return <PricingCard />;
+}
+```
+
+## Files
+
+- `src/PricingCard.jsx`: The component. It plays on mount and cleans up on unmount.
+- `src/PricingCard.module.css`: The component's CSS module: one class per element, local to the component. It also holds each element's first keyframe.
+- `src/main.jsx`: Renders the component into the page.
+- `src/index.css`: Centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.js`: Vite, with React.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation: interactions jump to their end or start, and scroll timelines show their end at once.

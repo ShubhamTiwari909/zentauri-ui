@@ -1,0 +1,15 @@
+{
+  "name": "product-card-vanilla-css-keyframes-ts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Product card, exported from Motion Studio.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

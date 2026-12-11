@@ -1,0 +1,283 @@
+/*
+ * Event ticket: the animation, as CSS keyframes. The browser plays it with no
+ * script; selectors use the layers' data attributes, so it works whatever styles them.
+ */
+
+/* Plays on load. */
+@keyframes ms-event-ticket-load-1 {
+  0% {
+    scale: 0.6;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes ms-event-ticket-load-2 {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-event-ticket-load-3 {
+  0% {
+    translate: 0px 120px;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ms-event-ticket-load-4 {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-event-ticket-load-5 {
+  0% {
+    rotate: 4deg;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    rotate: -4deg;
+  }
+}
+
+@keyframes ms-event-ticket-load-6 {
+  0% {
+    translate: 0px 16px;
+  }
+  37.5% {
+    translate: 0px 16px;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ms-event-ticket-load-7 {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-event-ticket-load-8 {
+  0% {
+    opacity: 0;
+  }
+  57.1429% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-event-ticket-load-9 {
+  0% {
+    scale: 0;
+  }
+  70% {
+    scale: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes ms-event-ticket-load-10 {
+  0% {
+    background-color: #241b3d;
+  }
+  71.4286% {
+    background-color: #241b3d;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    background-color: #ff6a3d;
+  }
+}
+
+@keyframes ms-event-ticket-load-11 {
+  0% {
+    opacity: 0;
+  }
+  80.9524% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="glow"] {
+  animation:
+    ms-event-ticket-load-1 1200ms linear 0ms both,
+    ms-event-ticket-load-2 800ms linear 0ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="ticket"] {
+  animation:
+    ms-event-ticket-load-3 800ms linear 0ms both,
+    ms-event-ticket-load-4 400ms linear 0ms both,
+    ms-event-ticket-load-5 900ms linear 0ms both;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: add, replace, replace;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title"] {
+  animation: ms-event-ticket-load-6 800ms linear 0ms both;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: add;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__0"] {
+  animation: ms-event-ticket-load-7 600ms linear 0ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__1"] {
+  animation: ms-event-ticket-load-7 600ms linear 40ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__2"] {
+  animation: ms-event-ticket-load-7 600ms linear 80ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__3"] {
+  animation: ms-event-ticket-load-7 600ms linear 120ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__4"] {
+  animation: ms-event-ticket-load-7 600ms linear 160ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__5"] {
+  animation: ms-event-ticket-load-7 600ms linear 200ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__6"] {
+  animation: ms-event-ticket-load-7 600ms linear 240ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__7"] {
+  animation: ms-event-ticket-load-7 600ms linear 280ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__8"] {
+  animation: ms-event-ticket-load-7 600ms linear 320ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__9"] {
+  animation: ms-event-ticket-load-7 600ms linear 360ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="title__10"] {
+  animation: ms-event-ticket-load-7 600ms linear 400ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="eyebrow"] {
+  animation: ms-event-ticket-load-8 700ms linear 0ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="seat"] {
+  animation:
+    ms-event-ticket-load-9 1000ms linear 0ms both,
+    ms-event-ticket-load-10 1400ms linear 0ms both;
+}
+
+[data-ms-stage="event-ticket"] [data-ms-id="seat-label"] {
+  animation: ms-event-ticket-load-11 1050ms linear 0ms both;
+}
+
+/* Visitors who ask for reduced motion see the finished state at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-ms-stage="event-ticket"] [data-ms-id="glow"] {
+    animation-duration: 0s, 0s;
+    animation-delay: 0s, 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="ticket"] {
+    animation-duration: 0s, 0s, 0s;
+    animation-delay: 0s, 0s, 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__0"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__1"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__2"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__3"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__4"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__5"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__6"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__7"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__8"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__9"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="title__10"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="eyebrow"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="seat"] {
+    animation-duration: 0s, 0s;
+    animation-delay: 0s, 0s;
+  }
+  [data-ms-stage="event-ticket"] [data-ms-id="seat-label"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}

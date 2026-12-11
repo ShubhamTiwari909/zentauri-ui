@@ -10,6 +10,7 @@ export default [
       "**/node_modules/**",
       "**/out/**",
       "apps/zentauri-backend/**",
+      "products/motion-studio/**",
     ],
   },
 ];

@@ -1,0 +1,39 @@
+# Hero entrance
+
+Exported from Motion Studio: a Vue component, styled with plain CSS, animated with the Web Animations API, written in TypeScript. It plays when the component mounts and stops on unmount.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` writes a static site to `dist/`, after type-checking; `npm run preview` serves it.
+
+## Use it in your own project
+
+1. Copy `src/HeroEntrance.vue` and `src/scripts/hero-entrance.ts`.
+
+```vue
+<script setup>
+import HeroEntrance from "./HeroEntrance.vue";
+</script>
+
+<template>
+  <HeroEntrance />
+</template>
+```
+
+## Files
+
+- `src/scripts/hero-entrance.ts`: The animation, an ES module. It exports `play(stage)`, which returns what stops it.
+- `src/HeroEntrance.vue`: The component, with its scoped styles. It plays once mounted and stops before unmounting.
+- `src/main.ts`: Mounts the component into the page.
+- `src/index.css`: Centres the animation in the window.
+- `index.html`: The page the app mounts into.
+- `vite.config.ts`: Vite, with Vue.
+- `tsconfig.json`: TypeScript settings, strict. vue-tsc checks the components too.
+- `package.json`: Scripts and exact package versions.
+
+Visitors who ask for reduced motion see the finished state without animation.

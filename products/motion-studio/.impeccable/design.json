@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T00:00:00Z",
+  "title": "Design System: Motion Studio",
+  "extensions": {
+    "colorMeta": {
+      "surface": {
+        "role": "neutral",
+        "displayName": "Polar Night",
+        "canonical": "#0b1426",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Deep Night",
+        "canonical": "#030712",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised Night",
+        "canonical": "#131c2e",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "row-hover": {
+        "role": "neutral",
+        "displayName": "Hover Night",
+        "canonical": "#1b2436",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Panel Rule",
+        "canonical": "#2a3445",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "rule-faint": {
+        "role": "neutral",
+        "displayName": "Faint Rule",
+        "canonical": "#1d2638",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Footage Rule",
+        "canonical": "#4e5766",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Frost White",
+        "canonical": "#eef2f6",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Frost",
+        "canonical": "#989fa9",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Aurora Green",
+        "canonical": "#3df5a6",
+        "tonalRamp": [
+          "#000f06",
+          "#012e1a",
+          "#034f31",
+          "#05744a",
+          "#189a65",
+          "#25c281",
+          "#74e3aa",
+          "#c4ffdd"
+        ]
+      },
+      "accent-tint": {
+        "role": "primary",
+        "displayName": "Aurora Wash",
+        "canonical": "#1c504c",
+        "tonalRamp": [
+          "#000f0d",
+          "#0f2a28",
+          "#264946",
+          "#3f6a66",
+          "#5b8d88",
+          "#83afab",
+          "#add2ce",
+          "#d7f6f2"
+        ]
+      },
+      "time": {
+        "role": "secondary",
+        "displayName": "Frost White (time)",
+        "canonical": "#eef2f6",
+        "tonalRamp": [
+          "#030712",
+          "#0b1426",
+          "#131c2e",
+          "#1b2436",
+          "#2a3445",
+          "#4e5766",
+          "#989fa9",
+          "#eef2f6"
+        ]
+      },
+      "error": {
+        "role": "secondary",
+        "displayName": "Aurora Rose",
+        "canonical": "#ff7a93",
+        "tonalRamp": [
+          "#1e0006",
+          "#49041a",
+          "#741d33",
+          "#a1354e",
+          "#cf506c",
+          "#ee7d91",
+          "#feb1bb",
+          "#ffe8ea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The product name in the top bar only; uppercase, condensed to 82% width."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Selected element or project name heading the inspector; layer names on a track group's first row."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Layer names (500), property names, help and empty-state sentences."
+      },
+      "label": {
+        "displayName": "Label (label caps)",
+        "purpose": "Uppercase condensed column headings for panels, sections, kind tags, the status tag and deferred-control captions."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Inspector field values and the current-time readout; tabular mono."
+      },
+      "data-small": {
+        "displayName": "Data small",
+        "purpose": "Counts, ruler labels, file name, value columns, frame ranges, playhead flag."
+      }
+    },
+    "shadows": [
+      {
+        "name": "artboard-lift",
+        "value": "0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.55)",
+        "purpose": "The canvas artboard (a white page) only, lifting it off the well. No other element carries a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-transition",
+        "value": "color, background-color 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover fill on layer rows; the only chrome transition. Collapsed to 0.01ms under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "editor-min",
+        "value": "1024px",
+        "purpose": "Below this width the editor is replaced by a wider-window message."
+      }
+    ],
+    "layout": [
+      {
+        "name": "layers-column",
+        "value": "17rem"
+      },
+      {
+        "name": "inspector-column",
+        "value": "18rem"
+      },
+      {
+        "name": "top-bar",
+        "value": "3rem"
+      },
+      {
+        "name": "timeline-height",
+        "value": "17rem"
+      },
+      {
+        "name": "timeline-label-column",
+        "value": "17rem",
+        "purpose": "Equal to the layers column so track labels align under layers."
+      },
+      {
+        "name": "track-row",
+        "value": "28px"
+      },
+      {
+        "name": "control-height",
+        "value": "32px"
+      },
+      {
+        "name": "panel-header",
+        "value": "40px"
+      },
+      {
+        "name": "display-fps",
+        "value": "24",
+        "purpose": "Ruler frame rate, display only; the schema stores milliseconds."
+      },
+      {
+        "name": "footage-every-frames",
+        "value": "12",
+        "purpose": "Heavier footage rule every half second."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--color-accent); outline-offset: 2px",
+      "purpose": "Global :focus-visible ring."
+    }
+  },
+  "components": [
+    {
+      "name": "Deferred Control",
+      "kind": "button",
+      "refersTo": "control-deferred",
+      "description": "A control that is not built yet: dashed Footage Rule outline, disabled, captioned with the phase it arrives in.",
+      "html": "<div style=\"display:flex;gap:12px\"><button class=\"ds-deferred\" disabled title=\"Playback arrives in Phase 1\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg>Play · Phase 1</button><button class=\"ds-deferred\" disabled title=\"Export arrives in Phase 2\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/></svg>Export · Phase 2</button></div>",
+      "css": ".ds-deferred{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px dashed var(--color-rule-strong,#4e5766);border-radius:3px;background:transparent;font-family:var(--font-sans, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif);font-size:11px;line-height:16px;font-weight:600;color:var(--color-ink-soft,#989fa9);cursor:not-allowed;} .ds-deferred:focus-visible{outline:2px solid var(--color-accent,#3df5a6);outline-offset:2px;}"
+    },
+    {
+      "name": "Engine Segmented Control",
+      "kind": "custom",
+      "refersTo": "segment-checked",
+      "description": "Joined segments in one 3px outline; the checked segment is Frost White with Polar Night text. Disabled in Phase 0 with a dashed outline.",
+      "html": "<fieldset class=\"ds-seg\" disabled><span class=\"ds-seg-cap\">Engine · Phase 2–3</span><label class=\"ds-seg-opt ds-seg-on\">Reference</label><label class=\"ds-seg-opt\">GSAP</label><label class=\"ds-seg-opt\">Motion</label></fieldset>",
+      "css": ".ds-seg{display:inline-flex;margin:0;padding:0;overflow:hidden;border:1px dashed var(--color-rule-strong,#4e5766);border-radius:3px;cursor:not-allowed;} .ds-seg-cap{display:flex;align-items:center;padding:0 10px;border-right:1px dashed var(--color-rule-strong,#4e5766);font-family:var(--font-sans, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif);font-size:11px;line-height:16px;font-weight:650;font-stretch:78%;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-ink-soft,#989fa9);} .ds-seg-opt{padding:6px 12px;font-family:var(--font-sans, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif);font-size:11px;line-height:16px;font-weight:600;color:var(--color-ink-soft,#989fa9);} .ds-seg-opt+.ds-seg-opt{border-left:1px solid var(--color-rule,#2a3445);} .ds-seg-on{background:var(--color-ink,#eef2f6);color:var(--color-surface,#0b1426);}"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "status-tag",
+      "description": "States the document's mode in label caps inside a Panel Rule outline.",
+      "html": "<span class=\"ds-tag\">Sample · Read-only · Phase 0</span>",
+      "css": ".ds-tag{display:inline-block;padding:2px 8px;border:1px solid var(--color-rule,#2a3445);border-radius:3px;font-family:var(--font-sans, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif);font-size:11px;line-height:16px;font-weight:650;font-stretch:78%;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-ink-soft,#989fa9);}"
+    },
+    {
+      "name": "Inspector Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Read-only value field: soft label left, tabular mono value right, Raised Night fill, 3px Panel Rule box.",
+      "html": "<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:8px;width:240px\"><label class=\"ds-field\"><span class=\"ds-field-l\">X</span><input class=\"ds-field-v\" readonly value=\"120\"></label><label class=\"ds-field\"><span class=\"ds-field-l\">Y</span><input class=\"ds-field-v\" readonly value=\"296\"></label></div>",
+      "css": ".ds-field{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border:1px solid var(--color-rule,#2a3445);border-radius:3px;background:var(--color-raised,#131c2e);} .ds-field-l{width:36px;flex-shrink:0;font-family:var(--font-sans, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif);font-size:11px;line-height:16px;color:var(--color-ink-soft,#989fa9);} .ds-field-v{min-width:0;flex:1;border:0;background:transparent;text-align:right;font-family:var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);font-size:13px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--color-ink,#eef2f6);outline:none;} .ds-field:focus-within{outline:2px solid var(--color-accent,#3df5a6);outline-offset:2px;}"
+    },
+    {
+      "name": "Layer Row",
+      "kind": "nav",
+      "refersTo": "layer-row",
+      "description": "Layer list entry: type icon, name, mono track count. Hover is a Hover Night fill; selection is an inset Aurora Green outline, never a fill.",
+      "html": "<ul class=\"ds-layers\"><li><button class=\"ds-layer\" aria-pressed=\"false\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg><span class=\"ds-layer-n\">Orb</span><span class=\"ds-layer-c\">2 tracks</span></button></li><li><button class=\"ds-layer ds-layer-on\" aria-pressed=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"4 7 4 4 20 4 20 7\"/><line x1=\"9\" x2=\"15\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"12\" y1=\"4\" y2=\"20\"/></svg><span class=\"ds-layer-n\">Headline</span><span class=\"ds-layer-c\">2 tracks</span></button></li></ul>",
+      "css": ".ds-layers{list-style:none;margin:0;padding:8px;width:256px;background:var(--color-surface,#0b1426);} .ds-layer{display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 8px;border:0;border-radius:3px;background:transparent;text-align:left;font-family:var(--font-sans, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif);font-size:13px;line-height:20px;color:var(--color-ink,#eef2f6);transition:background-color .15s;} .ds-layer:hover{background:var(--color-row-hover,#1b2436);} .ds-layer:focus-visible{outline:2px solid var(--color-accent,#3df5a6);outline-offset:2px;} .ds-layer-n{font-weight:500;} .ds-layer-c{margin-left:auto;font-family:var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);font-size:11px;line-height:16px;color:var(--color-ink-soft,#989fa9);} .ds-layer-on,.ds-layer-on .ds-layer-c{color:var(--color-accent,#3df5a6);} .ds-layer-on{box-shadow:inset 0 0 0 1px var(--color-accent,#3df5a6);} .ds-layer-on:hover{background:transparent;}"
+    },
+    {
+      "name": "Panel Header",
+      "kind": "custom",
+      "refersTo": "panel-header",
+      "description": "40px panel head closed by a Panel Rule: label-caps heading left, small mono detail right.",
+      "html": "<div class=\"ds-ph\"><h2 class=\"ds-ph-t\">Layers</h2><span class=\"ds-ph-d\">5</span></div>",
+      "css": ".ds-ph{display:flex;align-items:center;justify-content:space-between;width:272px;height:40px;padding:0 16px;box-sizing:border-box;border-bottom:1px solid var(--color-rule,#2a3445);background:var(--color-surface,#0b1426);} .ds-ph-t{margin:0;font-family:var(--font-sans, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif);font-size:11px;line-height:16px;font-weight:650;font-stretch:78%;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-ink-soft,#989fa9);} .ds-ph-d{font-family:var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);font-size:11px;line-height:16px;color:var(--color-ink-soft,#989fa9);}"
+    },
+    {
+      "name": "Exposure-Sheet Track",
+      "kind": "custom",
+      "refersTo": "key-mark",
+      "description": "Signature: a 28px track row ruled every frame with heavier footage columns, Frost White segment between Aurora Green key circles, Frost White time playhead.",
+      "html": "<div class=\"ds-track\"><span class=\"ds-seg-line\" style=\"left:15%;width:40%\"><span class=\"ds-ease\">easeOut</span></span><span class=\"ds-key\" style=\"left:15%\"></span><span class=\"ds-key\" style=\"left:55%\"></span><span class=\"ds-track ds-track-sel\" style=\"position:absolute;inset:28px 0 auto 0;height:28px\"><span class=\"ds-seg-line\" style=\"left:25%;width:35%\"></span><span class=\"ds-key ds-key-on\" style=\"left:25%\"></span><span class=\"ds-key ds-key-on\" style=\"left:60%\"></span></span><span class=\"ds-playhead\" style=\"left:80%\"></span></div>",
+      "css": ".ds-track{position:relative;width:420px;height:28px;margin-bottom:28px;background-color:var(--color-raised,#131c2e);background-image:repeating-linear-gradient(90deg,rgb(78 87 102/.55) 0 1px,transparent 1px 120px),repeating-linear-gradient(90deg,var(--color-rule-faint,#1d2638) 0 1px,transparent 1px 10px);border-top:1px solid var(--color-rule-faint,#1d2638);} .ds-track-sel{margin:0;} .ds-seg-line{position:absolute;top:50%;height:2px;transform:translateY(-50%);background:var(--color-ink,#eef2f6);} .ds-ease{position:absolute;top:-14px;left:10px;font-family:var(--font-mono,'JetBrains Mono Variable',ui-monospace,monospace);font-size:10px;line-height:1;white-space:nowrap;color:var(--color-ink-soft,#989fa9);} .ds-key{position:absolute;top:50%;width:12px;height:12px;box-sizing:border-box;transform:translate(-50%,-50%);border:1.5px solid var(--color-accent,#3df5a6);border-radius:9999px;background:var(--color-raised,#131c2e);transition:background-color .15s;} .ds-key:hover,.ds-key-on{background:var(--color-accent,#3df5a6);} .ds-playhead{position:absolute;top:0;height:56px;width:2px;transform:translateX(-50%);background:var(--color-time,#eef2f6);}"
+    },
+    {
+      "name": "Playhead Flag and Time Readout",
+      "kind": "custom",
+      "refersTo": "playhead-flag",
+      "description": "Frost White, reserved for time: the ruler flag showing the current frame in Polar Night figures and the top-bar time readout.",
+      "html": "<div style=\"display:flex;align-items:center;gap:16px\"><span class=\"ds-flag\">f38</span><output class=\"ds-time\">1.60 s · f38</output></div>",
+      "css": ".ds-flag{padding:0 6px;border-radius:3px;background:var(--color-time,#eef2f6);color:var(--color-surface,#0b1426);font-family:var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);font-size:11px;line-height:16px;} .ds-time{font-family:var(--font-mono, 'JetBrains Mono Variable', ui-monospace, monospace);font-size:13px;line-height:20px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--color-time,#eef2f6);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Nordlys",
+    "overview": "The editor is a polar-night instrument panel: blue-black Polar Night panels, cool one-pixel rules, Frost White for everything written, and a single Aurora Green accent with a strict job. Under the instrument finish it keeps the structure of an animator's exposure sheet. Time is ruled frame by frame, keys are circles on the ruling, and the segment between two keys is a Frost White stroke. The world turns down the usual animation-tool look of neutral dark-grey panels, solid selection fills and diamond keyframes. Native controls are drawn for a dark panel (`color-scheme: dark`), and the only light area is the white artboard page the animation is built on.\n\nDensity is that of a working instrument for long sessions on a 13 to 16 inch laptop. Body text is 13 px, rows are 28 to 32 px, and every panel is separated by a one-pixel rule instead of a background change or shadow. Every number that means time, a frame, a coordinate or a value is set in tabular monospace so columns of figures line up as they would on a ruled form.\n\nControls that are not built yet are drawn as dashed, disabled outlines that name the phase they arrive in. They never pose as working controls.",
+    "keyCharacteristics": [
+      "Polar Night ground with one-pixel cool rules; native controls drawn dark.",
+      "Frost White ink for text, key-to-key segments, checked segments and the Play button.",
+      "Aurora Green for keys, selection, focus and the primary action only; Frost White time marks for the playhead and current time only; Aurora Rose for errors only.",
+      "Condensed uppercase Archivo labels; JetBrains Mono for every number.",
+      "3 px corners, flat surfaces; the only shadow is the white artboard's lift off the well."
+    ],
+    "rules": [
+      {
+        "name": "The Time Rule",
+        "body": "Frost White time marks time and nothing else: the playhead, its frame flag and the current-time readout, always through the `time` token, never `ink`. Never use it for errors, warnings, destructive actions or emphasis; those take Aurora Rose.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accent Rule",
+        "body": "Aurora Green marks keys, selection, focus and the primary action. Selection is an outline in Aurora Green, never a solid accent row fill. The primary action is the one solid Aurora Green button in its region, with Polar Night text.",
+        "section": "colors"
+      },
+      {
+        "name": "The One-Pixel Rule",
+        "body": "Separate regions with a one-pixel rule in a rule colour. Don't separate them with background shifts or shadows.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every time, frame, coordinate, count and property value is set in JetBrains Mono with tabular figures. Archivo never carries a number that someone might compare down a column.",
+        "section": "typography"
+      },
+      {
+        "name": "The Column Heading Rule",
+        "body": "Uppercase condensed labels head a panel, section or column of the form. They are not decorative lines above a headline.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "The artboard is the only element with a shadow. Panels, fields, menus and buttons stay flat and are bounded by rules.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do separate every region with a one-pixel rule in Panel Rule (or Faint Rule within a group).",
+      "Do set every time, frame, count and value in JetBrains Mono with tabular figures.",
+      "Do keep the timeline label column the same width as the layers panel (17rem) so tracks line up under their layers.",
+      "Do rule the time area at 24 fps for display, with a heavier footage line every 12 frames.",
+      "Do draw unbuilt controls as dashed, disabled outlines that name the phase they arrive in.",
+      "Do show selection as an Aurora Green outline or underline, and turn keys solid Aurora Green only for the selected layer.",
+      "Do use 3 px corners everywhere except keys."
+    ],
+    "donts": [
+      "Don't use the Frost White time token for anything other than the playhead, its flag and the current-time readout.",
+      "Don't draw keyframes as diamonds or selection as a solid accent row fill.",
+      "Don't add shadows to panels, fields, menus or controls; the artboard lift is the only shadow.",
+      "Don't turn the chrome into neutral dark-grey panels; the ground is blue-black Polar Night.",
+      "Don't fake a working control; a disabled control states the phase it arrives in.",
+      "Don't set numbers in Archivo."
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+/*
+ * Product card: the animation, as CSS keyframes. The browser plays it with no
+ * script; selectors use the layers' data attributes, so it works whatever styles them.
+ */
+
+/* Registered so it blends smoothly instead of jumping. */
+@property --ms-grayscale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Plays on load. */
+@keyframes ms-product-card-load-1 {
+  0% {
+    translate: 0px 80px;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ms-product-card-load-2 {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-product-card-load-3 {
+  0% {
+    rotate: -4deg;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes ms-product-card-load-4 {
+  0% {
+    translate: 0px 80px;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ms-product-card-load-5 {
+  0% {
+    rotate: -4deg;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes ms-product-card-load-6 {
+  0% {
+    opacity: 0;
+  }
+  28.5714% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-product-card-load-7 {
+  0% {
+    --ms-grayscale: 1;
+  }
+  20% {
+    --ms-grayscale: 1;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    --ms-grayscale: 0;
+  }
+}
+
+@keyframes ms-product-card-load-8 {
+  0% {
+    translate: -24px 0px;
+  }
+  37.5% {
+    translate: -24px 0px;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes ms-product-card-load-9 {
+  0% {
+    opacity: 0;
+  }
+  42.8571% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-product-card-load-10 {
+  0% {
+    scale: 0;
+  }
+  54.5455% {
+    scale: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  81.8182% {
+    scale: 1.15;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes ms-product-card-load-11 {
+  0% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+[data-ms-stage="product-card"] [data-ms-id="card"] {
+  animation:
+    ms-product-card-load-1 700ms linear 0ms both,
+    ms-product-card-load-2 400ms linear 0ms both,
+    ms-product-card-load-3 900ms linear 0ms both;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: add, replace, replace;
+}
+
+[data-ms-stage="product-card"] [data-ms-id="photo"] {
+  animation:
+    ms-product-card-load-4 700ms linear 0ms both,
+    ms-product-card-load-5 900ms linear 0ms both,
+    ms-product-card-load-6 700ms linear 0ms both,
+    ms-product-card-load-7 1000ms linear 0ms both;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: add, replace, replace, replace;
+}
+
+[data-ms-stage="product-card"] [data-ms-id="title"] {
+  animation:
+    ms-product-card-load-8 800ms linear 0ms both,
+    ms-product-card-load-9 700ms linear 0ms both;
+  /* X and Y each move the layer; their translations add up. */
+  animation-composition: add, replace;
+}
+
+[data-ms-stage="product-card"] [data-ms-id="badge"] {
+  animation: ms-product-card-load-10 1100ms linear 0ms both;
+}
+
+[data-ms-stage="product-card"] [data-ms-id="price"] {
+  animation: ms-product-card-load-11 1000ms linear 0ms both;
+}
+
+/* Visitors who ask for reduced motion see the finished state at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-ms-stage="product-card"] [data-ms-id="card"] {
+    animation-duration: 0s, 0s, 0s;
+    animation-delay: 0s, 0s, 0s;
+  }
+  [data-ms-stage="product-card"] [data-ms-id="photo"] {
+    animation-duration: 0s, 0s, 0s, 0s;
+    animation-delay: 0s, 0s, 0s, 0s;
+  }
+  [data-ms-stage="product-card"] [data-ms-id="title"] {
+    animation-duration: 0s, 0s;
+    animation-delay: 0s, 0s;
+  }
+  [data-ms-stage="product-card"] [data-ms-id="badge"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  [data-ms-stage="product-card"] [data-ms-id="price"] {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}

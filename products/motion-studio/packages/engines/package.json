@@ -1,0 +1,63 @@
+{
+  "name": "@motion-studio/engines",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plays Motion Studio projects with GSAP or Motion, with capability flags for each engine.",
+  "keywords": [
+    "animation",
+    "gsap",
+    "motion",
+    "framer-motion",
+    "web-animation"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "eslint src",
+    "test": "vitest run --project unit",
+    "test:browser": "vitest run --project browser",
+    "check-types": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@motion-studio/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "gsap": "^3.15.1",
+    "motion": "^15.0.1"
+  },
+  "devDependencies": {
+    "@motion-studio/fixtures": "workspace:*",
+    "@types/jsdom": "^30.0.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "eslint": "^10.16.0",
+    "gsap": "3.15.1",
+    "jsdom": "^31.0.1",
+    "motion": "15.0.1",
+    "playwright": "1.65.2",
+    "tsdown": "0.23.9",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
