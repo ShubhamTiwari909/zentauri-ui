@@ -7,6 +7,15 @@ import {
   type DataTableColumn,
 } from "@zentauri-ui/zentauri-components/ui/data-table";
 import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@zentauri-ui/zentauri-components/ui/drawer";
+import {
   KanbanBoard,
   type KanbanMove,
 } from "@zentauri-ui/zentauri-components/ui/kanban-board";
@@ -24,7 +33,6 @@ import {
 import { RichTextContent } from "@zentauri-ui/zentauri-components/ui/rich-text-field/content";
 import { useLocalStorage } from "@zentauri-ui/zentauri-components/hooks/useLocalStorage";
 import { useQueryState } from "@zentauri-ui/zentauri-components/hooks/useQueryState";
-import { DetailPanel } from "./detail-panel";
 
 const statuses = [
   { value: "triage", label: "Triage" },
@@ -384,32 +392,46 @@ function IssueDetail({
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(issue.description);
   return (
-    <DetailPanel
+    <Drawer
       open
-      title={issue.title}
-      subtitle={`${issue.id} · ${issue.owner}`}
-      onClose={close}
-      footer={
-        editing ? (
-          <Button type="button" onClick={() => save(draft)}>
-            Save description
-          </Button>
-        ) : (
-          <Button type="button" onClick={() => setEditing(true)}>
-            Edit description
-          </Button>
-        )
-      }
+      onOpenChange={(next) => {
+        if (!next) close();
+      }}
     >
-      {editing ? (
-        <RichTextField
-          label="Description"
-          value={draft}
-          onValueChange={setDraft}
-        />
-      ) : (
-        <RichTextContent value={issue.description} />
-      )}
-    </DetailPanel>
+      <DrawerContent
+        size="lg"
+        className="flex max-h-dvh flex-col overflow-hidden p-0"
+      >
+        <DrawerHeader className="m-0 shrink-0 border-b border-current/15 px-5 py-4 pe-16">
+          <DrawerTitle className="break-words">{issue.title}</DrawerTitle>
+          <p className="text-sm opacity-75">
+            {issue.id} · {issue.owner}
+          </p>
+          <DrawerClose />
+        </DrawerHeader>
+        <DrawerBody className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-inherit">
+          {editing ? (
+            <RichTextField
+              label="Description"
+              value={draft}
+              onValueChange={setDraft}
+            />
+          ) : (
+            <RichTextContent value={issue.description} />
+          )}
+        </DrawerBody>
+        <DrawerFooter className="m-0 shrink-0 border-t border-current/15 px-5 py-4">
+          {editing ? (
+            <Button type="button" onClick={() => save(draft)}>
+              Save description
+            </Button>
+          ) : (
+            <Button type="button" onClick={() => setEditing(true)}>
+              Edit description
+            </Button>
+          )}
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   );
 }

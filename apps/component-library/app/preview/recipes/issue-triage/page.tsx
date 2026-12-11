@@ -1,5 +1,4 @@
 import "katex/dist/katex.min.css";
-import Link from "next/link";
 import type { Metadata } from "next";
 import IssueTriage from "@zentauri-ui/zentauri-components/recipes/issue-triage";
 import recipes from "@zentauri-ui/zentauri-components/recipes.json";
@@ -35,12 +34,7 @@ export default function IssueTriagePage() {
         <Section variant="themed-panel" className="min-w-0 space-y-4">
           <p className="text-sm">
             Saved views and edits live in this browser. The URL shares the
-            filter rules and layout. Copy the{" "}
-            <Link className="underline" href="/preview/recipes/detail-panel">
-              Detail Panel
-            </Link>{" "}
-            example into a sibling <code>detail-panel.tsx</code> file when using
-            the recipe.
+            filter rules and layout.
           </p>
           <PreviewCodeShowcase code={recipe.code}>
             <IssueTriage />

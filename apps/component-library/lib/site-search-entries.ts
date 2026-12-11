@@ -27,11 +27,6 @@ const navKeywords: Record<string, readonly string[]> = {
     "nested filters",
     "AND OR rules",
   ],
-  "/preview/recipes/detail-panel": [
-    "record drawer",
-    "side panel",
-    "inspect record",
-  ],
   "/preview/recipes/issue-triage": [
     "issue tracker",
     "saved filters",

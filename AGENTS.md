@@ -13,6 +13,8 @@ Also present: `apps/zentauri-demo-pages` (separate Next app), `apps/zentauri-bac
 
 ## Commands
 
+For every component development cycle, follow the [Component UI checks](README.md#component-ui-checks) in the root README. They also apply to controls within composite components, recipes, and demos.
+
 Run from the repo root unless noted. Use **pnpm 9** (`corepack prepare pnpm@9.0.0 --activate`).
 
 Use `$efficient-repository-analysis` for repository understanding, debugging, reviews, and code changes. Prefer targeted file inspection, static analysis, and small searches before running expensive project-wide commands.

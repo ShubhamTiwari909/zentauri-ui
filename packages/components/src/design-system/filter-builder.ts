@@ -3,3 +3,9 @@ export const zuiFilterBuilderGroup =
 
 export const zuiFilterBuilderControl =
   "min-h-9 w-full min-w-0 rounded-md border border-current/25 bg-[var(--zui-filter-builder-control,var(--zui-surface,#ffffff))] dark:bg-[var(--zui-filter-builder-control-dark,var(--zui-surface-dark,#0f172a))] px-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2";
+
+export const zuiFilterBuilderSelect =
+  "appearance-none pe-8 forced-colors:appearance-auto forced-colors:pe-2";
+
+export const zuiFilterBuilderSelectIcon =
+  "pointer-events-none absolute end-2.5 top-1/2 size-3.5 -translate-y-1/2 forced-colors:hidden";

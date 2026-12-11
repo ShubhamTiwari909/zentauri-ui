@@ -1,7 +1,11 @@
 "use client";
 
-import { useId } from "react";
-import { zuiFilterBuilderControl } from "../../design-system/filter-builder";
+import { useId, type ComponentPropsWithoutRef } from "react";
+import {
+  zuiFilterBuilderControl,
+  zuiFilterBuilderSelect,
+  zuiFilterBuilderSelectIcon,
+} from "../../design-system/filter-builder";
 import { cn } from "../../lib/utils";
 import { Button } from "../buttons";
 import {
@@ -18,6 +22,36 @@ const operatorLabels = {
   "not-equals": "Is not",
   contains: "Contains",
 };
+
+function FilterSelect({
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"select">) {
+  return (
+    <span className="relative block min-w-0">
+      <select
+        {...props}
+        className={cn(
+          zuiFilterBuilderControl,
+          zuiFilterBuilderSelect,
+          className,
+        )}
+      />
+      <svg
+        aria-hidden="true"
+        className={zuiFilterBuilderSelectIcon}
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="m4 6 4 4 4-4" />
+      </svg>
+    </span>
+  );
+}
 
 function nextId() {
   return Array.from(crypto.getRandomValues(new Uint32Array(2)), (value) =>
@@ -76,9 +110,9 @@ export function FilterBuilder({
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-2 text-sm font-medium">
             <span id={depth === 1 ? labelId : undefined}>Match</span>
-            <select
+            <FilterSelect
               aria-label="Match rules"
-              className={cn(zuiFilterBuilderControl, "w-auto")}
+              className="w-auto"
               value={group.combinator}
               onChange={(event) =>
                 update({
@@ -89,7 +123,7 @@ export function FilterBuilder({
             >
               <option value="and">All rules</option>
               <option value="or">Any rule</option>
-            </select>
+            </FilterSelect>
           </label>
           {remove && (
             <Button size="sm" type="button" appearance="ghost" onClick={remove}>
@@ -126,9 +160,8 @@ export function FilterBuilder({
               aria-label={`Rule ${index + 1}`}
               className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_auto]"
             >
-              <select
+              <FilterSelect
                 aria-label="Field"
-                className={zuiFilterBuilderControl}
                 value={node.field}
                 onChange={(event) =>
                   replace({
@@ -149,10 +182,9 @@ export function FilterBuilder({
                     {entry.label}
                   </option>
                 ))}
-              </select>
-              <select
+              </FilterSelect>
+              <FilterSelect
                 aria-label="Operator"
-                className={zuiFilterBuilderControl}
                 value={node.operator}
                 disabled={!field}
                 onChange={(event) => {
@@ -170,11 +202,10 @@ export function FilterBuilder({
                       {operatorLabels[operator]}
                     </option>
                   ))}
-              </select>
+              </FilterSelect>
               {field?.options ? (
-                <select
+                <FilterSelect
                   aria-label="Value"
-                  className={zuiFilterBuilderControl}
                   value={node.value}
                   onChange={(event) =>
                     replace({ ...node, value: event.target.value })
@@ -186,7 +217,7 @@ export function FilterBuilder({
                       {option.label}
                     </option>
                   ))}
-                </select>
+                </FilterSelect>
               ) : (
                 <input
                   aria-label="Value"

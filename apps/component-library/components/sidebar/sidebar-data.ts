@@ -62,7 +62,6 @@ export const sidebarRecipeGroup: SidebarNavGroup = {
   items: [
     { title: "Agent Workspace", href: "/preview/recipes/agent-workspace" },
     { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
-    { title: "Detail Panel", href: "/preview/recipes/detail-panel" },
     { title: "Issue Triage", href: "/preview/recipes/issue-triage" },
     { title: "Gallery Lightbox", href: "/preview/recipes/gallery-lightbox" },
     { title: "Inbox", href: "/preview/recipes/inbox" },
