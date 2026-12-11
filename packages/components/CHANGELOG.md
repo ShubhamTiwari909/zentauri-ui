@@ -1,5 +1,11 @@
 # @zentauri-ui/zentauri-components Changelog
 
+## 3.4.0
+
+### Minor Changes
+
+- f6c52b5: Add Filter Builder with nested AND and OR groups, configurable text and choice fields, and helpers to validate and apply saved filter trees. Add an Issue Triage recipe that demonstrates drawer-based editing, shareable filters, and locally saved views.
+
 ## 3.3.1
 
 ### Patch Changes
