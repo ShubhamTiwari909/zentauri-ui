@@ -146,6 +146,22 @@ If these succeed, your environment matches what the repo expects.
 
 All commands below assume the **repository root** unless noted.
 
+### Component UI checks
+
+Use this checklist whenever you add or change a component, recipe, or docs
+demo. Apply it to standalone selects and selects inside toolbars, filters,
+tables, and other composite controls.
+
+- Center the dropdown arrow vertically and leave at least 8 px between it and
+  the trailing border. Reserve enough padding for the label and arrow to stay
+  clear of each other, even with long labels. Use logical spacing so the arrow
+  follows the layout direction.
+- Check the smallest supported size and a narrow viewport in light and dark
+  themes. Tab to the control and confirm the focus indicator is visible and the
+  options can be opened and selected with the keyboard.
+- When replacing a native select arrow, keep the native control operable and
+  preserve an indicator in forced-colors mode.
+
 ### Run everything that defines `dev`
 
 ```sh

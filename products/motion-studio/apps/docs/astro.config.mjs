@@ -53,6 +53,7 @@ export default defineConfig({
             "guides/presets",
             "guides/try-mode",
             "guides/exporting",
+            "guides/react-export",
             "guides/offline",
             "guides/packages",
             "guides/mcp",

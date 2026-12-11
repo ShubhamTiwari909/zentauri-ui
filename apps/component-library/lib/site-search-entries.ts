@@ -22,6 +22,16 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/filter-builder": [
+    "advanced search",
+    "nested filters",
+    "AND OR rules",
+  ],
+  "/preview/recipes/issue-triage": [
+    "issue tracker",
+    "saved filters",
+    "table and board",
+  ],
   "/preview/components/rich-text-field": [
     "wysiwyg",
     "rich text editor",

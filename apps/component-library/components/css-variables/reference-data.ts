@@ -314,6 +314,10 @@ export const cssVariableReferences = {
     "number-field",
     "Theme the number editor, increment and decrement controls, and validation messages.",
   ),
+  "filter-builder": referenceFromDesignSystem(
+    "filter-builder",
+    "Theme rule groups and the filter controls.",
+  ),
   "rich-text-field": referenceFromDesignSystem(
     "rich-text-field",
     "Theme the editor surface, formatting toolbar, links, placeholder, and focus state.",

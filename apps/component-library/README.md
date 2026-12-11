@@ -33,12 +33,12 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 
 | Metric     | Result           |
 | ---------- | ---------------- |
-| Test files | 221 passed (221)   |
-| Tests      | 2314 passed (2314) |
+| Test files | 222 passed (222)   |
+| Tests      | 2317 passed (2317) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
-| Components and UI utilities    | 152        | 1777  |
+| Components and UI utilities    | 153        | 1780  |
 | Standalone animations          | 2          | 49    |
 | React hooks                    | 59         | 305   |
 | Design system facade           | 1          | 28    |

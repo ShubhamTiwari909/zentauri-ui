@@ -24,6 +24,8 @@ Choose **Separate assets** under **Images** to include supported embedded images
 
 External URLs, unsupported image files, and SVGs that may load external content or execute code keep their original sources. Motion Studio lists those layers in the export panel.
 
+For a worked example, [run your first React export](/guides/react-export/) with Tailwind, Motion, and a separate image asset.
+
 ## What you get
 
 Every export is a complete project that runs as it is, with a README that says how to run it and how to use it in your own project. For a project with interactions, the README also lists each timeline and what starts it.

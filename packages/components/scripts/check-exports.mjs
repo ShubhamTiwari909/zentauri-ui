@@ -83,6 +83,12 @@ add(
   "ui/time-travel-inspector/history.d.ts",
 );
 
+add(
+  "ui/filter-builder/filters.mjs",
+  "ui/filter-builder/filters.js",
+  "ui/filter-builder/filters.d.ts",
+);
+
 for (const entry of ["document", "content"]) {
   const path = `ui/rich-text-field/${entry}`;
   add(`${path}.mjs`, `${path}.js`, `${path}.d.ts`);
