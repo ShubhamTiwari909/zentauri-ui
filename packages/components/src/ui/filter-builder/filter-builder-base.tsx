@@ -100,6 +100,7 @@ export function FilterBuilder({
       fields.length === 0 ||
       group.children.length >= maxGroupChildren ||
       nodeCount >= maxFilterNodes;
+    let ruleNumber = 0;
     return (
       <fieldset
         disabled={disabled}
@@ -152,12 +153,13 @@ export function FilterBuilder({
                 {renderGroup(node, replace, depth + 1, removeNode)}
               </div>
             );
+          ruleNumber += 1;
           const field = fields.find((entry) => entry.id === node.field);
           return (
             <div
               key={node.id}
               role="group"
-              aria-label={`Rule ${index + 1}`}
+              aria-label={`Rule ${ruleNumber}`}
               className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_auto]"
             >
               <FilterSelect

@@ -31,6 +31,7 @@ import {
   type RichTextValue,
 } from "@zentauri-ui/zentauri-components/ui/rich-text-field";
 import { RichTextContent } from "@zentauri-ui/zentauri-components/ui/rich-text-field/content";
+import { parseRichTextValue } from "@zentauri-ui/zentauri-components/ui/rich-text-field/document";
 import { useLocalStorage } from "@zentauri-ui/zentauri-components/hooks/useLocalStorage";
 import { useQueryState } from "@zentauri-ui/zentauri-components/hooks/useQueryState";
 
@@ -121,6 +122,46 @@ const initialIssues: Issue[] = [
 
 type SavedView = { name: string; filters: string; layout: "table" | "board" };
 
+function restoreIssues(stored: unknown): Issue[] {
+  if (!Array.isArray(stored)) return initialIssues;
+  const remaining = new Map(initialIssues.map((issue) => [issue.id, issue]));
+  const restored: Issue[] = [];
+  for (const record of stored as unknown[]) {
+    if (!record || typeof record !== "object" || !("id" in record)) continue;
+    const original =
+      typeof record.id === "string" ? remaining.get(record.id) : undefined;
+    if (!original) continue;
+    remaining.delete(original.id);
+    const status = statuses.find(
+      ({ value }) => "status" in record && value === record.status,
+    );
+    const content =
+      "description" in record ? parseRichTextValue(record.description) : null;
+    restored.push({
+      ...original,
+      status: status?.value ?? original.status,
+      description: content ?? original.description,
+    });
+  }
+  return [...restored, ...remaining.values()];
+}
+
+function restoreViews(stored: unknown): SavedView[] {
+  if (!Array.isArray(stored)) return [];
+  return (stored as unknown[]).filter(
+    (view): view is SavedView =>
+      !!view &&
+      typeof view === "object" &&
+      "name" in view &&
+      typeof view.name === "string" &&
+      !!view.name.trim() &&
+      "filters" in view &&
+      typeof view.filters === "string" &&
+      "layout" in view &&
+      (view.layout === "table" || view.layout === "board"),
+  );
+}
+
 const subscribe = () => () => {};
 
 export default function IssueTriage() {
@@ -145,16 +186,18 @@ function IssueWorkspace() {
   const [view, setView] = useQueryState("view", {
     preserveHistoryState: false,
   });
-  const [issues, setIssues] = useLocalStorage(
+  const [storedIssues, setIssues] = useLocalStorage<unknown>(
     "zentauri-issue-triage-issues-v1",
     initialIssues,
   );
-  const [saved, setSaved] = useLocalStorage<SavedView[]>(
+  const [storedViews, setSaved] = useLocalStorage<unknown>(
     "zentauri-issue-triage-views-v1",
     [],
   );
   const [name, setName] = useState("");
   const [active, setActive] = useState<string | null>(null);
+  const issues = restoreIssues(storedIssues);
+  const saved = restoreViews(storedViews);
   const layout = view === "board" ? "board" : "table";
   const parsed = query ? parseFilterGroup(query, fields) : emptyFilterGroup;
   const filter = parsed ?? emptyFilterGroup;
@@ -207,7 +250,8 @@ function IssueWorkspace() {
     const nextVisible = visible.filter(
       (item) => item.id !== cardId && item.status === status.value,
     )[index];
-    setIssues((previous) => {
+    setIssues((stored: unknown) => {
+      const previous = restoreIssues(stored);
       const moved = previous.find((item) => item.id === cardId);
       if (!moved) return previous;
       const next = previous.filter((item) => item.id !== cardId);
@@ -226,8 +270,8 @@ function IssueWorkspace() {
     event.preventDefault();
     const nextName = name.trim();
     if (!nextName) return;
-    setSaved((previous) => [
-      ...previous.filter((item) => item.name !== nextName),
+    setSaved((previous: unknown) => [
+      ...restoreViews(previous).filter((item) => item.name !== nextName),
       { name: nextName, filters: parsed ? query : "", layout },
     ]);
     setName("");
@@ -381,8 +425,8 @@ function IssueWorkspace() {
           issue={issue}
           close={() => setActive(null)}
           save={(next) => {
-            setIssues((previous) =>
-              previous.map((item) =>
+            setIssues((previous: unknown) =>
+              restoreIssues(previous).map((item) =>
                 item.id === issue.id ? { ...item, description: next } : item,
               ),
             );

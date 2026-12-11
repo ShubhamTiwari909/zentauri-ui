@@ -7,14 +7,14 @@ Open the **Product card** sample, change its headline, and export a React projec
 
 ## Edit the sample
 
-1. Open the editor and choose **Product card** from **Samples**.
+1. [Run the editor](/getting-started/#run-the-editor) and choose **Product card** from **Samples**.
 2. Select the **Title** layer. In the inspector, change **Trail Runner 3** to **Trail Runner Pro**.
 3. Press **Play** and watch the card rise and the price badge settle. Use **Save** to keep an editable project file if you want to revisit this version.
 
 ## Download the React project
 
 1. Open **Export** and choose **React** for Framework, **Tailwind v4** for Styling, **Motion** for Engine, and **TypeScript** for Language.
-2. Under **Images**, choose **Separate assets**. Select the generated shoe image in the file list and check the preview. The project includes the SVG the card uses.
+2. Under **Images**, choose **Separate assets**. Confirm `public/assets/motion-studio-product-card/photo.svg` appears in the file list. You’ll see the image when you run the exported app.
 3. Choose **Download ZIP**. Extract it, then open a terminal in `product-card-react-tailwind-motion-ts`, the folder that contains `package.json`.
 
 ## Run and check the export

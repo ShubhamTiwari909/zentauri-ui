@@ -20,7 +20,6 @@ const recipes = {
     ],
     hookDependencies: ["useLocalStorage", "useQueryState"],
     peerDependencies: [
-      "framer-motion",
       "react-icons",
       "@tiptap/core",
       "@tiptap/extension-code-block-lowlight",
