@@ -17,10 +17,16 @@ export interface ReleaseBeaconProps extends Omit<
   version?: string;
   /** Optional tag for a confirmed live deployment or another release state. */
   liveLabel?: string;
-  /** The accent palette for the check, status label, and completion rail. */
+  /**
+   * The accent palette for the check, status label, and completion rail.
+   * @default emerald
+   */
   appearance?: NonNullable<
     VariantProps<typeof releaseBeaconVariants>["appearance"]
   >;
-  /** Controls the panel padding and spacing. */
+  /**
+   * Controls the panel padding and spacing.
+   * @default md
+   */
   size?: VariantProps<typeof releaseBeaconVariants>["size"];
 }

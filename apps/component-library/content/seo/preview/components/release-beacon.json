@@ -21,7 +21,7 @@
   "canonicalPath": "/preview/components/release-beacon",
   "headings": {
     "h1": "Release Beacon",
-    "h2": ["Deployment confirmation", "FAQ"]
+    "h2": ["Deployment confirmation", "Common use cases", "FAQ"]
   },
   "intro": "Show when a release finishes and where it was deployed. Add a Live label when the release is serving traffic.",
   "useCases": [
@@ -32,6 +32,10 @@
     {
       "heading": "Deployment confirmation",
       "body": "Render Release Beacon when the deployment completes. The check and rail represent completion. Environment and version wrap to fit narrow containers."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
     }
   ],
   "faqs": [

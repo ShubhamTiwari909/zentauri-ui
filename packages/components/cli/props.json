@@ -26057,6 +26057,7 @@
               "name": "appearance",
               "type": "NonNullable<'blue' | 'slate' | 'emerald' | 'violet' | null | undefined> | undefined",
               "required": false,
+              "default": "emerald",
               "group": "behavior",
               "description": "The accent palette for the check, status label, and completion rail.",
               "deprecated": false
@@ -26081,6 +26082,7 @@
               "name": "size",
               "type": "'md' | 'sm' | null | undefined",
               "required": false,
+              "default": "md",
               "group": "behavior",
               "description": "Controls the panel padding and spacing.",
               "deprecated": false

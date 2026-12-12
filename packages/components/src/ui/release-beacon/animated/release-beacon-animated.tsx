@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-import { useMediaQuery } from "../../../hooks/useMediaQuery";
+import { cn } from "../../../lib/utils";
 import {
   ReleaseBeaconBase,
   type ReleaseBeaconParts,
@@ -10,26 +10,54 @@ import {
 import { releaseBeaconEntrance } from "./animations";
 import type { ReleaseBeaconAnimatedProps } from "./types";
 
-const parts: ReleaseBeaconParts = {
-  Panel: (props) => (
+// Keep the initial markup stable for hydration. The media classes paint the
+// completed state for reduced motion before JavaScript runs.
+const reducedPosition = "motion-reduce:transform-none!";
+const reducedReveal = `motion-reduce:opacity-100! ${reducedPosition}`;
+
+const Panel: ReleaseBeaconParts["Panel"] = ({ className, ...props }) => {
+  const reduceMotion = useReducedMotion();
+
+  return (
     <motion.div
       {...props}
+      className={cn(className, reducedReveal)}
       initial="initial"
-      animate="visible"
+      animate={reduceMotion ? "reduced" : "visible"}
       variants={releaseBeaconEntrance.panel}
     />
+  );
+};
+
+const parts: ReleaseBeaconParts = {
+  Panel,
+  Medallion: ({ className, ...props }) => (
+    <motion.span
+      {...props}
+      className={cn(className, reducedPosition)}
+      variants={releaseBeaconEntrance.medallion}
+    />
   ),
-  Medallion: (props) => (
-    <motion.span {...props} variants={releaseBeaconEntrance.medallion} />
-  ),
-  Copy: (props) => (
-    <motion.div {...props} variants={releaseBeaconEntrance.copy} />
+  Copy: ({ className, ...props }) => (
+    <motion.div
+      {...props}
+      className={cn(className, reducedReveal)}
+      variants={releaseBeaconEntrance.copy}
+    />
   ),
   Check: (props) => (
-    <motion.path {...props} variants={releaseBeaconEntrance.check} />
+    <motion.path
+      {...props}
+      className="motion-reduce:[stroke-dasharray:none]!"
+      variants={releaseBeaconEntrance.check}
+    />
   ),
-  Fill: (props) => (
-    <motion.span {...props} variants={releaseBeaconEntrance.fill} />
+  Fill: ({ className, ...props }) => (
+    <motion.span
+      {...props}
+      className={cn(className, reducedPosition)}
+      variants={releaseBeaconEntrance.fill}
+    />
   ),
 };
 
@@ -37,12 +65,10 @@ export function ReleaseBeaconAnimated({
   animation = "reveal",
   ...props
 }: ReleaseBeaconAnimatedProps) {
-  const allowMotion = useMediaQuery("(prefers-reduced-motion: no-preference)");
-
   return (
     <ReleaseBeaconBase
       {...props}
-      parts={animation === "reveal" && allowMotion ? parts : undefined}
+      parts={animation === "reveal" ? parts : undefined}
     />
   );
 }
