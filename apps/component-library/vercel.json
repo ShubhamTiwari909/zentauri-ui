@@ -3,8 +3,7 @@
   "git": {
     "deploymentEnabled": {
       "codex/motion-studio-image-assets": false,
-      "codex/motion-studio-migration": false,
-      "main": false
+      "codex/motion-studio-migration": false
     }
   }
 }
