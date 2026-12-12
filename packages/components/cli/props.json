@@ -25928,6 +25928,194 @@
         }
       ]
     },
+    "release-beacon": {
+      "slug": "release-beacon",
+      "subcomponents": [
+        {
+          "name": "static:ReleaseBeacon",
+          "displayName": "ReleaseBeacon",
+          "propsType": "ReleaseBeaconProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "size",
+              "type": "enum",
+              "required": false,
+              "default": "md",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "md",
+                "sm"
+              ],
+              "variantGroup": "size",
+              "description": "Controls the panel padding and spacing.",
+              "deprecated": false
+            },
+            {
+              "name": "environment",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Optional target environment shown below the title.",
+              "deprecated": false
+            },
+            {
+              "name": "liveLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Optional tag for a confirmed live deployment or another release state.",
+              "deprecated": false
+            },
+            {
+              "name": "statusLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "The completion label. Defaults to \"Deployment complete\".",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "The main text. Defaults to \"Release ready\".",
+              "deprecated": false
+            },
+            {
+              "name": "version",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Optional release identifier shown below the title.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        },
+        {
+          "name": "animated:ReleaseBeaconAnimated",
+          "displayName": "ReleaseBeaconAnimated",
+          "propsType": "ReleaseBeaconAnimatedProps",
+          "source": "animated",
+          "props": [
+            {
+              "name": "animation",
+              "type": "'none' | 'reveal' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Play the entrance on mount, or render the completed state immediately.",
+              "deprecated": false
+            },
+            {
+              "name": "environment",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Optional target environment shown below the title.",
+              "deprecated": false
+            },
+            {
+              "name": "liveLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Optional tag for a confirmed live deployment or another release state.",
+              "deprecated": false
+            },
+            {
+              "name": "size",
+              "type": "'md' | 'sm' | null | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Controls the panel padding and spacing.",
+              "deprecated": false
+            },
+            {
+              "name": "statusLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "The completion label. Defaults to \"Deployment complete\".",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "The main text. Defaults to \"Release ready\".",
+              "deprecated": false
+            },
+            {
+              "name": "version",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Optional release identifier shown below the title.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "request-timeline-viewer": {
       "slug": "request-timeline-viewer",
       "subcomponents": [

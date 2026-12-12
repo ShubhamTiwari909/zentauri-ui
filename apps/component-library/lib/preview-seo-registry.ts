@@ -105,6 +105,7 @@ import qrScanner from "@/content/seo/preview/components/qr-scanner.json";
 import rating from "@/content/seo/preview/components/rating.json";
 import radioGroup from "@/content/seo/preview/components/radio-group.json";
 import relativeTime from "@/content/seo/preview/components/relative-time.json";
+import releaseBeacon from "@/content/seo/preview/components/release-beacon.json";
 import scrollArea from "@/content/seo/preview/components/scroll-area.json";
 import scrollExpand from "@/content/seo/preview/components/scroll-expand.json";
 import secretReveal from "@/content/seo/preview/components/secret-reveal.json";
@@ -245,6 +246,7 @@ const previewSeoRegistry = {
   rating: rating as PreviewSeoDocument,
   "radio-group": radioGroup as PreviewSeoDocument,
   "relative-time": relativeTime as PreviewSeoDocument,
+  "release-beacon": releaseBeacon as PreviewSeoDocument,
   "scroll-area": scrollArea as PreviewSeoDocument,
   "scroll-expand": scrollExpand as PreviewSeoDocument,
   "secret-reveal": secretReveal as PreviewSeoDocument,

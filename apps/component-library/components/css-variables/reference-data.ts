@@ -334,6 +334,10 @@ export const cssVariableReferences = {
   "qr-scanner": qrScannerCssVariables,
   "radio-group": radioGroupCssVariables,
   rating: ratingCssVariables,
+  "release-beacon": referenceFromDesignSystem(
+    "release-beacon",
+    "Theme the confirmation panel, completion check, live label, and completion rail.",
+  ),
   "relative-time": referenceFromDesignSystem(
     "relative-time",
     "Theme the relative timestamp badge and its appearance variants.",

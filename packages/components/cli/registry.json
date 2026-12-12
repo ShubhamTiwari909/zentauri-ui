@@ -88,6 +88,7 @@
     "rating",
     "reaction-bar",
     "relative-time",
+    "release-beacon",
     "request-timeline-viewer",
     "resizable-panels",
     "rich-text-field",
@@ -170,6 +171,7 @@
     "qr-code",
     "radio-group",
     "relative-time",
+    "release-beacon",
     "request-timeline-viewer",
     "secret-reveal",
     "skeleton",
@@ -342,6 +344,7 @@
     "rating",
     "reaction-bar",
     "relative-time",
+    "release-beacon",
     "request-timeline-viewer",
     "resizable-panels",
     "rich-text-field",
@@ -682,6 +685,9 @@
       "react-icons"
     ],
     "relative-time": [
+      "framer-motion"
+    ],
+    "release-beacon": [
       "framer-motion"
     ],
     "request-timeline-viewer": [

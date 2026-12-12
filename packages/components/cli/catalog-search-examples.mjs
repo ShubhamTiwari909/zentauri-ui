@@ -5,6 +5,17 @@ function example(description, tasks, imports, jsx, options = {}) {
 }
 
 const examples = {
+  "release-beacon": example(
+    "Confirm a successful deployment with its environment and version.",
+    [
+      "release beacon",
+      "deployment success card",
+      "show a successful deployment",
+      "release status notification",
+    ],
+    "ReleaseBeacon",
+    '<ReleaseBeacon environment="Production" version="v2.8.1" liveLabel="Live" />',
+  ),
   "charts/activity-heatmap": example(
     "Chart dated activity in a keyboard-navigable heatmap.",
     ["activity heatmap", "contribution calendar", "show daily activity"],
