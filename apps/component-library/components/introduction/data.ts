@@ -751,6 +751,14 @@ export const componentsData: ComponentHighlight[] = [
     badge: "Layout",
   },
   {
+    id: "release-beacon",
+    name: "Release Beacon",
+    description:
+      "Confirm a successful deployment with the target environment, version, and optional entrance animation.",
+    href: "/preview/components/release-beacon",
+    badge: "Feedback",
+  },
+  {
     id: "relative-time",
     name: "Relative Time",
     description:

@@ -1,0 +1,51 @@
+{
+  "category": "Components",
+  "title": "Release Beacon for React and Next.js",
+  "description": "Confirm a successful deployment with the target environment and version, four accent palettes, and optional motion.",
+  "keywords": [
+    "Release Beacon",
+    "deployment success card",
+    "release status component",
+    "React deployment confirmation"
+  ],
+  "og": {
+    "title": "Release Beacon · Zentauri UI",
+    "description": "A responsive deployment confirmation with optional motion.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Release Beacon · Zentauri UI",
+    "description": "Show when a deployment is ready and which version went live.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/release-beacon",
+  "headings": {
+    "h1": "Release Beacon",
+    "h2": ["Deployment confirmation", "Common use cases", "FAQ"]
+  },
+  "intro": "Show when a release finishes and where it was deployed. Add a Live label when the release is serving traffic.",
+  "useCases": [
+    "Confirm a deployment in a release dashboard.",
+    "Show the version running in a preview environment."
+  ],
+  "sections": [
+    {
+      "heading": "Deployment confirmation",
+      "body": "Render Release Beacon when the deployment completes. The check and rail represent completion. Environment and version wrap to fit narrow containers."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I enable the entrance?",
+      "answer": "Install framer-motion and import ReleaseBeaconAnimated from the animated subpath. It plays on mount when the visitor allows motion. Set animation to none to show the completed state immediately."
+    },
+    {
+      "question": "When should I show Live?",
+      "answer": "Pass liveLabel after the deployment is serving traffic. Omit it for environments that do not need a live status label."
+    }
+  ]
+}

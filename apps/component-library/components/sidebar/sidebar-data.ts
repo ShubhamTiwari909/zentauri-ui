@@ -393,6 +393,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = sortSidebarItems([
         href: "/preview/components/http-status-badge",
       },
       {
+        title: "Release Beacon",
+        href: "/preview/components/release-beacon",
+      },
+      {
         title: "Image compare",
         href: "/preview/components/image-compare",
       },

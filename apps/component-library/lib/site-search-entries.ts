@@ -22,6 +22,11 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/release-beacon": [
+    "deployment success",
+    "release status",
+    "release confirmation",
+  ],
   "/preview/components/filter-builder": [
     "advanced search",
     "nested filters",

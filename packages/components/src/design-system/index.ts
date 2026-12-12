@@ -74,6 +74,7 @@ export * from "./qr-scanner";
 export * from "./rating";
 export * from "./radio-group";
 export * from "./relative-time";
+export * from "./release-beacon";
 export * from "./request-timeline-viewer";
 export * from "./scroll-area";
 export * from "./scroll-expand";
