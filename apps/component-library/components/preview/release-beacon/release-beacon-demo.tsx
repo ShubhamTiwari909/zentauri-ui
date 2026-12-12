@@ -11,6 +11,7 @@ export function ReleaseBeaconDemo() {
     <div className="max-w-xl space-y-3">
       <ReleaseBeaconAnimated
         key={attempt}
+        appearance="violet"
         environment="Production"
         version="v2.8.1"
         liveLabel="Live"

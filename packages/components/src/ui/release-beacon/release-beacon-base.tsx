@@ -26,6 +26,7 @@ export function ReleaseBeaconBase({
   environment,
   version,
   liveLabel,
+  appearance,
   size,
   role = "status",
   className,
@@ -48,7 +49,7 @@ export function ReleaseBeaconBase({
       data-slot="release-beacon"
       className={cn("w-full min-w-0", className)}
     >
-      <Panel className={releaseBeaconVariants({ size })}>
+      <Panel className={releaseBeaconVariants({ appearance, size })}>
         <div className="flex flex-wrap items-start justify-between gap-2.5">
           <div className="flex min-w-0 flex-[1_1_12rem] items-start gap-3">
             <Medallion className={zuiReleaseBeaconMedallion}>

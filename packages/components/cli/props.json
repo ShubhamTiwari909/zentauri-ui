@@ -25938,6 +25938,23 @@
           "source": "static",
           "props": [
             {
+              "name": "appearance",
+              "type": "enum",
+              "required": false,
+              "default": "emerald",
+              "group": "variant",
+              "isVariant": true,
+              "options": [
+                "blue",
+                "emerald",
+                "slate",
+                "violet"
+              ],
+              "variantGroup": "appearance",
+              "description": "The accent palette for the check, status label, and completion rail.",
+              "deprecated": false
+            },
+            {
               "name": "size",
               "type": "enum",
               "required": false,
@@ -26034,6 +26051,14 @@
               "required": false,
               "group": "behavior",
               "description": "Play the entrance on mount, or render the completed state immediately.",
+              "deprecated": false
+            },
+            {
+              "name": "appearance",
+              "type": "NonNullable<'blue' | 'slate' | 'emerald' | 'violet' | null | undefined> | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "The accent palette for the check, status label, and completion rail.",
               "deprecated": false
             },
             {

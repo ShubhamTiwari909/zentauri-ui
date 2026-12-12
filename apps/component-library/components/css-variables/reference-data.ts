@@ -336,7 +336,7 @@ export const cssVariableReferences = {
   rating: ratingCssVariables,
   "release-beacon": referenceFromDesignSystem(
     "release-beacon",
-    "Theme the confirmation panel, completion check, live label, and completion rail.",
+    "Theme the panel or customize the accent, tint, outline, and fill for each palette.",
   ),
   "relative-time": referenceFromDesignSystem(
     "relative-time",

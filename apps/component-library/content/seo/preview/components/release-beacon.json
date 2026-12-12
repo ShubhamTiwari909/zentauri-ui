@@ -1,7 +1,7 @@
 {
   "category": "Components",
   "title": "Release Beacon for React and Next.js",
-  "description": "Confirm a successful deployment with the target environment and version, light and dark themes, and optional motion.",
+  "description": "Confirm a successful deployment with the target environment and version, four accent palettes, and optional motion.",
   "keywords": [
     "Release Beacon",
     "deployment success card",

@@ -37,11 +37,45 @@ describe("ReleaseBeacon", () => {
   });
 
   it("uses the same completed markup when animation is disabled", () => {
-    const { container, rerender } = render(<ReleaseBeacon liveLabel="Live" />);
+    const { container, rerender } = render(
+      <ReleaseBeacon appearance="violet" liveLabel="Live" />,
+    );
     const expected = container.innerHTML;
 
-    rerender(<ReleaseBeaconAnimated animation="none" liveLabel="Live" />);
+    rerender(
+      <ReleaseBeaconAnimated
+        animation="none"
+        appearance="violet"
+        liveLabel="Live"
+      />,
+    );
 
     expect(container.innerHTML).toBe(expected);
+  });
+
+  it("defaults to emerald and scopes the palette to each instance", () => {
+    render(
+      <>
+        <ReleaseBeacon aria-label="Default" />
+        <ReleaseBeacon appearance="blue" aria-label="Blue" />
+        <ReleaseBeacon appearance="slate" aria-label="Slate" />
+      </>,
+    );
+
+    expect(
+      screen.getByRole("status", { name: "Default" }).firstElementChild,
+    ).toHaveClass(
+      "[--_zui-release-beacon-accent:var(--zui-release-beacon-emerald-accent,#196343)]",
+    );
+    expect(
+      screen.getByRole("status", { name: "Blue" }).firstElementChild,
+    ).toHaveClass(
+      "[--_zui-release-beacon-accent:var(--zui-release-beacon-blue-accent,#174f9b)]",
+    );
+    expect(
+      screen.getByRole("status", { name: "Slate" }).firstElementChild,
+    ).toHaveClass(
+      "[--_zui-release-beacon-accent:var(--zui-release-beacon-slate-accent,#394956)]",
+    );
   });
 });

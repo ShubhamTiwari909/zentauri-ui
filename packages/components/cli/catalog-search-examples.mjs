@@ -14,7 +14,7 @@ const examples = {
       "release status notification",
     ],
     "ReleaseBeacon",
-    '<ReleaseBeacon environment="Production" version="v2.8.1" liveLabel="Live" />',
+    '<ReleaseBeacon appearance="blue" environment="Production" version="v2.8.1" liveLabel="Live" />',
   ),
   "charts/activity-heatmap": example(
     "Chart dated activity in a keyboard-navigable heatmap.",

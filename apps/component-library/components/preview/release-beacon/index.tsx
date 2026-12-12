@@ -24,6 +24,7 @@ export function ReleaseBeaconDemo() {
     <div className="max-w-xl space-y-3">
       <ReleaseBeaconAnimated
         key={attempt}
+        appearance="violet"
         environment="Production"
         version="v2.8.1"
         liveLabel="Live"
@@ -35,9 +36,21 @@ export function ReleaseBeaconDemo() {
   );
 }`;
 
-const staticCode = `import { ReleaseBeacon } from "@zentauri-ui/zentauri-components/ui/release-beacon";
+const appearances = ["emerald", "blue", "violet", "slate"] as const;
 
-<ReleaseBeacon environment="Preview" version="v2.8.1-rc.1" size="sm" />;`;
+const appearanceCode = `import { ReleaseBeacon } from "@zentauri-ui/zentauri-components/ui/release-beacon";
+
+const appearances = ["emerald", "blue", "violet", "slate"] as const;
+
+appearances.map((appearance) => (
+  <ReleaseBeacon
+    key={appearance}
+    appearance={appearance}
+    environment="Preview"
+    version="v2.8.1-rc.1"
+    size="sm"
+  />
+));`;
 
 export default function ReleaseBeaconPreviewPage({
   seo,
@@ -56,13 +69,21 @@ export default function ReleaseBeaconPreviewPage({
         </PreviewCodeShowcase>
       </Section>
       <Section variant="themed-panel" className="space-y-4">
-        <h2 className="text-2xl font-semibold">Static</h2>
-        <PreviewCodeShowcase code={staticCode}>
-          <ReleaseBeacon
-            environment="Preview"
-            version="v2.8.1-rc.1"
-            size="sm"
-          />
+        <h2 className="text-2xl font-semibold">Appearances</h2>
+        <PreviewCodeShowcase code={appearanceCode}>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {appearances.map((appearance) => (
+              <li key={appearance} className="min-w-0 space-y-2">
+                <p className="text-sm font-medium capitalize">{appearance}</p>
+                <ReleaseBeacon
+                  appearance={appearance}
+                  environment="Preview"
+                  version="v2.8.1-rc.1"
+                  size="sm"
+                />
+              </li>
+            ))}
+          </ul>
         </PreviewCodeShowcase>
       </Section>
       <Section variant="themed-panel" className="space-y-4">

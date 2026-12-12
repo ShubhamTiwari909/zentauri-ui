@@ -5,14 +5,14 @@ export const PACKAGE_TEST_HEALTH = {
     passed: 223,
   },
   tests: {
-    total: 2321,
-    passed: 2321,
+    total: 2322,
+    passed: 2322,
   },
   areas: [
     {
       area: "Components and UI utilities",
       files: 154,
-      tests: 1784,
+      tests: 1785,
     },
     {
       area: "Standalone animations",
