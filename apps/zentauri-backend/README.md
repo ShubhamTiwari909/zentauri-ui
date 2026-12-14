@@ -94,7 +94,8 @@ curl -X POST http://127.0.0.1:8000/api/v1/contact-us \
 Register a GitHub OAuth app with homepage
 `https://zentauri-ui.vercel.app` and exact callback
 `https://zentauri-ui.vercel.app/api/auth/callback/github`. Configure the
-component-library production environment with the app's `AUTH_GITHUB_ID`
+component-library production environment with
+`AUTH_URL=https://zentauri-ui.vercel.app`, the app's `AUTH_GITHUB_ID`
 and `AUTH_GITHUB_SECRET`, a unique random `AUTH_SECRET`, and
 `FEEDBACK_ADMIN_GITHUB_ID` set to the owner's numeric GitHub user ID
 (`72227622` for `ShubhamTiwari909`). Use a separate OAuth registration for
