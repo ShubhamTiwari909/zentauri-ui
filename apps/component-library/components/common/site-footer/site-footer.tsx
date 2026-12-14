@@ -31,6 +31,7 @@ const footerLinkGroups: FooterLinkGroup[] = [
         "Design tokens",
         "Demos",
         "VisualGuard",
+        "Motion Studio",
       ].includes(item.label),
     ),
   },

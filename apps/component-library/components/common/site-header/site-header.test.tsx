@@ -57,6 +57,10 @@ describe("SiteHeader", () => {
       "href",
       "https://zentauri-ui-demo.vercel.app/demo",
     );
+    expect(screen.getByRole("link", { name: "Motion Studio" })).toHaveAttribute(
+      "href",
+      "https://zentauri-motion-studio-docs.vercel.app/",
+    );
     expect(screen.getByRole("link", { name: "VisualGuard" })).toHaveAttribute(
       "href",
       "/visualguard",
