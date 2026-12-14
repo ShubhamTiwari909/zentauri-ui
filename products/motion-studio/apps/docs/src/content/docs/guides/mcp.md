@@ -5,63 +5,66 @@ description: Let Claude Code, Claude Desktop or Codex create, validate and expor
 
 Motion Studio comes with an [MCP](https://modelcontextprotocol.io) server, so an AI assistant can make animations for you: it creates a project, adds layers, timelines and keyframes, checks the result against the schema and fixes what's wrong, saves a `.motionstudio.json` file you can open in the editor, and exports code for any of the 96 targets.
 
-:::note[From the repository for now]
-The server is built from the repository, like the [packages](../packages/). Build it from the Zentauri workspace root:
+## Install the local server
+
+Use Node.js 20.19 or later with npm. The versioned release archive runs on your computer, including when you use the hosted editor. Pick a folder for project files and exports. [Download the MCP release](https://github.com/ShubhamTiwari909/zentauri-ui/releases/tag/motion-studio-mcp-v0.1.0)
+
+On macOS or Linux, run the following before registering either CLI client:
 
 ```bash
-pnpm install
-pnpm --filter @motion-studio/mcp build
+mkdir -p "$HOME/Motion Studio Projects"
+studio_dir="$HOME/Motion Studio Projects"
+studio_mcp="https://github.com/ShubhamTiwari909/zentauri-ui/releases/download/motion-studio-mcp-v0.1.0/motion-studio-mcp-0.1.0.tgz"
 ```
 
-This makes `products/motion-studio/packages/mcp/dist/cli.js`. Replace `/path/to/zentauri-ui` in the commands below with the absolute repository path. Node 20.19 or later runs the built CLI.
-:::
+npm downloads the pinned archive on the first launch. When starting the server from a desktop app, make sure that app can find `npx` on its PATH or give it the absolute path to the executable.
 
-## Register it
+### Codex
+
+```bash
+codex mcp add motion-studio -- npx --yes --package "$studio_mcp" -- motion-studio-mcp --dir "$studio_dir"
+codex mcp list
+```
+
+Open a fresh local Codex session and ask it to run `list_samples` with Motion Studio.
 
 ### Claude Code
 
 ```bash
-claude mcp add motion-studio -- node "/path/to/zentauri-ui/products/motion-studio/packages/mcp/dist/cli.js"
+claude mcp add --transport stdio motion-studio -- npx --yes --package "$studio_mcp" -- motion-studio-mcp --dir "$studio_dir"
+claude mcp list
 ```
 
-Run it in the project you want animations in: Claude Code starts the server there, so relative paths such as `hero.motionstudio.json` or `src/animations/hero` land in that project. Add `--scope project` to share the server with everyone working on the project through its `.mcp.json`. `claude mcp list` shows whether it connected.
+Open a fresh Claude Code session. Claude Code defaults to registering the server for the current project and user. Add `--scope user` before the server name if you want it available in your other projects.
 
 ### Claude Desktop
 
-Open **Settings → Developer → Edit Config**, which opens `claude_desktop_config.json`, and add the server:
+In **Settings → Developer → Edit Config**, add this entry and replace the directory with an existing folder on your machine.
 
 ```json
 {
   "mcpServers": {
     "motion-studio": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "/path/to/zentauri-ui/products/motion-studio/packages/mcp/dist/cli.js",
+        "--yes",
+        "--package",
+        "https://github.com/ShubhamTiwari909/zentauri-ui/releases/download/motion-studio-mcp-v0.1.0/motion-studio-mcp-0.1.0.tgz",
+        "--",
+        "motion-studio-mcp",
         "--dir",
-        "/Users/you/Documents/animations"
+        "/Users/you/Motion Studio Projects"
       ]
     }
   }
 }
 ```
 
-Claude Desktop doesn't start servers in a folder of yours, so `--dir` names the folder that relative paths resolve against. Restart Claude Desktop; Motion Studio's tools appear under the tools menu in a new chat.
+Restart Claude Desktop and start a local chat. On Windows, if the client cannot start `npx` directly, use `cmd` as the command and start the argument list with `/c` and `npx`. Use a Windows path for the workspace.
 
-### Codex
+### Build from source
 
-```bash
-codex mcp add motion-studio -- node "/path/to/zentauri-ui/products/motion-studio/packages/mcp/dist/cli.js"
-```
-
-Or add it to `~/.codex/config.toml` yourself:
-
-```toml
-[mcp_servers.motion-studio]
-command = "node"
-args = ["/path/to/zentauri-ui/products/motion-studio/packages/mcp/dist/cli.js"]
-```
-
-Like Claude Code, Codex starts the server in the folder you run it in. Add `"--dir", "/some/folder"` to `args` to pin it to one folder.
+Contributors can run `pnpm --filter @motion-studio/mcp build` from the Zentauri workspace root. Register `node` with the absolute path to `products/motion-studio/packages/mcp/dist/cli.js` and pass `--dir` with your workspace path.
 
 ## Ask for an animation
 

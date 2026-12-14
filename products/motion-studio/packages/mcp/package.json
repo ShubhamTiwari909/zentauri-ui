@@ -1,6 +1,6 @@
 {
   "name": "@motion-studio/mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "An MCP server that lets AI clients create, validate and export Motion Studio animations.",
   "keywords": [
@@ -25,6 +25,7 @@
   ],
   "scripts": {
     "build": "tsdown",
+    "pack:local": "pnpm build && node scripts/pack-local.mjs",
     "lint": "eslint src",
     "test": "vitest run",
     "check-types": "tsc -p tsconfig.json"
