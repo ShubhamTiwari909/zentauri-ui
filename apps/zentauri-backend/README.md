@@ -88,3 +88,24 @@ curl -X POST http://127.0.0.1:8000/api/v1/contact-us \
   -d "subject=Demo request" \
   -d "message=I would like to learn more about Zentauri."
 ```
+
+### Enable the owner feedback inbox
+
+Register a GitHub OAuth app with homepage
+`https://zentauri-ui.vercel.app` and exact callback
+`https://zentauri-ui.vercel.app/api/auth/callback/github`. Configure the
+component-library production environment with the app's `AUTH_GITHUB_ID`
+and `AUTH_GITHUB_SECRET`, a unique random `AUTH_SECRET`, and
+`FEEDBACK_ADMIN_GITHUB_ID` set to the owner's numeric GitHub user ID
+(`72227622` for `ShubhamTiwari909`). Use a separate OAuth registration for
+local development if testing a localhost callback.
+
+Generate a separate token with `openssl rand -hex 32`. Set it as
+`FEEDBACK_READER_TOKEN` in both the component-library and Python API
+production environments. Keep the token and OAuth secrets server-side.
+Deploy the Python API and component library after saving the variables.
+
+The inbox at `/admin/feedback` uses the authenticated owner's session
+and the private reader token to fetch one page of submissions at a time.
+The Motion Studio filter matches “Motion Studio” in the subject. The public
+contact form continues writing to the same MongoDB collection.

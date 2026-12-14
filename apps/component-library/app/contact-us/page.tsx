@@ -15,16 +15,14 @@ export default function ContactUsPage() {
     <PreviewPageShell className="p-0">
       <SiteHeader />
       <main className="zentauri-docs min-h-dvh bg-site-docs text-site-dark-ink">
-        <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-16 md:px-8 lg:py-24">
-          <div className="flex flex-col justify-center gap-5">
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-cyan-300">
-              Contact us
-            </p>
-            <h1 className="text-4xl font-semibold tracking-normal text-white md:text-5xl">
-              Tell us what you are building with Zentauri.
+        <section className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-10 md:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-16 lg:py-20">
+          <div className="flex flex-col gap-4 lg:pt-5">
+            <h1 className="max-w-md text-balance text-3xl font-semibold tracking-tight text-site-dark-ink sm:text-4xl lg:text-5xl">
+              Contact Zentauri
             </h1>
-            <p className="max-w-xl text-base leading-7 text-slate-300">
-              Send product questions, integration requests, or feedback.
+            <p className="max-w-xl text-base leading-7 text-site-dark-muted">
+              Send us a question, report an issue, or share feedback about
+              Zentauri UI or Motion Studio.
             </p>
           </div>
           <ContactForm />

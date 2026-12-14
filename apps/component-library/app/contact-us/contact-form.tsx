@@ -121,7 +121,12 @@ export function ContactForm() {
 
   if (showConfirmation) {
     return (
-      <Card appearance="glass" rounded="lg" size="lg">
+      <Card
+        appearance="outline"
+        className="bg-site-dark"
+        rounded="lg"
+        size="lg"
+      >
         <div className="flex flex-col gap-6">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-2">
@@ -164,9 +169,12 @@ export function ContactForm() {
   }
 
   return (
-    <Card appearance="glass" rounded="lg" size="lg">
-      <div className="border-b border-white/10 pb-4">
-        <h2 className="text-lg font-semibold text-white">Send a Message</h2>
+    <Card appearance="outline" className="bg-site-dark" rounded="lg" size="lg">
+      <div className="mb-5 border-b border-site-dark-line pb-4">
+        <h2 className="text-lg font-semibold text-white">Send a message</h2>
+        <p className="mt-1 text-sm text-site-dark-muted">
+          All fields are required.
+        </p>
       </div>
       <div className="flex flex-1 flex-col">
         <form
@@ -174,49 +182,63 @@ export function ContactForm() {
           className="flex flex-col gap-5 pt-1 [&_label]:text-slate-100 [&_p[id$=-error]]:text-rose-200"
           onSubmit={onSubmit}
         >
-          <div>
-            <Input
-              label="Name"
-              className={contactInputClass}
-              placeholder="Your name"
-              autoComplete="name"
-              appearance={errors.name ? "error" : "info"}
-              errorMessage={errors.name?.message}
-              {...register("name")}
-            />
-          </div>
-          <div>
-            <Input
-              label="Email"
-              className={contactInputClass}
-              placeholder="you@example.com"
-              autoComplete="email"
-              type="email"
-              appearance={errors.email ? "error" : "info"}
-              errorMessage={errors.email?.message}
-              {...register("email")}
-            />
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <Input
+                aria-required="true"
+                label="Name"
+                className={contactInputClass}
+                placeholder="Your name"
+                autoComplete="name"
+                appearance={errors.name ? "error" : "default"}
+                errorMessage={errors.name?.message}
+                {...register("name")}
+              />
+            </div>
+            <div>
+              <Input
+                aria-required="true"
+                label="Email"
+                className={contactInputClass}
+                placeholder="you@example.com"
+                autoComplete="email"
+                type="email"
+                appearance={errors.email ? "error" : "default"}
+                errorMessage={errors.email?.message}
+                {...register("email")}
+              />
+            </div>
           </div>
 
           <div>
             <Input
+              aria-required="true"
+              aria-describedby="contact-subject-hint"
               label="Subject"
               className={contactInputClass}
               placeholder="What should we talk about?"
-              appearance={errors.subject ? "error" : "info"}
+              appearance={errors.subject ? "error" : "default"}
               errorMessage={errors.subject?.message}
               {...register("subject")}
             />
+            <p
+              id="contact-subject-hint"
+              className="mt-2 text-sm leading-5 text-site-dark-muted"
+            >
+              Include “Motion Studio” in the subject if your feedback is about
+              the editor.
+            </p>
           </div>
 
           <div>
             <Input
               as="textarea"
+              aria-required="true"
               label="Message"
               className={contactInputClass}
-              placeholder="Share the details here."
-              rows={7}
-              appearance={errors.message ? "error" : "info"}
+              placeholder="Tell us what happened or what you’d like to see."
+              rows={6}
+              appearance={errors.message ? "error" : "default"}
               errorMessage={errors.message?.message}
               {...register("message")}
             />
@@ -249,7 +271,7 @@ export function ContactForm() {
 
           <Button
             appearance="gradient-teal"
-            className="w-full md:w-fit cursor-pointer"
+            className="w-full sm:w-fit"
             disabled={isPending}
             type="submit"
           >

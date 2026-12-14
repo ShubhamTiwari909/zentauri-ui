@@ -41,7 +41,15 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"],
-      "env": ["NEXT_PUBLIC_MOTION_STUDIO_URL"]
+      "env": ["NEXT_PUBLIC_MOTION_STUDIO_URL"],
+      "passThroughEnv": [
+        "ZENTAURI_BACKEND_URL",
+        "AUTH_SECRET",
+        "AUTH_GITHUB_ID",
+        "AUTH_GITHUB_SECRET",
+        "FEEDBACK_ADMIN_GITHUB_ID",
+        "FEEDBACK_READER_TOKEN"
+      ]
     },
     "@motion-studio/docs#build": {
       "dependsOn": ["^build"],

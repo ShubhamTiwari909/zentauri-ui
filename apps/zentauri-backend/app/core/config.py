@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field, MongoDsn
+from pydantic import Field, MongoDsn, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     )
     rate_limit_default: str = "100/minute"
     rate_limit_form_create: str = "10/minute"
+    feedback_reader_token: SecretStr | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",
