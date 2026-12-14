@@ -23,26 +23,10 @@ import {
 import {
   SearchBar,
   SearchSuggestionList,
-  filterSearchSuggestions,
   searchSuggestionOptionDomId,
 } from "@zentauri-ui/zentauri-components/ui/search";
 
-import { getSiteSearchEntries } from "@/lib/site-search-entries";
-
-const SITE_SEARCH_ENTRIES = getSiteSearchEntries();
-
-function sortSuggestionItems<T extends { group?: string; label: string }>(
-  items: readonly T[],
-): T[] {
-  return [...items].sort((a, b) => {
-    const ga = a.group ?? "";
-    const gb = b.group ?? "";
-    if (ga !== gb) {
-      return ga.localeCompare(gb);
-    }
-    return a.label.localeCompare(b.label);
-  });
-}
+import { SITE_SEARCH_ENTRIES, searchSiteEntries } from "@/lib/site-search";
 
 export type SiteSearchModalProps = {
   open: boolean;
@@ -68,26 +52,17 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
     return () => cancelAnimationFrame(frame);
   }, [open]);
 
-  const filtered = useMemo(
-    () =>
-      filterSearchSuggestions({
-        query,
-        items: SITE_SEARCH_ENTRIES,
-        options: { maxResults: 20 },
-      }),
-    [query],
-  );
+  const filtered = useMemo(() => searchSiteEntries(query), [query]);
 
   const suggestionItems = useMemo(
     () =>
-      sortSuggestionItems(
-        filtered.map((entry) => ({
-          id: entry.id,
-          label: entry.label,
-          description: entry.href,
-          group: entry.group,
-        })),
-      ),
+      filtered.map((entry) => ({
+        id: entry.id,
+        label: entry.label,
+        description: entry.group
+          ? `${entry.group} · ${entry.href}`
+          : entry.href,
+      })),
     [filtered],
   );
 
