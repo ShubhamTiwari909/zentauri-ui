@@ -21,3 +21,17 @@ class FormCreate(BaseModel):
 
 class FormReceipt(BaseModel):
     id: str
+
+
+class FeedbackSubmission(BaseModel):
+    id: str
+    name: str
+    email: str
+    subject: str
+    message: str
+    created_at: datetime
+
+
+class FeedbackPage(BaseModel):
+    submissions: list[FeedbackSubmission]
+    next_cursor: str | None
