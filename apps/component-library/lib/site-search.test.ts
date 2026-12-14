@@ -38,6 +38,19 @@ describe("site search", () => {
     expect(missing).toEqual([]);
   });
 
+  it("preserves literal substring searches and standalone filler words", () => {
+    expect(
+      searchSiteEntries("cordion").some(
+        (entry) => entry.href === "/preview/components/accordion",
+      ),
+    ).toBe(true);
+    expect(
+      searchSiteEntries("use").some((entry) =>
+        entry.href.startsWith("/preview/hooks/"),
+      ),
+    ).toBe(true);
+  });
+
   it("does not return unrelated results for unknown or empty questions", () => {
     expect(searchSiteEntries("   ")).toEqual([]);
     expect(searchSiteEntries("quantum platypus telescope")).toEqual([]);
