@@ -46,6 +46,11 @@ export function getSiteChromeNavItems(
       label: "Demos",
     },
     {
+      href: "https://zentauri-motion-studio-docs.vercel.app/",
+      label: "Motion Studio",
+      external: true,
+    },
+    {
       href: ZENTAURI_GITHUB_URL,
       label: "GitHub",
       external: true,
