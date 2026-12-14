@@ -2,6 +2,12 @@
 
 An [MCP](https://modelcontextprotocol.io) server that lets AI clients (Claude Code, Claude Desktop, Codex and others) create, edit, validate, save and export Motion Studio animations. It runs over stdio.
 
+The [MCP setup guide](../../apps/docs/src/content/docs/guides/mcp.md) shows how to install the versioned GitHub release archive through `npx`.
+
+To produce the archive and its SHA-256 checksum, run `pnpm --filter @motion-studio/mcp pack:local` from the workspace root. Both files go into `dist/release/` under this package.
+
+For development, build and register the workspace copy:
+
 ```bash
 pnpm --filter @motion-studio/mcp build
 claude mcp add motion-studio -- node "$PWD/products/motion-studio/packages/mcp/dist/cli.js"
