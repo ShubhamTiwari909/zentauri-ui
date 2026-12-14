@@ -59,8 +59,9 @@ export function SiteSearchModal({ open, onOpenChange }: SiteSearchModalProps) {
       filtered.map((entry) => ({
         id: entry.id,
         label: entry.label,
-        description: entry.href,
-        group: entry.group,
+        description: entry.group
+          ? `${entry.group} · ${entry.href}`
+          : entry.href,
       })),
     [filtered],
   );

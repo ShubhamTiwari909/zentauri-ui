@@ -263,7 +263,6 @@ const navKeywords: Record<string, readonly string[]> = {
     "destructive action",
     "confirm delete",
     "prevent accidental deletion",
-    "ask before deleting",
   ],
   "/preview/components/sidebar": [
     "app shell",

@@ -1,8 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SiteSearchProvider } from "@/components/common/site-search/site-search-provider";
+import { SiteSearchModal } from "@/components/common/site-search/site-search-modal";
 import { searchSiteEntries } from "@/lib/site-search";
 import {
   registerSearchZentauriDocs,
@@ -13,6 +14,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 afterEach(() => {
   Reflect.deleteProperty(document, "modelContext");
+  Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
 });
 
 describe("search_zentauri_docs", () => {
@@ -60,6 +62,26 @@ describe("search_zentauri_docs", () => {
     });
     expect(result.data?.results[0]?.href).toBe(
       "/preview/components/confirmation-dialog",
+    );
+  });
+
+  it("shows the highest-ranked result and its category in the search modal", async () => {
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+      configurable: true,
+      value: vi.fn(),
+    });
+    render(<SiteSearchModal open onOpenChange={vi.fn()} />);
+    const search = screen.getByRole("combobox", {
+      name: "Search documentation",
+    });
+    await waitFor(() => expect(search).toHaveFocus());
+    fireEvent.change(search, {
+      target: { value: "find a dialog to prevent accidental deletion" },
+    });
+    const options = screen.getAllByRole("option");
+    expect(options[0]).toHaveTextContent("Confirmation Dialog");
+    expect(options[0]).toHaveTextContent(
+      "Components · /preview/components/confirmation-dialog",
     );
   });
 

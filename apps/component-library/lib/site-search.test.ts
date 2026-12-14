@@ -51,6 +51,14 @@ describe("site search", () => {
     ).toBe(true);
   });
 
+  it("does not match question filler added to another entry's keywords", () => {
+    expect(
+      searchSiteEntries("before").some(
+        (entry) => entry.href === "/preview/components/confirmation-dialog",
+      ),
+    ).toBe(false);
+  });
+
   it("does not return unrelated results for unknown or empty questions", () => {
     expect(searchSiteEntries("   ")).toEqual([]);
     expect(searchSiteEntries("quantum platypus telescope")).toEqual([]);
