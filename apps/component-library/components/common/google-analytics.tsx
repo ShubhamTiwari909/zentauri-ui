@@ -119,11 +119,14 @@ export function AnalyticsPreferences() {
 export function GoogleAnalytics() {
   const consent = useConsent();
   const pathname = usePathname();
+  const isFeedbackInbox = pathname === "/admin/feedback";
 
   useEffect(() => {
+    window[DISABLE_ANALYTICS] = isFeedbackInbox || consent !== "allowed";
     if (consent === null || consent === "declined") clearAnalyticsCookies();
-  }, [consent]);
+  }, [consent, isFeedbackInbox]);
 
+  if (isFeedbackInbox) return null;
   if (consent === "allowed") return <AnalyticsTracker />;
   if (consent !== null || pathname === "/privacy") return null;
 

@@ -28,7 +28,7 @@ describe("feedback owner authentication", () => {
   beforeEach(() => {
     vi.stubEnv("AUTH_GITHUB_ID", "test-client");
     vi.stubEnv("AUTH_GITHUB_SECRET", "test-client-secret");
-    vi.stubEnv("AUTH_SECRET", "test-session-secret");
+    vi.stubEnv("AUTH_SECRET", "test-session-secret-at-least-32-chars");
     vi.stubEnv("FEEDBACK_ADMIN_GITHUB_ID", "72227622");
   });
 
