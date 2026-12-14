@@ -34,6 +34,7 @@ it("requests only the filtered page over the authenticated server connection", a
     submissions: [],
     next_cursor: null,
   });
+  expect(fetch).toHaveBeenCalledOnce();
   const [url, options] = fetch.mock.calls[0];
   expect(url.href).toBe(
     `https://feedback.example.test/api/v1/admin/feedback?motion_studio=true&before=${cursor}`,
@@ -43,4 +44,17 @@ it("requests only the filtered page over the authenticated server connection", a
     redirect: "error",
     headers: { Authorization: "Bearer test-feedback-reader-token-at-least-32" },
   });
+});
+
+it("never fetches when the service token is missing or too short", async () => {
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  vi.stubEnv("ZENTAURI_BACKEND_URL", "https://feedback.example.test");
+  vi.stubEnv("FEEDBACK_READER_TOKEN", "too-short");
+  vi.mocked(hasFeedbackAccess).mockResolvedValue(true);
+
+  await expect(readFeedback(false)).rejects.toThrow(
+    "Feedback reader is not configured",
+  );
+  expect(fetch).not.toHaveBeenCalled();
 });

@@ -29,10 +29,11 @@ export async function readFeedback(
   const backend = process.env.ZENTAURI_BACKEND_URL;
   const token = process.env.FEEDBACK_READER_TOKEN;
   if (!backend || !token || token.length < 32) {
+    console.error("Feedback reader is not configured");
     throw new Error("Feedback reader is not configured");
   }
 
-  const url = new URL("/api/v1/admin/feedback", backend);
+  const url = new URL(`${backend.replace(/\/$/, "")}/api/v1/admin/feedback`);
   url.searchParams.set("motion_studio", String(motionStudio));
   if (before) url.searchParams.set("before", id.parse(before));
 
@@ -42,7 +43,17 @@ export async function readFeedback(
     redirect: "error",
     signal: AbortSignal.timeout(8000),
   });
-  if (!response.ok) throw new Error("Feedback is temporarily unavailable");
+  if (!response.ok) {
+    console.error("Feedback API rejected the request", {
+      status: response.status,
+    });
+    throw new Error("Feedback is temporarily unavailable");
+  }
 
-  return feedbackPageSchema.parse(await response.json());
+  const page = feedbackPageSchema.safeParse(await response.json());
+  if (!page.success) {
+    console.error("Feedback API returned an invalid page");
+    throw new Error("Feedback is temporarily unavailable");
+  }
+  return page.data;
 }

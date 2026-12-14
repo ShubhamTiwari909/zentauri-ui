@@ -69,8 +69,11 @@ def test_repository_filters_and_caps_page(monkeypatch):
     repository = ContactFormRepository(collection)
     monkeypatch.setitem(app.dependency_overrides, get_contact_form_repository, lambda: repository)
 
+    before = ObjectId()
     response = client.get(
-        PATH, params={"motion_studio": "true"}, headers={"Authorization": f"Bearer {TOKEN}"}
+        PATH,
+        params={"motion_studio": "true", "before": str(before)},
+        headers={"Authorization": f"Bearer {TOKEN}"},
     )
 
     assert response.status_code == 200
@@ -80,7 +83,8 @@ def test_repository_filters_and_caps_page(monkeypatch):
     assert data["submissions"][0]["created_at"] == datetime(2026, 12, 14, tzinfo=UTC).isoformat().replace("+00:00", "Z")
     assert data["next_cursor"] == str(documents[24]["_id"])
     assert collection.find.call_args.args[0] == {
-        "subject": {"$regex": r"\bmotion\s+studio\b", "$options": "i"}
+        "subject": {"$regex": r"\bmotion\s+studio\b", "$options": "i"},
+        "_id": {"$lt": before},
     }
     query_cursor.sort.assert_called_once_with("_id", -1)
     query_cursor.limit.assert_called_once_with(26)
