@@ -14,7 +14,12 @@ import {
 } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { BRAND, type Project } from "@motion-studio/core";
-import type { ExportBundle } from "@motion-studio/exporters";
+import {
+  MANIFEST,
+  artifactDigest,
+  type Manifest,
+  type ExportBundle,
+} from "@motion-studio/exporters";
 
 /** Reading and writing project files and exports within the operator-selected workspace. */
 
@@ -127,6 +132,38 @@ export async function writeProjectFile(
   return digest(text);
 }
 
+/** Integration updates may replace only the exact bytes recorded at the last delivery. */
+async function ownership(cwd: string, dir: string, bundle: ExportBundle) {
+  const incoming = bundle.files.some((file) => file.path === MANIFEST);
+  const manifestPath = await resolvePath(cwd, join(dir, MANIFEST));
+  const info = await fileInfo(manifestPath);
+  if (!info) return incoming ? new Map<string, string>() : undefined;
+  if (!incoming)
+    throw new FileError(
+      "This folder contains a managed integration. Export standalone files elsewhere.",
+    );
+  if (!info.isFile() || info.size > 1024 * 1024)
+    throw new FileError("Invalid integration manifest.");
+  const data = await readFile(manifestPath);
+  try {
+    const previous = JSON.parse(data.toString("utf8")) as Manifest;
+    const { artifactDigest: expected, ...metadata } = previous;
+    if (
+      previous.version !== 1 ||
+      data.toString("utf8") !== JSON.stringify(previous, null, 2) + "\n" ||
+      !Array.isArray(previous.files) ||
+      (await artifactDigest(metadata)) !== expected
+    )
+      throw Error();
+    const hashes = new Map(previous.files.map((f) => [f.path, f.sha256]));
+    if (hashes.size !== previous.files.length) throw Error();
+    hashes.set(MANIFEST, digest(data));
+    return hashes;
+  } catch {
+    throw new FileError("The integration manifest changed. Choose a new folder.");
+  }
+}
+
 /** Write an export's files under `dir`, refusing a folder that already has files in it. */
 export async function writeBundle(
   cwd: string,
@@ -139,6 +176,7 @@ export async function writeBundle(
   if (!overwrite && info && (await readdir(dir)).length > 0) {
     throw new FileError(`${dir} isn't empty. Pass overwrite: true to write into it anyway.`);
   }
+  const owned = await ownership(cwd, dir, bundle);
   const entries = [
     ...bundle.files.map(({ path, contents }) => ({ path, data: Buffer.from(contents) })),
     ...(bundle.imageAssets?.files ?? []).map(({ path, bytes }) => ({ path, data: bytes })),
@@ -184,6 +222,13 @@ export async function writeBundle(
         if (existing) {
           await mkdir(dirname(backup), { recursive: true });
           await chmod(source, existing.mode & 0o777);
+          if (owned) {
+            const hash = owned.get(path);
+            if (!hash || existing.size > 32 * 1024 * 1024 || digest(await readFile(dest)) !== hash)
+              throw new FileError(
+                "Unowned or locally edited file: " + path + ". Save to a fresh folder.",
+              );
+          }
           await rename(dest, backup);
         }
         const change = { dest, source, ...(existing && { backup }), published: false };

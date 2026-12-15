@@ -1,6 +1,10 @@
+import { Reviewer } from "./integration/Reviewer";
 import { loadExportOptions, OPTIONS_KEY } from "../lib/export-options";
 import type { Project } from "@motion-studio/core";
 import {
+  createDelivery,
+  type Manifest,
+  type IntegrationMode,
   EXPORT_TARGETS,
   analyzeExport,
   type ExportReport,
@@ -135,7 +139,10 @@ function folders(files: ExportEntry[]) {
   return [...groups];
 }
 
+type Mode = "standalone" | IntegrationMode;
 type Result = {
+  mode: Mode;
+  manifest?: Manifest;
   report: ExportReport;
   bundle: ExportBundle;
   formatted: boolean;
@@ -152,6 +159,8 @@ const spoken = (names: string[]) =>
 
 export function ExportPanel({ project }: { project: Project }) {
   const setExportOpen = useSessionStore((state) => state.setExportOpen);
+  const [mode, setMode] = useState<Mode>("standalone");
+  const [failure, setFailure] = useState<{ mode: Mode; report: ExportReport; message: string }>();
   const [result, setResult] = useState<Result | null>(null);
   const [options, setOptions] = useState<ExportOptions>(loadExportOptions);
   const [active, setActive] = useState<string | null>(null);
@@ -169,17 +178,30 @@ export function ExportPanel({ project }: { project: Project }) {
   useEffect(() => {
     let cancelled = false;
     if (blocked) return;
+    if (mode !== "standalone") {
+      createDelivery(project, options, mode, { noScript, acceptApproximation: accepted === report })
+        .then((bundle) => {
+          if (!cancelled)
+            setResult({ mode, report, bundle, formatted: true, manifest: bundle.manifest });
+        })
+        .catch((error: Error) => {
+          if (!cancelled) setFailure({ mode, report, message: error.message });
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
     const raw = exportProject(project, options, {
       noScript,
       acceptApproximation: accepted === report,
     });
     formatBundle(raw)
-      .then((bundle) => !cancelled && setResult({ report, bundle, formatted: true }))
-      .catch(() => !cancelled && setResult({ report, bundle: raw, formatted: false }));
+      .then((bundle) => !cancelled && setResult({ mode, report, bundle, formatted: true }))
+      .catch(() => !cancelled && setResult({ mode, report, bundle: raw, formatted: false }));
     return () => {
       cancelled = true;
     };
-  }, [project, options, report, blocked, noScript, accepted]);
+  }, [project, options, report, blocked, noScript, accepted, mode]);
 
   const choose = (next: Partial<ExportOptions>) => {
     const merged = { ...options, ...next };
@@ -202,7 +224,9 @@ export function ExportPanel({ project }: { project: Project }) {
   }, [setExportOpen]);
 
   // A result for an older version of the project counts as still formatting.
-  const ready = !blocked && result?.report === report ? result : null;
+  const ready = !blocked && result?.report === report && result.mode === mode ? result : null;
+  const unavailable =
+    !ready && failure?.report === report && failure.mode === mode ? failure.message : null;
   const bundle = ready?.bundle ?? null;
   // The animation leads: animation.js for Vanilla, the component for React, the script elsewhere.
   const files: ExportEntry[] = [...(bundle?.files ?? []), ...(bundle?.imageAssets?.files ?? [])];
@@ -244,6 +268,21 @@ export function ExportPanel({ project }: { project: Project }) {
       </div>
 
       <div className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-rule px-4 py-3">
+        <Choice<Mode>
+          label="Output"
+          name="export-mode"
+          value={mode}
+          options={[
+            { id: "standalone", label: "Standalone" },
+            { id: "component", label: "Component" },
+            { id: "binding", label: "Binding · experimental" },
+          ]}
+          onChange={(value) => {
+            setMode(value);
+            setActive(null);
+            setFailure(undefined);
+          }}
+        />
         <Choice
           label="Framework"
           name="export-framework"
@@ -306,6 +345,19 @@ export function ExportPanel({ project }: { project: Project }) {
             Require no JavaScript
           </label>
         </div>
+        {unavailable && <p role="alert">{unavailable}</p>}
+        {ready?.manifest && (
+          <p className="mt-1">
+            {ready.manifest.instructions} {ready.manifest.cleanup}
+          </p>
+        )}
+        {ready?.manifest?.mode === "binding" && (
+          <Reviewer
+            key={ready.manifest.artifactDigest}
+            manifest={ready.manifest}
+            project={project}
+          />
+        )}
         {report.issues.map((issue, index) => (
           <p key={index} className="mt-1">
             {issue.message} {issue.suggestion}
@@ -343,10 +395,12 @@ export function ExportPanel({ project }: { project: Project }) {
               .join(", ")}
           </p>
         )}
-        {!blocked && report.install.length > 0 && (
+        {!blocked && (bundle?.install ?? report.install).length > 0 && (
           <p className="text-ink-soft">
             Add to an existing project with{" "}
-            <code className="font-mono text-ink">npm install {report.install.join(" ")}</code>
+            <code className="font-mono text-ink">
+              npm install {(bundle?.install ?? report.install).join(" ")}
+            </code>
           </p>
         )}
         {blocked && report.omittedIds.length > 0 && (
@@ -460,6 +514,8 @@ export function ExportPanel({ project }: { project: Project }) {
           >
             {blocked ? (
               <p className="p-4 text-ink-soft">Resolve the export check to generate files.</p>
+            ) : unavailable ? (
+              <p className="p-4">Choose a compatible target or select Standalone.</p>
             ) : !ready ? (
               <p className="p-4 text-ink-soft">Formatting with Prettier…</p>
             ) : asset ? (
@@ -486,13 +542,15 @@ export function ExportPanel({ project }: { project: Project }) {
 
       <div className="flex shrink-0 items-center gap-3 border-t border-rule px-4 py-3">
         <p className="text-label text-ink-soft">
-          {blocked
+          {blocked || unavailable
             ? "No files generated."
-            : ready && !ready.formatted
-              ? "Prettier didn't load, so these files are unformatted. They still run."
-              : buildFree
-                ? "Unzip and run npm run dev, or serve the folder with any static server. Nothing to build."
-                : "Unzip, then npm install and npm run dev. The README explains how to use it in your own project."}
+            : mode !== "standalone"
+              ? "Read motion-manifest.json before copying files into your app."
+              : ready && !ready.formatted
+                ? "Prettier didn't load, so these files are unformatted. They still run."
+                : buildFree
+                  ? "Unzip and run npm run dev, or serve the folder with any static server. Nothing to build."
+                  : "Unzip, then npm install and npm run dev. The README explains how to use it in your own project."}
         </p>
         <button
           type="button"

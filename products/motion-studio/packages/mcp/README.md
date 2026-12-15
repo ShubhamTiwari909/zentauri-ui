@@ -15,11 +15,11 @@ claude mcp add motion-studio -- node "$PWD/products/motion-studio/packages/mcp/d
 
 `--dir <folder>` sets the allowed workspace for file reads and writes. It defaults to the folder where the client starts the server. Relative paths resolve there, and paths through symlinks inside the workspace are refused.
 
-| Kind      | What it offers                                                                                                                                                                                                                                                                                                |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tools     | `get_reference`, `list_samples`, `get_sample`, `create_project`, `set_project`, `get_project`, `list_projects`, `close_project`, `validate_project`, add, update and remove for elements, timelines and tracks, `set_keyframe`, `remove_keyframe`, `open_project_file`, `save_project_file`, `export_project` |
-| Resources | `motion-studio://reference`, `motion-studio://guidance`, `motion-studio://schema/project.json`, `motion-studio://samples/{id}`                                                                                                                                                                                |
-| Prompts   | `design-animation`, `learn-from-tour`                                                                                                                                                                                                                                                                         |
+| Kind      | What it offers                                                                                                                                                                                                                                                                                                                                                                |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tools     | `get_reference`, `list_samples`, `get_sample`, `create_project`, `set_project`, `get_project`, `list_projects`, `close_project`, `validate_project`, add, update and remove for elements, timelines and tracks, `set_keyframe`, `remove_keyframe`, `open_project_file`, `save_project_file`, `apply_operations` (including `applyRecipe`), `export_project`, `inspect_export` |
+| Resources | `motion-studio://reference`, `motion-studio://guidance`, `motion-studio://schema/project.json`, `motion-studio://samples/{id}`, `motion-studio://catalog/{id}`                                                                                                                                                                                                                |
+| Prompts   | `design-animation`, `learn-from-tour`                                                                                                                                                                                                                                                                                                                                         |
 
 The docs' AI assistants guide covers registering it with each client, and [ADR 0025](../../docs/adr/0025-mcp-server.md) why it works the way it does.
 
@@ -68,7 +68,7 @@ To bound ruler and path sampling work, retiming cannot extend a key or marker pa
 
 Call `list_samples` without arguments to get the original samples and tours. Supply `query` to search across sample, tour, preset and recipe summaries or narrow by `kind`. An exact ID ranks first, then an exact label and tag. Searching recipes for `reveal` returns card reveal before word reveal. Presets describe existing editor actions. Only recipes are accepted by `applyRecipe`. Pointer following is unsupported.
 
-Read `motion-studio://catalog/studio/card-reveal`, or call `get_reference` with `{"topic":"catalog","id":"studio/card-reveal"}` for the definition, token pack and sample operation. To reveal three cards 80 ms apart, read the current revision and preview this batch with the actual IDs.
+Read `motion-studio://catalog/studio/card-reveal`, or call `get_reference` with `{"topic":"catalog","id":"studio/card-reveal"}` for the definition, token pack and sample operation. To reveal three cards 80 ms apart, replace the example baseRevision of zero with the current revision and preview this batch with the actual IDs.
 
 ```json
 {
@@ -93,3 +93,24 @@ Read `motion-studio://catalog/studio/card-reveal`, or call `get_reference` with 
 Expect six added tracks and a 760 ms end. To apply the fast token, replace 600 with `{"token":"fast"}` for a 240 ms duration and 400 ms end. Use a fresh request ID after every change. The default pack is `studio/default@1.0.0`. Pass a full literal `pack` for personal tokens and a matching `definition` for a personal recipe. Browser storage is private to the editor.
 
 A RECIPE_CONFLICT includes the occupied timeline and track path. Set `conflicts` on the operation, for example `{"intro/card-y":"skip","intro/card-opacity":"replace"}`. Preview again after each decision. Shared staggers and paths require explicit editing first. Check the target analysis on the candidate before delivery. Commit with the same operations, target and revision, a new request ID, the returned candidateDigest and dryRun false. Save separately.
+
+## Integrate and inspect
+
+Set `mode` on `export_project` to `component` for Vanilla or React copy files or `binding` for an experimental motion-only runtime. Omitting the mode preserves standalone export. Use `vanilla-css-waapi-js` or `react-css-waapi-ts` for bindings. Supply only load timelines with independent X, Y or opacity tracks. The server returns the manifest, including the project digest, sorted formatted file hashes, required slots, assets, install list and cleanup instructions. Use a dedicated folder. Updates with `overwrite: true` refuse collisions with unowned or locally edited files. Stale files are never pruned. There is no lock across processes.
+
+The browser runner is optional. Install the packed server in its own local npm project. From that directory run `npm install playwright@1.65.2` and `npx playwright install chromium` once. Set `MOTION_STUDIO_INSPECT=1` in the server process environment and restart it. A missing runner yields `unavailable`. The server never installs packages on a tool call.
+
+Call `inspect_export` on an open project with these arguments, replacing the example ID.
+
+```json
+{
+  "projectId": "card",
+  "target": "vanilla-css-waapi-js",
+  "widths": [375, 768, 1440],
+  "reducedMotion": false
+}
+```
+
+Only the generated binding runtime is measured. React uses the same JavaScript file. App layout, markup, React lifecycle and visual quality need separate review. The disposable browser runs offline. The tool accepts no URL, source code or package name. It samples key times, segment quarters and curve extrema, compares offsets within 0.5 px and opacity within 0.01, and checks playback before seeking. A run can be passed, failed, incomplete or unavailable. Custom fonts and images are excluded from this controlled fixture and prevent a pass. On failure the first affected width produces three JPEG frames in a fresh workspace folder. Delete that evidence folder when finished.
+
+Each call regenerates the artifact and measures it again. Compare artifactDigest with the export and rerun after changes. Save the result JSON to load it in the editor. The runner supports one active inspection, a 25-second deadline, up to three widths, eight slots, 96 sample times, a 1 MiB project and a 512 KiB runtime. Cancellation closes the browser. Measurement limits do not disable ordinary exports.

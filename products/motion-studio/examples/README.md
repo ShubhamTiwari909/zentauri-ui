@@ -28,3 +28,11 @@ node examples/sync.mjs
 ```
 
 `pnpm test` fails while any example differs from its export.
+
+## Bind an existing button
+
+Open [the button project](static-site/button.motionstudio.json) in the editor. Select **Export → Web Animations → Binding · experimental** with Vanilla, CSS and JavaScript. Unzip into an empty directory. Copy [binding.html](static-site/binding.html) into that directory beside `attach-motion.js`. Serve the directory locally, open the demo and attach both buttons. Stop the first while the second continues. Both should retain their keyboard focus and click actions.
+
+[The recorded Chromium report](static-site/binding-report.json) shows a controlled button measurement at three widths. Load this file in Responsive review with the matching export. Run a fresh inspection whenever your artifact or browser changes.
+
+For React, choose React, CSS, Web Animations and TypeScript. Copy the three binding files beside [Button.tsx](react-app/binding/Button.tsx) and [Reservations.tsx](react-app/binding/Reservations.tsx) in a client app. Render `<Reservations />` to try mounting and unmounting the host. In a Next.js App Router page, import Reservations from a Server Component. The client boundary owns the callback and DOM ref. Each wrapper ref must remain stable for the lifetime of its mount.

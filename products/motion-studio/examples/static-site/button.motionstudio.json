@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 7,
+  "project": { "name": "Card", "width": 600, "height": 400 },
+  "elements": [
+    {
+      "id": "card",
+      "name": "Card",
+      "type": "rect",
+      "frame": { "x": 60, "y": 40, "width": 160, "height": 54 }
+    }
+  ],
+  "timelines": [
+    {
+      "id": "intro",
+      "name": "Intro",
+      "trigger": { "type": "load" },
+      "tracks": [
+        {
+          "id": "slide",
+          "target": "card",
+          "property": "y",
+          "keyframes": [
+            { "t": 0, "v": 40, "ease": "easeOut" },
+            { "t": 1000, "v": 0 }
+          ]
+        },
+        {
+          "id": "fade",
+          "target": "card",
+          "property": "opacity",
+          "keyframes": [
+            { "t": 0, "v": 0 },
+            { "t": 1000, "v": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

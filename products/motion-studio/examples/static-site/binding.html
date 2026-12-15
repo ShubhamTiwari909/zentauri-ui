@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motion binding demo</title>
+    <style>
+      body {
+        font: 16px system-ui;
+        margin: 3rem auto;
+        max-width: 42rem;
+        padding: 1rem;
+        color: #152333;
+        background: #f5f8fa;
+      }
+      button {
+        font: inherit;
+        padding: 0.85rem 1.25rem;
+        border: 1px solid currentColor;
+        border-radius: 10px;
+        background: white;
+        color: inherit;
+      }
+      button:focus-visible {
+        outline: 3px solid #2367d1;
+        outline-offset: 4px;
+      }
+      #card,
+      #other {
+        background: #154483;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Keep the original buttons</h1>
+    <p>
+      Attach a reveal to each button. Tab to either one and press Enter to check the host action.
+    </p>
+    <button id="card">Reserve a seat</button>
+    <button id="other">Join the waitlist</button>
+    <p><output aria-live="polite">0 actions</output></p>
+    <button id="mount">Attach both</button>
+    <button id="stop">Stop first</button>
+    <script type="module">
+      import { attachMotion } from "./attach-motion.js";
+      let clicks = 0,
+        first,
+        second;
+      const card = document.getElementById("card"),
+        other = document.getElementById("other");
+      for (const button of [card, other])
+        button.addEventListener(
+          "click",
+          () => (document.querySelector("output").value = ++clicks + " actions"),
+        );
+      document.getElementById("mount").onclick = () => {
+        first?.destroy();
+        second?.destroy();
+        first = attachMotion({ card });
+        second = attachMotion({ card: other });
+      };
+      document.getElementById("stop").onclick = () => first?.destroy();
+      addEventListener("pagehide", () => {
+        first?.destroy();
+        second?.destroy();
+      });
+    </script>
+  </body>
+</html>

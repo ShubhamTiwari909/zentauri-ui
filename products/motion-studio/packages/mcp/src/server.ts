@@ -5,6 +5,7 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { BRAND, type Project } from "@motion-studio/core";
 import {
   analyzeExport,
+  createDelivery,
   DEFAULT_EXPORT_OPTIONS,
   EXPORT_TARGETS,
   exportProject,
@@ -30,6 +31,7 @@ import {
   SCHEMA_SUMMARY,
 } from "./reference";
 import { getSample, listSamples, SAMPLE_IDS, TOUR_IDS } from "./samples";
+import { inspectExport, localRunner } from "./inspection";
 import { applyBatch, batchSchema } from "./operations";
 import { report, validate } from "./validate";
 import {
@@ -114,7 +116,10 @@ async function run(body: () => unknown): Promise<CallToolResult> {
     const value = await body();
     return typeof value === "object" &&
       value !== null &&
-      ("analysis" in value || "candidateDigest" in value || "revision" in value)
+      ("analysis" in value ||
+        "status" in value ||
+        "candidateDigest" in value ||
+        "revision" in value)
       ? { ...text(value), structuredContent: value as Record<string, unknown> }
       : text(value);
   } catch (error) {
@@ -626,6 +631,45 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
   ];
 
   server.registerTool(
+    "inspect_export",
+    {
+      title: "Inspect a generated WAAPI binding",
+      description: localRunner()
+        ? "Measure the generated binding on local button fixtures. Failure frames are saved inside the workspace."
+        : "Unavailable until the operator enables local Playwright. Ordinary exports remain available.",
+      inputSchema: {
+        projectId,
+        target: z.enum(["vanilla-css-waapi-js", "react-css-waapi-ts"]),
+        widths: z
+          .array(z.number().int().min(320).max(1920))
+          .min(1)
+          .max(3)
+          .default([375, 768, 1440]),
+        reducedMotion: z.boolean().default(false),
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    },
+    (args, extra) =>
+      run(async () => {
+        const entry = workspace.get(args.projectId);
+        const revision = entry.revision;
+        const result = validate(entry.draft);
+        if (!result.ok) return { status: "incomplete", validation: report(result) };
+        const evidence = await inspectExport({
+          project: result.project,
+          options: targetById(args.target),
+          cwd,
+          widths: args.widths,
+          reduced: args.reducedMotion,
+          signal: extra.signal,
+        });
+        if (entry.revision !== revision || workspace.get(args.projectId) !== entry)
+          return { status: "incomplete", reason: "Project changed during inspection. Run again." };
+        return { ...evidence, revision };
+      }),
+  );
+
+  server.registerTool(
     "export_project",
     {
       title: "Export a project as code",
@@ -633,6 +677,12 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
         'Generate a runnable project for one export target, formatted with Prettier: pass `target` ("react-tailwind-motion-ts") or any of framework, styling, engine and language (the rest default to vanilla, css, gsap, js). With outDir, writes the files there; otherwise returns them (`contents`: "main" returns the animation file only, "all" every file). Reports engine issues, packages to install and hidden layers left out.',
       inputSchema: {
         projectId,
+        mode: z
+          .enum(["standalone", "component", "binding"])
+          .default("standalone")
+          .describe(
+            "Component copies only integration files. Experimental binding requires Vanilla CSS WAAPI JS or React CSS WAAPI TS.",
+          ),
         target: z.string().optional().describe('A target id, "framework-styling-engine-language".'),
         framework: option(unique("framework")),
         styling: option(unique("styling")),
@@ -705,16 +755,19 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
         ) {
           throw new DeliveryError({ exported: false, ...check });
         }
-        const bundle = await formatBundle(
-          exportProject(
-            validation.project,
-            { ...options, images: args.images },
-            {
-              noScript: args.noScript,
-              acceptApproximation: check.analysis.decision === "review",
-            },
-          ),
-        );
+        const output = { ...options, images: args.images };
+        const policy = {
+          noScript: args.noScript,
+          acceptApproximation: check.analysis.decision === "review",
+        };
+        const bundle =
+          args.mode === "standalone"
+            ? await formatBundle(exportProject(validation.project, output, policy))
+            : await createDelivery(validation.project, output, args.mode, policy).catch(
+                (error: Error) => {
+                  throw new EditError(error.message);
+                },
+              );
         const outDir = args.outDir === undefined ? undefined : await resolvePath(cwd, args.outDir);
         const written = outDir
           ? await writeBundle(cwd, outDir, bundle, { overwrite: args.overwrite })
@@ -722,6 +775,7 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
         const contents = args.contents ?? (written ? "none" : "main");
         return {
           target: targetId(options),
+          ...("manifest" in bundle && { manifest: bundle.manifest }),
           name: bundle.name,
           main: bundle.main,
           buildFree: bundle.buildFree,
