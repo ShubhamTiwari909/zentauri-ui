@@ -142,6 +142,64 @@ export declare function componentName(name: string): string;
  * export always makes the same bytes.
  */
 export declare function zipBundle(bundle: ExportBundle): Uint8Array<ArrayBuffer>;
+type MotionSlot = {
+  name: string;
+  required: true;
+  properties: ("x" | "y" | "opacity")[];
+};
+export declare const MANIFEST = "motion-manifest.json";
+type IntegrationMode = "binding" | "component";
+type Manifest = {
+  version: 1;
+  mode: IntegrationMode;
+  projectDigest: string;
+  artifactDigest: string;
+  targetId: string;
+  entry: string;
+  slots: MotionSlot[];
+  files: {
+    path: string;
+    role: string;
+    sha256: string;
+  }[];
+  css: string[];
+  assets: string[];
+  install: string[];
+  omittedIds: string[];
+  instructions: string;
+  cleanup: string;
+  assumptions: string[];
+};
+type Delivery = ExportBundle & {
+  manifest: Manifest;
+};
+export declare function artifactDigest(manifest: Omit<Manifest, "artifactDigest">): Promise<string>;
+/** Hash only formatted, deliverable bytes. The manifest does not include itself. */
+export declare function createDelivery(input: Project, options: ExportOptions, mode: IntegrationMode, policy?: ExportConstraints & {
+  acceptApproximation?: boolean;
+}): Promise<Delivery>;
+export declare const REVIEW_WIDTHS: readonly [375, 768, 1440];
+type Measurement = {
+  slot: string;
+  property: "x" | "y" | "opacity";
+  expected: number;
+  tolerance: number;
+};
+type ReferenceFrame = {
+  time: number;
+  values: Measurement[];
+};
+/** Each controlled wrapper lives in its own row. Offsets start at its own resting bounds. */
+export declare function referenceFrames(input: Project, manifest: Manifest, reduced: boolean): {
+  duration: number;
+  wrappers: {
+    name: string;
+    width: number;
+    height: number;
+  }[];
+  frames: ReferenceFrame[];
+  durations: number[];
+};
 /** Every target: each framework × styling × engine × language in the adapter registry. */
 export declare const EXPORT_TARGETS: ExportOptions[];
 /**
@@ -152,4 +210,4 @@ export declare const EXPORT_TARGETS: ExportOptions[];
 export declare function exportProject(input: Project, options?: ExportOptions, policy?: ExportConstraints & {
   acceptApproximation?: boolean;
 }): ExportBundle;
-export type { Engine, ExportBundle, ExportConstraints, ExportFile, ExportImageAsset, ExportImageAssets, ExportOptions, ExportReport, FileLanguage, Framework, Language, Styling };
+export type { Delivery, Engine, ExportBundle, ExportConstraints, ExportFile, ExportImageAsset, ExportImageAssets, ExportOptions, ExportReport, FileLanguage, Framework, IntegrationMode, Language, Manifest, Measurement, ReferenceFrame, Styling };

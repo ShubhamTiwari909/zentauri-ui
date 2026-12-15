@@ -57,6 +57,7 @@ describe("the server", () => {
         "get_project",
         "get_reference",
         "get_sample",
+        "inspect_export",
         "list_projects",
         "list_samples",
         "open_project_file",
@@ -575,4 +576,26 @@ it("discovers recipes and commits exactly the editor's reviewed candidate", asyn
     await call("apply_operations", { ...args, baseRevision: 1, requestId: "repeat" })
   ).value;
   expect(conflict.issues[0].code).toBe("RECIPE_CONFLICT");
+});
+
+it("keeps integration files local, refuses edits and still exports with no runner", async () => {
+  const {
+    value: { projectId },
+  } = await call("get_sample", { id: "hero-entrance", open: true });
+  const target = "vanilla-css-waapi-js";
+  const check = await call("inspect_export", { projectId, target });
+  expect(check.value.status).toBe("unavailable");
+  const args = { projectId, target, mode: "component", outDir: "delivery" };
+  const first = await call("export_project", args);
+  expect(first.value.manifest.mode).toBe("component");
+  const next = { ...args, overwrite: true };
+  expect((await call("export_project", next)).isError).toBe(false);
+  const entry = join(dir, "delivery", first.value.main);
+  await writeFile(entry, "local changes");
+  expect((await call("export_project", next)).value).toMatch(/locally edited/);
+  expect(await readFile(entry, "utf8")).toBe("local changes");
+  await rm(join(dir, "delivery", "motion-manifest.json"));
+  expect((await call("export_project", next)).value).toMatch(/Unowned/);
+  expect(await readFile(entry, "utf8")).toBe("local changes");
+  expect((await call("export_project", { projectId, target, mode: "binding" })).isError).toBe(true);
 });

@@ -87,3 +87,25 @@ On every pull request, the project's CI builds and runs every target of every sa
 - interactions, scroll, in-view and pinned timelines are checked part-way and at their ends, and under reduced motion.
 
 The design of the exports is recorded in [ADR 0003](../../decisions/0003-gsap-adapter-and-vanilla-export/), [ADR 0004](../../decisions/0004-motion-adapter-and-react-export/) and [ADR 0007](../../decisions/0007-wider-exports/).
+
+## Use an existing app
+
+**Standalone** remains the default. **Component** includes the files to copy for Vanilla or React, the required assets and a `motion-manifest.json`. Follow its entry, installation and cleanup instructions. The Vanilla fragment supplies the markup. Keep the listed style and asset paths. For a Tailwind component, include the copied files in your app's source scan.
+
+**Binding · experimental** animates existing wrappers on load. Select plain CSS and Web Animations, then Vanilla with JavaScript or React with TypeScript. Use independent X, Y and opacity tracks with 2–100 keys per track, ending within 60 seconds. Up to 32 animated layers can be bound. Select Standalone to export effects outside that scope.
+
+Each slot name is the animated layer ID. Bind visible, connected HTML elements with positive dimensions and no competing transforms or opacity. If the host already uses these properties, supply your own dedicated wrapper. Keep your original button, label and handlers inside it.
+
+```js
+import { attachMotion } from "./attach-motion.js";
+
+const handle = attachMotion({ card: buttonElement });
+// When navigating away
+handle.destroy();
+```
+
+React clients can call `useMotion({ card: buttonRef })` with a stable ref. The hook cancels only its own animations on unmount. Remount when changing host nodes. Reduced motion goes directly to the last keys.
+
+### Review responsive motion
+
+Open **Responsive review** to examine reference samples at 375, 768 and 1440 px. Toggle reduced motion or activate a finding with Enter to jump to its width and sample. Load the JSON result from `inspect_export` to see recorded findings for the same artifact. This fixture uses fixed-size button rows with 24 px padding. Clipping may be intentional. Check your own layout, pacing and brand treatment in the host app.

@@ -40,6 +40,7 @@
     "@motion-studio/fixtures": "workspace:*",
     "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
+    "playwright": "1.65.2",
     "tsdown": "0.23.9",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
