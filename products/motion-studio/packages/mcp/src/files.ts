@@ -1,5 +1,7 @@
 import {
+  chmod,
   lstat,
+  link,
   mkdir,
   mkdtemp,
   readdir,
@@ -60,6 +62,8 @@ export function projectPath(cwd: string, path: string): Promise<string> {
 /** Read a project file as JSON. Validation is the caller's: an invalid file still opens. */
 export async function readProjectFile(path: string): Promise<unknown> {
   const info = await fileInfo(path);
+  if (info && info.size > 32 * 1024 * 1024)
+    throw new FileError("Project exceeds the 32 MiB read limit.");
   if (!info?.isFile()) throw new FileError(`${path} is not a regular file.`);
   let text: string;
   try {
@@ -120,17 +124,80 @@ export async function writeBundle(
   if (!overwrite && info && (await readdir(dir)).length > 0) {
     throw new FileError(`${dir} isn't empty. Pass overwrite: true to write into it anyway.`);
   }
-  // Validate every path before writing so a rejected path leaves the existing export intact.
-  const paths = await Promise.all(
-    bundle.files.map(({ path }) => {
-      if (isAbsolute(path) || !withinPath(relative(dir, resolve(dir, path)))) {
-        throw new FileError(`Refusing to write outside ${dir}.`);
-      }
-      return resolvePath(cwd, resolve(dir, path));
-    }),
-  );
-  for (const [index, path] of paths.entries()) {
-    await writeText(path, bundle.files[index]!.contents, overwrite);
+  const entries = [
+    ...bundle.files.map(({ path, contents }) => ({ path, data: Buffer.from(contents) })),
+    ...(bundle.imageAssets?.files ?? []).map(({ path, bytes }) => ({ path, data: bytes })),
+  ];
+  for (const { path } of entries) {
+    if (
+      isAbsolute(path) ||
+      !withinPath(relative(dir, resolve(dir, path))) ||
+      resolve(dir, path) === dir
+    )
+      throw new FileError(`Refusing to write outside ${dir}.`);
+    await resolvePath(cwd, join(dir, path));
   }
-  return paths;
+  // A new output can be published in one rename. Existing folders need per-file
+  // rollback because unrelated files must remain in place.
+  const parent = info ? dir : dirname(dir);
+  await mkdir(parent, { recursive: true });
+  const staging = await mkdtemp(join(parent, ".motion-studio-"));
+  const next = join(staging, "next");
+  const changes: { dest: string; backup?: string; source: string; published: boolean }[] = [];
+  let retain = false;
+  try {
+    for (const { path, data } of entries) {
+      const file = join(next, path);
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, data, { flag: "wx" });
+      if ((await lstat(file)).size !== data.byteLength)
+        throw new FileError(`Incomplete file: ${path}`);
+    }
+    if (!info) {
+      if (await fileInfo(dir))
+        throw new FileError("Output directory appeared during export. Choose a fresh folder.");
+      await rename(next, dir);
+    } else {
+      for (const { path } of entries) {
+        const dest = await resolvePath(cwd, join(dir, path));
+        await mkdir(dirname(dest), { recursive: true });
+        const existing = await fileInfo(dest);
+        if (existing && (!overwrite || !existing.isFile()))
+          throw new FileError(`Cannot replace ${dest}.`);
+        const backup = join(staging, "previous", path);
+        const source = join(next, path);
+        if (existing) {
+          await mkdir(dirname(backup), { recursive: true });
+          await chmod(source, existing.mode & 0o777);
+          await rename(dest, backup);
+        }
+        const change = { dest, source, ...(existing && { backup }), published: false };
+        changes.push(change);
+        // Exclusive publication also catches a competing writer after the check.
+        await link(source, dest);
+        change.published = true;
+      }
+    }
+    return entries.map(({ path }) => join(dir, path));
+  } catch (error) {
+    for (const { dest, source, backup, published } of changes.reverse()) {
+      try {
+        if (published) {
+          const current = await fileInfo(dest);
+          const staged = await lstat(source);
+          // Never remove a replacement published by another writer.
+          if (current && current.ino === staged.ino && current.dev === staged.dev) await rm(dest);
+        }
+        if (backup) await link(backup, dest);
+      } catch {
+        retain = true;
+      }
+    }
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new FileError(
+      `Export failed: ${reason}` + (retain ? ` Recover previous files from ${staging}.` : ""),
+    );
+  } finally {
+    if (!retain) await rm(staging, { recursive: true, force: true });
+  }
 }

@@ -2,6 +2,8 @@ import type { Project } from "@motion-studio/core";
 import {
   DEFAULT_EXPORT_OPTIONS,
   EXPORT_TARGETS,
+  analyzeExport,
+  type ExportReport,
   exportProject,
   formatBundle,
   GSAP_VERSION,
@@ -17,7 +19,7 @@ import {
   type Styling,
 } from "@motion-studio/exporters";
 import { Check, Copy, Download, FileArchive, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSessionStore } from "../state/session-store";
 
 const FRAMEWORKS: { id: Framework; label: string }[] = [
@@ -99,7 +101,7 @@ function Choice<T extends string>({
       <span className="label-caps" aria-hidden>
         {label}
       </span>
-      <div className="flex w-fit overflow-hidden rounded-control border border-rule">
+      <div className="flex w-fit max-w-full flex-wrap overflow-hidden rounded-control border border-rule">
         {options.map((option, index) => {
           const reason = unavailable(option.id);
           return (
@@ -157,8 +159,7 @@ function folders(files: ExportEntry[]) {
 }
 
 type Result = {
-  project: Project;
-  options: ExportOptions;
+  report: ExportReport;
   bundle: ExportBundle;
   formatted: boolean;
 };
@@ -178,18 +179,30 @@ export function ExportPanel({ project }: { project: Project }) {
   const [options, setOptions] = useState<ExportOptions>(loadOptions);
   const [active, setActive] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [noScript, setNoScript] = useState(false);
+  const [accepted, setAccepted] = useState<ExportReport | null>(null);
+  const report = useMemo(
+    () => analyzeExport(project, options, { noScript }),
+    [project, options, noScript],
+  );
+  const blocked =
+    report.decision === "block" || (report.decision === "review" && accepted !== report);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let cancelled = false;
-    const raw = exportProject(project, options);
+    if (blocked) return;
+    const raw = exportProject(project, options, {
+      noScript,
+      acceptApproximation: accepted === report,
+    });
     formatBundle(raw)
-      .then((bundle) => !cancelled && setResult({ project, options, bundle, formatted: true }))
-      .catch(() => !cancelled && setResult({ project, options, bundle: raw, formatted: false }));
+      .then((bundle) => !cancelled && setResult({ report, bundle, formatted: true }))
+      .catch(() => !cancelled && setResult({ report, bundle: raw, formatted: false }));
     return () => {
       cancelled = true;
     };
-  }, [project, options]);
+  }, [project, options, report, blocked, noScript, accepted]);
 
   const choose = (next: Partial<ExportOptions>) => {
     const merged = { ...options, ...next };
@@ -201,14 +214,18 @@ export function ExportPanel({ project }: { project: Project }) {
   };
 
   useEffect(() => {
+    const opener = document.activeElement;
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && setExportOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (opener instanceof HTMLElement) opener.focus();
+    };
   }, [setExportOpen]);
 
   // A result for an older version of the project counts as still formatting.
-  const ready = result?.project === project && result.options === options ? result : null;
+  const ready = !blocked && result?.report === report ? result : null;
   const bundle = ready?.bundle ?? null;
   // The animation leads: animation.js for Vanilla, the component for React, the script elsewhere.
   const files: ExportEntry[] = [...(bundle?.files ?? []), ...(bundle?.imageAssets?.files ?? [])];
@@ -218,13 +235,6 @@ export function ExportPanel({ project }: { project: Project }) {
     files[0];
   const file = entry && "contents" in entry ? entry : undefined;
   const asset = entry && "bytes" in entry ? entry : undefined;
-  const blocked = bundle?.issues.some((issue) => issue.support === "none") ?? false;
-  const plays = {
-    gsap: "GSAP plays",
-    motion: "Motion plays",
-    waapi: "The browser's Web Animations API plays",
-    keyframes: "CSS keyframes play",
-  }[options.engine];
   const lines = file?.contents.replace(/\n$/, "").split("\n") ?? [];
   const buildFree = bundle?.buildFree ?? false;
 
@@ -256,7 +266,7 @@ export function ExportPanel({ project }: { project: Project }) {
         </button>
       </div>
 
-      <div className="grid shrink-0 grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 border-b border-rule px-4 py-3">
+      <div className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-rule px-4 py-3">
         <Choice
           label="Framework"
           name="export-framework"
@@ -299,27 +309,70 @@ export function ExportPanel({ project }: { project: Project }) {
         />
       </div>
 
-      <p className="shrink-0 border-b border-rule px-4 py-2.5 text-label">
-        {bundle && bundle.issues.length > 0 ? (
-          bundle.issues.map((issue) => (
-            <span key={issue.feature} className="block text-error">
-              {issue.message}
-            </span>
-          ))
-        ) : (
-          <span className="text-ink-soft">
-            {plays} everything in this project as the preview shows it.
-            {(options.engine === "waapi" || options.engine === "keyframes") &&
-              " There is nothing to install."}
-            {bundle && bundle.install.length > 0 && (
-              <>
-                {" "}
-                To add it to an existing project:{" "}
-                <code className="font-mono text-ink">npm install {bundle.install.join(" ")}</code>
-              </>
+      <div className="max-h-[30%] shrink-0 overflow-y-auto border-b border-rule px-4 py-2.5 text-label">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <strong role="status">
+            {blocked
+              ? report.decision === "review"
+                ? "Review required"
+                : "Export blocked"
+              : report.requiresScript
+                ? "JavaScript required"
+                : "Runs without JavaScript"}
+          </strong>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={noScript}
+              onChange={(event) => setNoScript(event.target.checked)}
+            />
+            Require no JavaScript
+          </label>
+        </div>
+        {report.issues.map((issue, index) => (
+          <p key={index} className="mt-1">
+            {issue.message} {issue.suggestion}
+            {issue.elementId && (
+              <button
+                type="button"
+                className="ml-2 underline"
+                onClick={() => {
+                  const session = useSessionStore.getState();
+                  if (issue.timelineId) session.setActiveTimeline(issue.timelineId);
+                  session.select(issue.elementId!);
+                  setExportOpen(false);
+                }}
+              >
+                Show layer {project.elements.find((el) => el.id === issue.elementId)?.name}
+              </button>
             )}
-          </span>
+          </p>
+        ))}
+        {report.decision === "review" && (
+          <label className="flex gap-2">
+            <input
+              type="checkbox"
+              checked={accepted === report}
+              onChange={(event) => setAccepted(event.target.checked ? report : null)}
+            />
+            Accept these approximations
+          </label>
         )}
+        {report.sampled.length > 0 && (
+          <p>
+            Sampled motion ·{" "}
+            {report.sampled
+              .map((feature) => (feature === "spring" ? "spring curves" : "motion paths"))
+              .join(", ")}
+          </p>
+        )}
+        {!blocked && report.install.length > 0 && (
+          <p className="text-ink-soft">
+            Add to an existing project with{" "}
+            <code className="font-mono text-ink">npm install {report.install.join(" ")}</code>
+          </p>
+        )}
+        {blocked && report.omittedIds.length > 0 && <p>Omitted · {spoken(report.omittedIds)}</p>}
         {!!bundle?.imageAssets?.kept.length && (
           <span className="block text-ink-soft">
             Original image sources kept for {spoken(bundle.imageAssets.kept)}. Only supported
@@ -333,9 +386,9 @@ export function ExportPanel({ project }: { project: Project }) {
               ` ${spoken(bundle.leftOut.timelines)} ${bundle.leftOut.timelines.length === 1 ? "is" : "are"} left out too, as a hidden layer triggers ${bundle.leftOut.timelines.length === 1 ? "it" : "them"}.`}
           </span>
         )}
-      </p>
+      </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[13rem_minmax(0,1fr)]">
+      <div className="grid min-h-0 flex-1 grid-cols-[min(35%,13rem)_minmax(0,1fr)]">
         <nav aria-label="Files" className="min-h-0 overflow-y-auto border-r border-rule py-2">
           <div role="tablist" aria-orientation="vertical" aria-label="Files">
             {folders(files).map(([folder, files]) => (
@@ -416,7 +469,9 @@ export function ExportPanel({ project }: { project: Project }) {
             aria-label={entry?.path ?? "Loading"}
             className="min-h-0 flex-1 overflow-auto bg-raised"
           >
-            {!ready ? (
+            {blocked ? (
+              <p className="p-4 text-ink-soft">Resolve the export check to generate files.</p>
+            ) : !ready ? (
               <p className="p-4 text-ink-soft">Formatting with Prettier…</p>
             ) : asset ? (
               <p className="p-4 text-label text-ink-soft">
@@ -442,11 +497,13 @@ export function ExportPanel({ project }: { project: Project }) {
 
       <div className="flex shrink-0 items-center gap-3 border-t border-rule px-4 py-3">
         <p className="text-label text-ink-soft">
-          {ready && !ready.formatted
-            ? "Prettier didn't load, so these files are unformatted. They still run."
-            : buildFree
-              ? "Unzip and run npm run dev, or serve the folder with any static server. Nothing to build."
-              : "Unzip, then npm install and npm run dev. The README explains how to use it in your own project."}
+          {blocked
+            ? "No files generated."
+            : ready && !ready.formatted
+              ? "Prettier didn't load, so these files are unformatted. They still run."
+              : buildFree
+                ? "Unzip and run npm run dev, or serve the folder with any static server. Nothing to build."
+                : "Unzip, then npm install and npm run dev. The README explains how to use it in your own project."}
         </p>
         <button
           type="button"
@@ -457,7 +514,7 @@ export function ExportPanel({ project }: { project: Project }) {
           className="ml-auto flex h-8 shrink-0 items-center gap-2 rounded-control bg-accent px-3 text-label font-semibold text-surface hover:bg-accent/85 disabled:opacity-50"
         >
           <FileArchive size={14} strokeWidth={1.75} aria-hidden />
-          Download ZIP · {bundle ? files.length : ""} files
+          Download ZIP{bundle ? ` · ${files.length} files` : ""}
         </button>
       </div>
     </aside>

@@ -155,6 +155,7 @@ describe("the server over stdio", () => {
       target: "vanilla-css-gsap-js",
       outDir: "export",
     });
+    expect(exported.outDir).toBe(join(workDir, "export"));
     expect(exported).toMatchObject({ target: "vanilla-css-gsap-js", buildFree: true, issues: [] });
     const files = await readdir(join(workDir, "export"));
     expect(files).toEqual(expect.arrayContaining(["index.html", "README.md"]));
@@ -162,4 +163,26 @@ describe("the server over stdio", () => {
     expect(html).toContain("Hello");
     expect(html).toContain("gsap");
   }, 60_000);
+});
+
+it("returns the same export block over stdio before creating any output", async () => {
+  const { projectId } = await call("get_sample", { id: "scroll-story", open: true });
+  const args = { projectId, target: "vanilla-css-keyframes-js", noScript: true };
+  const { analysis } = await call("validate_project", args);
+  expect(analysis).toMatchObject({ decision: "block", issues: [{ code: "SCRIPT_REQUIRED" }] });
+  const result = await client.callTool({
+    name: "export_project",
+    arguments: { ...args, outDir: "blocked", overwrite: true },
+  });
+  expect(result).toMatchObject({ isError: true, structuredContent: { exported: false, analysis } });
+  expect(await readdir(workDir)).not.toContain("blocked");
+});
+
+it("writes separately requested image bytes and reports their paths", async () => {
+  const { projectId } = await call("get_sample", { id: "product-card", open: true });
+  const result = await call("export_project", { projectId, images: "separate", outDir: "images" });
+  const image = result.imageAssets.files[0];
+  const path = join(workDir, "images", image.path);
+  expect(result.written).toContain(path);
+  expect((await readFile(path)).length).toBe(image.bytes);
 });

@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { BRAND } from "@motion-studio/core";
+import { BRAND, type Project } from "@motion-studio/core";
 import {
+  analyzeExport,
   DEFAULT_EXPORT_OPTIONS,
   EXPORT_TARGETS,
   exportProject,
@@ -52,7 +54,43 @@ export type ServerOptions = {
   cwd?: string;
 };
 
+function exportCheck(project: Project, options: ExportOptions, noScript: boolean) {
+  const analysis = analyzeExport(project, options, { noScript });
+  if (analysis.decision !== "review") return { analysis };
+  const reviewToken = createHash("sha256")
+    .update(
+      JSON.stringify([
+        project,
+        targetId(options),
+        options.images ?? "embedded",
+        noScript,
+        analysis,
+      ]),
+    )
+    .digest("hex");
+  return { analysis, reviewToken };
+}
+
+function targetById(id: string) {
+  const options = EXPORT_TARGETS.find((t) => targetId(t) === id);
+  if (!options)
+    throw new EditError(
+      `No export target "${id}". Targets look like "vanilla-css-gsap-js"; get_reference with topic "exports" lists them all.`,
+    );
+  return options;
+}
+const noScriptConstraint = z
+  .boolean()
+  .default(false)
+  .describe("Require playback without browser JavaScript, including the host framework.");
+class DeliveryError extends Error {
+  constructor(readonly result: Record<string, unknown>) {
+    super("Export requires attention");
+  }
+}
+
 const INSTRUCTIONS = `${BRAND.name} designs web animation as a JSON project (${BRAND.projectFileExtension}) and exports it as code for many stacks.
+Check validate_project with target and optional noScript before export_project. Review approximations before supplying acceptReview.
 Workflow: read get_reference (start with "overview" and "guidance"), look at a sample or the feature tour (list_samples, get_sample), create_project, add elements, timelines, tracks and keyframes, validate_project and fix every issue it reports, then save_project_file for the editor and export_project for code.
 Edits work on open projects by projectId and may leave a project invalid between steps: every edit returns the validation, with the schema's messages verbatim.`;
 
@@ -70,8 +108,13 @@ const failure = (message: string): CallToolResult => ({
 /** Run a tool, turning the errors it expects into tool errors the model can read and act on. */
 async function run(body: () => unknown): Promise<CallToolResult> {
   try {
-    return text(await body());
+    const value = await body();
+    return typeof value === "object" && value !== null && "analysis" in value
+      ? { ...text(value), structuredContent: value as Record<string, unknown> }
+      : text(value);
   } catch (error) {
+    if (error instanceof DeliveryError)
+      return { ...text(error.result), structuredContent: error.result, isError: true };
     if (error instanceof EditError || error instanceof FileError) return failure(error.message);
     throw error;
   }
@@ -252,15 +295,27 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "Validate a project",
       description:
-        "Check an open project (projectId) or any document (project) against the schema, migrating older versions. Reports every issue with the schema's message verbatim, its JSON path and its place by id; when valid, a summary with each timeline's duration.",
-      inputSchema: { projectId: projectId.optional(), project: object.optional() },
+        "Check an open project (projectId) or any document (project) against the schema, migrating older versions. Reports every issue with the schema's message verbatim, its JSON path and its place by id; when valid, a summary with each timeline's duration. Pass target to check export requirements without generating files.",
+      inputSchema: {
+        projectId: projectId.optional(),
+        project: object.optional(),
+        target: z.string().optional(),
+        images: z.enum(["embedded", "separate"]).default("embedded"),
+        noScript: noScriptConstraint,
+      },
       annotations: read,
     },
-    ({ projectId: id, project }) =>
+    ({ projectId: id, project, target, noScript, images }) =>
       run(() => {
-        if (project !== undefined) return report(validate(project));
-        if (id === undefined) throw new EditError("Pass a projectId or a project to validate.");
-        return report(validate(workspace.get(id).draft));
+        if (project === undefined && id === undefined)
+          throw new EditError("Pass a projectId or a project to validate.");
+        const validation = validate(project ?? workspace.get(id!).draft);
+        if (!validation.ok || (target === undefined && !noScript)) return report(validation);
+        const options = target === undefined ? DEFAULT_EXPORT_OPTIONS : targetById(target);
+        return {
+          ...report(validation),
+          ...exportCheck(validation.project, { ...options, images }, noScript),
+        };
       }),
   );
 
@@ -518,30 +573,41 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
         styling: option(unique("styling")),
         engine: option(unique("engine")),
         language: option(unique("language")),
-        outDir: z.string().optional().describe(`Folder within ${cwd} to write the export into.`),
+        noScript: noScriptConstraint,
+        images: z
+          .enum(["embedded", "separate"])
+          .default("embedded")
+          .describe("Separate image files require outDir."),
+        acceptReview: z
+          .string()
+          .optional()
+          .describe(
+            "After reviewing approximations, pass the reviewToken from validate_project for the same project, target and constraints.",
+          ),
+        outDir: z
+          .string()
+          .min(1)
+          .optional()
+          .describe(`Folder within ${cwd} to write the export into.`),
         overwrite: z
           .boolean()
           .default(false)
           .describe("Write into a folder that already has files."),
         contents: z.enum(["none", "main", "all"]).optional(),
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+      annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
     },
     (args) =>
       run(async () => {
-        const options: ExportOptions = args.target
-          ? (EXPORT_TARGETS.find((t) => targetId(t) === args.target) ??
-            (() => {
-              throw new EditError(
-                `No export target "${args.target}". Targets look like "vanilla-css-gsap-js"; get_reference with topic "exports" lists them all.`,
-              );
-            })())
-          : {
-              framework: args.framework ?? DEFAULT_EXPORT_OPTIONS.framework,
-              styling: args.styling ?? DEFAULT_EXPORT_OPTIONS.styling,
-              engine: args.engine ?? DEFAULT_EXPORT_OPTIONS.engine,
-              language: args.language ?? DEFAULT_EXPORT_OPTIONS.language,
-            };
+        const options: ExportOptions =
+          args.target !== undefined
+            ? targetById(args.target)
+            : {
+                framework: args.framework ?? DEFAULT_EXPORT_OPTIONS.framework,
+                styling: args.styling ?? DEFAULT_EXPORT_OPTIONS.styling,
+                engine: args.engine ?? DEFAULT_EXPORT_OPTIONS.engine,
+                language: args.language ?? DEFAULT_EXPORT_OPTIONS.language,
+              };
         if (!EXPORT_TARGETS.some((t) => targetId(t) === targetId(options))) {
           throw new EditError(
             `"${targetId(options)}" isn't an export target (CSS Modules are for React and Vue). get_reference with topic "exports" lists them all.`,
@@ -561,11 +627,32 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
             ),
           );
         }
-        const bundle = await formatBundle(exportProject(validation.project, options));
-        const written = args.outDir
-          ? await writeBundle(cwd, await resolvePath(cwd, args.outDir), bundle, {
-              overwrite: args.overwrite,
-            })
+        if (args.images === "separate" && !args.outDir)
+          throw new EditError("Separate image files require outDir.");
+        const check = exportCheck(
+          validation.project,
+          { ...options, images: args.images },
+          args.noScript,
+        );
+        if (
+          check.analysis.decision === "block" ||
+          (check.analysis.decision === "review" && args.acceptReview !== check.reviewToken)
+        ) {
+          throw new DeliveryError({ exported: false, ...check });
+        }
+        const bundle = await formatBundle(
+          exportProject(
+            validation.project,
+            { ...options, images: args.images },
+            {
+              noScript: args.noScript,
+              acceptApproximation: check.analysis.decision === "review",
+            },
+          ),
+        );
+        const outDir = args.outDir === undefined ? undefined : await resolvePath(cwd, args.outDir);
+        const written = outDir
+          ? await writeBundle(cwd, outDir, bundle, { overwrite: args.overwrite })
           : undefined;
         const contents = args.contents ?? (written ? "none" : "main");
         return {
@@ -576,7 +663,18 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
           install: bundle.install,
           issues: bundle.issues,
           leftOut: bundle.leftOut,
-          ...(written && { outDir: resolvePath(cwd, args.outDir!), written }),
+          analysis: check.analysis,
+          ...(bundle.imageAssets && {
+            imageAssets: {
+              kept: bundle.imageAssets.kept,
+              files: bundle.imageAssets.files.map(({ path, mimeType, bytes }) => ({
+                path,
+                mimeType,
+                bytes: bytes.byteLength,
+              })),
+            },
+          }),
+          ...(written && { outDir, written }),
           files: bundle.files.map((file) => ({
             path: file.path,
             language: file.language,

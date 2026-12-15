@@ -4,9 +4,10 @@ import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import * as exporters from "@motion-studio/exporters";
 import { loadProject } from "@motion-studio/core";
 import { heroEntrance } from "@motion-studio/fixtures";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createServer } from "./server";
 
 let dir: string;
@@ -362,4 +363,44 @@ describe("the server", () => {
       value: expect.stringContaining("isn't an export target"),
     });
   });
+});
+
+it("binds approximation approval to the reviewed project and target", async () => {
+  const {
+    value: { projectId },
+  } = await call("get_sample", { id: "hero-entrance", open: true });
+  const analyze = exporters.analyzeExport;
+  const spy = vi.spyOn(exporters, "analyzeExport").mockImplementation((...args) => ({
+    ...analyze(...args),
+    decision: "review",
+    issues: [
+      {
+        code: "APPROXIMATED_FEATURE",
+        severity: "warning",
+        message: "Synthetic approximation",
+        suggestion: "Review this target.",
+      },
+    ],
+  }));
+  try {
+    const args = { projectId, target: "vanilla-css-gsap-js" };
+    const {
+      value: { reviewToken },
+    } = await call("validate_project", args);
+    expect(reviewToken).toMatch(/^[a-f0-9]{64}$/);
+    const accepted = { ...args, acceptReview: reviewToken, contents: "none" };
+    expect((await call("export_project", accepted)).isError).toBe(false);
+    expect(
+      (await call("export_project", { ...accepted, target: "vanilla-css-waapi-js" })).isError,
+    ).toBe(true);
+    await call("add_timeline", {
+      projectId,
+      timeline: { id: "extra", name: "Extra", trigger: { type: "load" } },
+    });
+    const changed = await call("export_project", accepted);
+    expect(changed.isError).toBe(true);
+    expect(changed.value.reviewToken).not.toBe(reviewToken);
+  } finally {
+    spy.mockRestore();
+  }
 });

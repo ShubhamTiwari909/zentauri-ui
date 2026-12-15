@@ -22,3 +22,15 @@ claude mcp add motion-studio -- node "$PWD/products/motion-studio/packages/mcp/d
 | Prompts   | `design-animation`, `learn-from-tour`                                                                                                                                                                                                                                                                         |
 
 The docs' AI assistants guide covers registering it with each client, and [ADR 0025](../../docs/adr/0025-mcp-server.md) why it works the way it does.
+
+## Check delivery before writing files
+
+Pass the same project ID, target and constraints to both tools. For example, call `validate_project` with the following arguments after opening a sample.
+
+```json
+{ "projectId": "scroll-story", "target": "vanilla-css-keyframes-js", "noScript": true }
+```
+
+A valid project can still return `analysis.decision = "block"`. In this example, the scroll helper requires JavaScript. A blocked `export_project` returns the same diagnostic in structured content and JSON text without returning code or writing files. For a `review` decision, obtain approval for the listed differences and pass the returned `reviewToken` as `acceptReview`. Recheck after edits.
+
+Use a new output folder for a single directory rename. For an existing folder, `overwrite: true` allows replacing generated paths. The server stages files first and attempts rollback on failure. This does not provide crash recovery or isolation from other programs writing concurrently. Use `images: "separate"` with `outDir` for binary assets. Local project reads are limited to 32 MiB.

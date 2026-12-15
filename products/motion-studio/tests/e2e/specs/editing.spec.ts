@@ -153,6 +153,48 @@ test.describe("Preview engines and export", () => {
     await expect(headline).toHaveCSS("opacity", "0");
   });
 
+  test("export policy removes stale downloads and follows keyboard changes", async ({ page }) => {
+    await page.goto("/");
+    const opener = page.getByRole("button", { name: "Export", exact: true });
+    await opener.click();
+    const panel = page.getByRole("complementary", { name: /Export/ });
+    const constraint = panel.getByRole("checkbox", { name: "Require no JavaScript" });
+    const zip = panel.getByRole("button", { name: /Download ZIP/ });
+    await expect(zip).toBeEnabled();
+    await constraint.focus();
+    await page.keyboard.press("Space");
+    await expect(panel).toContainText("Export blocked");
+    await expect(zip).toBeDisabled();
+    await expect(panel.getByRole("tab")).toHaveCount(0);
+    await expect(panel.getByRole("button", { name: "Copy" })).toHaveCount(0);
+    await panel.getByText("CSS keyframes", { exact: true }).click();
+    await expect(panel).toContainText("Runs without JavaScript");
+    await expect(zip).toBeEnabled();
+    await panel.getByText("React", { exact: true }).click();
+    await expect(zip).toBeDisabled();
+    await page.keyboard.press("Escape");
+    await expect(opener).toBeFocused();
+  });
+
+  test("a blocked CSS interaction links back to the trigger at minimum editor width", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
+    await page.goto("/");
+    await page.getByLabel("Open a sample project").selectOption("scroll-story");
+    const opener = page.getByRole("button", { name: "Export", exact: true });
+    await opener.click();
+    const panel = page.getByRole("complementary", { name: /Export/ });
+    await panel.getByText("CSS keyframes", { exact: true }).click();
+    await panel.getByRole("checkbox", { name: "Require no JavaScript" }).check();
+    const jump = panel.getByRole("button", { name: /Show layer/ });
+    await expect(jump).toBeInViewport();
+    await jump.click();
+    await expect(panel).toHaveCount(0);
+    await expect(opener).toBeFocused();
+  });
+
   test("the export panel shows formatted files to copy or download", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Export" }).click();
@@ -162,7 +204,7 @@ test.describe("Preview engines and export", () => {
       "true",
     );
     await expect(panel.getByRole("tabpanel")).toContainText('import { gsap } from "gsap";');
-    await expect(panel).toContainText("GSAP plays everything in this project");
+    await expect(panel).toContainText("JavaScript required");
 
     await panel.getByRole("tab", { name: "index.html" }).click();
     await expect(panel.getByRole("tabpanel")).toContainText('data-ms-id="headline"');
