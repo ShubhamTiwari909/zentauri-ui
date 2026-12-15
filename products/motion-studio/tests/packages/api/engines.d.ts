@@ -10,9 +10,14 @@ type EngineCapabilities = {
   transforms: Support;
   spring: Support;
   stagger: Support;
-  /** Hover and click timelines. */
+  /** Hover, click and in-view timelines. */
   triggers: Support;
   scroll: Support;
+  filters?: Support;
+  morph?: Support;
+  draw?: Support;
+  splitText?: Support;
+  pathFollowing?: Support;
 };
 type EngineInfo = {
   id: "gsap" | "motion" | "waapi" | "keyframes";
@@ -25,14 +30,14 @@ type EngineInfo = {
   capabilities: EngineCapabilities;
 };
 type CompatibilityIssue = {
+  timelineId?: string;
+  elementId?: string;
+  trackId?: string;
   feature: keyof EngineCapabilities;
   support: Exclude<Support, "native">;
   message: string;
 };
-/**
- * Features a project uses that an engine can't express exactly. Scroll triggers arrive later and
- * add their check here.
- */
+/** Report the first responsible location for each unsupported feature. */
 export declare function checkCompatibility(project: Project, engine: EngineInfo): CompatibilityIssue[];
 /** Schema property → GSAP property. GSAP composes translate → rotate → scale, matching ADR 0001. */
 export declare const GSAP_PROPERTY: Record<AnimatableProperty, string>;

@@ -43,3 +43,13 @@ Load timelines play on load. Each hover, click, scroll or in-view timeline becom
 Snapshots for every sample live in `src/__snapshots__/<sample>/<target>/`. The Playwright suite type-checks, builds and runs each of them. See ADRs 0003, 0004 and 0007.
 
 ESM only, with types included. The documentation's Packages guide covers all three packages.
+
+## Check a target before exporting
+
+Call `analyzeExport(project, options, { noScript: true })` to require a page that runs without browser JavaScript. The optional constraint covers both the host and the animation. For example, load-only Vanilla CSS keyframes pass, while scroll-triggered keyframes require a helper. Hidden layers and their dependent timelines are filtered first.
+
+The version 1 report lists the target, required packages, triggers, sampled features, omitted IDs and diagnostics. It describes static requirements. Measure playback separately to verify fidelity.
+
+- `allow` permits generation with the same options and constraints.
+- `review` requires a decision about approximations. After reviewing, pass `acceptApproximation: true` alongside the constraints in the third argument to `exportProject`.
+- `block` prevents generation even with acceptance. Change the target or project and analyze again.

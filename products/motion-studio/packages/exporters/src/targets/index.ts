@@ -94,7 +94,10 @@ export function projectLayout(project: Project, target: Target, name: string): P
 }
 
 /** Runtime packages to add to an existing project, with exact versions; none for a build-free page. */
-export function installPackages(target: Target, layout: ProjectLayout): string[] {
+export function installPackages(
+  target: Target,
+  layout: Pick<ProjectLayout, "buildFree">,
+): string[] {
   if (layout.buildFree) return [];
   return target.engine
     .packages(target.framework.runtime)

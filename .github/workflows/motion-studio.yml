@@ -1,0 +1,76 @@
+name: Motion Studio exports
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - products/motion-studio/**
+      - .github/workflows/motion-studio.yml
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .nvmrc
+      - turbo.json
+  schedule:
+    - cron: "23 2 * * 1"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      E2E_MATRIX: ${{ github.event_name == 'pull_request' && 'pairwise' || 'full' }}
+      PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ github.workspace }}/studio.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @motion-studio/e2e exec playwright install --with-deps chromium
+      - name: Engine parity
+        run: pnpm --filter @motion-studio/engines test:browser
+      - name: Generated sites and export controls
+        run: pnpm --filter @motion-studio/e2e test:e2e specs/exported-site.spec.ts specs/matrix.spec.ts specs/editing.spec.ts --workers=3 --reporter=github,json
+      - name: Record results
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const file = process.env.PLAYWRIGHT_JSON_OUTPUT_FILE;
+          if (!fs.existsSync(file)) {
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "No Playwright results were produced. Check setup and parity logs.\n");
+            process.exit(0);
+          }
+          const {expected, unexpected, skipped, flaky, duration} = JSON.parse(fs.readFileSync(file)).stats;
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            `Chromium (${process.env.E2E_MATRIX}) · ${expected} passed · ${unexpected} unexpected · ${flaky} flaky · ${skipped} skipped · ${Math.round(duration / 1000)}s\n`);
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-browser-results
+          retention-days: 7
+          path: |
+            ${{ github.workspace }}/studio.json
+            products/motion-studio/tests/e2e/test-results/**/*.zip
+  consumers:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run test:packages --filter=@motion-studio/package-tests

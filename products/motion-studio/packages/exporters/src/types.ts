@@ -47,7 +47,7 @@ export type ExportBundle = {
   imageAssets?: ExportImageAssets;
   /** Path of the file that holds the animation, shown first in the code preview. */
   main: string;
-  /** Features the engine can't express exactly. Empty means the export matches the preview. */
+  /** Known engine limitations. An empty list is not a browser parity measurement. */
   issues: CompatibilityIssue[];
   /** Runtime packages to add to an existing project, exact versions, e.g. ["gsap@3.15.1"]. */
   install: string[];

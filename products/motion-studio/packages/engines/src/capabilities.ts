@@ -1,4 +1,4 @@
-import { isSpring, type Project } from "@motion-studio/core";
+import { isFilterProperty, isSpring, type Project } from "@motion-studio/core";
 
 /** How an engine handles a feature: as written, by an approximation, or not at all. */
 export type Support = "native" | "approximated" | "none";
@@ -10,9 +10,14 @@ export type EngineCapabilities = {
   transforms: Support;
   spring: Support;
   stagger: Support;
-  /** Hover and click timelines. */
+  /** Hover, click and in-view timelines. */
   triggers: Support;
   scroll: Support;
+  filters?: Support;
+  morph?: Support;
+  draw?: Support;
+  splitText?: Support;
+  pathFollowing?: Support;
 };
 
 export type EngineInfo = {
@@ -24,41 +29,56 @@ export type EngineInfo = {
 };
 
 export type CompatibilityIssue = {
+  timelineId?: string;
+  elementId?: string;
+  trackId?: string;
   feature: keyof EngineCapabilities;
   support: Exclude<Support, "native">;
   message: string;
 };
 
-/**
- * Features a project uses that an engine can't express exactly. Scroll triggers arrive later and
- * add their check here.
- */
+/** Report the first responsible location for each unsupported feature. */
 export function checkCompatibility(project: Project, engine: EngineInfo): CompatibilityIssue[] {
   const issues: CompatibilityIssue[] = [];
-  const tracks = project.timelines.flatMap((timeline) => timeline.tracks);
-  const uses = {
-    keyframes: tracks.length > 0,
-    cubicBezier: tracks.some((track) =>
-      track.keyframes.some((key) => key.ease && key.ease !== "linear" && !isSpring(key.ease)),
-    ),
-    spring: tracks.some((track) => track.keyframes.some((key) => isSpring(key.ease))),
-    stagger: tracks.some((track) => track.stagger !== undefined),
-    triggers: project.timelines.some((timeline) => timeline.trigger.type !== "load"),
-    colors: tracks.some((track) => track.property === "backgroundColor"),
-    transforms: tracks.some((track) => ["x", "y", "scale", "rotate"].includes(track.property)),
-  } satisfies Partial<Record<keyof EngineCapabilities, boolean>>;
-
-  for (const [feature, used] of Object.entries(uses) as [keyof typeof uses, boolean][]) {
-    const support = engine.capabilities[feature];
-    if (!used || support === "native") continue;
-    issues.push({
-      feature,
-      support,
-      message:
-        support === "none"
-          ? `${engine.name} can't play ${feature}; export is blocked.`
-          : `${engine.name} approximates ${feature}; motion may differ slightly from the preview.`,
-    });
+  const seen = new Set<keyof EngineCapabilities>();
+  for (const { id: timelineId, trigger, tracks } of project.timelines) {
+    const use = (feature: keyof EngineCapabilities, elementId?: string, trackId?: string) => {
+      if (seen.has(feature)) return;
+      seen.add(feature);
+      const support = engine.capabilities[feature] ?? "none";
+      if (support === "native") return;
+      issues.push({
+        feature,
+        support,
+        timelineId,
+        ...(elementId && { elementId }),
+        ...(trackId && { trackId }),
+        message:
+          support === "none"
+            ? `${engine.name} can't play ${feature}; export is blocked.`
+            : `${engine.name} approximates ${feature}; motion may differ slightly from the preview.`,
+      });
+    };
+    if (trigger.type !== "load") {
+      use(
+        trigger.type === "scroll" || trigger.type === "pin" ? "scroll" : "triggers",
+        "target" in trigger ? trigger.target : undefined,
+      );
+    }
+    for (const { id, target, keyframes, property, stagger } of tracks) {
+      use("keyframes", target, id);
+      for (const { ease } of keyframes) {
+        if (ease && ease !== "linear") use(isSpring(ease) ? "spring" : "cubicBezier", target, id);
+      }
+      if (stagger) use("stagger", target, id);
+      if (stagger?.by) use("splitText", target, id);
+      if (isFilterProperty(property)) use("filters", target, id);
+      if (property === "backgroundColor") use("colors", target, id);
+      if (property === "shape") use("morph", target, id);
+      if (property === "draw") use("draw", target, id);
+      if (property === "along") use("pathFollowing", target, id);
+      if (["x", "y", "scale", "rotate"].includes(property)) use("transforms", target, id);
+    }
   }
   return issues;
 }

@@ -10,7 +10,7 @@ import { EXPORT_TARGETS, exportProject, targetId } from "@motion-studio/exporter
 import { SAMPLE_PROJECTS, TOUR_PROJECTS } from "@motion-studio/fixtures";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { appendFile, cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -135,8 +135,10 @@ async function pool<T>(items: T[], size: number, work: (item: T) => Promise<void
 
 async function buildExports() {
   const jobs: Job[] = [];
+  let pairs = 0;
   for (const sample of Object.keys(SAMPLE_PROJECTS)) {
     for (const target of selectTargets(await readdir(join(SNAPSHOTS, sample)))) {
+      pairs++;
       // Vanilla with plain CSS and JavaScript has nothing to build: it is served as it is.
       if (target.startsWith("vanilla-css-") && target.endsWith("-js")) continue;
       jobs.push({
@@ -147,6 +149,11 @@ async function buildExports() {
       });
     }
   }
+  if (process.env.GITHUB_STEP_SUMMARY)
+    await appendFile(
+      process.env.GITHUB_STEP_SUMMARY,
+      `Selected ${pairs} sample/target combinations across ${Object.keys(SAMPLE_PROJECTS).length} samples.\n`,
+    );
   const stale = (
     await Promise.all(jobs.map(async (job) => ((await prepare(job)) ? job : null)))
   ).filter((job): job is Job => job !== null);

@@ -1,4 +1,4 @@
-import type { Project } from "@motion-studio/core";
+import { isInteractive, type Project } from "@motion-studio/core";
 import {
   planWaapi,
   WAAPI_VARIABLES,
@@ -19,8 +19,7 @@ import { slug } from "./naming";
 export const keyframesPlan = (project: Project) => planWaapi(project);
 
 /** Does the export need a script? Only to play hover, click, scroll and in-view timelines. */
-export const keyframesNeedScript = (project: Project) =>
-  keyframesPlan(project).interactions.length > 0;
+export const keyframesNeedScript = (project: Project) => project.timelines.some(isInteractive);
 
 /** CSS property names: element.animate() names them in camelCase. */
 const cssProperty = (property: string) =>

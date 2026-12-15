@@ -221,6 +221,8 @@ ${EXPORT_TARGETS.length} targets: framework × styling × engine × language, ea
 
 \`vanilla-css-*-js\` targets are build-free: open \`index.html\` and it runs. The rest are small projects with a package.json and a README. An export lists \`issues\` when the engine can't play something exactly, \`install\` (runtime packages to add to an existing app) and \`leftOut\` (hidden layers it skipped).
 
+Check validate_project with target and optional noScript first. Read analysis.decision, issues, requiresScript and omittedIds. A block prevents delivery. For review, explain the differences and obtain approval before passing reviewToken as acceptReview to export_project. Use the same target and constraints.
+
 Every target: ${EXPORT_TARGETS.map((t) => `\`${targetId(t)}\``).join(", ")}.`;
 
 export const GUIDANCE = `# Making good animation with ${BRAND.name}

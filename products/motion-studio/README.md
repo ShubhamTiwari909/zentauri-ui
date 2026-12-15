@@ -54,7 +54,7 @@ A production build (`pnpm exec turbo run build --filter=@motion-studio/editor`, 
 | AI       | An MCP server: AI clients create, edit, validate, save and export projects, with the schema, guidance and samples                                                                                   |
 | Samples  | Hero entrance, Product card, Loading dots, Event ticket, Pricing card, Scroll story, Shape shift; a feature tour of six labelled samples                                                            |
 
-All 96 export targets of every sample are type-checked, built and run in a real browser in CI. Each must finish at the same state as the editor's reference engine, and render every element with the same styles as the plain CSS export.
+Relevant pull requests run engine parity and a pairwise selection of exports in Chromium. Weekly, published-release and manual runs select all 96 targets per sample and test the packed packages. The workflow builds targets that need a build and checks TypeScript where applicable. Each must finish at the same state as the editor's reference engine, and render every element with the same styles as the plain CSS export.
 
 ## Commands
 

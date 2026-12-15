@@ -75,6 +75,11 @@ export const GSAP_ENGINE: EngineInfo = {
     stagger: "native",
     triggers: "native",
     scroll: "native",
+    filters: "native",
+    morph: "native",
+    draw: "native",
+    splitText: "native",
+    pathFollowing: "native",
   },
 };
 
@@ -96,6 +101,11 @@ export const MOTION_ENGINE: EngineInfo = {
     stagger: "native",
     triggers: "native",
     scroll: "native",
+    filters: "native",
+    morph: "native",
+    draw: "native",
+    splitText: "native",
+    pathFollowing: "native",
   },
 };
 
@@ -117,6 +127,11 @@ export const WAAPI_ENGINE: EngineInfo = {
     stagger: "native",
     triggers: "native",
     scroll: "native",
+    filters: "native",
+    morph: "native",
+    draw: "native",
+    splitText: "native",
+    pathFollowing: "native",
   },
 };
 
