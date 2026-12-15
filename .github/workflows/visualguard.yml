@@ -31,6 +31,11 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify visual workflow safeguards
+        run: node --test scripts/visualguard/workflow.test.mjs
       - name: Compare typography against reviewed references
         run: bash scripts/visualguard/run-container.sh compare
       - name: Upload report and complete capture evidence
