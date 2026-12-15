@@ -1,0 +1,79 @@
+import { expect, it } from "vitest";
+import { loadProject, ProjectSchema } from "@motion-studio/core";
+import { productCard } from "@motion-studio/fixtures";
+import {
+  artifactDigest,
+  createDelivery,
+  MANIFEST,
+  referenceFrames,
+  type ExportOptions,
+} from "../index";
+import resolved from "../../../fixtures/src/catalog/card-reveal/resolved.json" with { type: "json" };
+const vanilla: ExportOptions = {
+  framework: "vanilla",
+  styling: "css",
+  language: "js",
+  engine: "waapi",
+};
+const source = ProjectSchema.parse(resolved);
+it("binds the R3 fixture with stable hashes over final files", async () => {
+  const delivery = await createDelivery(source, vanilla, "binding");
+  const repeat = await createDelivery(source, vanilla, "binding");
+  expect(repeat.manifest).toEqual(delivery.manifest);
+  const { artifactDigest: digest, ...metadata } = delivery.manifest;
+  expect(await artifactDigest(metadata)).toBe(digest);
+  const content = delivery.files.find((f) => f.path === "attach-motion.js")!.contents;
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(content));
+  expect(delivery.manifest.files[0]!.sha256).toBe(
+    Array.from(new Uint8Array(bytes), (n) => n.toString(16).padStart(2, "0")).join(""),
+  );
+  expect(metadata.slots.map((slot) => slot.name)).toEqual(["one", "two", "three"]);
+  expect(referenceFrames(source, delivery.manifest, false).frames.map((f) => f.time)).toEqual(
+    expect.arrayContaining([0, 80, 160, 380, 760]),
+  );
+  expect(delivery.files.at(-1)!.path).toBe(MANIFEST);
+});
+it("uses the same runtime for React and Vanilla and rejects unsupported targets", async () => {
+  const react = await createDelivery(
+    source,
+    { ...vanilla, framework: "react", language: "ts" },
+    "binding",
+  );
+  expect(react.files[0]).toEqual((await createDelivery(source, vanilla, "binding")).files[0]);
+  expect(react.main).toBe("use-motion.ts");
+  await expect(createDelivery(source, { ...vanilla, engine: "gsap" }, "binding")).rejects.toThrow(
+    /WAAPI/,
+  );
+  await expect(createDelivery(source, vanilla, "binding", { noScript: true })).rejects.toThrow(
+    /JavaScript/,
+  );
+  const changed = ProjectSchema.parse(source);
+  changed.timelines[0]!.trigger = { type: "hover", target: "one" };
+  await expect(createDelivery(changed, vanilla, "binding")).rejects.toThrow(/load/);
+  changed.timelines[0]!.trigger = { type: "load" };
+  changed.timelines[0]!.tracks[0]!.property = "rotate";
+  await expect(createDelivery(changed, vanilla, "binding")).rejects.toThrow(/rotate/);
+});
+it("keeps markup and image assets but leaves package files with the host", async () => {
+  const loaded = loadProject(productCard);
+  if (!loaded.ok) throw loaded.error;
+  for (const target of [
+    vanilla,
+    { ...vanilla, framework: "react" as const, language: "ts" as const },
+  ]) {
+    const { manifest, files } = await createDelivery(
+      loaded.project,
+      { ...target, images: "separate" },
+      "component",
+      { acceptApproximation: true },
+    );
+    expect(manifest.assets.length).toBeGreaterThan(0);
+    expect(manifest.css.length).toBeGreaterThan(0);
+    expect(files.some((f) => f.path === "package.json")).toBe(false);
+    expect(files.some((f) => f.path === manifest.entry)).toBe(true);
+    if (target.framework === "vanilla")
+      expect(files.find((f) => f.path === "motion-fragment.html")!.contents).toContain(
+        "data-ms-stage",
+      );
+  }
+});

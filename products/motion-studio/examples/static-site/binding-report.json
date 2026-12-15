@@ -1,0 +1,426 @@
+{
+  "scenario": "button-rows-v1",
+  "browser": "chromium 159.0.8154.6",
+  "scale": 1,
+  "widths": [375, 768, 1440],
+  "reduced": false,
+  "artifactDigest": "94fdfb57f162d7f994dfdcaf9d92f1c5cf4740e9c991ac3bd1414ae08b214ba5",
+  "projectDigest": "4fd7438bd060374c12193e108c58343bd04bc92519300492c1ed8f602db01d5d",
+  "targetId": "vanilla-css-waapi-js",
+  "evidenceId": "a1cf00a72a65d8ce5352e654907610cfff678fc82dd218c632f7ebfd8ed5c617",
+  "status": "passed",
+  "issues": [],
+  "artifacts": [],
+  "reports": [
+    {
+      "width": 375,
+      "samples": [
+        {
+          "time": 0,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 40,
+              "tolerance": 0.5,
+              "actual": 40,
+              "deviation": 0,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0,
+              "tolerance": 0.01,
+              "actual": 0,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 250,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 24.87447476695604,
+              "tolerance": 0.5,
+              "actual": 24.874473571777344,
+              "deviation": 0.0000011951786973440903,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0.25,
+              "tolerance": 0.01,
+              "actual": 0.25,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 500,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 12.614272500235725,
+              "tolerance": 0.5,
+              "actual": 12.614269256591797,
+              "deviation": 0.000003243643927675066,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0.5,
+              "tolerance": 0.01,
+              "actual": 0.5,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 750,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 3.7385860397587,
+              "tolerance": 0.5,
+              "actual": 3.73858642578125,
+              "deviation": 3.8602254992525786e-7,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0.75,
+              "tolerance": 0.01,
+              "actual": 0.75,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 1000,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 0,
+              "tolerance": 0.5,
+              "actual": 0,
+              "deviation": 0,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 1,
+              "tolerance": 0.01,
+              "actual": 1,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        }
+      ],
+      "timing": [
+        {
+          "duration": 1000,
+          "current": 100.05300000091088,
+          "rate": 1,
+          "state": "running"
+        },
+        {
+          "duration": 1000,
+          "current": 100.05300000091088,
+          "rate": 1,
+          "state": "running"
+        }
+      ],
+      "clockOk": true,
+      "elapsed": 83.33400000000006
+    },
+    {
+      "width": 768,
+      "samples": [
+        {
+          "time": 0,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 40,
+              "tolerance": 0.5,
+              "actual": 40,
+              "deviation": 0,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0,
+              "tolerance": 0.01,
+              "actual": 0,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 250,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 24.87447476695604,
+              "tolerance": 0.5,
+              "actual": 24.874473571777344,
+              "deviation": 0.0000011951786973440903,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0.25,
+              "tolerance": 0.01,
+              "actual": 0.25,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 500,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 12.614272500235725,
+              "tolerance": 0.5,
+              "actual": 12.614269256591797,
+              "deviation": 0.000003243643927675066,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0.5,
+              "tolerance": 0.01,
+              "actual": 0.5,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 750,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 3.7385860397587,
+              "tolerance": 0.5,
+              "actual": 3.73858642578125,
+              "deviation": 3.8602254992525786e-7,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0.75,
+              "tolerance": 0.01,
+              "actual": 0.75,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 1000,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 0,
+              "tolerance": 0.5,
+              "actual": 0,
+              "deviation": 0,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 1,
+              "tolerance": 0.01,
+              "actual": 1,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        }
+      ],
+      "timing": [
+        {
+          "duration": 1000,
+          "current": 83.31799999126233,
+          "rate": 1,
+          "state": "running"
+        },
+        {
+          "duration": 1000,
+          "current": 83.31799999126233,
+          "rate": 1,
+          "state": "running"
+        }
+      ],
+      "clockOk": true,
+      "elapsed": 66.63400000000001
+    },
+    {
+      "width": 1440,
+      "samples": [
+        {
+          "time": 0,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 40,
+              "tolerance": 0.5,
+              "actual": 40,
+              "deviation": 0,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0,
+              "tolerance": 0.01,
+              "actual": 0,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 250,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 24.87447476695604,
+              "tolerance": 0.5,
+              "actual": 24.874473571777344,
+              "deviation": 0.0000011951786973440903,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0.25,
+              "tolerance": 0.01,
+              "actual": 0.25,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 500,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 12.614272500235725,
+              "tolerance": 0.5,
+              "actual": 12.614269256591797,
+              "deviation": 0.000003243643927675066,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0.5,
+              "tolerance": 0.01,
+              "actual": 0.5,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 750,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 3.7385860397587,
+              "tolerance": 0.5,
+              "actual": 3.73858642578125,
+              "deviation": 3.8602254992525786e-7,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 0.75,
+              "tolerance": 0.01,
+              "actual": 0.75,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        },
+        {
+          "time": 1000,
+          "values": [
+            {
+              "slot": "card",
+              "property": "y",
+              "expected": 0,
+              "tolerance": 0.5,
+              "actual": 0,
+              "deviation": 0,
+              "clipped": false
+            },
+            {
+              "slot": "card",
+              "property": "opacity",
+              "expected": 1,
+              "tolerance": 0.01,
+              "actual": 1,
+              "deviation": 0,
+              "clipped": false
+            }
+          ]
+        }
+      ],
+      "timing": [
+        {
+          "duration": 1000,
+          "current": 99.97000000784173,
+          "rate": 1,
+          "state": "running"
+        },
+        {
+          "duration": 1000,
+          "current": 99.97000000784173,
+          "rate": 1,
+          "state": "running"
+        }
+      ],
+      "clockOk": true,
+      "elapsed": 83.23400000000004
+    }
+  ],
+  "missing": [],
+  "scope": "Generated attach-motion.js on controlled button wrappers. Host styling, React lifecycle, images and custom fonts need separate review."
+}
