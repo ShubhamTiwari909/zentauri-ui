@@ -6,12 +6,14 @@ const sizes = {
   mobile: { width: 390, height: 844 },
   narrow: { width: 320, height: 844 },
 };
+const resultsDir =
+  process.env.VISUALGUARD_RESULTS_DIR ?? "../visualguard-results";
 
 export default defineConfig({
   testDir: ".",
   testMatch: "typography.visual.spec.ts",
   globalSetup: "./global-setup.ts",
-  outputDir: "../visualguard-results/tests",
+  outputDir: `${resultsDir}/tests`,
   timeout: 180000,
   expect: { timeout: 10000 },
   fullyParallel: true,
@@ -20,10 +22,10 @@ export default defineConfig({
   retries: 0,
   forbidOnly: true,
   reporter: [
-    ["list"],
-    ["html", { outputFolder: "../visualguard-results/report", open: "never" }],
-    ["json", { outputFile: "../visualguard-results/results.json" }],
-    ["junit", { outputFile: "../visualguard-results/junit.xml" }],
+    ["dot"],
+    ["html", { outputFolder: `${resultsDir}/report`, open: "never" }],
+    ["json", { outputFile: `${resultsDir}/results.json` }],
+    ["junit", { outputFile: `${resultsDir}/junit.xml` }],
   ],
   use: {
     baseURL: "http://127.0.0.1:3110",
