@@ -51,7 +51,7 @@ const slugify = (text: string) =>
   text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/^-|-$/g, "")
     .replace(/^(?=[0-9])/, "p-") || "project";
 
 type Entry = { draft: Draft; revision: number; file?: string; fileDigest?: string };
