@@ -1,3 +1,4 @@
+import { RecipeLibrary } from "./recipes/Library";
 import type { MotionElement, Project } from "@motion-studio/core";
 import { applyPreset, PRESETS, type PresetGroup } from "../lib/presets";
 import { documentStore } from "../state/document-store";
@@ -39,6 +40,7 @@ export function PresetList({ project, element }: { project: Project; element: Mo
 
   return (
     <Section title="Presets">
+      <RecipeLibrary project={project} />
       <div className="grid gap-3">
         {GROUPS.map((group) => {
           const presets = PRESETS.filter(

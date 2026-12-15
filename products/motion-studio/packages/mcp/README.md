@@ -63,3 +63,33 @@ Each batch accepts 1–100 operations. Supply `keys` as trackId/t pairs to scale
 For STALE_REVISION or DIGEST_MISMATCH, read the current revision and review a new preview. Repair INVALID_DRAFT with the existing draft tools. If the original file's bytes changed, even whitespace, FILE_CHANGED prevents replacement. Save to another path or reopen and compare. This is a check before replacement, not a lock across processes.
 
 To bound ruler and path sampling work, retiming cannot extend a key or marker past one hour. Existing later times can be kept or shortened. With `includeRevision: true`, a successful save reports the revision written and whether it is still current. If another save to the same path is already running, wait for it to finish and compare revisions before retrying.
+
+## Discover and apply recipes
+
+Call `list_samples` without arguments to get the original samples and tours. Supply `query` to search across sample, tour, preset and recipe summaries or narrow by `kind`. An exact ID ranks first, then an exact label and tag. Searching recipes for `reveal` returns card reveal before word reveal. Presets describe existing editor actions. Only recipes are accepted by `applyRecipe`. Pointer following is unsupported.
+
+Read `motion-studio://catalog/studio/card-reveal`, or call `get_reference` with `{"topic":"catalog","id":"studio/card-reveal"}` for the definition, token pack and sample operation. To reveal three cards 80 ms apart, read the current revision and preview this batch with the actual IDs.
+
+```json
+{
+  "version": 1,
+  "projectId": "cards",
+  "baseRevision": 0,
+  "requestId": "review-cards",
+  "dryRun": true,
+  "target": "vanilla-css-waapi-js",
+  "operations": [
+    {
+      "op": "applyRecipe",
+      "recipeId": "studio/card-reveal",
+      "version": "1.0.0",
+      "bindings": { "card": ["one", "two", "three"] },
+      "params": { "durationMs": 600, "eachMs": 80 }
+    }
+  ]
+}
+```
+
+Expect six added tracks and a 760 ms end. To apply the fast token, replace 600 with `{"token":"fast"}` for a 240 ms duration and 400 ms end. Use a fresh request ID after every change. The default pack is `studio/default@1.0.0`. Pass a full literal `pack` for personal tokens and a matching `definition` for a personal recipe. Browser storage is private to the editor.
+
+A RECIPE_CONFLICT includes the occupied timeline and track path. Set `conflicts` on the operation, for example `{"intro/card-y":"skip","intro/card-opacity":"replace"}`. Preview again after each decision. Shared staggers and paths require explicit editing first. Check the target analysis on the candidate before delivery. Commit with the same operations, target and revision, a new request ID, the returned candidateDigest and dryRun false. Save separately.

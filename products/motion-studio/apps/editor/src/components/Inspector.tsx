@@ -1,3 +1,4 @@
+import { RecipeLibrary } from "./recipes/Library";
 import {
   ANIMATABLE_PROPERTIES,
   isSpring,
@@ -726,6 +727,7 @@ export function Inspector({ project }: { project: Project }) {
           </div>
           {selectedKeys.length > 1 && <MultiKeyFields project={project} keys={selectedKeys} />}
           <MultiLayerFields elements={project.elements.filter((e) => selectedIds.includes(e.id))} />
+          <RecipeLibrary project={project} />
         </>
       ) : element ? (
         <>

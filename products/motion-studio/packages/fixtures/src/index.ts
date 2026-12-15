@@ -54,3 +54,4 @@ export const TOUR_PROJECTS = {
   "tour-paths": tourPaths,
   "tour-styles": tourStyles,
 } as const satisfies Record<string, ProjectInput>;
+export * from "./catalog";

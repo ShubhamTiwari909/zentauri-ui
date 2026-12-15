@@ -1,3 +1,4 @@
+import { recipeHandlers, recipeOperation } from "../catalog";
 import { createHash } from "node:crypto";
 import { canonicalJson, OperationSchema, planOperations } from "@motion-studio/core";
 import {
@@ -17,7 +18,10 @@ export const batchSchema = z.strictObject({
   requestId: z.string().min(1).max(128),
   dryRun: z.boolean().default(true),
   candidateDigest: z.string().optional(),
-  operations: z.array(OperationSchema).min(1).max(100),
+  operations: z
+    .array(z.union([OperationSchema, recipeOperation]))
+    .min(1)
+    .max(100),
   target: z.string().optional(),
   noScript: z.boolean().default(false),
 });
@@ -64,7 +68,7 @@ export function applyBatch(workspace: Workspace, args: Batch): Response {
       ),
       validation: report(validation),
     };
-  const candidate = planOperations(validation.project, operations);
+  const candidate = planOperations(validation.project, operations, recipeHandlers);
   if (!candidate.ok) return candidate;
   const candidateDigest = digest(candidate.project);
   const preview = digest({
