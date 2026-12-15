@@ -7,7 +7,7 @@ const sizes = {
   narrow: { width: 320, height: 844 },
 };
 const resultsDir =
-  process.env.VISUALGUARD_RESULTS_DIR ?? "../visualguard-results";
+  process.env.VISUALGUARD_RESULTS_DIR || "../visualguard-results";
 
 export default defineConfig({
   testDir: ".",

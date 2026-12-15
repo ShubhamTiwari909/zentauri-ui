@@ -124,6 +124,7 @@ test("failure summaries are bounded and retain diagnostic paths", async (t) => {
     join(root, "results.json"),
     JSON.stringify({
       stats: { expected: 0, unexpected: 8, skipped: 0, flaky: 0 },
+      errors: [{ message: "Error: setup failed\nlong detail" }],
       suites: [{ specs: [{ title: "page", tests }] }],
     }),
   );
@@ -133,6 +134,7 @@ test("failure summaries are bounded and retain diagnostic paths", async (t) => {
   });
   assert.equal(result.status, 0);
   assert.match(result.stdout, /3 more/);
+  assert.match(result.stdout, /Setup error: Error: setup failed/);
   assert.match(result.stdout, /Full log, reports and traces/);
   assert.doesNotMatch(result.stdout, /long detail/);
   assert.doesNotMatch(result.stdout, /project-7/);
@@ -157,6 +159,9 @@ test("shared-chrome hints are advisory and require matching DOM regions", async 
   const run = () =>
     spawnSync(process.execPath, [chromeSummary, root], { encoding: "utf8" });
   await writeFile(join(dir, "result.json"), JSON.stringify(result));
+  const broken = join(root, "broken");
+  await mkdir(broken);
+  await writeFile(join(broken, "result.json"), "invalid json");
   assert.match(run().stdout, /1 near the footer\. Advisory/);
   result.regions.push({ box: { x: 10, y: 100, width: 30, height: 20 } });
   await writeFile(join(dir, "result.json"), JSON.stringify(result));
@@ -205,6 +210,7 @@ test("ownership cleanup visits host results but skips disposable volumes and sym
     fs.readFile(log, "utf8"),
   );
   assert.match(calls, /visualguard-results\/file/);
+  assert.match(calls, /-h/);
   assert.match(calls, /src\/file/);
   for (const dir of volumes)
     assert(!calls.includes(join(workspace, dir, "file")));

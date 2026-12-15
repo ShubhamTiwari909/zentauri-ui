@@ -9,6 +9,15 @@ console.log(
   `VisualGuard: ${expected} passed, ${unexpected} failed, ${skipped} skipped, ${flaky} flaky.`,
 );
 const failures = [];
+if (report.errors?.length) {
+  const message = (report.errors[0].message ?? "See full log")
+    .replace(/\x1b\[[0-9;]*m/g, "")
+    .split("\n")
+    .find((line) => line.trim());
+  console.log(
+    `  Setup error: ${(message ?? "See full log").trim().slice(0, 240)}`,
+  );
+}
 function visit(suite) {
   for (const spec of suite.specs ?? []) {
     for (const test of spec.tests ?? []) {

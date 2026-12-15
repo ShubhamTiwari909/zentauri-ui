@@ -14,7 +14,13 @@ function visit(dir) {
   }
 }
 function inspect(dir, file) {
-  const result = JSON.parse(readFileSync(file, "utf8"));
+  let result;
+  try {
+    result = JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    counts.unknown++;
+    return;
+  }
   if (!result.diff?.diffPixels) return;
   const regions = result.regions;
   if (!Array.isArray(regions) || regions.length === 0) {

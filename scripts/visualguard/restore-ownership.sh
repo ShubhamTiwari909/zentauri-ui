@@ -12,4 +12,4 @@ find "$root" \( \
   -path "$root/packages/shared/node_modules" -o \
   -path "$root/apps/component-library/.next" -o \
   -path "$root/packages/components/dist" \
-\) -prune -o ! -type l -exec chown "$owner" {} +
+\) -prune -o ! -type l -exec chown -h "$owner" {} +

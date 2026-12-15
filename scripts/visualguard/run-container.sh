@@ -12,7 +12,8 @@ if (( $# > 0 )); then shift; fi
 project=''
 test_case=''
 while (( $# )); do
-  [[ "$mode" == diagnose && $# -ge 2 ]] || { echo 'Filters are only available for diagnose.' >&2; exit 2; }
+  [[ "$mode" == diagnose ]] || { echo 'Filters are only available for diagnose.' >&2; exit 2; }
+  (( $# >= 2 )) || { echo 'Each filter flag requires a value.' >&2; exit 2; }
   case "$1" in
     --project) [[ -z "$project" ]] || { echo 'Duplicate project.' >&2; exit 2; }; project="$2" ;;
     --case) [[ -z "$test_case" ]] || { echo 'Duplicate case.' >&2; exit 2; }; test_case="$2" ;;
