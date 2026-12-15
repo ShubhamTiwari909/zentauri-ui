@@ -1,9 +1,10 @@
-import { withoutHidden, type Project } from "@motion-studio/core";
-import { checkCompatibility } from "@motion-studio/engines";
+import type { Project } from "@motion-studio/core";
+import { prepareExport, type ExportConstraints } from "./analysis";
+export { analyzeExport, type ExportReport, type ExportConstraints } from "./analysis";
 import { separateImages } from "./image-assets";
 import { slug } from "./naming";
 import { generateReadme } from "./readme";
-import { allTargets, installPackages, projectLayout, targetFor } from "./targets";
+import { allTargets, projectLayout } from "./targets";
 import { DEFAULT_EXPORT_OPTIONS, targetId, type ExportBundle, type ExportOptions } from "./types";
 
 export { elementClass, generateCss, pinClass, stageClass } from "./css";
@@ -39,9 +40,21 @@ export const EXPORT_TARGETS: ExportOptions[] = allTargets();
 export function exportProject(
   input: Project,
   options: ExportOptions = DEFAULT_EXPORT_OPTIONS,
+  policy: ExportConstraints & { acceptApproximation?: boolean } = {},
 ): ExportBundle {
-  const { project: visible, leftOut } = withoutHidden(input);
-  const target = targetFor(options);
+  const {
+    project: visible,
+    leftOut,
+    target,
+    compatibility,
+    report,
+  } = prepareExport(input, options, policy);
+  if (
+    report.decision === "block" ||
+    (report.decision === "review" && !policy.acceptApproximation)
+  ) {
+    throw new Error(report.issues.map((issue) => issue.message).join(" "));
+  }
   const projectSlug = slug(visible.project.name);
   const name = `${projectSlug}-${targetId(options)}`;
   const separate =
@@ -54,7 +67,7 @@ export function exportProject(
       : undefined;
   const project = separate?.project ?? visible;
   const layout = projectLayout(project, target, name);
-  const install = installPackages(target, layout);
+  const install = report.install;
   const readme = {
     path: "README.md",
     language: "markdown" as const,
@@ -66,7 +79,7 @@ export function exportProject(
     main: layout.main,
     files: [...layout.files.map(({ note: _note, ...file }) => file), readme],
     ...(separate && { imageAssets: separate.imageAssets }),
-    issues: checkCompatibility(project, target.engine.info),
+    issues: compatibility,
     install,
     buildFree: layout.buildFree,
     leftOut,

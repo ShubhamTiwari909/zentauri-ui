@@ -1,0 +1,106 @@
+import { isSpring, withoutHidden, type Project } from "@motion-studio/core";
+import { checkCompatibility } from "@motion-studio/engines";
+import { allTargets, installPackages, targetFor } from "../targets";
+import { targetId, type ExportOptions } from "../types";
+
+export type ExportConstraints = { noScript?: boolean };
+type Diagnostic = {
+  code: "SCRIPT_REQUIRED" | "UNSUPPORTED_FEATURE" | "APPROXIMATED_FEATURE";
+  severity: "error" | "warning";
+  message: string;
+  suggestion: string;
+  elementId?: string;
+  trackId?: string;
+  timelineId?: string;
+};
+export type ExportReport = {
+  version: 1;
+  targetId: string;
+  decision: "allow" | "review" | "block";
+  requiresScript: boolean;
+  triggers: string[];
+  sampled: string[];
+  install: string[];
+  omittedIds: string[];
+  issues: Diagnostic[];
+};
+
+const targets = new Set(allTargets().map(targetId));
+export function prepareExport(
+  input: Project,
+  options: ExportOptions,
+  constraints: ExportConstraints = {},
+) {
+  if (!targets.has(targetId(options)))
+    throw new Error("Invalid export target: " + targetId(options));
+  const { project, leftOut } = withoutHidden(input);
+  const target = targetFor(options);
+  const compatibility = checkCompatibility(project, target.engine.info);
+  const issues: Diagnostic[] = compatibility.map(({ support, message, ...location }) => ({
+    code: support === "none" ? "UNSUPPORTED_FEATURE" : "APPROXIMATED_FEATURE",
+    severity: support === "none" ? "error" : "warning",
+    message,
+    ...location,
+    suggestion:
+      support === "none"
+        ? "Choose another engine or remove this feature."
+        : "Review the difference before exporting.",
+  }));
+  const hostScript = target.framework.runtime !== "module";
+  const requiresScript = hostScript || target.engine.script(project);
+  if (constraints.noScript && requiresScript) {
+    const interaction = project.timelines.find((t) => t.trigger.type !== "load");
+    const trigger = interaction?.trigger;
+    issues.push({
+      code: "SCRIPT_REQUIRED",
+      severity: "error",
+      message: hostScript
+        ? "This framework needs JavaScript to mount."
+        : !target.engine.scriptOnlyForTriggers
+          ? "This engine needs JavaScript."
+          : "Triggered CSS timelines need JavaScript.",
+      suggestion: "Allow JavaScript or use load-only CSS keyframes with Vanilla or Astro.",
+      ...(target.engine.scriptOnlyForTriggers &&
+        !hostScript &&
+        interaction && {
+          timelineId: interaction.id,
+          ...(trigger && "target" in trigger && { elementId: trigger.target }),
+        }),
+    });
+  }
+  const visible = new Set([...project.elements, ...project.timelines].map((item) => item.id));
+  const sampled = new Set<string>();
+  for (const { tracks } of project.timelines)
+    for (const track of tracks) {
+      if (track.property === "along") sampled.add("pathFollowing");
+      if (target.engine.samplesSprings && track.keyframes.some((k) => isSpring(k.ease)))
+        sampled.add("spring");
+    }
+  const report: ExportReport = {
+    version: 1,
+    targetId: targetId(options),
+    decision: issues.some((i) => i.severity === "error")
+      ? "block"
+      : issues.length
+        ? "review"
+        : "allow",
+    requiresScript,
+    triggers: [...new Set(project.timelines.map((t) => t.trigger.type))],
+    sampled: [...sampled],
+    install: installPackages(target, { buildFree: target.framework.buildFree?.(target) ?? false }),
+    omittedIds: [...input.elements, ...input.timelines]
+      .filter((item) => !visible.has(item.id))
+      .map((item) => item.id),
+    issues,
+  };
+  return { project, leftOut, target, report, compatibility };
+}
+
+/** Static requirements of the visible project, not a browser parity measurement. */
+export function analyzeExport(
+  project: Project,
+  options: ExportOptions,
+  constraints?: ExportConstraints,
+): ExportReport {
+  return prepareExport(project, options, constraints).report;
+}

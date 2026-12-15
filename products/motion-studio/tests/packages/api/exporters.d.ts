@@ -39,7 +39,7 @@ type ExportBundle = {
   imageAssets?: ExportImageAssets;
   /** Path of the file that holds the animation, shown first in the code preview. */
   main: string;
-  /** Features the engine can't express exactly. Empty means the export matches the preview. */
+  /** Known engine limitations. An empty list is not a browser parity measurement. */
   issues: CompatibilityIssue[];
   /** Runtime packages to add to an existing project, exact versions, e.g. ["gsap@3.15.1"]. */
   install: string[];
@@ -51,6 +51,58 @@ type ExportBundle = {
 export declare const DEFAULT_EXPORT_OPTIONS: ExportOptions;
 /** "vanilla-css-gsap-js": a target's id, used in folder and snapshot names. */
 export declare const targetId: (options: ExportOptions) => string;
+/**
+ * Package versions written into exported package.json files. Engines are pinned exactly: parity
+ * is tested against these builds. Tooling takes the current minor and later patches. CI installs
+ * these same versions and builds every export target with them.
+ */
+export declare const VERSIONS: {
+  readonly gsap: string;
+  readonly "@gsap/react": "2.1.2";
+  readonly motion: string;
+  readonly react: "^19.3.1";
+  readonly "react-dom": "^19.3.1";
+  readonly "@types/react": "^19.3.3";
+  readonly "@types/react-dom": "^19.3.0";
+  readonly vite: "^8.4.1";
+  readonly "@vitejs/plugin-react": "^6.3.1";
+  readonly tailwindcss: "^4.3.5";
+  readonly "@tailwindcss/vite": "^4.3.5";
+  readonly typescript: "^7.0.2";
+  readonly astro: "^7.4.14";
+  readonly vue: "^3.5.47";
+  readonly "@vitejs/plugin-vue": "^6.1.1";
+  readonly "vue-tsc": "^3.4.1";
+  readonly svelte: "^5.60.2";
+  readonly "@sveltejs/vite-plugin-svelte": "^7.3.3";
+  readonly "svelte-check": "^4.7.9";
+  readonly serve: "^14.2.8";
+};
+type ExportConstraints = {
+  noScript?: boolean;
+};
+type Diagnostic = {
+  code: "SCRIPT_REQUIRED" | "UNSUPPORTED_FEATURE" | "APPROXIMATED_FEATURE";
+  severity: "error" | "warning";
+  message: string;
+  suggestion: string;
+  elementId?: string;
+  trackId?: string;
+  timelineId?: string;
+};
+type ExportReport = {
+  version: 1;
+  targetId: string;
+  decision: "allow" | "review" | "block";
+  requiresScript: boolean;
+  triggers: string[];
+  sampled: string[];
+  install: string[];
+  omittedIds: string[];
+  issues: Diagnostic[];
+};
+/** Static requirements of the visible project, not a browser parity measurement. */
+export declare function analyzeExport(project: Project, options: ExportOptions, constraints?: ExportConstraints): ExportReport;
 /**
  * Class names carry the project's name (ADR 0014), so two exports on one page keep their own
  * rules and re-exporting a project gives the same names: `ms-hero-entrance` for the stage,
@@ -85,33 +137,6 @@ export declare const slug: (name: string) => string;
 /** "Hero entrance" → "HeroEntrance"; a name starting with a digit gets an "Animation" prefix. */
 export declare function componentName(name: string): string;
 /**
- * Package versions written into exported package.json files. Engines are pinned exactly: parity
- * is tested against these builds. Tooling takes the current minor and later patches. CI installs
- * these same versions and builds every export target with them.
- */
-export declare const VERSIONS: {
-  readonly gsap: string;
-  readonly "@gsap/react": "2.1.2";
-  readonly motion: string;
-  readonly react: "^19.3.1";
-  readonly "react-dom": "^19.3.1";
-  readonly "@types/react": "^19.3.3";
-  readonly "@types/react-dom": "^19.3.0";
-  readonly vite: "^8.4.1";
-  readonly "@vitejs/plugin-react": "^6.3.1";
-  readonly tailwindcss: "^4.3.5";
-  readonly "@tailwindcss/vite": "^4.3.5";
-  readonly typescript: "^7.0.2";
-  readonly astro: "^7.4.14";
-  readonly vue: "^3.5.47";
-  readonly "@vitejs/plugin-vue": "^6.1.1";
-  readonly "vue-tsc": "^3.4.1";
-  readonly svelte: "^5.60.2";
-  readonly "@sveltejs/vite-plugin-svelte": "^7.3.3";
-  readonly "svelte-check": "^4.7.9";
-  readonly serve: "^14.2.8";
-};
-/**
  * The bundle as a ZIP: every file inside one folder named after the bundle, so unzipping gives
  * `hero-entrance-react-css-gsap-js/package.json` and so on. Timestamps are fixed, so the same
  * export always makes the same bytes.
@@ -124,5 +149,7 @@ export declare const EXPORT_TARGETS: ExportOptions[];
  * is correct but unformatted; run formatBundle (async, loads Prettier) before showing or saving it.
  * Hidden layers are left out, as `leftOut` lists (core's withoutHidden).
  */
-export declare function exportProject(input: Project, options?: ExportOptions): ExportBundle;
-export type { Engine, ExportBundle, ExportFile, ExportImageAsset, ExportImageAssets, ExportOptions, FileLanguage, Framework, Language, Styling };
+export declare function exportProject(input: Project, options?: ExportOptions, policy?: ExportConstraints & {
+  acceptApproximation?: boolean;
+}): ExportBundle;
+export type { Engine, ExportBundle, ExportConstraints, ExportFile, ExportImageAsset, ExportImageAssets, ExportOptions, ExportReport, FileLanguage, Framework, Language, Styling };

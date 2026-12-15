@@ -63,6 +63,8 @@ export type EngineAdapter = {
   stylesheet(project: Project): string | null;
   /** Does the project need a script? CSS keyframes only for triggered timelines; others always. */
   script(project: Project): boolean;
+  readonly samplesSprings?: boolean;
+  readonly scriptOnlyForTriggers?: boolean;
   /** The README's sentence on when it plays and how it cleans up. */
   cleanup(runtime: Runtime, interactive: boolean): string;
 };
