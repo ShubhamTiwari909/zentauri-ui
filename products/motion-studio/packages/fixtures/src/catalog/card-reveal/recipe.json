@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "id": "studio/card-reveal",
+  "version": "1.0.0",
+  "name": "Card reveal",
+  "description": "Fade and slide cards up in binding order.",
+  "category": "Entrance",
+  "tags": ["reveal", "stagger", "cards"],
+  "owner": "Motion Studio",
+  "license": "MIT",
+  "preview": "hero-entrance",
+  "dependencies": [],
+  "reducedMotion": "rest",
+  "slots": [
+    {
+      "name": "card",
+      "count": "oneOrMore",
+      "kinds": ["rect", "group", "image"]
+    }
+  ],
+  "trigger": "load",
+  "parameters": {
+    "durationMs": 600,
+    "distancePx": 24,
+    "ease": "easeOut",
+    "eachMs": 80
+  },
+  "tracks": [
+    {
+      "property": "y",
+      "keys": [
+        {
+          "t": 0,
+          "value": 0,
+          "ease": "parameter",
+          "distance": "add"
+        },
+        {
+          "t": 600,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "property": "opacity",
+      "keys": [
+        {
+          "t": 0,
+          "value": 0,
+          "ease": "parameter"
+        },
+        {
+          "t": 600,
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

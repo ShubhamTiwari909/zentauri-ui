@@ -1,0 +1,158 @@
+[
+  {
+    "id": "fade-in",
+    "name": "Fade in",
+    "category": "Enter",
+    "description": "From transparent to its own opacity."
+  },
+  {
+    "id": "slide-up",
+    "name": "Slide up",
+    "category": "Enter",
+    "description": "Rises 40 px into place on a spring as it fades in."
+  },
+  {
+    "id": "slide-in-left",
+    "name": "Slide in",
+    "category": "Enter",
+    "description": "Slides 60 px in from the left on a spring as it fades in."
+  },
+  {
+    "id": "pop-in",
+    "name": "Pop in",
+    "category": "Enter",
+    "description": "Grows from 60% with a little bounce."
+  },
+  {
+    "id": "drop-in",
+    "name": "Drop in",
+    "category": "Enter",
+    "description": "Falls 80 px into place and bounces."
+  },
+  {
+    "id": "spin-in",
+    "name": "Spin in",
+    "category": "Enter",
+    "description": "Turns a quarter turn into place as it grows."
+  },
+  {
+    "id": "blur-in",
+    "name": "Blur in",
+    "category": "Enter",
+    "description": "Comes into focus from a 16 px blur as it fades in."
+  },
+  {
+    "id": "type-in",
+    "name": "Type in",
+    "category": "Enter",
+    "description": "Letters fade in and rise 12 px, one after another."
+  },
+  {
+    "id": "word-cascade",
+    "name": "Word cascade",
+    "category": "Enter",
+    "description": "Words rise 24 px into place in turn, on a spring."
+  },
+  {
+    "id": "line-by-line",
+    "name": "Line by line",
+    "category": "Enter",
+    "description": "Each line slides in 32 px from the left in turn. Lines are where the text breaks."
+  },
+  {
+    "id": "draw-on",
+    "name": "Draw on",
+    "category": "Enter",
+    "description": "Draws the path's stroke from end to end."
+  },
+  {
+    "id": "stagger-in",
+    "name": "Stagger in",
+    "category": "Enter",
+    "description": "The group's layers rise and fade in one after another, 80 ms apart."
+  },
+  {
+    "id": "bounce-in",
+    "name": "Bounce in",
+    "category": "Springs",
+    "description": "Grows from 30% and bounces past its size before settling."
+  },
+  {
+    "id": "elastic-slide",
+    "name": "Elastic slide",
+    "category": "Springs",
+    "description": "Shoots in 160 px from the left, overshoots and springs back."
+  },
+  {
+    "id": "jelly",
+    "name": "Jelly",
+    "category": "Springs",
+    "description": "Swells 12%, then wobbles back to its size."
+  },
+  {
+    "id": "swing",
+    "name": "Swing",
+    "category": "Springs",
+    "description": "Tips 14\u00b0 and swings back and forth to rest, like a hanging sign."
+  },
+  {
+    "id": "pulse",
+    "name": "Pulse",
+    "category": "Emphasis",
+    "description": "Swells 6% and settles back."
+  },
+  {
+    "id": "flash",
+    "name": "Flash",
+    "category": "Emphasis",
+    "description": "Brightens to 160% and fades back, like a camera flash."
+  },
+  {
+    "id": "shake",
+    "name": "Shake",
+    "category": "Emphasis",
+    "description": "A quick side-to-side shake, like a wrong answer."
+  },
+  {
+    "id": "wiggle",
+    "name": "Wiggle",
+    "category": "Emphasis",
+    "description": "Tilts back and forth and comes to rest."
+  },
+  {
+    "id": "fade-out",
+    "name": "Fade out",
+    "category": "Exit",
+    "description": "From its own opacity to transparent."
+  },
+  {
+    "id": "shrink-out",
+    "name": "Shrink out",
+    "category": "Exit",
+    "description": "Shrinks to 60% as it fades away."
+  },
+  {
+    "id": "lift-on-hover",
+    "name": "Lift on hover",
+    "category": "Interactions",
+    "description": "Rises 8 px and grows 3% while the pointer is over it."
+  },
+  {
+    "id": "grow-on-hover",
+    "name": "Grow on hover",
+    "category": "Interactions",
+    "description": "Grows 6% while the pointer is over it."
+  },
+  {
+    "id": "press-on-click",
+    "name": "Press on click",
+    "category": "Interactions",
+    "description": "Dips to 94% and springs back on every click."
+  },
+  {
+    "id": "reveal-in-view",
+    "name": "Reveal in view",
+    "category": "Interactions",
+    "description": "Rises and fades in the first time it scrolls into view."
+  }
+]

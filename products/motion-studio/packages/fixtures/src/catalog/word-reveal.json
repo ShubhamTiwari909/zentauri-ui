@@ -1,0 +1,60 @@
+{
+  "formatVersion": 1,
+  "id": "studio/word-reveal",
+  "version": "1.0.0",
+  "name": "Word reveal",
+  "description": "Reveal text word by word, preserving spaces and lines.",
+  "category": "Entrance",
+  "tags": ["reveal", "stagger", "text"],
+  "owner": "Motion Studio",
+  "license": "MIT",
+  "preview": "hero-entrance",
+  "dependencies": [],
+  "reducedMotion": "rest",
+  "slots": [
+    {
+      "name": "headline",
+      "count": "one",
+      "kinds": ["text"]
+    }
+  ],
+  "trigger": "load",
+  "parameters": {
+    "durationMs": 400,
+    "distancePx": 12,
+    "ease": "easeOut",
+    "eachMs": 80
+  },
+  "tracks": [
+    {
+      "property": "y",
+      "keys": [
+        {
+          "t": 0,
+          "value": 0,
+          "ease": "parameter",
+          "distance": "add"
+        },
+        {
+          "t": 400,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "property": "opacity",
+      "keys": [
+        {
+          "t": 0,
+          "value": 0,
+          "ease": "parameter"
+        },
+        {
+          "t": 400,
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "split": "word"
+}
