@@ -10,12 +10,14 @@
       "id": "one",
       "name": "one",
       "frame": {
-        "x": 0,
-        "y": 100,
+        "x": 80,
+        "y": 130,
         "width": 120,
         "height": 100
       },
       "style": {
+        "backgroundColor": "#2046d9",
+        "borderRadius": 16,
         "opacity": 0.6
       },
       "type": "rect"
@@ -24,12 +26,14 @@
       "id": "two",
       "name": "two",
       "frame": {
-        "x": 160,
-        "y": 120,
+        "x": 240,
+        "y": 150,
         "width": 120,
         "height": 100
       },
       "style": {
+        "backgroundColor": "#098d73",
+        "borderRadius": 16,
         "opacity": 0.7
       },
       "type": "rect"
@@ -38,12 +42,14 @@
       "id": "three",
       "name": "three",
       "frame": {
-        "x": 320,
-        "y": 140,
+        "x": 400,
+        "y": 170,
         "width": 120,
         "height": 100
       },
       "style": {
+        "backgroundColor": "#d44535",
+        "borderRadius": 16,
         "opacity": 0.8
       },
       "type": "rect"

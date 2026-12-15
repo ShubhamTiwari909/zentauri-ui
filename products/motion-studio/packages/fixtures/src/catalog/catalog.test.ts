@@ -22,8 +22,12 @@ const project = ProjectSchema.parse({
     id,
     type: "rect",
     name: id,
-    style: { opacity: 0.6 + index / 10 },
-    frame: { x: index * 160, y: 100 + index * 20, width: 120, height: 100 },
+    style: {
+      opacity: 0.6 + index / 10,
+      backgroundColor: ["#2046d9", "#098d73", "#d44535"][index]!,
+      borderRadius: 16,
+    },
+    frame: { x: 80 + index * 160, y: 130 + index * 20, width: 120, height: 100 },
   })),
 });
 const bindings = { card: ids };
