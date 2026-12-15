@@ -1,0 +1,249 @@
+import { z } from "zod";
+import { EaseSchema, ProjectSchema, TriggerSchema, type Project, type Track } from "../schema";
+import { isLocked } from "../visibility";
+import { staggerChildren } from "../split";
+import { timelineDuration } from "../sample";
+
+const time = z.number().int().nonnegative();
+const policy = z.enum(["scale", "keep"]);
+const location = { trackId: z.string(), atMs: time };
+export const OperationSchema = z.discriminatedUnion("op", [
+  z.strictObject({
+    op: z.literal("scaleTime"),
+    timelineId: z.string(),
+    factor: z.number().positive(),
+    keys: z
+      .array(z.strictObject({ trackId: z.string(), t: time }))
+      .min(1)
+      .optional(),
+    markers: policy.optional(),
+    stagger: policy.optional(),
+  }),
+  z.strictObject({ op: z.literal("setEase"), ...location, ease: EaseSchema }),
+  z.strictObject({ op: z.literal("setTransform"), ...location, value: z.number() }),
+  z.strictObject({ op: z.literal("setTrigger"), timelineId: z.string(), trigger: TriggerSchema }),
+]);
+export type Operation = z.infer<typeof OperationSchema>;
+export type OperationChange = {
+  timelineId: string;
+  trackId?: string;
+  path: string;
+  before: unknown;
+  after: unknown;
+};
+export type OperationIssue = {
+  code: string;
+  message: string;
+  path: string;
+  suggestion: string;
+  timelineId?: string;
+  trackId?: string;
+};
+type Result =
+  | { ok: true; project: Project; changes: OperationChange[]; warnings: string[] }
+  | { ok: false; issues: OperationIssue[] };
+export type OperationHandler = (
+  draft: Project,
+  operation: Readonly<Record<string, unknown>>,
+  changes: OperationChange[],
+) => OperationIssue | undefined;
+
+/** Stable JSON for the UTF-8 SHA-256 digest used by clients. Array order is significant. */
+export function canonicalJson(value: unknown): string {
+  return JSON.stringify(value, (_key, item: unknown) =>
+    item && typeof item === "object" && !Array.isArray(item)
+      ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+      : item,
+  );
+}
+
+class InvalidEdit extends Error {
+  constructor(readonly issue: OperationIssue) {
+    super(issue.message);
+  }
+}
+
+/** Plan on an isolated copy. Extension handlers are trusted local code, never project data. */
+export function planOperations(
+  input: Project,
+  operations: readonly unknown[],
+  handlers?: ReadonlyMap<string, OperationHandler>,
+): Result {
+  const changes: OperationChange[] = [];
+  const warnings: string[] = [];
+  const project = ProjectSchema.parse(input);
+  try {
+    for (const [index, raw] of operations.entries()) {
+      const path = "operations[" + index + "]";
+      function fail(
+        code: string,
+        message: string,
+        suggestion = "Check the current project IDs and retry.",
+        ids: { timelineId?: string; trackId?: string } = {},
+      ): never {
+        throw new InvalidEdit({ code, message, suggestion, path, ...ids });
+      }
+      const parsed = OperationSchema.safeParse(raw);
+      if (!parsed.success) {
+        const custom = z.record(z.string(), z.unknown()).safeParse(raw);
+        const name = custom.success ? custom.data.op : undefined;
+        const handler =
+          typeof name === "string" &&
+          !OperationSchema.options.some((o) => o.shape.op.value === name)
+            ? handlers?.get(name)
+            : undefined;
+        if (handler && custom.success) {
+          const issue = handler(project, custom.data, changes);
+          if (issue) throw new InvalidEdit(issue);
+          continue;
+        }
+        return {
+          ok: false,
+          issues: parsed.error.issues.map((i) => ({
+            code: "INVALID_OPERATION",
+            message: i.message,
+            path: [path, ...i.path].join("."),
+            suggestion: "Check the operation fields and units.",
+          })),
+        };
+      }
+      const op = parsed.data;
+      const matches = project.timelines.filter((t) =>
+        "timelineId" in op
+          ? t.id === op.timelineId
+          : t.tracks.some((track) => track.id === op.trackId),
+      );
+      const timeline = matches[0];
+      if (!timeline || matches.length !== 1)
+        fail("UNKNOWN_TARGET", "Missing or ambiguous timeline or track.");
+      const timelineId = timeline.id;
+      function checkTrack(track: Track) {
+        if (
+          isLocked(project, track.target) ||
+          (track.stagger &&
+            staggerChildren(project, track.target).some((child) => isLocked(project, child)))
+        )
+          fail(
+            "LOCKED_LAYER",
+            "Track " + track.id + " affects a locked layer.",
+            "Unlock the layer or exclude the track.",
+            { timelineId, trackId: track.id },
+          );
+      }
+      function record(field: string, before: unknown, after: unknown, track?: Track) {
+        if (canonicalJson(before) !== canonicalJson(after))
+          changes.push({
+            timelineId,
+            ...(track && { trackId: track.id }),
+            path: field,
+            before: before ?? null,
+            after,
+          });
+      }
+      if (op.op === "setTrigger") {
+        for (const track of timeline.tracks) checkTrack(track);
+        record("trigger", timeline.trigger, op.trigger);
+        timeline.trigger = op.trigger;
+        continue;
+      }
+      if (op.op !== "scaleTime") {
+        const tracks = timeline.tracks.filter((t) => t.id === op.trackId);
+        const track = tracks[0];
+        if (!track || tracks.length !== 1) fail("UNKNOWN_TARGET", "Missing or ambiguous track.");
+        checkTrack(track);
+        const key = track.keyframes.find((k) => k.t === op.atMs);
+        if (!key) fail("UNKNOWN_KEY", "No key at " + op.atMs + " ms on " + track.id);
+        const field = "keyframes[" + key.t + "]";
+        if (op.op === "setEase") {
+          record(field + ".ease", key.ease, op.ease, track);
+          key.ease = op.ease;
+        } else {
+          if (!["x", "y", "scale", "rotate"].includes(track.property))
+            fail("INVALID_PROPERTY", "Expected an x, y, scale or rotate track.");
+          record(field + ".v", key.v, op.value, track);
+          key.v = op.value;
+        }
+        continue;
+      }
+      const selected = new Set(op.keys?.map((k) => k.trackId + ":" + k.t));
+      const anchor = op.keys ? op.keys.reduce((a, k) => Math.min(a, k.t), Infinity) : 0;
+      const scale = (t: number) => {
+        const next = anchor + Math.round((t - anchor) * op.factor);
+        if (next < 0 || !Number.isSafeInteger(next))
+          fail(
+            "INVALID_TIME",
+            "The resulting time is outside the supported range.",
+            "Reduce the factor or keep marker times.",
+          );
+        return next;
+      };
+      for (const track of timeline.tracks) {
+        const keys = track.keyframes.filter((k) => !op.keys || selected.has(track.id + ":" + k.t));
+        if (!keys.length) continue;
+        checkTrack(track);
+        for (const key of keys) {
+          const old = key.t;
+          selected.delete(track.id + ":" + old);
+          key.t = scale(old);
+          record("keyframes[" + old + "].t", old, key.t, track);
+        }
+        for (let i = 1; i < track.keyframes.length; i++) {
+          const prev = track.keyframes[i - 1]!.t;
+          const next = track.keyframes[i]!.t;
+          if (prev >= next)
+            fail(
+              "KEY_COLLISION",
+              "Keys on " + track.id + " collide or cross at " + prev + " and " + next + " ms.",
+              "Increase spacing or include the adjacent key.",
+              { timelineId, trackId: track.id },
+            );
+        }
+        if (track.stagger && (op.stagger ?? (op.keys ? "keep" : "scale")) === "scale") {
+          const each = Math.round(track.stagger.each * op.factor);
+          record("stagger.each", track.stagger.each, each, track);
+          track.stagger.each = each;
+        }
+      }
+      if (
+        selected.size ||
+        (op.keys && new Set(op.keys.map((k) => k.trackId + ":" + k.t)).size !== op.keys.length)
+      )
+        fail("UNKNOWN_KEY", "Selection includes missing or duplicate keys.");
+      if ((op.markers ?? (op.keys ? "keep" : "scale")) === "scale")
+        for (const marker of timeline.markers) {
+          const t = scale(marker.t);
+          record("markers[" + marker.id + "].t", marker.t, t);
+          marker.t = t;
+        }
+      if (timeline.trigger.type === "scroll" || timeline.trigger.type === "pin")
+        warnings.push("Retiming changes key times but keeps the scroll distance.");
+    }
+    const result = ProjectSchema.safeParse(project);
+    if (!result.success)
+      return {
+        ok: false,
+        issues: result.error.issues.map((i) => ({
+          code: "INVALID_PROJECT",
+          path: i.path.join("."),
+          message: i.message,
+          suggestion: "Correct the operation and preview again.",
+        })),
+      };
+    for (const timeline of result.data.timelines)
+      if (timelineDuration(timeline, result.data) > Number.MAX_SAFE_INTEGER)
+        failDuration(timeline.id);
+    return { ok: true, project: result.data, changes, warnings };
+  } catch (error) {
+    if (error instanceof InvalidEdit) return { ok: false, issues: [error.issue] };
+    throw error;
+  }
+}
+function failDuration(timelineId: string): never {
+  throw new InvalidEdit({
+    code: "INVALID_TIME",
+    timelineId,
+    path: "tracks",
+    message: "Playback duration is too large.",
+    suggestion: "Reduce the factor.",
+  });
+}
