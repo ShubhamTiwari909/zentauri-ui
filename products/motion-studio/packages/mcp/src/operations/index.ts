@@ -1,0 +1,118 @@
+import { createHash } from "node:crypto";
+import { canonicalJson, OperationSchema, planOperations } from "@motion-studio/core";
+import {
+  analyzeExport,
+  DEFAULT_EXPORT_OPTIONS,
+  EXPORT_TARGETS,
+  targetId,
+} from "@motion-studio/exporters";
+import { z } from "zod";
+import { report, validate } from "../validate";
+import { toDraft, type Workspace } from "../workspace";
+
+export const batchSchema = z.strictObject({
+  version: z.literal(1),
+  projectId: z.string(),
+  baseRevision: z.number().int().nonnegative(),
+  requestId: z.string().min(1).max(128),
+  dryRun: z.boolean().default(true),
+  candidateDigest: z.string().optional(),
+  operations: z.array(OperationSchema).min(1).max(100),
+  target: z.string().optional(),
+  noScript: z.boolean().default(false),
+});
+type Batch = z.infer<typeof batchSchema>;
+type Response = Record<string, unknown>;
+const digest = (data: unknown) => createHash("sha256").update(canonicalJson(data)).digest("hex");
+const error = (
+  code: string,
+  message: string,
+  suggestion = "Read get_project with includeRevision and preview again.",
+) => ({ ok: false, issues: [{ code, message, suggestion }] });
+type Cached = { at: number; hash: string; preview?: string; result: Response };
+type Entry = ReturnType<Workspace["get"]>;
+/** One cache per open entry. Closing and reopening the same ID starts a new session. */
+const requests = new WeakMap<Entry, Map<string, Cached>>();
+
+/** Synchronous compare-and-swap. No yield between the revision check and replacement. */
+export function applyBatch(workspace: Workspace, args: Batch): Response {
+  const { projectId, requestId, dryRun, baseRevision, operations } = args;
+  const entry = workspace.get(projectId);
+  const cache = requests.get(entry) ?? new Map<string, Cached>();
+  requests.set(entry, cache);
+  const now = Date.now();
+  for (const [id, request] of cache) if (now - request.at >= 15 * 60_000) cache.delete(id);
+  const hash = digest(args);
+  const previous = cache.get(requestId);
+  if (previous)
+    return previous.hash === hash
+      ? previous.result
+      : error(
+          "REQUEST_CONFLICT",
+          "This request ID already identifies another operation.",
+          "Use a new request ID.",
+        );
+  if (entry.revision !== baseRevision)
+    return error("STALE_REVISION", "The project has changed since the supplied revision.");
+  const validation = validate(entry.draft);
+  if (!validation.ok)
+    return {
+      ...error(
+        "INVALID_DRAFT",
+        "Repair the draft before applying operations.",
+        "Use validate_project and the draft editing tools.",
+      ),
+      validation: report(validation),
+    };
+  const candidate = planOperations(validation.project, operations);
+  if (!candidate.ok) return candidate;
+  const candidateDigest = digest(candidate.project);
+  const preview = digest({
+    baseRevision,
+    operations,
+    target: args.target,
+    noScript: args.noScript,
+    candidateDigest,
+  });
+  if (!dryRun) {
+    if (args.candidateDigest !== candidateDigest)
+      return error("DIGEST_MISMATCH", "The proposed project differs from the reviewed digest.");
+    if (![...cache.values()].some((item) => item.preview === preview))
+      return error(
+        "PREVIEW_EXPIRED",
+        "No matching preview in this session. Reopen and compare the document before retrying.",
+      );
+  }
+  const options =
+    args.target === undefined
+      ? args.noScript
+        ? DEFAULT_EXPORT_OPTIONS
+        : undefined
+      : EXPORT_TARGETS.find((t) => targetId(t) === args.target);
+  if (args.target !== undefined && !options)
+    return error(
+      "UNKNOWN_TARGET",
+      "Unknown export target.",
+      "Read get_reference with topic exports.",
+    );
+  const analysis = options
+    ? analyzeExport(candidate.project, options, { noScript: args.noScript })
+    : undefined;
+  const summary = report(validate(candidate.project));
+  if (!dryRun && candidate.changes.length) workspace.replace(projectId, toDraft(candidate.project));
+  const result = {
+    ok: true,
+    projectId,
+    requestId,
+    dryRun,
+    revision: entry.revision,
+    candidateDigest,
+    changes: candidate.changes,
+    warnings: candidate.warnings,
+    validation: summary,
+    ...(analysis && { analysis }),
+  };
+  cache.set(requestId, { at: now, hash, result, ...(dryRun && { preview }) });
+  if (cache.size > 64) cache.delete(cache.keys().next().value!);
+  return result;
+}

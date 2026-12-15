@@ -2444,4 +2444,100 @@ export declare function withoutHidden(input: Project): {
   project: Project;
   leftOut: LeftOut;
 };
-export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };
+export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  op: z.ZodLiteral<"scaleTime">;
+  timelineId: z.ZodString;
+  factor: z.ZodNumber;
+  keys: z.ZodOptional<z.ZodArray<z.ZodObject<{
+    trackId: z.ZodString;
+    t: z.ZodNumber;
+  }, z.core.$strict>>>;
+  markers: z.ZodOptional<z.ZodEnum<{
+    scale: "scale";
+    keep: "keep";
+  }>>;
+  stagger: z.ZodOptional<z.ZodEnum<{
+    scale: "scale";
+    keep: "keep";
+  }>>;
+}, z.core.$strict>, z.ZodObject<{
+  ease: z.ZodUnion<readonly [z.ZodEnum<{
+    linear: "linear";
+    easeIn: "easeIn";
+    easeOut: "easeOut";
+    easeInOut: "easeInOut";
+  }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+    type: z.ZodLiteral<"spring">;
+    stiffness: z.ZodNumber;
+    damping: z.ZodNumber;
+    mass: z.ZodNumber;
+  }, z.core.$strict>]>;
+  trackId: z.ZodString;
+  atMs: z.ZodNumber;
+  op: z.ZodLiteral<"setEase">;
+}, z.core.$strict>, z.ZodObject<{
+  value: z.ZodNumber;
+  trackId: z.ZodString;
+  atMs: z.ZodNumber;
+  op: z.ZodLiteral<"setTransform">;
+}, z.core.$strict>, z.ZodObject<{
+  op: z.ZodLiteral<"setTrigger">;
+  timelineId: z.ZodString;
+  trigger: z.ZodDiscriminatedUnion<[z.ZodObject<{
+    type: z.ZodLiteral<"load">;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"hover">;
+    target: z.ZodString;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"click">;
+    target: z.ZodString;
+    action: z.ZodDefault<z.ZodEnum<{
+      toggle: "toggle";
+      restart: "restart";
+    }>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"scroll">;
+    target: z.ZodString;
+    start: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    end: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"view">;
+    target: z.ZodString;
+    inset: z.ZodDefault<z.ZodNumber>;
+    once: z.ZodDefault<z.ZodBoolean>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"pin">;
+    length: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>], "type">;
+}, z.core.$strict>], "op">;
+type Operation = z.infer<typeof OperationSchema>;
+type OperationChange = {
+  timelineId: string;
+  trackId?: string;
+  path: string;
+  before: unknown;
+  after: unknown;
+};
+type OperationIssue = {
+  code: string;
+  message: string;
+  path: string;
+  suggestion: string;
+  timelineId?: string;
+  trackId?: string;
+};
+type Result = {
+  ok: true;
+  project: Project;
+  changes: OperationChange[];
+  warnings: string[];
+} | {
+  ok: false;
+  issues: OperationIssue[];
+};
+type OperationHandler = (draft: Project, operation: Readonly<Record<string, unknown>>, changes: OperationChange[]) => OperationIssue | undefined;
+/** Stable JSON for the UTF-8 SHA-256 digest used by clients. Array order is significant. */
+export declare function canonicalJson(value: unknown): string;
+/** Plan on an isolated copy. Extension handlers are trusted local code, never project data. */
+export declare function planOperations(input: Project, operations: readonly unknown[], handlers?: ReadonlyMap<string, OperationHandler>): Result;
+export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };

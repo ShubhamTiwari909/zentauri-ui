@@ -1,3 +1,4 @@
+import { Retime } from "./retime/Retime";
 import type { Project, Timeline, Trigger } from "@motion-studio/core";
 import { Trash2 } from "lucide-react";
 import { timelineLabel } from "../lib/project";
@@ -133,6 +134,7 @@ export function TimelineStrip({
             );
           })}
         </div>
+        {active && <Retime project={project} timeline={active} />}
       </div>
       {active && active.trigger.type !== "load" && (
         <TriggerRow project={project} timeline={active} trigger={active.trigger} />

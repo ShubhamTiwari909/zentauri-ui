@@ -107,3 +107,12 @@ export {
 export { ALONG_STEP_MS, bakeAlong, bakeAlongTrack, pathInFrame } from "./path-follow";
 export { isHidden, isLocked, withoutHidden, type LeftOut } from "./visibility";
 export { flattenPath, measure, pointAlong, type MeasuredPath, type Point } from "./path-geometry";
+export {
+  canonicalJson,
+  OperationSchema,
+  planOperations,
+  type Operation,
+  type OperationChange,
+  type OperationHandler,
+  type OperationIssue,
+} from "./operations";

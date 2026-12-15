@@ -1,4 +1,4 @@
-import { SCHEMA_VERSION } from "@motion-studio/core";
+import { canonicalJson, SCHEMA_VERSION } from "@motion-studio/core";
 
 /**
  * The projects a session is working on. A draft is kept as plain JSON, not as a parsed Project,
@@ -51,21 +51,26 @@ const slugify = (text: string) =>
   text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/^-|-$/g, "")
     .replace(/^(?=[0-9])/, "p-") || "project";
 
-type Entry = { draft: Draft; file?: string };
+type Entry = { draft: Draft; revision: number; file?: string; fileDigest?: string };
 
 /** The session's open projects, by a project id the tools pass around. */
 export class Workspace {
   private readonly projects = new Map<string, Entry>();
 
   /** Open a draft under a fresh id made from `name`, and return the id. */
-  open(draft: Draft, name: string, file?: string): string {
+  open(draft: Draft, name: string, file?: string, fileDigest?: string): string {
     const base = slugify(name);
     let id = base;
     for (let n = 2; this.projects.has(id); n++) id = `${base}-${n}`;
-    this.projects.set(id, { draft, ...(file !== undefined && { file }) });
+    this.projects.set(id, {
+      draft,
+      revision: 0,
+      ...(fileDigest && { fileDigest }),
+      ...(file !== undefined && { file }),
+    });
     return id;
   }
 
@@ -81,11 +86,14 @@ export class Workspace {
   }
 
   replace(id: string, draft: Draft) {
-    this.get(id).draft = draft;
+    const entry = this.get(id);
+    if (canonicalJson(entry.draft) === canonicalJson(draft)) return;
+    entry.draft = draft;
+    entry.revision++;
   }
 
-  setFile(id: string, file: string) {
-    this.get(id).file = file;
+  setFile(id: string, file: string, fileDigest: string) {
+    Object.assign(this.get(id), { file, fileDigest });
   }
 
   close(id: string): boolean {

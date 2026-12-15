@@ -29,3 +29,9 @@ const frame = sampleProject(result.project, 400);
 `loadProject` reads every schema version up to its own, so files saved by older editors keep opening. A file from a newer editor is reported as too new.
 
 ESM only, with types included. The documentation's Packages guide covers all three packages, and its Project file reference covers the schema.
+
+## Plan animation edits
+
+`planOperations(project, operations)` applies a batch to a copy of a validated Project. Check `ok` before using the candidate. Success returns project, changes and warnings. Failure returns issues. Use `OperationSchema` for supported command shapes and `canonicalJson` when calculating a digest of the normalized result. Key paths use the key's original time within each operation. Subsequent operations address the updated draft.
+
+A trusted caller can supply a third argument, a read-only map from additional operation names to handlers. Each handler validates its own record, updates the draft, records changes and returns an issue on failure. Built-in operation names cannot be overridden. The entire draft passes through ProjectSchema before it can be committed. Never load executable handlers from a project or pack.

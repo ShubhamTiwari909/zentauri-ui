@@ -332,3 +332,60 @@ export function TryCanvas({ project }: { project: Project }) {
     </section>
   );
 }
+
+const passive: Handlers = { hover: new Map(), click: new Map() };
+
+/** The same artboard as Try mode with an independent clock and no input handlers. */
+export function PreviewFrame({
+  project,
+  time,
+  active,
+}: {
+  project: Project;
+  time: number;
+  active: string;
+}) {
+  const resolved = useMemo(() => resolveForPlayback(withoutHidden(project).project), [project]);
+  const sampled = sampleProject(resolved, time, { active });
+  const { width, height } = project.project;
+  const host = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(0);
+  useLayoutEffect(() => {
+    const node = host.current!;
+    const fit = () => setZoom(Math.min(node.clientWidth / width, node.clientHeight / height));
+    const observer = new ResizeObserver(fit);
+    observer.observe(node);
+    fit();
+    return () => observer.disconnect();
+  }, [width, height]);
+  return (
+    <div
+      ref={host}
+      className="grid h-full min-h-0 place-items-center overflow-hidden bg-raised"
+      aria-hidden
+    >
+      <div style={{ width: width * zoom, height: height * zoom }}>
+        <div
+          className="relative origin-top-left overflow-hidden bg-white"
+          style={{
+            width,
+            height,
+            transform: `scale(${zoom})`,
+            fontFamily: RENDER_DEFAULTS.fontFamily,
+            lineHeight: RENDER_DEFAULTS.lineHeight,
+          }}
+        >
+          {childrenOf(resolved, undefined).map((element) => (
+            <TryNode
+              key={element.id}
+              project={resolved}
+              element={element}
+              sampled={sampled}
+              handlers={passive}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -213,3 +213,11 @@ describe("the workspace", () => {
     expect(() => workspace.get("missing")).toThrow(/Open projects: hero-entrance/);
   });
 });
+
+it("collapses long separators and trims both ends of project IDs", () => {
+  const workspace = new Workspace();
+  const draft = newDraft("Demo", 800, 450);
+  const run = "-".repeat(100_000);
+  expect(workspace.open(draft, run + "2" + run + "Cards" + run)).toBe("p-2-cards");
+  expect(workspace.open(draft, run)).toBe("project");
+});

@@ -186,3 +186,43 @@ it("writes separately requested image bytes and reports their paths", async () =
   expect(result.written).toContain(path);
   expect((await readFile(path)).length).toBe(image.bytes);
 });
+
+it("replays a lost commit response, then a fresh session sees the saved timing exactly once", async () => {
+  const { projectId } = await call("get_sample", { id: "hero-entrance", open: true });
+  const { revision } = await call("get_project", { projectId, includeRevision: true });
+  const args = {
+    projectId,
+    version: 1,
+    baseRevision: revision,
+    operations: [{ op: "scaleTime", timelineId: "intro", factor: 1.5 }],
+  };
+  const { candidateDigest } = await call("apply_operations", { ...args, requestId: "preview" });
+  const commit = { ...args, dryRun: false, requestId: "commit", candidateDigest };
+  await call("apply_operations", commit);
+  expect(await call("apply_operations", commit)).toMatchObject({
+    ok: true,
+    revision: 1,
+    candidateDigest,
+  });
+  const { file } = await call("save_project_file", { projectId, path: "retimed" });
+  const fresh = new Client({ name: "recovery", version: "0.0.0" });
+  await fresh.connect(
+    new StdioClientTransport({
+      command: process.execPath,
+      args: [join(buildDir, "cli.js"), "--dir", workDir],
+      cwd: tmpdir(),
+      stderr: "ignore",
+    }),
+  );
+  try {
+    const opened = (await fresh.callTool({
+      name: "open_project_file",
+      arguments: { path: file },
+    })) as CallToolResult;
+    const part = opened.content[0]!;
+    if (part.type !== "text") throw Error("Missing project response");
+    expect(JSON.parse(part.text).validation.summary.loadDurationMs).toBe(2400);
+  } finally {
+    await fresh.close();
+  }
+});

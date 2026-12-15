@@ -16,7 +16,7 @@ import packageJson from "../package.json" with { type: "json" };
 import {
   FileError,
   projectPath,
-  readProjectFile,
+  readDocument,
   resolvePath,
   writeBundle,
   writeProjectFile,
@@ -29,6 +29,7 @@ import {
   SCHEMA_SUMMARY,
 } from "./reference";
 import { getSample, listSamples, SAMPLE_IDS, TOUR_IDS } from "./samples";
+import { applyBatch, batchSchema } from "./operations";
 import { report, validate } from "./validate";
 import {
   addElement,
@@ -91,6 +92,7 @@ class DeliveryError extends Error {
 
 const INSTRUCTIONS = `${BRAND.name} designs web animation as a JSON project (${BRAND.projectFileExtension}) and exports it as code for many stacks.
 Check validate_project with target and optional noScript before export_project. Review approximations before supplying acceptReview.
+For atomic edits, call get_project with includeRevision, preview apply_operations with dryRun true, then commit the identical batch with a fresh requestId, dryRun false and the returned candidateDigest.
 Workflow: read get_reference (start with "overview" and "guidance"), look at a sample or the feature tour (list_samples, get_sample), create_project, add elements, timelines, tracks and keyframes, validate_project and fix every issue it reports, then save_project_file for the editor and export_project for code.
 Edits work on open projects by projectId and may leave a project invalid between steps: every edit returns the validation, with the schema's messages verbatim.`;
 
@@ -109,7 +111,9 @@ const failure = (message: string): CallToolResult => ({
 async function run(body: () => unknown): Promise<CallToolResult> {
   try {
     const value = await body();
-    return typeof value === "object" && value !== null && "analysis" in value
+    return typeof value === "object" &&
+      value !== null &&
+      ("analysis" in value || "candidateDigest" in value || "revision" in value)
       ? { ...text(value), structuredContent: value as Record<string, unknown> }
       : text(value);
   } catch (error) {
@@ -142,6 +146,7 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     { instructions: INSTRUCTIONS },
   );
   const workspace = new Workspace();
+  const saving = new Set<string>();
 
   /** Apply an edit to an open project and report it with the project's validation. */
   const editProject = (id: string, change: (draft: Draft) => string) =>
@@ -244,10 +249,37 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "Get a project",
       description: "An open project's whole document, as it stands (it may be invalid mid-edit).",
-      inputSchema: { projectId },
+      inputSchema: {
+        projectId,
+        includeRevision: z
+          .boolean()
+          .default(false)
+          .describe("Return {project,revision} for use with apply_operations."),
+      },
       annotations: read,
     },
-    ({ projectId: id }) => run(() => workspace.get(id).draft),
+    ({ projectId: id, includeRevision }) =>
+      run(() => {
+        const { draft, revision } = workspace.get(id);
+        return includeRevision ? { project: draft, revision } : draft;
+      }),
+  );
+
+  server.registerTool(
+    "apply_operations",
+    {
+      title: "Preview or commit an atomic animation edit",
+      description:
+        "Use get_project with includeRevision first. Preview scaleTime (optional keys, markers and stagger policy), setEase (including springs), setTransform or setTrigger. Supply target for export diagnostics. Commit the same operations and baseRevision using a fresh requestId, dryRun false and candidateDigest. Retry with the same commit requestId. Does not save a file.",
+      inputSchema: batchSchema,
+      annotations: edit,
+    },
+    (args) =>
+      run(() => {
+        const result = applyBatch(workspace, args);
+        if (!result.ok) throw new DeliveryError(result);
+        return result;
+      }),
   );
 
   server.registerTool(
@@ -490,7 +522,7 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     ({ path }) =>
       run(async () => {
         const file = await resolvePath(cwd, path);
-        const doc = await readProjectFile(file);
+        const { doc, fileDigest } = await readDocument(file);
         if (
           !doc ||
           typeof doc !== "object" ||
@@ -504,7 +536,7 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
         const draft = toDraft(validation.ok ? validation.project : doc);
         const name = typeof draft.project?.name === "string" ? draft.project.name : "project";
         return {
-          projectId: workspace.open(draft, name, file),
+          projectId: workspace.open(draft, name, file, fileDigest),
           file,
           validation: report(validation),
         };
@@ -519,18 +551,27 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
       inputSchema: {
         projectId,
         path: z.string().optional(),
+        includeRevision: z
+          .boolean()
+          .default(false)
+          .describe("Report the revision written and whether it is still current."),
         overwrite: z.boolean().default(false),
       },
       annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
     },
-    ({ projectId: id, path, overwrite }) =>
+    ({ projectId: id, path, overwrite, includeRevision }) =>
       run(async () => {
         const entry = workspace.get(id);
+        const revision = entry.revision;
         if (path === undefined && entry.file === undefined) {
           throw new EditError("This project has no file yet: pass a path.");
         }
         const file =
           path === undefined ? await resolvePath(cwd, entry.file!) : await projectPath(cwd, path);
+        if (workspace.get(id) !== entry || revision !== entry.revision)
+          throw new EditError("STALE_REVISION: Recheck the document before saving.");
+        if (saving.has(file))
+          throw new FileError("SAVE_IN_PROGRESS: Wait for the current save before retrying.");
         const validation = validate(entry.draft);
         if (!validation.ok) {
           throw new EditError(
@@ -545,11 +586,21 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
             ),
           );
         }
-        await writeProjectFile(file, validation.project, {
-          overwrite: overwrite || file === entry.file,
-        });
-        workspace.setFile(id, file);
-        return { saved: true, file };
+        saving.add(file);
+        try {
+          const fileDigest = await writeProjectFile(file, validation.project, {
+            expectedDigest: file === entry.file ? entry.fileDigest : undefined,
+            overwrite: overwrite || file === entry.file,
+          });
+          if (workspace.get(id) === entry) workspace.setFile(id, file, fileDigest);
+          return {
+            saved: true,
+            file,
+            ...(includeRevision && { revision, current: revision === entry.revision }),
+          };
+        } finally {
+          saving.delete(file);
+        }
       }),
   );
 
