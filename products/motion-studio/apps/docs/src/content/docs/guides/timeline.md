@@ -72,3 +72,15 @@ Play and pause with Space or the Play button, scrub by dragging the playhead, lo
 - **GSAP** and **Motion:** the real engines, playing the same project as an export would.
 
 The engines are tested against the reference on every sample, so all three match.
+
+## Retime an animation
+
+Choose **Retime** at the right of the timeline tabs. Enter a duration in milliseconds, drag the end handle or select a multiplier. For example, 1.5× stretches a 600 ms reveal to 900 ms. The start stays fixed.
+
+- With no keys selected, timing scales from zero. Marker times and stagger delays scale by default.
+- To retime a selection, select keys at two or more different times, even across tracks. Timing scales from the earliest selected key. Marker times and stagger delays stay unchanged unless you select their checkboxes.
+- Check **Playback** for the actual end including stagger. Expand **Review timing** to inspect changes. Locked tracks and collisions must be resolved before applying.
+
+Scrub the preview, then switch between **Original** and **Preview**. Both use the same clock time by default. Enable **Match progress** to compare the same percentage of each animation. A scroll trigger keeps its scroll distance.
+
+**Apply timing** records one undo step. **Cancel** or Escape discards the preview. To keep a separate copy of the original, expand **Checkpoints** before applying and choose **Save checkpoint**. **Open copy** restores a checkpoint as a new document. Checkpoints stay in this browser and retain up to ten snapshots within 16 MiB across projects. Download a project file for a permanent backup.

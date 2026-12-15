@@ -46,6 +46,7 @@ describe("the server", () => {
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual(
       [
+        "apply_operations",
         "add_element",
         "add_timeline",
         "add_track",
@@ -402,5 +403,129 @@ it("binds approximation approval to the reviewed project and target", async () =
     expect(changed.value.reviewToken).not.toBe(reviewToken);
   } finally {
     spy.mockRestore();
+  }
+});
+
+describe("atomic operations", () => {
+  const projectId = "hero-entrance";
+  const batch = {
+    projectId,
+    version: 1,
+    requestId: "preview",
+    baseRevision: 0,
+    operations: [{ op: "scaleTime", timelineId: "intro", factor: 1.5 }],
+    target: "react-css-motion-js",
+    noScript: true,
+  };
+  beforeEach(async () => {
+    await call("get_sample", { id: projectId, open: true });
+  });
+  it("serializes competing commits, replays retries and rejects reused IDs", async () => {
+    const { value: preview } = await call("apply_operations", batch);
+    expect(preview).toMatchObject({ ok: true, revision: 0, analysis: { decision: "block" } });
+    expect((await call("get_project", { projectId, includeRevision: true })).value.revision).toBe(
+      0,
+    );
+    const commit = {
+      ...batch,
+      dryRun: false,
+      candidateDigest: preview.candidateDigest,
+      requestId: "commit",
+    };
+    expect(
+      (await call("apply_operations", { ...commit, requestId: "preview" })).value.issues[0].code,
+    ).toBe("REQUEST_CONFLICT");
+    const results = await Promise.all(
+      ["commit", "other"].map((requestId) => call("apply_operations", { ...commit, requestId })),
+    );
+    const success = results.find((r) => !r.isError)!;
+    expect(success.value.revision).toBe(1);
+    expect(results.find((r) => r.isError)?.value.issues[0].code).toBe("STALE_REVISION");
+    expect(
+      await call("apply_operations", { ...commit, requestId: success.value.requestId }),
+    ).toEqual(success);
+    expect((await call("get_project", { projectId, includeRevision: true })).value.revision).toBe(
+      1,
+    );
+  });
+  it("rejects tampering, legacy-tool races and invalid drafts", async () => {
+    const {
+      value: { candidateDigest },
+    } = await call("apply_operations", batch);
+    const commit = { ...batch, candidateDigest, dryRun: false, requestId: "commit" };
+    expect(
+      (await call("apply_operations", { ...commit, candidateDigest: "other" })).value.issues[0]
+        .code,
+    ).toBe("DIGEST_MISMATCH");
+    await call("update_element", { projectId, elementId: "orb", changes: { name: "" } });
+    expect((await call("apply_operations", commit)).value.issues[0].code).toBe("STALE_REVISION");
+    expect(
+      (await call("apply_operations", { ...batch, baseRevision: 1, requestId: "repair" })).value
+        .issues[0].code,
+    ).toBe("INVALID_DRAFT");
+  });
+  it("requires a new preview after the session closes", async () => {
+    const {
+      value: { candidateDigest },
+    } = await call("apply_operations", batch);
+    await call("close_project", { projectId });
+    await call("get_sample", { id: projectId, open: true });
+    const retry = await call("apply_operations", {
+      ...batch,
+      candidateDigest,
+      requestId: "commit",
+      dryRun: false,
+    });
+    expect(retry.value.issues[0].code).toBe("PREVIEW_EXPIRED");
+  });
+  it("protects external file edits including whitespace and permits saving a copy", async () => {
+    const {
+      value: { file },
+    } = await call("save_project_file", { projectId, path: "external" });
+    const { value: opened } = await call("open_project_file", { path: file });
+    const changed = (await readFile(file, "utf8")) + " ";
+    await writeFile(file, changed);
+    const conflict = await call("save_project_file", {
+      projectId: opened.projectId,
+      overwrite: true,
+    });
+    expect(conflict).toMatchObject({
+      isError: true,
+      value: expect.stringContaining("FILE_CHANGED"),
+    });
+    expect(await readFile(file, "utf8")).toBe(changed);
+    expect(
+      (await call("save_project_file", { projectId: opened.projectId, path: "recovered" })).value
+        .saved,
+    ).toBe(true);
+  });
+});
+
+it("expires old previews and keeps the same revision for no-op legacy writes", async () => {
+  const {
+    value: { projectId },
+  } = await call("get_sample", { id: "hero-entrance", open: true });
+  const args = {
+    projectId,
+    version: 1,
+    baseRevision: 0,
+    operations: [{ op: "scaleTime", timelineId: "intro", factor: 1.5 }],
+  };
+  const preview = await call("apply_operations", { ...args, requestId: "review" });
+  const { value: project } = await call("get_project", { projectId });
+  await call("set_project", { projectId, project });
+  expect((await call("get_project", { projectId, includeRevision: true })).value.revision).toBe(0);
+  const future = Date.now() + 16 * 60_000;
+  const clock = vi.spyOn(Date, "now").mockReturnValue(future);
+  try {
+    const expired = await call("apply_operations", {
+      ...args,
+      dryRun: false,
+      candidateDigest: preview.value.candidateDigest,
+      requestId: "apply",
+    });
+    expect(expired.value.issues[0].code).toBe("PREVIEW_EXPIRED");
+  } finally {
+    clock.mockRestore();
   }
 });

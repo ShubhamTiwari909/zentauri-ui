@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   chmod,
   lstat,
@@ -61,25 +62,30 @@ export function projectPath(cwd: string, path: string): Promise<string> {
 
 /** Read a project file as JSON. Validation is the caller's: an invalid file still opens. */
 export async function readProjectFile(path: string): Promise<unknown> {
+  return (await readDocument(path)).doc;
+}
+
+const digest = (data: string | Buffer) => createHash("sha256").update(data).digest("hex");
+export async function readDocument(path: string): Promise<{ doc: unknown; fileDigest: string }> {
   const info = await fileInfo(path);
   if (info && info.size > 32 * 1024 * 1024)
     throw new FileError("Project exceeds the 32 MiB read limit.");
   if (!info?.isFile()) throw new FileError(`${path} is not a regular file.`);
-  let text: string;
+  let text: Buffer;
   try {
-    text = await readFile(path, "utf8");
+    text = await readFile(path);
   } catch (error) {
     throw new FileError(`Couldn't read ${path}: ${(error as Error).message}`);
   }
   try {
-    return JSON.parse(text) as unknown;
+    return { doc: JSON.parse(text.toString("utf8")), fileDigest: digest(text) };
   } catch (error) {
     throw new FileError(`${path} isn't JSON: ${(error as Error).message}`);
   }
 }
 
 /** Create new files exclusively, and replace existing files without following the final link. */
-async function writeText(path: string, text: string, overwrite: boolean) {
+async function writeText(path: string, text: string, overwrite: boolean, expectedDigest?: string) {
   await mkdir(dirname(path), { recursive: true });
   if (!overwrite) {
     try {
@@ -97,6 +103,13 @@ async function writeText(path: string, text: string, overwrite: boolean) {
     const info = await fileInfo(path);
     if (info && !info.isFile()) throw new FileError(`${path} is not a regular file.`);
     await writeFile(file, text, info ? { mode: info.mode & 0o777 } : undefined);
+    if (
+      expectedDigest &&
+      (!info || info.size > 32 * 1024 * 1024 || digest(await readFile(path)) !== expectedDigest)
+    )
+      throw new FileError(
+        "FILE_CHANGED: This file changed on disk. Save to a new path or reopen and compare it.",
+      );
     await rename(file, path);
   } finally {
     await rm(temporary, { recursive: true, force: true });
@@ -107,9 +120,11 @@ async function writeText(path: string, text: string, overwrite: boolean) {
 export async function writeProjectFile(
   path: string,
   project: Project,
-  { overwrite }: { overwrite: boolean },
-): Promise<void> {
-  await writeText(path, `${JSON.stringify(project, null, 2)}\n`, overwrite);
+  { overwrite, expectedDigest }: { overwrite: boolean; expectedDigest?: string | undefined },
+): Promise<string> {
+  const text = JSON.stringify(project, null, 2) + "\n";
+  await writeText(path, text, overwrite, expectedDigest);
+  return digest(text);
 }
 
 /** Write an export's files under `dir`, refusing a folder that already has files in it. */

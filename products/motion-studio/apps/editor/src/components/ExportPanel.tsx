@@ -1,6 +1,6 @@
+import { loadExportOptions, OPTIONS_KEY } from "../lib/export-options";
 import type { Project } from "@motion-studio/core";
 import {
-  DEFAULT_EXPORT_OPTIONS,
   EXPORT_TARGETS,
   analyzeExport,
   type ExportReport,
@@ -55,29 +55,6 @@ const LANGUAGES: { id: Language; label: string }[] = [
   { id: "js", label: "JavaScript" },
   { id: "ts", label: "TypeScript" },
 ];
-
-/** The last export choices, remembered on this device (a preference, not part of the project). */
-const OPTIONS_KEY = "motion-studio:export-options";
-function loadOptions(): ExportOptions {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem(OPTIONS_KEY) ?? "null",
-    ) as Partial<ExportOptions> | null;
-    const pick = <T extends string>(list: { id: T }[], value: T | undefined, fallback: T) =>
-      list.some((option) => option.id === value) ? value! : fallback;
-    const framework = pick(FRAMEWORKS, saved?.framework, DEFAULT_EXPORT_OPTIONS.framework);
-    const styling = pick(STYLINGS, saved?.styling, DEFAULT_EXPORT_OPTIONS.styling);
-    return {
-      framework,
-      styling: supports(framework, styling) ? styling : "css",
-      engine: pick(ENGINES, saved?.engine, DEFAULT_EXPORT_OPTIONS.engine),
-      language: pick(LANGUAGES, saved?.language, DEFAULT_EXPORT_OPTIONS.language),
-      images: pick(IMAGES, saved?.images, "embedded"),
-    };
-  } catch {
-    return DEFAULT_EXPORT_OPTIONS;
-  }
-}
 
 function Choice<T extends string>({
   label,
@@ -176,7 +153,7 @@ const spoken = (names: string[]) =>
 export function ExportPanel({ project }: { project: Project }) {
   const setExportOpen = useSessionStore((state) => state.setExportOpen);
   const [result, setResult] = useState<Result | null>(null);
-  const [options, setOptions] = useState<ExportOptions>(loadOptions);
+  const [options, setOptions] = useState<ExportOptions>(loadExportOptions);
   const [active, setActive] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const [noScript, setNoScript] = useState(false);
@@ -372,7 +349,19 @@ export function ExportPanel({ project }: { project: Project }) {
             <code className="font-mono text-ink">npm install {report.install.join(" ")}</code>
           </p>
         )}
-        {blocked && report.omittedIds.length > 0 && <p>Omitted · {spoken(report.omittedIds)}</p>}
+        {blocked && report.omittedIds.length > 0 && (
+          <p>
+            Omitted ·{" "}
+            {spoken(
+              report.omittedIds.map(
+                (id) =>
+                  project.elements.find((el) => el.id === id)?.name ??
+                  project.timelines.find((timeline) => timeline.id === id)?.name ??
+                  id,
+              ),
+            )}
+          </p>
+        )}
         {!!bundle?.imageAssets?.kept.length && (
           <span className="block text-ink-soft">
             Original image sources kept for {spoken(bundle.imageAssets.kept)}. Only supported

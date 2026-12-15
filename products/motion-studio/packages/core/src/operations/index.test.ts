@@ -78,6 +78,7 @@ it("rejects rounding, crossing, bad references and invalid triggers without part
   const original = canonicalJson(source);
   for (const op of [
     { ...scale, factor: 0.0001 },
+    { ...scale, factor: 1e5 },
     { ...scale, factor: 1e25 },
     {
       ...scale,
@@ -126,4 +127,24 @@ it("scales stagger and computes the actual last child end, rejecting out-of-rang
   if (!result.ok) throw Error(JSON.stringify(result.issues));
   expect(timelineDuration(result.project.timelines[0]!, result.project)).toBe(1020);
   expect(planOperations(group, [{ ...scale, factor: 100 }]).ok).toBe(false);
+});
+
+it("validates extension results and never replaces a built-in with caller code", () => {
+  const handlers = new Map([
+    [
+      "move",
+      (draft: typeof source) => {
+        draft.timelines[0]!.tracks[0]!.keyframes[0]!.v = 2;
+        return undefined;
+      },
+    ],
+  ]);
+  expect(planOperations(source, [{ op: "move" }], handlers)).toMatchObject({
+    ok: false,
+    issues: [{ code: "INVALID_PROJECT" }],
+  });
+  expect(source.timelines[0]!.tracks[0]!.keyframes[0]!.v).toBe(0);
+  expect(
+    planOperations(source, [{ ...scale, factor: 0 }], new Map([["scaleTime", () => undefined]])),
+  ).toMatchObject({ ok: false });
 });

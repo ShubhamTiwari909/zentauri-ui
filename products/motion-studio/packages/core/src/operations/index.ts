@@ -71,7 +71,18 @@ export function planOperations(
 ): Result {
   const changes: OperationChange[] = [];
   const warnings: string[] = [];
-  const project = ProjectSchema.parse(input);
+  const baseline = ProjectSchema.safeParse(input);
+  if (!baseline.success)
+    return {
+      ok: false,
+      issues: baseline.error.issues.map((i) => ({
+        code: "INVALID_DRAFT",
+        message: i.message,
+        path: i.path.join("."),
+        suggestion: "Repair the project before planning edits.",
+      })),
+    };
+  const project = baseline.data;
   try {
     for (const [index, raw] of operations.entries()) {
       const path = "operations[" + index + "]";
@@ -174,6 +185,15 @@ export function planOperations(
             "INVALID_TIME",
             "The resulting time is outside the supported range.",
             "Reduce the factor or keep marker times.",
+          );
+        // The editor materializes every frame on the ruler and samples paths every 25 ms.
+        // Keep a mistyped duration from allocating millions of cells. Longer existing
+        // timings can still be shortened or preserved.
+        if (next > 3_600_000 && next > t)
+          fail(
+            "INVALID_TIME",
+            "Retiming would extend a key or marker past one hour.",
+            "Use a shorter duration.",
           );
         return next;
       };
