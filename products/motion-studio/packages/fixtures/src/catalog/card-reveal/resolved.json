@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 7,
+  "project": {
+    "name": "Cards",
+    "width": 600,
+    "height": 400
+  },
+  "elements": [
+    {
+      "id": "one",
+      "name": "one",
+      "frame": {
+        "x": 80,
+        "y": 130,
+        "width": 120,
+        "height": 100
+      },
+      "style": {
+        "backgroundColor": "#2046d9",
+        "borderRadius": 16,
+        "opacity": 0.6
+      },
+      "type": "rect"
+    },
+    {
+      "id": "two",
+      "name": "two",
+      "frame": {
+        "x": 240,
+        "y": 150,
+        "width": 120,
+        "height": 100
+      },
+      "style": {
+        "backgroundColor": "#098d73",
+        "borderRadius": 16,
+        "opacity": 0.7
+      },
+      "type": "rect"
+    },
+    {
+      "id": "three",
+      "name": "three",
+      "frame": {
+        "x": 400,
+        "y": 170,
+        "width": 120,
+        "height": 100
+      },
+      "style": {
+        "backgroundColor": "#d44535",
+        "borderRadius": 16,
+        "opacity": 0.8
+      },
+      "type": "rect"
+    }
+  ],
+  "timelines": [
+    {
+      "id": "studio-card-reveal",
+      "name": "Card reveal",
+      "trigger": {
+        "type": "load"
+      },
+      "tracks": [
+        {
+          "id": "studio-card-reveal-one-y",
+          "target": "one",
+          "property": "y",
+          "keyframes": [
+            {
+              "t": 0,
+              "v": 24,
+              "ease": "easeOut"
+            },
+            {
+              "t": 600,
+              "v": 0
+            }
+          ]
+        },
+        {
+          "id": "studio-card-reveal-one-opacity",
+          "target": "one",
+          "property": "opacity",
+          "keyframes": [
+            {
+              "t": 0,
+              "v": 0,
+              "ease": "easeOut"
+            },
+            {
+              "t": 600,
+              "v": 0.6
+            }
+          ]
+        },
+        {
+          "id": "studio-card-reveal-two-y",
+          "target": "two",
+          "property": "y",
+          "keyframes": [
+            {
+              "t": 80,
+              "v": 24,
+              "ease": "easeOut"
+            },
+            {
+              "t": 680,
+              "v": 0
+            }
+          ]
+        },
+        {
+          "id": "studio-card-reveal-two-opacity",
+          "target": "two",
+          "property": "opacity",
+          "keyframes": [
+            {
+              "t": 80,
+              "v": 0,
+              "ease": "easeOut"
+            },
+            {
+              "t": 680,
+              "v": 0.7
+            }
+          ]
+        },
+        {
+          "id": "studio-card-reveal-three-y",
+          "target": "three",
+          "property": "y",
+          "keyframes": [
+            {
+              "t": 160,
+              "v": 24,
+              "ease": "easeOut"
+            },
+            {
+              "t": 760,
+              "v": 0
+            }
+          ]
+        },
+        {
+          "id": "studio-card-reveal-three-opacity",
+          "target": "three",
+          "property": "opacity",
+          "keyframes": [
+            {
+              "t": 160,
+              "v": 0,
+              "ease": "easeOut"
+            },
+            {
+              "t": 760,
+              "v": 0.8
+            }
+          ]
+        }
+      ],
+      "markers": []
+    }
+  ]
+}

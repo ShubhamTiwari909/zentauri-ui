@@ -1,0 +1,209 @@
+{
+  "recipes": [
+    {
+      "formatVersion": 1,
+      "id": "studio/card-reveal",
+      "version": "1.0.0",
+      "name": "Card reveal",
+      "description": "Fade and slide cards up in binding order.",
+      "category": "Entrance",
+      "tags": [
+        "reveal",
+        "stagger",
+        "cards"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "hero-entrance",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "card",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 600,
+        "eachMs": 80,
+        "distancePx": 24,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 600,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 600,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/hover-lift",
+      "version": "1.0.0",
+      "name": "Hover lift",
+      "description": "Lift a layer on hover and return on leave.",
+      "category": "Interaction",
+      "tags": [
+        "hover",
+        "lift"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "hero-entrance",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "group",
+            "image",
+            "rect",
+            "text",
+            "ellipse"
+          ]
+        }
+      ],
+      "trigger": "hover",
+      "parameters": {
+        "durationMs": 200,
+        "distancePx": 8,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 200,
+              "value": 0,
+              "distance": "subtract"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/word-reveal",
+      "version": "1.0.0",
+      "name": "Word reveal",
+      "description": "Reveal text word by word, preserving spaces and lines.",
+      "category": "Entrance",
+      "tags": [
+        "reveal",
+        "stagger",
+        "text"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "hero-entrance",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "headline",
+          "count": "one",
+          "kinds": [
+            "text"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "split": "word",
+      "parameters": {
+        "durationMs": 400,
+        "eachMs": 80,
+        "distancePx": 12,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 400,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 400,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pack": {
+    "formatVersion": 1,
+    "id": "studio/default",
+    "version": "1.0.0",
+    "tokens": {
+      "fast": {
+        "unit": "ms",
+        "value": 240
+      },
+      "short": {
+        "unit": "px",
+        "value": 12
+      },
+      "smooth": {
+        "unit": "ease",
+        "value": "easeInOut"
+      }
+    }
+  }
+}

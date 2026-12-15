@@ -2540,4 +2540,219 @@ type OperationHandler = (draft: Project, operation: Readonly<Record<string, unkn
 export declare function canonicalJson(value: unknown): string;
 /** Plan on an isolated copy. Extension handlers are trusted local code, never project data. */
 export declare function planOperations(input: Project, operations: readonly unknown[], handlers?: ReadonlyMap<string, OperationHandler>): Result;
+export declare const TokenPackSchema: z.ZodObject<{
+  tokens: z.ZodRecord<z.ZodString, z.ZodDiscriminatedUnion<[z.ZodObject<{
+    unit: z.ZodLiteral<"ms">;
+    value: z.ZodNumber;
+  }, z.core.$strict>, z.ZodObject<{
+    unit: z.ZodLiteral<"px">;
+    value: z.ZodNumber;
+  }, z.core.$strict>, z.ZodObject<{
+    unit: z.ZodLiteral<"ease">;
+    value: z.ZodUnion<readonly [z.ZodEnum<{
+      linear: "linear";
+      easeIn: "easeIn";
+      easeOut: "easeOut";
+      easeInOut: "easeInOut";
+    }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+      type: z.ZodLiteral<"spring">;
+      stiffness: z.ZodNumber;
+      damping: z.ZodNumber;
+      mass: z.ZodNumber;
+    }, z.core.$strict>]>;
+  }, z.core.$strict>], "unit">>;
+  formatVersion: z.ZodLiteral<1>;
+  id: z.ZodString;
+  version: z.ZodString;
+}, z.core.$strict>;
+export type TokenPack = z.infer<typeof TokenPackSchema>;
+export declare const RecipeSchema: z.ZodObject<{
+  name: z.ZodString;
+  description: z.ZodString;
+  category: z.ZodString;
+  tags: z.ZodArray<z.ZodString>;
+  owner: z.ZodString;
+  license: z.ZodString;
+  preview: z.ZodString;
+  dependencies: z.ZodArray<z.ZodNever>;
+  reducedMotion: z.ZodLiteral<"rest">;
+  slots: z.ZodTuple<[z.ZodObject<{
+    name: z.ZodString;
+    count: z.ZodEnum<{
+      one: "one";
+      oneOrMore: "oneOrMore";
+    }>;
+    kinds: z.ZodArray<z.ZodEnum<{
+      path: "path";
+      text: "text";
+      rect: "rect";
+      ellipse: "ellipse";
+      group: "group";
+      image: "image";
+    }>>;
+  }, z.core.$strict>], null>;
+  trigger: z.ZodEnum<{
+    load: "load";
+    hover: "hover";
+  }>;
+  split: z.ZodOptional<z.ZodLiteral<"word">>;
+  parameters: z.ZodObject<{
+    durationMs: z.ZodNumber;
+    eachMs: z.ZodOptional<z.ZodNumber>;
+    distancePx: z.ZodOptional<z.ZodNumber>;
+    ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
+      linear: "linear";
+      easeIn: "easeIn";
+      easeOut: "easeOut";
+      easeInOut: "easeInOut";
+    }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+      type: z.ZodLiteral<"spring">;
+      stiffness: z.ZodNumber;
+      damping: z.ZodNumber;
+      mass: z.ZodNumber;
+    }, z.core.$strict>]>>;
+  }, z.core.$strict>;
+  tracks: z.ZodArray<z.ZodObject<{
+    property: z.ZodEnum<{
+      opacity: "opacity";
+      x: "x";
+      y: "y";
+    }>;
+    keys: z.ZodArray<z.ZodObject<{
+      t: z.ZodNumber;
+      value: z.ZodNumber;
+      distance: z.ZodOptional<z.ZodEnum<{
+        add: "add";
+        subtract: "subtract";
+      }>>;
+      ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodUnion<readonly [z.ZodEnum<{
+        linear: "linear";
+        easeIn: "easeIn";
+        easeOut: "easeOut";
+        easeInOut: "easeInOut";
+      }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+        type: z.ZodLiteral<"spring">;
+        stiffness: z.ZodNumber;
+        damping: z.ZodNumber;
+        mass: z.ZodNumber;
+      }, z.core.$strict>]>, z.ZodLiteral<"parameter">]>>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+  formatVersion: z.ZodLiteral<1>;
+  id: z.ZodString;
+  version: z.ZodString;
+}, z.core.$strict>;
+export type Recipe = z.infer<typeof RecipeSchema>;
+export declare const RecipeInputSchema: z.ZodObject<{
+  bindings: z.ZodRecord<z.ZodString, z.ZodArray<z.ZodString>>;
+  params: z.ZodOptional<z.ZodObject<{
+    durationMs: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodUnion<readonly [z.ZodEnum<{
+      linear: "linear";
+      easeIn: "easeIn";
+      easeOut: "easeOut";
+      easeInOut: "easeInOut";
+    }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+      type: z.ZodLiteral<"spring">;
+      stiffness: z.ZodNumber;
+      damping: z.ZodNumber;
+      mass: z.ZodNumber;
+    }, z.core.$strict>]>, z.ZodObject<{
+      token: z.ZodString;
+    }, z.core.$strict>]>>;
+    distancePx: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodUnion<readonly [z.ZodEnum<{
+      linear: "linear";
+      easeIn: "easeIn";
+      easeOut: "easeOut";
+      easeInOut: "easeInOut";
+    }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+      type: z.ZodLiteral<"spring">;
+      stiffness: z.ZodNumber;
+      damping: z.ZodNumber;
+      mass: z.ZodNumber;
+    }, z.core.$strict>]>, z.ZodObject<{
+      token: z.ZodString;
+    }, z.core.$strict>]>>;
+    eachMs: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodUnion<readonly [z.ZodEnum<{
+      linear: "linear";
+      easeIn: "easeIn";
+      easeOut: "easeOut";
+      easeInOut: "easeInOut";
+    }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+      type: z.ZodLiteral<"spring">;
+      stiffness: z.ZodNumber;
+      damping: z.ZodNumber;
+      mass: z.ZodNumber;
+    }, z.core.$strict>]>, z.ZodObject<{
+      token: z.ZodString;
+    }, z.core.$strict>]>>;
+    ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodUnion<readonly [z.ZodEnum<{
+      linear: "linear";
+      easeIn: "easeIn";
+      easeOut: "easeOut";
+      easeInOut: "easeInOut";
+    }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+      type: z.ZodLiteral<"spring">;
+      stiffness: z.ZodNumber;
+      damping: z.ZodNumber;
+      mass: z.ZodNumber;
+    }, z.core.$strict>]>, z.ZodObject<{
+      token: z.ZodString;
+    }, z.core.$strict>]>>;
+  }, z.core.$strict>>;
+  pack: z.ZodOptional<z.ZodObject<{
+    tokens: z.ZodRecord<z.ZodString, z.ZodDiscriminatedUnion<[z.ZodObject<{
+      unit: z.ZodLiteral<"ms">;
+      value: z.ZodNumber;
+    }, z.core.$strict>, z.ZodObject<{
+      unit: z.ZodLiteral<"px">;
+      value: z.ZodNumber;
+    }, z.core.$strict>, z.ZodObject<{
+      unit: z.ZodLiteral<"ease">;
+      value: z.ZodUnion<readonly [z.ZodEnum<{
+        linear: "linear";
+        easeIn: "easeIn";
+        easeOut: "easeOut";
+        easeInOut: "easeInOut";
+      }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+        type: z.ZodLiteral<"spring">;
+        stiffness: z.ZodNumber;
+        damping: z.ZodNumber;
+        mass: z.ZodNumber;
+      }, z.core.$strict>]>;
+    }, z.core.$strict>], "unit">>;
+    formatVersion: z.ZodLiteral<1>;
+    id: z.ZodString;
+    version: z.ZodString;
+  }, z.core.$strict>>;
+  conflicts: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodEnum<{
+    replace: "replace";
+    skip: "skip";
+  }>>>;
+}, z.core.$strict>;
+export type RecipeInput = z.infer<typeof RecipeInputSchema>;
+export declare function resolveParameters(recipe: Recipe, input: RecipeInput): {
+  durationMs: number;
+  eachMs?: number | undefined;
+  distancePx?: number | undefined;
+  ease?: [number, number, number, number] | "linear" | "easeIn" | "easeOut" | "easeInOut" | {
+    type: "spring";
+    stiffness: number;
+    damping: number;
+    mass: number;
+  } | undefined;
+};
+export declare function recipeIssue(message: string, path: string, code?: string): OperationIssue;
+type Expansion = {
+  ok: false;
+  issues: OperationIssue[];
+} | {
+  ok: true;
+  project: Project;
+  changes: OperationChange[];
+  timelineId: string;
+};
+/** Expand one ordered slot into ordinary v7 tracks. No library reference survives in the project. */
+export declare function expandRecipe(source: Project, definition: Recipe, input: RecipeInput): Expansion;
+/** Capture one layer's load animation, keeping the delay between properties. */
+export declare function extractRecipe(project: Project, target: string, name: string, slot: string): Recipe;
 export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };

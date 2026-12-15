@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -5,7 +6,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import * as exporters from "@motion-studio/exporters";
-import { loadProject } from "@motion-studio/core";
+import { loadProject, expandRecipe, canonicalJson } from "@motion-studio/core";
 import { heroEntrance } from "@motion-studio/fixtures";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createServer } from "./server";
@@ -528,4 +529,50 @@ it("expires old previews and keeps the same revision for no-op legacy writes", a
   } finally {
     clock.mockRestore();
   }
+});
+
+it("discovers recipes and commits exactly the editor's reviewed candidate", async () => {
+  const found = (await call("list_samples", { kind: "recipe", query: "card reveal" })).value;
+  expect(found.items[0].id).toBe("studio/card-reveal");
+  expect((await call("list_samples", { query: "pointer-follow" })).value.suggestion).toContain(
+    "unsupported",
+  );
+  const detail = (await call("get_reference", { topic: "catalog", id: "studio/card-reveal" }))
+    .value;
+  const resource = await client.readResource({ uri: "motion-studio://catalog/studio/card-reveal" });
+  const content = resource.contents[0]!;
+  if (!("text" in content)) throw Error("Expected JSON");
+  expect(JSON.parse(content.text)).toEqual(detail);
+  const {
+    value: { projectId },
+  } = await call("get_sample", { id: "hero-entrance", open: true });
+  const loaded = loadProject(heroEntrance);
+  if (!loaded.ok) throw loaded.error;
+  const input = { bindings: { card: ["backdrop"] }, params: { durationMs: { token: "fast" } } };
+  const candidate = expandRecipe(loaded.project, detail.recipe, { ...input, pack: detail.pack });
+  if (!candidate.ok) throw Error("preview failed");
+  const args = {
+    version: 1,
+    projectId,
+    requestId: "check",
+    baseRevision: 0,
+    operations: [{ ...detail.operation, ...input }],
+  };
+  const preview = (await call("apply_operations", args)).value;
+  expect(preview.candidateDigest).toBe(
+    createHash("sha256").update(canonicalJson(candidate.project)).digest("hex"),
+  );
+  expect((await call("get_project", { projectId })).value).toEqual(loaded.project);
+  const commit = await call("apply_operations", {
+    ...args,
+    requestId: "apply",
+    dryRun: false,
+    candidateDigest: preview.candidateDigest,
+  });
+  expect(commit.value.revision).toBe(1);
+  expect((await call("get_project", { projectId })).value).toEqual(candidate.project);
+  const conflict = (
+    await call("apply_operations", { ...args, baseRevision: 1, requestId: "repeat" })
+  ).value;
+  expect(conflict.issues[0].code).toBe("RECIPE_CONFLICT");
 });

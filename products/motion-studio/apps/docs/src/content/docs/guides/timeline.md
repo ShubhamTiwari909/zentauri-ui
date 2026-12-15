@@ -84,3 +84,15 @@ Choose **Retime** at the right of the timeline tabs. Enter a duration in millise
 Scrub the preview, then switch between **Original** and **Preview**. Both use the same clock time by default. Enable **Match progress** to compare the same percentage of each animation. A scroll trigger keeps its scroll distance.
 
 **Apply timing** records one undo step. **Cancel** or Escape discards the preview. To keep a separate copy of the original, expand **Checkpoints** before applying and choose **Save checkpoint**. **Open copy** restores a checkpoint as a new document. Checkpoints stay in this browser and retain up to ten snapshots within 16 MiB across projects. Download a project file for a permanent backup.
+
+## Reuse a motion recipe
+
+Select one or more layers and open **Browse recipes** in the inspector. **Card reveal** accepts rectangles, groups and images. **Hover lift** binds a single layer and reverses when the pointer leaves. **Word reveal** uses a single text layer and keeps the original text available to screen readers.
+
+Open **Bind** to change the order. With three cards, 600 ms duration and 80 ms spacing, the cards start at 0, 80 and 160 ms. The last card finishes at 760 ms. Scrub the preview, compare the original, and choose **Skip** or **Replace** for each occupied track. Review the export target and apply once. Undo restores the full edit.
+
+To reuse your own animation, select one unlocked layer with X, Y or opacity tracks on a single load timeline. Under **Capture selection**, name the recipe and its slot, then choose **Preview capture**. Bind another layer of the same kind to try it. Set duration or spacing and **Save local recipe**. Paths, split text and shared staggers have dependencies that capture cannot carry over.
+
+Choose a named token under a parameter or enter a literal. To make a personal pack, export the default pack, change its ID to `local/my-pack`, edit the literal values and import the JSON. Use milliseconds for durations, pixels for distances and a supported easing value. A token cannot refer to another token. An applied project retains resolved values even if the pack is removed. Reapplying requires another preview and explicit confirmation.
+
+Personal entries stay in this browser. Export them before clearing site data. Each file holds one recipe or pack up to 256 KiB. The library holds up to 64 entries and 1 MiB total. Matching IDs and versions prompt before replacement.

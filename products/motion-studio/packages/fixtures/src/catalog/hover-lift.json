@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "id": "studio/hover-lift",
+  "version": "1.0.0",
+  "name": "Hover lift",
+  "description": "Lift a layer on hover and return on leave.",
+  "category": "Interaction",
+  "tags": ["hover", "lift"],
+  "owner": "Motion Studio",
+  "license": "MIT",
+  "preview": "hero-entrance",
+  "dependencies": [],
+  "reducedMotion": "rest",
+  "slots": [
+    {
+      "name": "item",
+      "count": "one",
+      "kinds": ["group", "image", "rect", "text", "ellipse"]
+    }
+  ],
+  "trigger": "hover",
+  "parameters": {
+    "durationMs": 200,
+    "distancePx": 8,
+    "ease": "easeOut"
+  },
+  "tracks": [
+    {
+      "property": "y",
+      "keys": [
+        {
+          "t": 0,
+          "value": 0,
+          "ease": "parameter"
+        },
+        {
+          "t": 200,
+          "value": 0,
+          "distance": "subtract"
+        }
+      ]
+    }
+  ]
+}

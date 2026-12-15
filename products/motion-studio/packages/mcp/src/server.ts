@@ -1,3 +1,4 @@
+import { catalog, discover, detail } from "./catalog";
 import { createHash } from "node:crypto";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
@@ -165,19 +166,24 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "Read the project format reference",
       description:
-        'What a project can contain and how to animate well, by topic: overview, elements, styles, properties, eases, stagger, triggers, rules, exports, guidance. "all" is every topic; "json-schema" is the project\'s JSON Schema.',
+        'What a project can contain and how to animate well, by topic: catalog (optional id for recipe data and tokens), overview, elements, styles, properties, eases, stagger, triggers, rules, exports, guidance. "all" is every topic; "json-schema" is the project\'s JSON Schema.',
       inputSchema: {
-        topic: z.enum([...REFERENCE_TOPICS, "all", "json-schema"]).default("overview"),
+        topic: z.enum([...REFERENCE_TOPICS, "catalog", "all", "json-schema"]).default("overview"),
+        id: z.string().optional(),
       },
       annotations: read,
     },
-    ({ topic }) =>
+    ({ topic, id }) =>
       run(() =>
-        topic === "all"
-          ? `${SCHEMA_SUMMARY}\n\n${GUIDANCE}`
-          : topic === "json-schema"
-            ? projectJsonSchema()
-            : REFERENCE[topic],
+        topic === "catalog"
+          ? id
+            ? detail(id)
+            : catalog
+          : topic === "all"
+            ? `${SCHEMA_SUMMARY}\n\n${GUIDANCE}`
+            : topic === "json-schema"
+              ? projectJsonSchema()
+              : REFERENCE[topic],
       ),
   );
 
@@ -188,11 +194,19 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "List sample projects",
       description:
-        'The sample projects ("sample": finished pieces) and the feature tour ("tour": every option, each layer labelled with its setting), with the triggers, properties, eases and stagger each one uses.',
-      inputSchema: { kind: z.enum(["sample", "tour"]).optional() },
+        'Supply query to search all kinds, including recipes and presets. Use get_reference topic catalog with id for details. The sample projects ("sample": finished pieces) and the feature tour ("tour": every option, each layer labelled with its setting), with the triggers, properties, eases and stagger each one uses.',
+      inputSchema: {
+        kind: z.enum(["sample", "tour", "preset", "recipe"]).optional(),
+        query: z.string().max(200).optional(),
+      },
       annotations: read,
     },
-    ({ kind }) => run(() => listSamples(kind)),
+    ({ kind, query }) =>
+      run(() =>
+        query !== undefined || kind === "preset" || kind === "recipe"
+          ? discover(query ?? "", kind)
+          : listSamples(kind),
+      ),
   );
 
   server.registerTool(
@@ -270,7 +284,7 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "Preview or commit an atomic animation edit",
       description:
-        "Use get_project with includeRevision first. Preview scaleTime (optional keys, markers and stagger policy), setEase (including springs), setTransform or setTrigger. Supply target for export diagnostics. Commit the same operations and baseRevision using a fresh requestId, dryRun false and candidateDigest. Retry with the same commit requestId. Does not save a file.",
+        "Use get_project with includeRevision first. Preview scaleTime (optional keys, markers and stagger policy), setEase (including springs), setTransform, setTrigger or applyRecipe (discover with list_samples kind recipe). Supply target for export diagnostics. Commit the same operations and baseRevision using a fresh requestId, dryRun false and candidateDigest. Retry with the same commit requestId. Does not save a file.",
       inputSchema: batchSchema,
       annotations: edit,
     },
@@ -740,6 +754,18 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
 
   /* ------------------------------------------------------------ resources */
 
+  for (const item of catalog) {
+    server.registerResource(
+      "catalog-" + item.id,
+      "motion-studio://catalog/" + item.id,
+      { title: item.name, mimeType: "application/json" },
+      (uri) => ({
+        contents: [
+          { uri: uri.href, mimeType: "application/json", text: JSON.stringify(detail(item.id)) },
+        ],
+      }),
+    );
+  }
   server.registerResource(
     "reference",
     "motion-studio://reference",
