@@ -258,7 +258,9 @@ function Review({ project, timeline, close }: Props & { close: () => void }) {
               </>
             )
           )}
-          <Checkpoints project={project} close={close} />
+          {import.meta.env.VITE_STUDIO_CLOUD !== "true" && (
+            <Checkpoints project={project} close={close} />
+          )}
         </section>
       </div>
       <footer className="flex items-center justify-end gap-3 border-t border-rule px-5 py-3">

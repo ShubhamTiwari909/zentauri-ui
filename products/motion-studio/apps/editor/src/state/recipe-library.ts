@@ -27,7 +27,9 @@ export function importEntry(text: string) {
   }
   return validate(data);
 }
+let cloudLibrary: Entry[] = [];
 export function readLibrary(): Entry[] {
+  if (import.meta.env.VITE_STUDIO_CLOUD === "true") return cloudLibrary;
   const data: unknown = JSON.parse(localStorage.getItem(libraryKey) ?? "[]");
   if (!Array.isArray(data) || data.length > 64) throw Error("Cannot read this library.");
   const entries = data.map(validate);
@@ -48,6 +50,7 @@ export function writeEntry(entry: Entry, action: "add" | "replace" | "remove") {
   const encoded = JSON.stringify(next);
   if (next.length > 64 || new Blob([encoded]).size > 1024 * 1024)
     throw Error("Library full. Remove an entry first (64 items, 1 MiB).");
-  localStorage.setItem(libraryKey, encoded);
+  if (import.meta.env.VITE_STUDIO_CLOUD === "true") cloudLibrary = next;
+  else localStorage.setItem(libraryKey, encoded);
   return next;
 }

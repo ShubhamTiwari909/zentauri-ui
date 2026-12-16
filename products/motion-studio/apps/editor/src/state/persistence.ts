@@ -280,6 +280,7 @@ export async function openFile(file: File): Promise<boolean> {
     });
     return false;
   }
+  if (!allowReplace()) return false;
   documentStore.getState().open(stripExtension(file.name), load);
   useSaveStatus.setState({ message: null });
   return true;
@@ -305,13 +306,23 @@ export const TOUR_SAMPLES: { id: SampleId; name: string }[] = listed(TOUR_PROJEC
 
 /** Open a sample project. It opens as unsaved work, so saving writes a fresh file. */
 export function openSample(id: SampleId) {
+  if (!allowReplace()) return;
   documentStore.getState().open(id, loadProject(ALL_SAMPLES[id]), "sample");
   useSaveStatus.setState({ message: null });
 }
 
 export function newProject() {
+  if (!allowReplace()) return;
   documentStore.getState().open("untitled", { ok: true, project: blankProject() }, "new");
   useSaveStatus.setState({ message: null });
 }
 
 export const dismissMessage = () => useSaveStatus.setState({ message: null });
+
+function allowReplace() {
+  return (
+    import.meta.env.VITE_STUDIO_CLOUD !== "true" ||
+    !documentStore.getState().dirty ||
+    confirm("Discard unsaved changes?")
+  );
+}

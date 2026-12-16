@@ -57,7 +57,7 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"],
-      "env": ["VITE_STUDIO_DOCS_URL"]
+      "env": ["VITE_STUDIO_DOCS_URL", "VITE_STUDIO_CLOUD"]
     }
   }
 }

@@ -36,6 +36,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @motion-studio/e2e exec playwright install --with-deps chromium
+      - name: Check cloud access with loopback identities
+        run: CLOUD_BROWSER=1 pnpm --filter @motion-studio/cloud test
       - name: Engine parity
         run: pnpm --filter @motion-studio/engines test:browser
       - name: Generated sites and export controls

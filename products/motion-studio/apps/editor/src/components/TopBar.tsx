@@ -66,15 +66,19 @@ function SaveStatus() {
     );
   }
   const text =
-    state === "saving"
-      ? "Saving…"
-      : state === "error"
-        ? "Not autosaved"
-        : dirty
-          ? "Autosaved · not in a file"
-          : source === "file"
-            ? "Saved to file"
-            : "Not edited yet";
+    import.meta.env.VITE_STUDIO_CLOUD === "true"
+      ? dirty
+        ? "Unsaved · use Projects"
+        : "Cloud mode"
+      : state === "saving"
+        ? "Saving…"
+        : state === "error"
+          ? "Not autosaved"
+          : dirty
+            ? "Autosaved · not in a file"
+            : source === "file"
+              ? "Saved to file"
+              : "Not edited yet";
   return (
     <span
       role="status"
@@ -158,7 +162,11 @@ export function TopBar({ fileName }: { fileName: string }) {
           className={`${toolButton} ${libraryOpen ? "bg-row-hover" : ""}`}
           onClick={() => setLibraryOpen(!libraryOpen)}
           aria-expanded={libraryOpen}
-          title="Projects kept on this device"
+          title={
+            import.meta.env.VITE_STUDIO_CLOUD === "true"
+              ? "Cloud projects"
+              : "Projects kept on this device"
+          }
         >
           <Library size={14} strokeWidth={1.75} aria-hidden />
           <span className="max-[80rem]:sr-only">Projects</span>

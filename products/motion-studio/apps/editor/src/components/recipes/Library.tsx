@@ -123,7 +123,9 @@ function Library({ project, ids, close }: { project: Project; ids: string[]; clo
     >
       <header className="flex items-center justify-between border-b border-rule px-5 py-3">
         <h2 className="font-semibold" id="library-heading">
-          Motion recipes
+          Motion recipes{" "}
+          {import.meta.env.VITE_STUDIO_CLOUD === "true" &&
+            "· Custom recipes last until reload. Export to keep them."}
         </h2>
         <button className={action} onClick={close}>
           Cancel
