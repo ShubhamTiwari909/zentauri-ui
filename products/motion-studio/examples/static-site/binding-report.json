@@ -4,10 +4,10 @@
   "scale": 1,
   "widths": [375, 768, 1440],
   "reduced": false,
-  "artifactDigest": "94fdfb57f162d7f994dfdcaf9d92f1c5cf4740e9c991ac3bd1414ae08b214ba5",
-  "projectDigest": "4fd7438bd060374c12193e108c58343bd04bc92519300492c1ed8f602db01d5d",
+  "artifactDigest": "95a3de2b6a7651a78078313e1db2b4a92f38c16ebfe46700320f55ebe1f8cfde",
+  "projectDigest": "1b04b28f7672c4cd97f2966c07785da31184f1e43a15ec0dbcbc14b189251e04",
   "targetId": "vanilla-css-waapi-js",
-  "evidenceId": "a1cf00a72a65d8ce5352e654907610cfff678fc82dd218c632f7ebfd8ed5c617",
+  "evidenceId": "f00e5e2d0abbca13c93fb352203964bd8df588a4b7a2a32ce64aa45fc1ae4ad4",
   "status": "passed",
   "issues": [],
   "artifacts": [],
@@ -134,19 +134,19 @@
       "timing": [
         {
           "duration": 1000,
-          "current": 100.05300000091088,
+          "current": 83.26699998346155,
           "rate": 1,
           "state": "running"
         },
         {
           "duration": 1000,
-          "current": 100.05300000091088,
+          "current": 83.26699998346155,
           "rate": 1,
           "state": "running"
         }
       ],
       "clockOk": true,
-      "elapsed": 83.33400000000006
+      "elapsed": 66.60000000000002
     },
     {
       "width": 768,
@@ -270,19 +270,19 @@
       "timing": [
         {
           "duration": 1000,
-          "current": 83.31799999126233,
+          "current": 83.39700000099836,
           "rate": 1,
           "state": "running"
         },
         {
           "duration": 1000,
-          "current": 83.31799999126233,
+          "current": 83.39700000099836,
           "rate": 1,
           "state": "running"
         }
       ],
       "clockOk": true,
-      "elapsed": 66.63400000000001
+      "elapsed": 66.69999999999999
     },
     {
       "width": 1440,
@@ -406,19 +406,19 @@
       "timing": [
         {
           "duration": 1000,
-          "current": 99.97000000784173,
+          "current": 83.3890000037849,
           "rate": 1,
           "state": "running"
         },
         {
           "duration": 1000,
-          "current": 99.97000000784173,
+          "current": 83.3890000037849,
           "rate": 1,
           "state": "running"
         }
       ],
       "clockOk": true,
-      "elapsed": 83.23400000000004
+      "elapsed": 66.69999999999999
     }
   ],
   "missing": [],

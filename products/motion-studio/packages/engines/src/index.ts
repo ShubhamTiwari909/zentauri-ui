@@ -2,6 +2,7 @@ import type { EngineInfo } from "./capabilities";
 
 export {
   checkCompatibility,
+  repeatIssue,
   type CompatibilityIssue,
   type EngineCapabilities,
   type EngineInfo,
@@ -119,6 +120,7 @@ export const WAAPI_ENGINE: EngineInfo = {
   name: "Web Animations",
   packages: [],
   capabilities: {
+    repeat: "native",
     keyframes: "native",
     cubicBezier: "native",
     colors: "native",
@@ -143,7 +145,7 @@ export const KEYFRAMES_ENGINE: EngineInfo = {
   id: "keyframes",
   name: "CSS keyframes",
   packages: [],
-  capabilities: { ...WAAPI_ENGINE.capabilities },
+  capabilities: { ...WAAPI_ENGINE.capabilities, repeat: "none" },
 };
 
 export const ENGINES = {

@@ -1,3 +1,5 @@
+import { PlaybackSchema } from "../timing/clock";
+import { alignmentDelta } from "../timing/align";
 import { z } from "zod";
 import { EaseSchema, ProjectSchema, TriggerSchema, type Project, type Track } from "../schema";
 import { isLocked } from "../visibility";
@@ -8,6 +10,19 @@ const time = z.number().int().nonnegative();
 const policy = z.enum(["scale", "keep"]);
 const location = { trackId: z.string(), atMs: time };
 export const OperationSchema = z.discriminatedUnion("op", [
+  z.strictObject({
+    op: z.literal("setPlayback"),
+    timelineId: z.string(),
+    playback: PlaybackSchema.nullable(),
+  }),
+  z.strictObject({
+    op: z.literal("alignMarker"),
+    timelineId: z.string(),
+    trackIds: z.array(z.string()).min(1),
+    markerId: z.string(),
+    edge: z.enum(["start", "end"]),
+    offsetMs: z.number().int(),
+  }),
   z.strictObject({
     op: z.literal("scaleTime"),
     timelineId: z.string(),
@@ -150,6 +165,31 @@ export function planOperations(
             before: before ?? null,
             after,
           });
+      }
+      if (op.op === "setPlayback") {
+        if (canonicalJson(timeline.playback ?? null) === canonicalJson(op.playback)) continue;
+        for (const track of timeline.tracks) checkTrack(track);
+        record("playback", timeline.playback ?? null, op.playback);
+        if (op.playback) timeline.playback = op.playback;
+        else delete timeline.playback;
+        continue;
+      }
+      if (op.op === "alignMarker") {
+        const marker = timeline.markers.find((m) => m.id === op.markerId);
+        if (!marker) fail("UNKNOWN_MARKER", "Choose an existing marker on this timeline.");
+        const tracks = timeline.tracks.filter((t) => op.trackIds.includes(t.id));
+        if (tracks.length !== op.trackIds.length || new Set(op.trackIds).size !== tracks.length)
+          fail("UNKNOWN_TARGET", "Choose distinct existing tracks.");
+        tracks.forEach(checkTrack);
+        const delta = alignmentDelta(project, tracks, op.edge, marker.t + op.offsetMs);
+        if (delta === null) fail("INVALID_TIME", "Alignment needs nonnegative integer key times.");
+        for (const track of tracks) {
+          for (const key of track.keyframes) {
+            record("keyframes[" + key.t + "].t", key.t, key.t + delta, track);
+            key.t += delta;
+          }
+        }
+        continue;
       }
       if (op.op === "setTrigger") {
         for (const track of timeline.tracks) checkTrack(track);

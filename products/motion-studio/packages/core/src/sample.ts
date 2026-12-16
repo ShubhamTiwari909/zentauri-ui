@@ -1,3 +1,4 @@
+import { sequenceDuration, playbackPosition } from "./timing/clock";
 import { resolveEase } from "./easing";
 import { lerp, mixColor, mixPath } from "./interpolate";
 import { PROPERTIES, type AnimatableProperty } from "./properties";
@@ -108,13 +109,18 @@ export const isInteractive = (timeline: Timeline) => timeline.trigger.type !== "
  * The last key across a timeline's tracks, in ms, stagger delays included when the project is
  * given. An empty timeline lasts 0 ms.
  */
-export function timelineDuration(timeline: Timeline, project?: Project): number {
+export function passDuration(timeline: Timeline, project?: Project): number {
   const resolved = project
     ? (expandStagger(project).timelines.find((t) => t.id === timeline.id) ?? timeline)
     : timeline;
   return resolved.tracks.reduce((max, track) => Math.max(max, track.keyframes.at(-1)?.t ?? 0), 0);
 }
 
+export function timelineDuration(timeline: Timeline, project?: Project) {
+  // Filtering hidden layers for Try can leave just a static key.
+  const d = passDuration(timeline, project);
+  return d === 0 ? 0 : sequenceDuration(d, timeline.playback);
+}
 /** Load timelines start together on load, so the page's animation lasts as long as the longest. */
 export function projectDuration(project: Project): number {
   return project.timelines
@@ -155,7 +161,7 @@ export function sampleProject(
   const loadPlays = !active || !isInteractive(active);
   const frame: FrameValues = new Map();
   for (const timeline of resolved.timelines) {
-    const at = options.times
+    const elapsed = options.times
       ? (options.times[timeline.id] ?? 0)
       : isInteractive(timeline)
         ? timeline.id === active?.id
@@ -164,6 +170,11 @@ export function sampleProject(
         : loadPlays
           ? t
           : timelineDuration(timeline);
+    const d = timeline.playback ? passDuration(timeline) : 0;
+    const at =
+      timeline.playback && d > 0
+        ? playbackPosition(elapsed, d, timeline.playback).localMs
+        : elapsed;
     for (const track of timeline.tracks) {
       const values = frame.get(track.target) ?? {};
       values[track.property] = sampleTrack(track, at);

@@ -26,6 +26,7 @@ import {
   saveToFile,
   useSaveStatus,
 } from "../state/persistence";
+import { repeatIssue } from "@motion-studio/engines";
 import { playback, usePlaybackStore, type PreviewEngine } from "../state/playback-store";
 import { useSessionStore } from "../state/session-store";
 
@@ -114,6 +115,14 @@ function UpdateNotice() {
 
 export function TopBar({ fileName }: { fileName: string }) {
   const currentMs = usePlaybackStore((state) => state.time);
+  const repeat = useDocumentStore((s) =>
+    s.project?.timelines.some((t) => (t.playback?.plays ?? 1) > 1),
+  );
+  const waapiBlocked = useDocumentStore((s) =>
+    s.project ? !!repeatIssue(s.project, "waapi") : false,
+  );
+  const blocked = (id: PreviewEngine) =>
+    id === "waapi" ? waapiBlocked : repeat && id !== "reference";
   const engine = usePlaybackStore((state) => state.engine);
   const canUndo = useDocumentStore((state) => state.past.length > 0);
   const canRedo = useDocumentStore((state) => state.future.length > 0);
@@ -268,8 +277,10 @@ export function TopBar({ fileName }: { fileName: string }) {
           {ENGINES.map(({ id, label, short }, index) => (
             <label
               key={id}
-              title={`Preview with ${label}`}
-              className={`flex cursor-pointer items-center px-3 py-1.5 max-[80rem]:px-2 text-label font-semibold text-ink hover:bg-row-hover has-checked:bg-ink has-checked:text-surface has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent ${
+              title={
+                blocked(id) ? "Use Reference preview for finite repeats" : `Preview with ${label}`
+              }
+              className={`flex cursor-pointer items-center px-3 py-1.5 max-[80rem]:px-2 text-label font-semibold text-ink hover:bg-row-hover has-disabled:opacity-50 has-checked:bg-ink has-checked:text-surface has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent ${
                 index > 0 ? "border-l border-rule" : ""
               }`}
             >
@@ -277,6 +288,7 @@ export function TopBar({ fileName }: { fileName: string }) {
                 type="radio"
                 name="engine"
                 value={id}
+                disabled={blocked(id)}
                 checked={engine === id}
                 onChange={() => playback.setEngine(id)}
                 className="sr-only"

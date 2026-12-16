@@ -1,4 +1,6 @@
 import {
+  passDuration,
+  markerTimes,
   FILTER_VARS,
   isInteractive,
   isSpring,
@@ -16,6 +18,8 @@ import {
   type Timeline,
   type Trigger,
 } from "@motion-studio/core";
+import { repeatIssue } from "../capabilities";
+import { repeatAnimation } from "../timing/repeat";
 import type { PlanLabel } from "../gsap/plan";
 
 /**
@@ -177,6 +181,8 @@ function colorKeyframes(
  * animation per child, delayed in turn.
  */
 export function planWaapi(input: Project): WaapiPlan {
+  const blocked = repeatIssue(input, "waapi");
+  if (blocked) throw Error(blocked.message);
   const project = resolveForPlayback(input);
 
   const planTimelines = (
@@ -187,6 +193,8 @@ export function planWaapi(input: Project): WaapiPlan {
   ): WaapiTimelinePlan => {
     const animations: WaapiAnimationPlan[] = [];
     for (const timeline of timelines) {
+      const p = timeline.playback;
+      const start = animations.length;
       for (const track of timeline.tracks) {
         const keys = track.keyframes;
         const points = keys.map((key, i) => ({
@@ -202,7 +210,7 @@ export function planWaapi(input: Project): WaapiPlan {
           track.property === "backgroundColor"
             ? colorKeyframes(keys, span)
             : points.map((point, i) => ({
-                offset: round(point.t / span),
+                offset: p && p.plays > 1 ? point.t / span : round(point.t / span),
                 value: cssValue(track.property, point.v),
                 // The last key's easing shapes nothing.
                 easing: i === points.length - 1 ? "linear" : point.easing,
@@ -224,6 +232,11 @@ export function planWaapi(input: Project): WaapiPlan {
           }),
         );
       }
+      if (p && p.plays > 1) {
+        const d = passDuration(timeline, project);
+        for (let i = start; i < animations.length; i++)
+          animations[i] = repeatAnimation(animations[i]!, d, p);
+      }
     }
     return {
       id,
@@ -232,7 +245,16 @@ export function planWaapi(input: Project): WaapiPlan {
       duration: Math.max(0, ...animations.map((a) => a.delay + a.duration)),
       animations,
       labels: timelines
-        .flatMap((timeline) => timeline.markers)
+        .flatMap((timeline) =>
+          timeline.playback && timeline.playback.plays > 1
+            ? timeline.markers.flatMap((m) =>
+                markerTimes(m.t, passDuration(timeline, project), timeline.playback!).map((t) => ({
+                  ...m,
+                  t,
+                })),
+              )
+            : timeline.markers,
+        )
         .map((marker) => ({ name: marker.label, at: round(marker.t / 1000) }))
         .sort((a, b) => a.at - b.at),
     };

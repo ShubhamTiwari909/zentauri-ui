@@ -263,11 +263,11 @@ describe("the server", () => {
     expect(old.value.validation.valid).toBe(true);
     expect(
       (await call("get_project", { projectId: old.value.projectId })).value.schemaVersion,
-    ).toBe(7);
+    ).toBe(8);
 
     await writeFile(
       join(dir, "broken.motionstudio.json"),
-      JSON.stringify({ ...doc, schemaVersion: 7, elements: [{ id: "X" }] }),
+      JSON.stringify({ ...doc, schemaVersion: 8, elements: [{ id: "X" }] }),
     );
     const broken = await call("open_project_file", { path: "broken.motionstudio.json" });
     expect(broken.value.validation.valid).toBe(false);
@@ -421,6 +421,29 @@ describe("atomic operations", () => {
   };
   beforeEach(async () => {
     await call("get_sample", { id: projectId, open: true });
+  });
+  it("previews and commits finite timing through the existing revision contract", async () => {
+    const args = {
+      ...batch,
+      operations: [
+        {
+          op: "setPlayback",
+          timelineId: "intro",
+          playback: { plays: 3, direction: "alternate", gapMs: 100 },
+        },
+      ],
+    };
+    const { value: preview } = await call("apply_operations", args);
+    expect(preview).toMatchObject({ ok: true, analysis: { decision: "block" }, revision: 0 });
+    const { value: commit } = await call("apply_operations", {
+      ...args,
+      requestId: "commit-timing",
+      candidateDigest: preview.candidateDigest,
+      dryRun: false,
+    });
+    expect(commit).toMatchObject({ ok: true, revision: 1 });
+    const { value: doc } = await call("get_project", { projectId });
+    expect(doc.timelines[0].playback).toEqual(args.operations[0]!.playback);
   });
   it("serializes competing commits, replays retries and rejects reused IDs", async () => {
     const { value: preview } = await call("apply_operations", batch);

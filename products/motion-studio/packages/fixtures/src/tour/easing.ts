@@ -92,7 +92,7 @@ const tracks: TrackInput[] = ROWS.map((row) => ({
 }));
 
 export const tourEasing = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Tour: Easing", ...CANVAS },
   elements,
   timelines: [

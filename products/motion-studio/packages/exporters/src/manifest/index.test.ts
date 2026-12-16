@@ -77,3 +77,19 @@ it("keeps markup and image assets but leaves package files with the host", async
       );
   }
 });
+
+it("blocks unsupported repeat adapters before emitting delivery files", async () => {
+  const project = ProjectSchema.parse(source);
+  project.timelines[0]!.playback = { plays: 3, direction: "alternate", gapMs: 100 };
+  for (const engine of ["motion", "gsap", "keyframes"] as const) {
+    await expect(createDelivery(project, { ...vanilla, engine }, "component")).rejects.toThrow(
+      /Web Animations/,
+    );
+  }
+  const { manifest } = await createDelivery(project, vanilla, "binding");
+  expect(referenceFrames(project, manifest, false).duration).toBe(2480);
+  project.timelines[0]!.playback.plays = 10;
+  await expect(createDelivery(project, vanilla, "component")).rejects.toThrow(/ends hidden/);
+  project.timelines[0]!.playback.plays = 11;
+  await expect(createDelivery(project, vanilla, "component")).rejects.toThrow(/pause/);
+});

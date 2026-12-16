@@ -381,7 +381,7 @@ const elements: ElementInput[] = [
 ];
 
 export const tourStyles = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Tour: Styles", ...CANVAS },
   elements,
   timelines: [

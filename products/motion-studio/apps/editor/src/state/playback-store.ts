@@ -4,7 +4,12 @@ import {
   playbackDuration,
   type AnimationPlayer,
 } from "@motion-studio/core";
-import { createGsapPlayer, createMotionPlayer, createWaapiPlayer } from "@motion-studio/engines";
+import {
+  repeatIssue,
+  createGsapPlayer,
+  createMotionPlayer,
+  createWaapiPlayer,
+} from "@motion-studio/engines";
 import { create } from "zustand";
 import { activeTimeline } from "../lib/project";
 import { documentStore } from "./document-store";
@@ -89,6 +94,10 @@ export function attachDomPreview(resolveTarget: (elementId: string) => Element |
   install(create({ project, resolveTarget, speed, loop, timelineId: activeId() }), time);
 }
 
+function needsReference(engine: PreviewEngine) {
+  const project = documentStore.getState().project;
+  return project && engine !== "reference" && repeatIssue(project, engine);
+}
 function onDocumentChange() {
   const { openCount: opened } = documentStore.getState();
   const reopened = opened !== openCount;
@@ -101,6 +110,11 @@ function onDocumentChange() {
   // A newly opened document starts on its last frame, so its finished design shows.
   const time = reopened ? duration : usePlaybackStore.getState().time;
 
+  if (needsReference(usePlaybackStore.getState().engine)) {
+    player?.destroy();
+    player = null;
+    usePlaybackStore.setState({ engine: "reference", playing: false });
+  }
   if (isDomEngine(usePlaybackStore.getState().engine)) {
     // Hand the DOM back before React renders the edit; the canvas re-attaches the engine after.
     player?.destroy();
@@ -150,7 +164,7 @@ export const playback = {
   setLoop: (loop: boolean) => player?.setLoop(loop),
   setEngine(engine: PreviewEngine) {
     const state = usePlaybackStore.getState();
-    if (state.engine === engine) return;
+    if (state.engine === engine || needsReference(engine)) return;
     // Destroy first: a DOM engine must hand back its inline styles before React re-renders.
     player?.destroy();
     player = null;

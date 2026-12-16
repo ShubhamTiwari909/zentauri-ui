@@ -11,7 +11,7 @@ This page describes **schema version 6**. The schema itself is `ProjectSchema` i
 
 ```json
 {
-  "schemaVersion": 7,
+  "schemaVersion": 8,
   "project": { "name": "Hello", "width": 800, "height": 450 },
   "elements": [
     {
@@ -92,7 +92,7 @@ This page describes **schema version 6**. The schema itself is `ProjectSchema` i
 
 | Field           | Type                      | Notes                                                               |
 | --------------- | ------------------------- | ------------------------------------------------------------------- |
-| `schemaVersion` | `7`                       | Required. See [versions](#versions).                                |
+| `schemaVersion` | `8`                       | Required. See [versions](#versions).                                |
 | `project`       | `{ name, width, height }` | The artboard. `width` and `height` are whole pixels.                |
 | `elements`      | Element[]                 | The layers, bottom of the stack first.                              |
 | `timelines`     | Timeline[]                |                                                                     |
@@ -163,13 +163,33 @@ All fields are optional. Styles are static; what animates is set by [tracks](#tr
 
 ## Timelines
 
-| Field     | Type     | Notes                      |
-| --------- | -------- | -------------------------- |
-| `id`      | id       |                            |
-| `name`    | string   |                            |
-| `trigger` | Trigger  | When it plays              |
-| `tracks`  | Track[]  |                            |
-| `markers` | Marker[] | Optional; defaults to `[]` |
+| Field      | Type     | Notes                           |
+| ---------- | -------- | ------------------------------- |
+| `id`       | id       |                                 |
+| `name`     | string   |                                 |
+| `trigger`  | Trigger  | When it plays                   |
+| `tracks`   | Track[]  |                                 |
+| `markers`  | Marker[] | Optional; defaults to `[]`      |
+| `playback` | Playback | Optional on load timelines only |
+
+### Playback
+
+Open **Timing** on a load timeline. **Total plays** counts the first pass (1–100).
+**Direction** is `normal` or `alternate`. **Gap** holds the last pose of each pass for
+0–60000 whole milliseconds. Omitting playback gives one normal pass with no gap.
+For a 600 ms pass, `{"plays":3,"direction":"alternate","gapMs":100}` finishes at 2000 ms.
+The pass includes stagger delays. Alternate reverses the whole group, including easing.
+An even alternate count ends at the initial pose. A fade or scale entrance ending hidden
+is rejected. Reduced motion in Try and delivery holds the terminal pose.
+
+Keys and markers stay in pass time. Each marker recurs once per pass, mirrored on reverse.
+Two occurrences can share an endpoint. No event callbacks run. **Align to marker** shifts
+the selected tracks once, preserving their spacing. Moving the marker later leaves keys in place.
+**Loop** replays the entire sequence in the editor.
+
+Repeated export requires Web Animations, transforms or opacity, up to 50,000 expanded keys
+and at most five seconds. For longer sequences use the editor’s Play and Pause controls.
+Remove playback before changing to another trigger.
 
 ### Triggers
 
@@ -246,7 +266,7 @@ Beyond each field's own type, a file is valid only when:
 
 ## Versions
 
-`schemaVersion` changes only with a migration. Files from version 1 to 6 open in this editor and are upgraded as they load; none of the upgrades changes how a project plays. A file from a newer version is refused with a message to update the editor.
+`schemaVersion` changes only with a migration. Files from version 1 to 7 open in this editor and are upgraded as they load; none of the upgrades changes how a project plays. A file from a newer version is refused with a message to update the editor.
 
 | Version | Added                                                                                                                                          | Decision                                                                                                                                                 |
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -257,3 +277,4 @@ Beyond each field's own type, a file is valid only when:
 | 5       | Paths, `draw` and `shape`; scroll, in-view and pinned triggers                                                                                 | [ADR 0009](../../decisions/0009-paths-scroll-and-presets/), [ADR 0010](../../decisions/0010-try-mode-pinning-and-morphing/)                              |
 | 6       | Text styling, image fit, filters, backdrop blur, blend modes, per-side borders and outlines; animated filters, split text and following a path | [ADR 0015](../../decisions/0015-styling-options/), [ADR 0016](../../decisions/0016-animated-filters/), [ADR 0017](../../decisions/0017-advanced-motion/) |
 | 7       | Locked and hidden layers; splitting text by line; following a path that moves                                                                  | [ADR 0019](../../decisions/0019-layer-visibility-and-motion-gaps/)                                                                                       |
+| 8       | Optional finite playback on load timelines                                                                                                     | [Playback](#playback)                                                                                                                                    |

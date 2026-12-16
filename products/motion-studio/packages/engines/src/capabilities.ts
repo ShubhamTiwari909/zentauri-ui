@@ -1,9 +1,16 @@
-import { isFilterProperty, isSpring, type Project } from "@motion-studio/core";
+import {
+  passDuration,
+  staggerChildren,
+  isFilterProperty,
+  isSpring,
+  type Project,
+} from "@motion-studio/core";
 
 /** How an engine handles a feature: as written, by an approximation, or not at all. */
 export type Support = "native" | "approximated" | "none";
 
 export type EngineCapabilities = {
+  repeat?: Support;
   keyframes: Support;
   cubicBezier: Support;
   colors: Support;
@@ -41,6 +48,8 @@ export type CompatibilityIssue = {
 export function checkCompatibility(project: Project, engine: EngineInfo): CompatibilityIssue[] {
   const issues: CompatibilityIssue[] = [];
   const seen = new Set<keyof EngineCapabilities>();
+  const repeat = repeatIssue(project, engine.id);
+  if (repeat) issues.push(repeat);
   for (const { id: timelineId, trigger, tracks } of project.timelines) {
     const use = (feature: keyof EngineCapabilities, elementId?: string, trackId?: string) => {
       if (seen.has(feature)) return;
@@ -81,4 +90,37 @@ export function checkCompatibility(project: Project, engine: EngineInfo): Compat
     }
   }
   return issues;
+}
+
+/** Check limits before allocating any repeated child animations. */
+export function repeatIssue(
+  project: Project,
+  engine: EngineInfo["id"],
+): CompatibilityIssue | undefined {
+  let frames = 0;
+  for (const timeline of project.timelines) {
+    const { id: timelineId, tracks, playback } = timeline;
+    if (playback && playback.plays > 1) {
+      frames += tracks.reduce(
+        (sum, t) =>
+          sum +
+          (t.keyframes.length + 5) *
+            playback.plays *
+            (t.stagger ? staggerChildren(project, t.target).length : 1),
+        0,
+      );
+      const reason =
+        engine !== "waapi"
+          ? "Finite repeats require Web Animations."
+          : !passDuration(timeline, project)
+            ? "A repeated pass must have visible duration."
+            : frames > 50000
+              ? "Repeated animation exceeds 50,000 expanded keys."
+              : tracks.some((t) => !["x", "y", "opacity", "rotate", "scale"].includes(t.property))
+                ? "Repeated delivery supports transforms and opacity only."
+                : null;
+      if (reason) return { feature: "repeat", timelineId, support: "none", message: reason };
+    }
+  }
+  return undefined;
 }

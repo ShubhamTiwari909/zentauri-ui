@@ -1,6 +1,6 @@
 # Card reveal
 
-Motion Studio authored this recipe under MIT. The preview uses plain rectangles and no external assets. The source is [recipe.json](recipe.json). The [resolved acceptance project](resolved.json) is a complete v7 file that can be opened in the editor or used as a host integration fixture.
+Motion Studio authored this recipe under MIT. The preview uses plain rectangles and no external assets. The source is [recipe.json](recipe.json). The [resolved acceptance project](resolved.json) is a complete v8 file that can be opened in the editor or used as a host integration fixture.
 
 ## Preview and test
 

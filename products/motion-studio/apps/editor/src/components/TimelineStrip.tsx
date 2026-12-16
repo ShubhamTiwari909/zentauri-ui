@@ -1,8 +1,9 @@
+import { Timing } from "./advanced-motion/Timing";
 import { Retime } from "./retime/Retime";
 import type { Project, Timeline, Trigger } from "@motion-studio/core";
 import { Trash2 } from "lucide-react";
 import { timelineLabel } from "../lib/project";
-import { documentStore } from "../state/document-store";
+import { documentStore, useDocumentStore } from "../state/document-store";
 import { addInteraction, deleteTimeline, renameTimeline, setTrigger } from "../state/edits";
 import { useSessionStore } from "../state/session-store";
 import { NumberField, TextField } from "./fields";
@@ -45,6 +46,7 @@ export function TimelineStrip({
   project: Project;
   active: Timeline | undefined;
 }) {
+  const timingError = useDocumentStore((s) => s.timingError);
   const selectedId = useSessionStore((state) => state.selectedId);
   const setActiveTimeline = useSessionStore((state) => state.setActiveTimeline);
   const selected = project.elements.find((element) => element.id === selectedId);
@@ -134,6 +136,12 @@ export function TimelineStrip({
             );
           })}
         </div>
+        {timingError && (
+          <span role="alert" className="text-label text-ink">
+            {timingError} Check Timing.
+          </span>
+        )}
+        {active && <Timing project={project} timeline={active} />}
         {active && <Retime project={project} timeline={active} />}
       </div>
       {active && active.trigger.type !== "load" && (

@@ -28,7 +28,7 @@ export const TOLERANCE: Record<AnimatableProperty, number> = {
  * spring eases, a staggered group track, and an interaction that starts from a static filter.
  */
 export const FILTERS_PROJECT: ProjectInput = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Filters", width: 800, height: 600 },
   elements: [
     {
@@ -105,7 +105,7 @@ export const FILTERS_PROJECT: ProjectInput = {
 
 /** Every property and every kind of ease, including overshoot and anticipation curves. */
 export const COVERAGE_PROJECT: ProjectInput = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Coverage", width: 800, height: 600 },
   elements: [
     { id: "box", name: "Box", type: "rect", frame: { x: 0, y: 0, width: 50, height: 50 } },
@@ -199,7 +199,7 @@ export function randomCurveProject(seed: number, count = 12): ProjectInput {
     [grid(0, 1), grid(-0.3, 1.3), grid(0, 1), grid(-0.3, 1.3)] as [number, number, number, number];
   const ids = Array.from({ length: count }, (_, i) => `box-${i + 1}`);
   return {
-    schemaVersion: 7,
+    schemaVersion: 8,
     project: { name: "Random curves", width: 800, height: 600 },
     elements: ids.map((id) => ({
       id,
@@ -233,7 +233,7 @@ export function randomCurveProject(seed: number, count = 12): ProjectInput {
  * rotation, a rotated element with no tracks, and a group whose child animates inside it.
  */
 export const V3_PROJECT: ProjectInput = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Schema v3", width: 800, height: 600 },
   elements: [
     {
@@ -307,7 +307,7 @@ export const V3_PROJECT: ProjectInput = {
  * odd and even counts (one rotating children that share a tilt), and hover and click timelines.
  */
 export const V4_PROJECT: ProjectInput = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Schema v4", width: 800, height: 600 },
   elements: [
     { id: "bouncy", name: "Bouncy", type: "rect", frame: { x: 0, y: 0, width: 40, height: 40 } },
@@ -490,7 +490,7 @@ export const V4_PROJECT: ProjectInput = {
  * and staggered over a group of paths), a scroll timeline and an in-view timeline.
  */
 export const V5_PROJECT: ProjectInput = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Schema v5", width: 800, height: 600 },
   elements: [
     {
@@ -601,7 +601,7 @@ export const V5_PROJECT: ProjectInput = {
  * and in a pinned scroll timeline, beside ordinary tracks.
  */
 export const MORPH_PIN_PROJECT: ProjectInput = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Morph and pin", width: 800, height: 600 },
   elements: [
     {
@@ -680,7 +680,7 @@ export const MORPH_PIN_PROJECT: ProjectInput = {
  * fade in turn on a bezier, and on hover its letters tilt one after another.
  */
 export const SPLIT_TEXT_PROJECT: ProjectInput = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Split", width: 800, height: 400 },
   elements: [
     {
@@ -752,7 +752,7 @@ export const SPLIT_TEXT_PROJECT: ProjectInput = {
  * hover runs back along an arc. Playback bakes both into X, Y and Rotate tracks.
  */
 export const FOLLOW_PATH_PROJECT: ProjectInput = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Follow", width: 800, height: 600 },
   elements: [
     {

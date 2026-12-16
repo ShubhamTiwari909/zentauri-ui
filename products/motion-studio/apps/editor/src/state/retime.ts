@@ -1,10 +1,10 @@
-import { planOperations, timelineDuration, type Project, type Timeline } from "@motion-studio/core";
+import { planOperations, passDuration, type Project, type Timeline } from "@motion-studio/core";
 import type { KeyRef } from "./edits";
 import { documentStore } from "./document-store";
 import { useSessionStore } from "./session-store";
 
 export function rangeOf(project: Project, timeline: Timeline, keys: KeyRef[]) {
-  if (!keys.length) return { start: 0, end: timelineDuration(timeline, project) };
+  if (!keys.length) return { start: 0, end: passDuration(timeline, project) };
   return keys.reduce(
     ({ start, end }, k) => ({ start: Math.min(k.t, start), end: Math.max(k.t, end) }),
     { start: Infinity, end: 0 },
