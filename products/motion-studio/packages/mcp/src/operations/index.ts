@@ -113,6 +113,16 @@ export function applyBatch(workspace: Workspace, args: Batch): Response {
     candidateDigest,
     changes: candidate.changes,
     warnings: candidate.warnings,
+    ...(candidate.sequences && {
+      sequences: candidate.sequences,
+      capabilities: {
+        bakedKeys: true,
+        liveDependencies: false,
+        clipRepeats: false,
+        springReversal: false,
+        thumbnails: "Render committed keys separately with local render_scene when available.",
+      },
+    }),
     validation: summary,
     ...(analysis && { analysis }),
   };

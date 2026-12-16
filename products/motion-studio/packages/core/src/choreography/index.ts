@@ -1,4 +1,5 @@
 import { ProjectSchema, type Project, type Ease, type Track } from "../schema";
+import { endsHidden } from "../timing/terminal";
 import { isLocked } from "../visibility";
 import { staggerChildren } from "../split";
 import { staggerDelays, timelineDuration } from "../sample";
@@ -76,6 +77,7 @@ export function compileSequence(input: Project, spec: unknown): Result {
     if (!timeline)
       throw new Conflict("UNKNOWN_TIMELINE", "Choose an existing timeline.", "timelineId");
     const used = new Set<string>();
+    const byId = new Map(timeline.tracks.map((track) => [track.id, track]));
     const clips = new Map<string, { parts: Part[]; left: number; right: number }>();
     let keyCount = 0;
     function measure(item: Item, path: string) {
@@ -83,7 +85,7 @@ export function compileSequence(input: Project, spec: unknown): Result {
         right = -Infinity;
       const parts: Part[] = [];
       for (const id of item.trackIds!) {
-        const track = timeline!.tracks.find((t) => t.id === id);
+        const track = byId.get(id);
         if (!track || used.has(id))
           throw new Conflict(
             track ? "DUPLICATE_TRACK" : "UNKNOWN_TRACK",
@@ -236,6 +238,12 @@ export function compileSequence(input: Project, spec: unknown): Result {
       if (playback) timeline.playback = playback;
       else delete timeline.playback;
     }
+    if (endsHidden(timeline.tracks, timeline.playback))
+      throw new Conflict(
+        "INVALID_PROJECT",
+        "This alternate entrance ends hidden. Use an odd play count or a visible initial pose.",
+        "playback",
+      );
     const checked = ProjectSchema.safeParse(project);
     if (!checked.success)
       throw new Conflict(

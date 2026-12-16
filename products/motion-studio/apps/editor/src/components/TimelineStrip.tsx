@@ -1,4 +1,5 @@
 import { VisualReview } from "./visual/VisualReview";
+import { Sequence } from "./choreography/Sequence";
 import { Timing } from "./advanced-motion/Timing";
 import { Retime } from "./retime/Retime";
 import type { Project, Timeline, Trigger } from "@motion-studio/core";
@@ -143,6 +144,7 @@ export function TimelineStrip({
           </span>
         )}
         <VisualReview project={project} />
+        {active && <Sequence project={project} timeline={active} />}
         {active && <Timing project={project} timeline={active} />}
         {active && <Retime project={project} timeline={active} />}
       </div>

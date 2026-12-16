@@ -1,3 +1,5 @@
+import { compileSequence, SequenceSchema, type SequenceReport } from "../choreography";
+import { endsHidden } from "../timing/terminal";
 import { PlaybackSchema } from "../timing/clock";
 import { alignmentDelta } from "../timing/align";
 import { z } from "zod";
@@ -10,6 +12,7 @@ const time = z.number().int().nonnegative();
 const policy = z.enum(["scale", "keep"]);
 const location = { trackId: z.string(), atMs: time };
 export const OperationSchema = z.discriminatedUnion("op", [
+  SequenceSchema.extend({ op: z.literal("composeSequence") }),
   z.strictObject({
     op: z.literal("setPlayback"),
     timelineId: z.string(),
@@ -47,6 +50,8 @@ export type OperationChange = {
   after: unknown;
 };
 export type OperationIssue = {
+  itemId?: string;
+  cycle?: string[];
   code: string;
   message: string;
   path: string;
@@ -55,7 +60,13 @@ export type OperationIssue = {
   trackId?: string;
 };
 type Result =
-  | { ok: true; project: Project; changes: OperationChange[]; warnings: string[] }
+  | {
+      ok: true;
+      project: Project;
+      changes: OperationChange[];
+      warnings: string[];
+      sequences?: SequenceReport[];
+    }
   | { ok: false; issues: OperationIssue[] };
 export type OperationHandler = (
   draft: Project,
@@ -86,6 +97,7 @@ export function planOperations(
 ): Result {
   const changes: OperationChange[] = [];
   const warnings: string[] = [];
+  const sequences: SequenceReport[] = [];
   const baseline = ProjectSchema.safeParse(input);
   if (!baseline.success)
     return {
@@ -166,20 +178,33 @@ export function planOperations(
             after,
           });
       }
+      if (op.op === "composeSequence") {
+        const { op: _op, ...spec } = op;
+        const result = compileSequence(project, spec);
+        if (!result.ok)
+          return {
+            ok: false,
+            issues: result.issues.map((issue) => ({ ...issue, path: path + "." + issue.path })),
+          };
+        const index = project.timelines.indexOf(timeline);
+        const next = result.project.timelines[index]!;
+        for (const [i, track] of timeline.tracks.entries()) {
+          const updated = next.tracks[i]!;
+          record("stagger", track.stagger ?? null, updated.stagger ?? null, track);
+          record("keyframes", track.keyframes, updated.keyframes, track);
+        }
+        record("playback", timeline.playback ?? null, next.playback ?? null);
+        // Preserve object identity for unrelated timelines and elements.
+        project.timelines[index] = next;
+        sequences.push(result.sequence);
+        warnings.push(...result.warnings);
+        continue;
+      }
       if (op.op === "setPlayback") {
         if (canonicalJson(timeline.playback ?? null) === canonicalJson(op.playback)) continue;
         for (const track of timeline.tracks) checkTrack(track);
         // Keep v8 files readable. Reject new alternate playback ending on a hidden pose.
-        if (
-          op.playback?.direction === "alternate" &&
-          op.playback.plays % 2 === 0 &&
-          timeline.tracks.some(
-            (t) =>
-              ["opacity", "scale"].includes(t.property) &&
-              t.keyframes[0]?.v === 0 &&
-              t.keyframes.some((k) => k.v !== 0),
-          )
-        )
+        if (endsHidden(timeline.tracks, op.playback))
           fail(
             "INVALID_PROJECT",
             "This alternate entrance ends hidden. Use an odd play count or a visible initial pose.",
@@ -307,7 +332,13 @@ export function planOperations(
     for (const timeline of result.data.timelines)
       if (timelineDuration(timeline, result.data) > Number.MAX_SAFE_INTEGER)
         failDuration(timeline.id);
-    return { ok: true, project: result.data, changes, warnings };
+    return {
+      ok: true,
+      project: result.data,
+      changes,
+      warnings,
+      ...(sequences.length && { sequences }),
+    };
   } catch (error) {
     if (error instanceof InvalidEdit) return { ok: false, issues: [error.issue] };
     throw error;

@@ -167,3 +167,41 @@ it("delegates complete load playback and refuses partial loops and reversed spri
   };
   reject([{ ...clip, reverse: true }], "UNSUPPORTED_REVERSE", p);
 });
+it("retains track offsets within a stretched group and preserves untouched keys", () => {
+  const project = ProjectSchema.parse(source);
+  const intro = project.timelines[0]!;
+  intro.tracks[1]!.keyframes[0]!.t = 200;
+  const { project: output } = bake(
+    [{ ...clip, trackIds: ["title-y", "panel-x"], atMs: 125, durationMs: 500 }],
+    project,
+  );
+  expect(output.timelines[0]!.tracks.map((t) => t.keyframes.map((k) => k.t))).toEqual([
+    [125, 625],
+    [225, 525],
+    [0, 300],
+  ]);
+  intro.tracks[0]!.keyframes.splice(1, 0, { t: 200, v: -10 }, { t: 400, v: -6 });
+  const partial = bake([{ ...clip, rangeMs: [200, 400], atMs: 300 }], project);
+  expect(partial.project.timelines[0]!.tracks[0]!.keyframes.map((k) => k.t)).toEqual([
+    0, 300, 500, 1000,
+  ]);
+});
+it("bounds total rows and key expansion before baking", () => {
+  reject(
+    Array.from({ length: 257 }, (_, i) => ({ id: "row" + i, label: true })),
+    "INVALID_SEQUENCE",
+  );
+  const project = stagger();
+  project.timelines[0]!.tracks[1]!.keyframes = Array.from({ length: 5001 }, (_, i) => ({
+    t: i,
+    v: 1,
+  }));
+  reject([{ id: "group", trackIds: ["panel-x"], atMs: 50 }], "SEQUENCE_LIMIT", project);
+});
+it("keeps the alternate entrance safety check when playback is composed", () => {
+  const project = ProjectSchema.parse(source);
+  project.timelines[0]!.tracks[2]!.keyframes.push({ t: 400, v: 0 });
+  expect(
+    compileSequence(project, { ...spec, playback: { plays: 2, direction: "alternate" } }),
+  ).toMatchObject({ ok: false, issues: [{ code: "INVALID_PROJECT" }] });
+});

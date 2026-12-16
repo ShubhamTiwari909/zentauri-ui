@@ -1,4 +1,6 @@
 import {
+  compileSequence,
+  ProjectSchema,
   FILTER_VARS,
   loadProject,
   parseHex,
@@ -38,7 +40,12 @@ import {
  * all. Transforms are read from the computed matrix, so a rotation is compared a turn at a time.
  */
 
+import launch from "../../fixtures/src/choreography/launch.motionstudio.json" with { type: "json" };
+import spec from "../../fixtures/src/choreography/sequence.json" with { type: "json" };
+const sequence = compileSequence(ProjectSchema.parse(launch), spec);
+if (!sequence.ok) throw Error(sequence.issues[0]!.message);
 const PROJECTS = {
+  "baked choreography": sequence.project,
   ...SAMPLE_PROJECTS,
   ...TOUR_PROJECTS,
   "every property and ease": COVERAGE_PROJECT,

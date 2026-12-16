@@ -185,7 +185,7 @@ function Panel({ project, timeline, close }: Props & { close: () => void }) {
         />
         <span className="tabular-nums">{Math.min(time, end)} ms</span>
       </label>
-      <div className="max-h-[35vh] overflow-auto p-1">
+      <div className="max-h-[41vh] overflow-auto p-1">
         {rows.map((row, i) => {
           const range = report?.placements.find((p) => p.id === row.id);
           function update(patch: Partial<Row>) {
@@ -313,6 +313,24 @@ function Panel({ project, timeline, close }: Props & { close: () => void }) {
                   ↓
                 </button>
               </div>
+              {range && end > 0 && (
+                <div
+                  aria-hidden
+                  className="relative col-span-full h-1 overflow-hidden rounded-full bg-rule"
+                >
+                  <div
+                    className="absolute inset-y-0 min-w-px rounded-full bg-accent"
+                    style={{
+                      left: (100 * range.startMs) / end + "%",
+                      width: (100 * (range.endMs - range.startMs)) / end + "%",
+                    }}
+                  />
+                  <div
+                    className="absolute inset-y-0 w-px bg-time"
+                    style={{ left: (100 * Math.min(time, end)) / end + "%" }}
+                  />
+                </div>
+              )}
             </fieldset>
           );
         })}
@@ -348,7 +366,7 @@ function Panel({ project, timeline, close }: Props & { close: () => void }) {
         </button>
         <button
           type="button"
-          className={button + " bg-ink text-surface enabled:hover:bg-ink"}
+          className={button + " bg-accent text-surface enabled:hover:bg-accent"}
           disabled={stale || !result.ok || !result.changes.length}
           onClick={apply}
         >

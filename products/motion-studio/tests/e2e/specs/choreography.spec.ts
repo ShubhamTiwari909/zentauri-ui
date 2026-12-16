@@ -77,6 +77,26 @@ test("keyboard sequence, cycle repair, cancel, bake, undo and reopen", async ({ 
   await expect(baked).toHaveCount(1);
 });
 
+test("remaps selection across reversal and retains the reference after reordering", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await open(page, launch);
+  await page.locator('[data-track="title-y"][data-t="0"]').click();
+  await button(page, "Sequence").click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("combobox", { name: "Start 2" }).selectOption("row-0");
+  await dialog.getByLabel("Reverse 1").check();
+  await button(page, "Move down 1").click();
+  await expect(dialog.getByRole("combobox", { name: "Start 1" })).toHaveValue("row-0");
+  await expect(dialog).toContainText("1000–1800 ms");
+  await button(page, "Bake sequence").click();
+  await expect(page.locator('[data-track="title-y"][data-t="1000"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+
 test("baked CSS animations agree with the sampler before and after overlaps", async ({ page }) => {
   const result = compileSequence(ProjectSchema.parse(launch), spec);
   if (!result.ok) throw Error(result.issues[0]!.message);
@@ -104,12 +124,15 @@ test("baked CSS animations agree with the sampler before and after overlaps", as
         a.pause();
         a.currentTime = t;
       }
-      const style = (id: string) =>
-        getComputedStyle(document.querySelector('[data-ms-id="' + id + '"]')!);
+      const layer = (id: string) =>
+        document.querySelector<HTMLElement>('[data-ms-id="' + id + '"]')!;
+      const stage = document.querySelector("[data-ms-stage]")!.getBoundingClientRect();
+      const title = layer("title"),
+        panel = layer("dashboard");
       return [
-        new DOMMatrix(style("title").transform).m42,
-        new DOMMatrix(style("dashboard").transform).m41,
-        Number(style("cta").opacity),
+        title.getBoundingClientRect().top - stage.top - title.offsetTop,
+        panel.getBoundingClientRect().left - stage.left - panel.offsetLeft,
+        Number(getComputedStyle(layer("cta")).opacity),
       ];
     }, time);
     const ref = sampleProject(result.project, time);
