@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "timelineId": "intro",
+  "items": [
+    {
+      "id": "title",
+      "trackIds": ["title-y"],
+      "atMs": 0
+    },
+    {
+      "id": "dashboard",
+      "trackIds": ["panel-x"],
+      "after": {
+        "id": "title",
+        "progress": 0.7,
+        "offsetMs": 0
+      }
+    },
+    {
+      "id": "cta",
+      "trackIds": ["cta-opacity"],
+      "after": {
+        "id": "dashboard",
+        "progress": 1,
+        "offsetMs": -100
+      }
+    }
+  ]
+}
