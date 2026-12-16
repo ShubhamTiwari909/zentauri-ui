@@ -169,6 +169,21 @@ export function planOperations(
       if (op.op === "setPlayback") {
         if (canonicalJson(timeline.playback ?? null) === canonicalJson(op.playback)) continue;
         for (const track of timeline.tracks) checkTrack(track);
+        // Keep v8 files readable. Reject new alternate playback ending on a hidden pose.
+        if (
+          op.playback?.direction === "alternate" &&
+          op.playback.plays % 2 === 0 &&
+          timeline.tracks.some(
+            (t) =>
+              ["opacity", "scale"].includes(t.property) &&
+              t.keyframes[0]?.v === 0 &&
+              t.keyframes.some((k) => k.v !== 0),
+          )
+        )
+          fail(
+            "INVALID_PROJECT",
+            "This alternate entrance ends hidden. Use an odd play count or a visible initial pose.",
+          );
         record("playback", timeline.playback ?? null, op.playback);
         if (op.playback) timeline.playback = op.playback;
         else delete timeline.playback;

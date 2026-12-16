@@ -1,11 +1,11 @@
 ---
 title: The project file
-description: The .motionstudio.json format, schema version 6, field by field.
+description: The .motionstudio.json format, schema version 8, field by field.
 ---
 
 A project is saved as a `.motionstudio.json` file: one JSON object holding the artboard, its layers and its timelines. It describes the animation independently of any engine, and every export is generated from it.
 
-This page describes **schema version 6**. The schema itself is `ProjectSchema` in `packages/core/src/schema.ts`, and the editor validates every file against it when opening it and after every edit.
+This page describes **schema version 8**. The schema itself is `ProjectSchema` in `packages/core/src/schema.ts`, and the editor validates every file against it when opening it and after every edit.
 
 ## An example
 
@@ -183,7 +183,7 @@ An even alternate count ends at the initial pose. A fade or scale entrance endin
 is rejected. Reduced motion in Try and delivery holds the terminal pose.
 
 Keys and markers stay in pass time. Each marker recurs once per pass, mirrored on reverse.
-Two occurrences can share an endpoint. No event callbacks run. **Align to marker** shifts
+Two occurrences can share an endpoint. Markers beyond a repeated pass block delivery until moved inside it. No event callbacks run. **Align to marker** shifts
 the selected tracks once, preserving their spacing. Moving the marker later leaves keys in place.
 **Loop** replays the entire sequence in the editor.
 

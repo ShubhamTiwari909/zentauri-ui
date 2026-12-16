@@ -395,12 +395,10 @@ export function ExportPanel({ project }: { project: Project }) {
               .join(", ")}
           </p>
         )}
-        {!blocked && (bundle?.install ?? report.install).length > 0 && (
+        {!blocked && bundle && bundle.install.length > 0 && (
           <p className="text-ink-soft">
             Add to an existing project with{" "}
-            <code className="font-mono text-ink">
-              npm install {(bundle?.install ?? report.install).join(" ")}
-            </code>
+            <code className="font-mono text-ink">npm install {bundle.install.join(" ")}</code>
           </p>
         )}
         {blocked && report.omittedIds.length > 0 && (

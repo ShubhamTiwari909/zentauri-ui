@@ -53,3 +53,7 @@ The version 1 report lists the target, required packages, triggers, sampled feat
 - `allow` permits generation with the same options and constraints.
 - `review` requires a decision about approximations. After reviewing, pass `acceptApproximation: true` alongside the constraints in the third argument to `exportProject`.
 - `block` prevents generation even with acceptance. Change the target or project and analyze again.
+
+### Delivery and inspection
+
+Use `analyzeExport` for a target decision and `createDelivery` for component or binding files with a `motion-manifest.json` inventory. Verify final metadata with `artifactDigest`. For a binding, `referenceFrames` computes expected values for the test wrappers at `REVIEW_WIDTHS`. Only browser measurements provide evidence about the emitted runtime.

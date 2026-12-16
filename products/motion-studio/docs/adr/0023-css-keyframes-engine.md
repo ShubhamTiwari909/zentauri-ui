@@ -34,3 +34,7 @@ Step 4 of the plan after 1.0 (`docs/plans/after-1.0.md`, 2b): exports whose anim
 - A load animation can ship as CSS alone, with no JavaScript, which suits strict content security policies and pages that keep scripts out.
 - The stylesheet holds every keyframe, so a long or spring-heavy timeline makes a larger stylesheet than the Web Animations module, which writes each spring once.
 - The matrix grows to 96 targets × 7 samples; question 7 in the plan (pairwise on pull requests) matters more again.
+
+### Finite playback in v8
+
+CSS delivery blocks repeated timelines. Per-layer iterations cannot reproduce the shared stagger, gaps and reversed group clock used by the reference player. Use Web Animations for supported finite repeats.

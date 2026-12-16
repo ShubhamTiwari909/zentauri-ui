@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { loadProject, ProjectSchema } from "@motion-studio/core";
+import { loadProject, ProjectSchema, planOperations } from "@motion-studio/core";
 import { productCard } from "@motion-studio/fixtures";
 import {
   artifactDigest,
@@ -40,6 +40,7 @@ it("uses the same runtime for React and Vanilla and rejects unsupported targets"
     "binding",
   );
   expect(react.files[0]).toEqual((await createDelivery(source, vanilla, "binding")).files[0]);
+  expect(react.manifest.install).toEqual([expect.stringMatching(/^react@\d/)]);
   expect(react.main).toBe("use-motion.ts");
   await expect(createDelivery(source, { ...vanilla, engine: "gsap" }, "binding")).rejects.toThrow(
     /WAAPI/,
@@ -92,4 +93,55 @@ it("blocks unsupported repeat adapters before emitting delivery files", async ()
   await expect(createDelivery(project, vanilla, "component")).rejects.toThrow(/ends hidden/);
   project.timelines[0]!.playback.plays = 11;
   await expect(createDelivery(project, vanilla, "component")).rejects.toThrow(/pause/);
+});
+it("isolates each repeated clock, explains empty bindings and rejects out-of-pass markers", async () => {
+  const project = ProjectSchema.parse(source);
+  const intro = project.timelines[0]!;
+  project.timelines = intro.tracks
+    .filter((t) => t.property === "opacity")
+    .map((track, i) => ({
+      ...intro,
+      id: "test-" + i,
+      tracks: [
+        {
+          ...track,
+          keyframes: [
+            { t: 0, v: 0 },
+            { t: 200 + i * 187, v: 1 },
+          ],
+        },
+      ],
+      playback: { plays: 3, gapMs: 3, direction: "normal" as const },
+    }));
+  const { manifest } = await createDelivery(project, vanilla, "binding");
+  const { frames } = referenceFrames(project, manifest, false);
+  expect(frames.length).toBeLessThanOrEqual(96);
+  expect(frames.some((f) => f.time === 203)).toBe(true);
+  expect(() => referenceFrames({ ...project, timelines: [] }, manifest, false)).toThrow(
+    /No animated tracks/,
+  );
+  project.timelines[0]!.markers.push({ id: "late", label: "Late", t: 210 });
+  await expect(createDelivery(project, vanilla, "binding")).rejects.toThrow(/markers/);
+});
+it("allows reading an older hidden pulse but blocks new hidden alternate delivery", async () => {
+  const project = ProjectSchema.parse(source);
+  const timeline = project.timelines[0]!;
+  const fade = timeline.tracks.find((t) => t.property === "opacity")!;
+  timeline.tracks = [
+    {
+      ...fade,
+      keyframes: [
+        { t: 0, v: 0 },
+        { t: 300, v: 1 },
+        { t: 600, v: 0 },
+      ],
+    },
+  ];
+  const playback = { plays: 2, direction: "alternate" as const, gapMs: 0 };
+  expect(
+    planOperations(project, [{ op: "setPlayback", timelineId: timeline.id, playback }]),
+  ).toMatchObject({ ok: false });
+  timeline.playback = playback;
+  expect(ProjectSchema.safeParse(project).success).toBe(true);
+  await expect(createDelivery(project, vanilla, "binding")).rejects.toThrow(/ends hidden/);
 });

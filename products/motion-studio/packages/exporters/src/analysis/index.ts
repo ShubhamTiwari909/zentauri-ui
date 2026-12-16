@@ -55,6 +55,7 @@ export function prepareExport(
   const hostScript = target.framework.runtime !== "module";
   for (const t of project.timelines)
     if (
+      target.engine.info.capabilities.repeat === "native" &&
       t.playback &&
       t.playback.plays > 1 &&
       passDuration(t, project) > 0 &&

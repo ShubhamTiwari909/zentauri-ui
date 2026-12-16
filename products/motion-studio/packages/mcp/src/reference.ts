@@ -82,7 +82,7 @@ A project is one JSON object, saved as a \`${BRAND.projectFileExtension}\` file,
 
 Conventions:
 
-- \`schemaVersion\` is ${SCHEMA_VERSION}. Load timelines may include playback {plays:1..100,direction:"normal"|"alternate",gapMs:0..60000}. Markers use pass time. Use setPlayback or alignMarker in batch edits. Older files are migrated when they load; newer ones are refused.
+- \`schemaVersion\` is ${SCHEMA_VERSION}. Load timelines may include playback {plays:1..100,direction:"normal"|"alternate",gapMs:0..60000}. The first pass counts. Each gap holds the previous pose. Alternate reverses the entire stagger, ending at the initial pose for even counts. Markers use pass time. Repeated exports require Web Animations, transforms or opacity, at most 5000 ms total and up to 50000 expanded keys. Use setPlayback or alignMarker in batch edits. Older files are migrated when they load; newer ones are refused.
 - Ids are lowercase kebab-case and start with a letter (\`card\`, \`hero-title-2\`). Element, timeline, track and marker ids are each unique in their list.
 - Times are whole milliseconds from the start of the timeline. Lengths are CSS pixels on the artboard.
 - Colours are hex only: \`#rgb\`, \`#rrggbb\` or \`#rrggbbaa\`.
@@ -222,6 +222,8 @@ ${EXPORT_TARGETS.length} targets: framework × styling × engine × language, ea
 \`vanilla-css-*-js\` targets are build-free: open \`index.html\` and it runs. The rest are small projects with a package.json and a README. An export lists \`issues\` when the engine can't play something exactly, \`install\` (runtime packages to add to an existing app) and \`leftOut\` (hidden layers it skipped).
 
 Check validate_project with target and optional noScript first. Read \`analysis.decision\`, \`analysis.issues\`, \`analysis.requiresScript\` and \`analysis.omittedIds\`. A block prevents delivery. For review, explain the differences and obtain approval before passing reviewToken as acceptReview to export_project. Use the same target, \`images\` setting and constraints.
+
+For visual evidence call get_project with includeRevision, then render_scene with version 1, projectId, revision, source (reference or artifact), mode (frame, sheet or preview), optional timesMs, widths and reduced. Requires operator-enabled local Chromium. Only artifact compares generated load-only Vanilla CSS Web Animations JavaScript. Import report.json into Frames in the editor. Reference previews do not verify delivery. Keep inspect_export for binding measurements.
 
 Every target: ${EXPORT_TARGETS.map((t) => `\`${targetId(t)}\``).join(", ")}.`;
 

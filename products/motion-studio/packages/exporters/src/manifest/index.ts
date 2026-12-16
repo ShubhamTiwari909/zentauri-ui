@@ -75,7 +75,7 @@ export async function createDelivery(
       options,
       main: binding.main,
       files: binding.files,
-      install: react ? ["react@" + VERSIONS.react] : [],
+      install: react ? ["react@" + VERSIONS.react.replace(/^\^/, "")] : [],
       issues: compatibility,
       leftOut,
       buildFree: !react,

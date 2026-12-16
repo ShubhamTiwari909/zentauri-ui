@@ -44,3 +44,19 @@ it("rests at the terminal pose in reduced-motion Try, including replay", () => {
   tryRuntime.replayLoad(load.project);
   expect(useTryStore.getState().times.intro).toBe(5000);
 });
+it("resolves later hover and click events without scheduling motion under reduce", () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  const schedule = vi.fn();
+  vi.stubGlobal("requestAnimationFrame", schedule);
+  const load = loadProject(heroEntrance);
+  if (!load.ok) throw load.error;
+  load.project.timelines[0]!.trigger = { type: "hover", target: "orb" };
+  tryRuntime.start(load.project);
+  tryRuntime.forward("intro");
+  expect(useTryStore.getState().times.intro).toBe(1600);
+  tryRuntime.toggle("intro");
+  expect(useTryStore.getState().times.intro).toBe(0);
+  tryRuntime.replay("intro");
+  expect(useTryStore.getState().times.intro).toBe(1600);
+  expect(schedule).not.toHaveBeenCalled();
+});

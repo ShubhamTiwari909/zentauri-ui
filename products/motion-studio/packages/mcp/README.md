@@ -15,11 +15,11 @@ claude mcp add motion-studio -- node "$PWD/products/motion-studio/packages/mcp/d
 
 `--dir <folder>` sets the allowed workspace for file reads and writes. It defaults to the folder where the client starts the server. Relative paths resolve there, and paths through symlinks inside the workspace are refused.
 
-| Kind      | What it offers                                                                                                                                                                                                                                                                                                                                                                |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tools     | `get_reference`, `list_samples`, `get_sample`, `create_project`, `set_project`, `get_project`, `list_projects`, `close_project`, `validate_project`, add, update and remove for elements, timelines and tracks, `set_keyframe`, `remove_keyframe`, `open_project_file`, `save_project_file`, `apply_operations` (including `applyRecipe`), `export_project`, `inspect_export` |
-| Resources | `motion-studio://reference`, `motion-studio://guidance`, `motion-studio://schema/project.json`, `motion-studio://samples/{id}`, `motion-studio://catalog/{id}`                                                                                                                                                                                                                |
-| Prompts   | `design-animation`, `learn-from-tour`                                                                                                                                                                                                                                                                                                                                         |
+| Kind      | What it offers                                                                                                                                                                                                                                                                                                                                                                                |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tools     | `get_reference`, `list_samples`, `get_sample`, `create_project`, `set_project`, `get_project`, `list_projects`, `close_project`, `validate_project`, add, update and remove for elements, timelines and tracks, `set_keyframe`, `remove_keyframe`, `open_project_file`, `save_project_file`, `apply_operations` (including `applyRecipe`), `export_project`, `inspect_export`, `render_scene` |
+| Resources | `motion-studio://reference`, `motion-studio://guidance`, `motion-studio://schema/project.json`, `motion-studio://samples/{id}`, `motion-studio://catalog/{id}`                                                                                                                                                                                                                                |
+| Prompts   | `design-animation`, `learn-from-tour`                                                                                                                                                                                                                                                                                                                                                         |
 
 The docs' AI assistants guide covers registering it with each client, and [ADR 0025](../../docs/adr/0025-mcp-server.md) why it works the way it does.
 
@@ -114,3 +114,30 @@ Call `inspect_export` on an open project with these arguments, replacing the exa
 Only the generated binding runtime is measured. React uses the same JavaScript file. App layout, markup, React lifecycle and visual quality need separate review. The disposable browser runs offline. The tool accepts no URL, source code or package name. It samples key times, segment quarters and curve extrema, compares offsets within 0.5 px and opacity within 0.01, and checks playback before seeking. A run can be passed, failed, incomplete or unavailable. Custom fonts and images are excluded from this controlled fixture and prevent a pass. On failure the first affected width produces three JPEG frames in a fresh workspace folder. Delete that evidence folder when finished.
 
 Each call regenerates the artifact and measures it again. Compare artifactDigest with the export and rerun after changes. Save the result JSON to load it in the editor. The runner supports one active inspection, a 25-second deadline, up to three widths, eight slots, 96 sample times, a 1 MiB project and a 512 KiB runtime. Cancellation closes the browser. Measurement limits do not disable ordinary exports.
+
+## Visual evidence
+
+Use the same local Playwright installation and `MOTION_STUDIO_INSPECT=1` opt-in as binding inspection. The packed CLI has no browser dependency. Use this only with a trusted local workspace. The runner never accepts a page URL, a script, an output path or an API key.
+
+1. Open `examples/static-site/button.motionstudio.json` with `open_project_file`. Read `get_project` with `includeRevision: true`.
+2. Call `render_scene` with the actual ID and revision. This example returns a nine-cell PNG and a local `motion-frames-*/report.json` with embedded PNGs, timing, layers, issues, digests and browser metadata.
+
+```json
+{
+  "version": 1,
+  "projectId": "demo",
+  "revision": 3,
+  "source": "reference",
+  "mode": "sheet",
+  "timesMs": [0, 500, 1000],
+  "widths": [375, 768, 1440],
+  "reduced": false
+}
+```
+
+3. Change source to `artifact` for an independent execution of the formatted Vanilla CSS Web Animations JavaScript standalone page, including a diff against each corresponding reference frame. This covers load timelines with embedded images. Other delivery targets and trigger replay are unavailable. Reference mode samples load motion with interactions at rest and cannot verify delivery. Keep using `inspect_export` for controlled bindings.
+4. Open the same file in the editor. Choose **Frames** beside **Timing**. Scrub full and reduced previews, then **Pin as before**, close, edit and reopen. Load a report to see recorded frames at each width. Use **Play frames** for a sampled preview. Select a frame, then a clipping issue to jump to the layer and time. Move the button above the viewport, save and reopen the changed file in MCP and run again. Undo the move in the editor and verify that loading the changed report now produces a mismatch.
+
+`frame` takes one time and width. `sheet` and `preview` produce a contact sheet and a timed set of frames. Without times, the runner probes endpoints, midpoint, boundaries, gaps and key times as the budget permits. Maximum three widths from 320 to 1920, 900 px height, scale 1, 24 captures including comparisons, 32 MiB output, 30 seconds and one active render per workspace in this server. Projects are limited to 1 MiB, 256 layers, 32 timelines, 256 tracks, 512 expanded tracks and 50,000 expanded keys. Images must be embedded PNG, JPEG or WebP. A cancelled or stale job does not publish a report. Delete finished report folders when no longer needed. They contain private project imagery.
+
+`passed` covers only sampled observations. Drift above 0.5 CSS px or 0.01 opacity, clipping or differences over 12 channel levels in more than 0.1% of pixels result in `failed`. Overlaps and hidden terminal poses are advisory. Failed image decoding and unverifiable non-system font stacks yield `incomplete`, as do cancellation and exceeded limits. A missing runner or unsupported export yields `unavailable`. Metrics use axis-aligned bounds. These checks cannot establish design quality, text legibility or intentional occlusion. The editor verifies project and generated file digests against the current content. An offline file has no MCP revision counter. A matching digest is a freshness check, not proof of authorship.

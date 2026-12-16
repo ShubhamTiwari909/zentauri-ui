@@ -80,7 +80,8 @@ export async function measure({
           ...value,
           actual,
           deviation,
-          clipped: box.left < 0 || box.right > innerWidth || box.top < 0,
+          clipped:
+            box.left < 0 || box.right > innerWidth || box.top < 0 || box.bottom > innerHeight,
         };
       }),
     };

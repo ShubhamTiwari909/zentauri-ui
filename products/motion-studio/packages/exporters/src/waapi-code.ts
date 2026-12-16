@@ -161,14 +161,12 @@ export function waapiTimelineLines(
   lookup: (id: string, path: boolean) => string,
 ): string[] {
   const springs = springNames(plan);
-  const byTrack = new Map<string, WaapiAnimationPlan[]>();
+  // Only siblings emitted by the same plan share the actual frame array. IDs are timeline-local.
+  const byTrack = new Map<WaapiAnimationPlan["keyframes"], WaapiAnimationPlan[]>();
   for (const animation of timeline.animations) {
-    const key =
-      byTrack.has(animation.track) &&
-      byTrack.get(animation.track)![0]!.keyframes !== animation.keyframes
-        ? animation.track + ":" + animation.target
-        : animation.track;
-    byTrack.set(key, [...(byTrack.get(key) ?? []), animation]);
+    const group = byTrack.get(animation.keyframes);
+    if (group) group.push(animation);
+    else byTrack.set(animation.keyframes, [animation]);
   }
   const lines: string[] = [];
   for (const animations of byTrack.values()) {

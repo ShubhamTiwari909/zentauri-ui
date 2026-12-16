@@ -109,11 +109,20 @@ export function attachMotion(elements){
         path: "use-motion.ts",
         language: "ts",
         contents: `"use client";
- import {useLayoutEffect,type RefObject} from "react";
+ import {useLayoutEffect,useRef,type RefObject} from "react";
  import {attachMotion,type Slot} from "./attach-motion.js";
  export function useMotion(refs:Record<Slot,RefObject<HTMLElement|null>>){
  ${names.map((key, i) => "const ref" + i + "=refs[" + key + "];").join("\n")}
- useLayoutEffect(()=>attachMotion({${names.map((key, i) => key + ":ref" + i + ".current").join(",")}}).destroy,[${names.map((_, i) => "ref" + i).join(",")}]);
+ const active=useRef<{nodes:(HTMLElement|null)[];destroy:()=>void}|null>(null);
+ useLayoutEffect(()=>{
+ const nodes=[${names.map((_, i) => "ref" + i + ".current").join(",")}];
+ if(active.current&&nodes.every((n,i)=>active.current?.nodes[i]===n))return;
+ active.current?.destroy();
+ active.current=null;
+ const controller=attachMotion({${names.map((key, i) => key + ":ref" + i + ".current").join(",")}});
+ active.current={nodes,destroy:controller.destroy};
+ });
+ useLayoutEffect(()=>()=>{active.current?.destroy();active.current=null;},[]);
  }`,
       },
     );

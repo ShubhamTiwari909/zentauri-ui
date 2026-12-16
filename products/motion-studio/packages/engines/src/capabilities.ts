@@ -48,7 +48,7 @@ export type CompatibilityIssue = {
 export function checkCompatibility(project: Project, engine: EngineInfo): CompatibilityIssue[] {
   const issues: CompatibilityIssue[] = [];
   const seen = new Set<keyof EngineCapabilities>();
-  const repeat = repeatIssue(project, engine.id);
+  const repeat = checkRepeats(project, engine.capabilities.repeat === "native");
   if (repeat) issues.push(repeat);
   for (const { id: timelineId, trigger, tracks } of project.timelines) {
     const use = (feature: keyof EngineCapabilities, elementId?: string, trackId?: string) => {
@@ -97,6 +97,9 @@ export function repeatIssue(
   project: Project,
   engine: EngineInfo["id"],
 ): CompatibilityIssue | undefined {
+  return checkRepeats(project, engine === "waapi");
+}
+function checkRepeats(project: Project, supported: boolean): CompatibilityIssue | undefined {
   let frames = 0;
   for (const timeline of project.timelines) {
     const { id: timelineId, tracks, playback } = timeline;
@@ -109,16 +112,26 @@ export function repeatIssue(
             (t.stagger ? staggerChildren(project, t.target).length : 1),
         0,
       );
-      const reason =
-        engine !== "waapi"
-          ? "Finite repeats require Web Animations."
+      const reason = !supported
+        ? "Finite repeats require Web Animations."
+        : playback.direction === "alternate" &&
+            playback.plays % 2 === 0 &&
+            tracks.some(
+              (t) =>
+                ["opacity", "scale"].includes(t.property) &&
+                t.keyframes[0]?.v === 0 &&
+                t.keyframes.some((k) => k.v !== 0),
+            )
+          ? "This alternate entrance ends hidden. Use an odd play count or a visible initial pose."
           : !passDuration(timeline, project)
             ? "A repeated pass must have visible duration."
-            : frames > 50000
-              ? "Repeated animation exceeds 50,000 expanded keys."
-              : tracks.some((t) => !["x", "y", "opacity", "rotate", "scale"].includes(t.property))
-                ? "Repeated delivery supports transforms and opacity only."
-                : null;
+            : timeline.markers.some((m) => m.t > passDuration(timeline, project))
+              ? "Move markers inside the repeated pass before exporting."
+              : frames > 50000
+                ? "Repeated animation exceeds 50,000 expanded keys."
+                : tracks.some((t) => !["x", "y", "opacity", "rotate", "scale"].includes(t.property))
+                  ? "Repeated delivery supports transforms and opacity only."
+                  : null;
       if (reason) return { feature: "repeat", timelineId, support: "none", message: reason };
     }
   }

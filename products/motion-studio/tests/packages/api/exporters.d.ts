@@ -200,6 +200,61 @@ export declare function referenceFrames(input: Project, manifest: Manifest, redu
   frames: ReferenceFrame[];
   durations: number[];
 };
+export declare function referencePage(project: Project): {
+  html: string;
+  css: string;
+};
+export declare function probeTimes(project: Project, limit: number): number[];
+type Rect = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+export type LayerBounds = Rect & {
+  id: string;
+  parent: string | null;
+  opacity: number;
+  missing: boolean;
+  clips: boolean;
+};
+export type SceneMetrics = {
+  stage: Rect;
+  layers: LayerBounds[];
+};
+export type SceneIssue = {
+  elementId: string;
+  code: string;
+  severity: "warning" | "error" | "incomplete";
+  message: string;
+  path: string;
+  suggestion: string;
+};
+export type VisualFrame = SceneMetrics & {
+  width: number;
+  time: number;
+  png: string;
+  diff?: string;
+  changedPixels?: number;
+  issues: SceneIssue[];
+};
+export type VisualReport = {
+  version: 1;
+  projectId: string;
+  revision: number;
+  digest: string;
+  artifactDigest?: string;
+  mode: "frame" | "sheet" | "preview";
+  source: "artifact" | "reference";
+  browser: string;
+  scale: 1;
+  height: number;
+  reduced: boolean;
+  assets: "ready" | "missing";
+  frames: VisualFrame[];
+  status: "passed" | "failed" | "incomplete";
+};
+export declare function diagnoseScene(scene: SceneMetrics, width: number, height: number, terminal: boolean, expected?: SceneMetrics): SceneIssue[];
 /** Every target: each framework × styling × engine × language in the adapter registry. */
 export declare const EXPORT_TARGETS: ExportOptions[];
 /**

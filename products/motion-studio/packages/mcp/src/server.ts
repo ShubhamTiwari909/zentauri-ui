@@ -1,3 +1,4 @@
+import { renderScene, visualSchema } from "./visual";
 import { catalog, discover, detail } from "./catalog";
 import { createHash } from "node:crypto";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -629,6 +630,40 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
   const unique = <K extends keyof ExportOptions>(key: K) => [
     ...new Set(EXPORT_TARGETS.map((t) => t[key])),
   ];
+
+  server.registerTool(
+    "render_scene",
+    {
+      title: "Render local scene evidence",
+      description:
+        "Capture reference or standalone Vanilla WAAPI frames. Use get_project with includeRevision first. Requires the operator's local inspection runner. Saves report.json in the workspace. Only artifact compares generated code.",
+      inputSchema: visualSchema,
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    },
+    async (args, extra) => {
+      let image: string | undefined;
+      const result = await run(async () => {
+        const entry = workspace.get(args.projectId);
+        if (entry.revision !== args.revision)
+          return { status: "incomplete", reason: "Stale revision. Refresh get_project." };
+        const validated = validate(entry.draft);
+        if (!validated.ok) return { status: "incomplete", validation: report(validated) };
+        const evidence = await renderScene({
+          project: validated.project,
+          request: args,
+          cwd,
+          signal: extra.signal,
+          current: () => workspace.get(args.projectId).revision === args.revision,
+        });
+        if (!("image" in evidence)) return evidence;
+        const { image: png, ...metadata } = evidence;
+        image = png;
+        return metadata;
+      });
+      if (image) result.content.push({ type: "image", mimeType: "image/png", data: image });
+      return result;
+    },
+  );
 
   server.registerTool(
     "inspect_export",

@@ -1,6 +1,6 @@
-import { loadProject } from "@motion-studio/core";
+import { ProjectSchema, loadProject } from "@motion-studio/core";
 import { heroEntrance } from "@motion-studio/fixtures";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createDocumentStore, HISTORY_LIMIT } from "./document-store";
 
 const fresh = () => createDocumentStore("hero-entrance", loadProject(heroEntrance));
@@ -8,6 +8,26 @@ const headline = (store: ReturnType<typeof fresh>) =>
   store.getState().project!.elements.find((element) => element.id === "headline")!;
 
 describe("document store", () => {
+  it("skips project validation for 100 drag updates on a repeating scene", () => {
+    const store = fresh();
+    store.getState().change("Repeat", (draft) => {
+      draft.timelines[0]!.playback = { plays: 2, direction: "normal", gapMs: 0 };
+    });
+    const parse = vi.spyOn(ProjectSchema, "safeParse");
+    try {
+      for (let i = 0; i < 100; i++)
+        store.getState().change("Drag", (draft) => {
+          draft.elements[0]!.frame.x = i;
+        });
+      expect(parse).not.toHaveBeenCalled();
+      store.getState().change("Timing", (draft) => {
+        draft.timelines[0]!.playback!.plays = 3;
+      });
+      expect(parse).toHaveBeenCalledTimes(1);
+    } finally {
+      parse.mockRestore();
+    }
+  });
   it("applies a change and undoes it", () => {
     const store = fresh();
     const before = store.getState().project;
