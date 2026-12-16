@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "template": "hero",
+  "sizes": [
+    [1440, 900],
+    [768, 1024],
+    [375, 812]
+  ],
+  "roles": {
+    "title": "Build with confidence",
+    "body": "Ship motion your team can edit.",
+    "action": "Try it",
+    "visual": "dashboard"
+  },
+  "brand": {
+    "accent": "#2046d9",
+    "spacing": 8
+  },
+  "variants": 2
+}
