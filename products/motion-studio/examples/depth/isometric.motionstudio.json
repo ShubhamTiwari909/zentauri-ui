@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 11,
+  "project": {
+    "name": "Isometric",
+    "width": 640,
+    "height": 330
+  },
+  "elements": [
+    {
+      "id": "deck",
+      "type": "group",
+      "name": "Deck",
+      "frame": {
+        "x": 130,
+        "y": 60,
+        "width": 380,
+        "height": 210
+      }
+    },
+    {
+      "id": "screen",
+      "type": "rect",
+      "name": "screen",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "height": 210
+      },
+      "style": {
+        "backgroundColor": "#162244",
+        "borderRadius": 18
+      },
+      "parentId": "deck"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "name": "title",
+      "frame": {
+        "x": 36,
+        "y": 32,
+        "width": 308,
+        "height": 56
+      },
+      "style": {
+        "backgroundColor": "#4032a8",
+        "borderRadius": 18,
+        "fontSize": 26,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "verticalAlign": "middle",
+        "textAlign": "center"
+      },
+      "content": "WORKSPACE",
+      "parentId": "deck"
+    },
+    {
+      "id": "tile-0",
+      "type": "rect",
+      "name": "tile-0",
+      "frame": {
+        "x": 36,
+        "y": 104,
+        "width": 96,
+        "height": 74
+      },
+      "style": {
+        "backgroundColor": "#0d8174",
+        "borderRadius": 18
+      },
+      "parentId": "deck"
+    },
+    {
+      "id": "tile-1",
+      "type": "rect",
+      "name": "tile-1",
+      "frame": {
+        "x": 142,
+        "y": 104,
+        "width": 96,
+        "height": 74
+      },
+      "style": {
+        "backgroundColor": "#5151ac",
+        "borderRadius": 18
+      },
+      "parentId": "deck"
+    },
+    {
+      "id": "tile-2",
+      "type": "rect",
+      "name": "tile-2",
+      "frame": {
+        "x": 248,
+        "y": 104,
+        "width": 96,
+        "height": 74
+      },
+      "style": {
+        "backgroundColor": "#bd5439",
+        "borderRadius": 18
+      },
+      "parentId": "deck"
+    }
+  ],
+  "depth": {
+    "version": 1,
+    "durationMs": 1400,
+    "camera": {
+      "perspectivePx": 800
+    },
+    "layers": [
+      {
+        "id": "deck",
+        "rotateX": 40,
+        "rotateY": -20,
+        "to": {
+          "rotateX": 18,
+          "rotateY": 14
+        }
+      },
+      {
+        "id": "title",
+        "translateZ": 20
+      },
+      {
+        "id": "tile-0",
+        "translateZ": 10
+      },
+      {
+        "id": "tile-1",
+        "translateZ": 22
+      },
+      {
+        "id": "tile-2",
+        "translateZ": 34
+      }
+    ]
+  },
+  "timelines": [
+    {
+      "id": "intro",
+      "name": "Intro",
+      "trigger": {
+        "type": "load"
+      },
+      "tracks": [
+        {
+          "id": "offset-0",
+          "target": "title",
+          "property": "x",
+          "keyframes": [
+            {
+              "t": 0,
+              "v": 0,
+              "ease": "linear"
+            },
+            {
+              "t": 1400,
+              "v": 10
+            }
+          ]
+        },
+        {
+          "id": "offset-1",
+          "target": "title",
+          "property": "y",
+          "keyframes": [
+            {
+              "t": 0,
+              "v": 0,
+              "ease": "linear"
+            },
+            {
+              "t": 1400,
+              "v": 6
+            }
+          ]
+        },
+        {
+          "id": "offset-2",
+          "target": "title",
+          "property": "rotate",
+          "keyframes": [
+            {
+              "t": 0,
+              "v": 0,
+              "ease": "linear"
+            },
+            {
+              "t": 1400,
+              "v": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
