@@ -4051,4 +4051,168 @@ export declare function playbackPosition(elapsed: number, d: number, p: Playback
   localMs: number;
 };
 export declare function markerTimes(at: number, d: number, p: Playback): number[];
-export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SequenceReport, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };
+export declare const sceneBriefSchema: z.ZodObject<{
+  version: z.ZodLiteral<1>;
+  template: z.ZodEnum<{
+    hero: "hero";
+    "feature-grid": "feature-grid";
+    "product-showcase": "product-showcase";
+    cta: "cta";
+  }>;
+  sizes: z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  roles: z.ZodObject<{
+    title: z.ZodString;
+    body: z.ZodOptional<z.ZodString>;
+    action: z.ZodString;
+    visual: z.ZodOptional<z.ZodUnion<readonly [z.ZodLiteral<"dashboard">, z.ZodObject<{
+      imageId: z.ZodString;
+      alt: z.ZodString;
+      aspect: z.ZodNumber;
+    }, z.core.$strict>]>>;
+    features: z.ZodOptional<z.ZodArray<z.ZodString>>;
+  }, z.core.$strict>;
+  brand: z.ZodPrefault<z.ZodObject<{
+    accent: z.ZodDefault<z.ZodString>;
+    foreground: z.ZodDefault<z.ZodString>;
+    surface: z.ZodDefault<z.ZodString>;
+    font: z.ZodDefault<z.ZodEnum<{
+      system: "system";
+      humanist: "humanist";
+      geometric: "geometric";
+      rounded: "rounded";
+      serif: "serif";
+      mono: "mono";
+    }>>;
+    spacing: z.ZodDefault<z.ZodNumber>;
+    typeScale: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
+  variants: z.ZodDefault<z.ZodNumber>;
+  bindings: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+  pinned: z.ZodDefault<z.ZodArray<z.ZodString>>;
+  relativeTracks: z.ZodDefault<z.ZodArray<z.ZodString>>;
+  align: z.ZodDefault<z.ZodEnum<{
+    left: "left";
+    center: "center";
+    right: "right";
+  }>>;
+  distribute: z.ZodDefault<z.ZodBoolean>;
+}, z.core.$strict>;
+export declare const sceneOperation: z.ZodObject<{
+  op: z.ZodLiteral<"composeScene">;
+  mode: z.ZodEnum<{
+    layout: "layout";
+    fit: "fit";
+    analyze: "analyze";
+  }>;
+  brief: z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    template: z.ZodEnum<{
+      hero: "hero";
+      "feature-grid": "feature-grid";
+      "product-showcase": "product-showcase";
+      cta: "cta";
+    }>;
+    sizes: z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    roles: z.ZodObject<{
+      title: z.ZodString;
+      body: z.ZodOptional<z.ZodString>;
+      action: z.ZodString;
+      visual: z.ZodOptional<z.ZodUnion<readonly [z.ZodLiteral<"dashboard">, z.ZodObject<{
+        imageId: z.ZodString;
+        alt: z.ZodString;
+        aspect: z.ZodNumber;
+      }, z.core.$strict>]>>;
+      features: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    }, z.core.$strict>;
+    brand: z.ZodPrefault<z.ZodObject<{
+      accent: z.ZodDefault<z.ZodString>;
+      foreground: z.ZodDefault<z.ZodString>;
+      surface: z.ZodDefault<z.ZodString>;
+      font: z.ZodDefault<z.ZodEnum<{
+        system: "system";
+        humanist: "humanist";
+        geometric: "geometric";
+        rounded: "rounded";
+        serif: "serif";
+        mono: "mono";
+      }>>;
+      spacing: z.ZodDefault<z.ZodNumber>;
+      typeScale: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
+    variants: z.ZodDefault<z.ZodNumber>;
+    bindings: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
+    pinned: z.ZodDefault<z.ZodArray<z.ZodString>>;
+    relativeTracks: z.ZodDefault<z.ZodArray<z.ZodString>>;
+    align: z.ZodDefault<z.ZodEnum<{
+      left: "left";
+      center: "center";
+      right: "right";
+    }>>;
+    distribute: z.ZodDefault<z.ZodBoolean>;
+  }, z.core.$strict>;
+  choice: z.ZodDefault<z.ZodNumber>;
+  replace: z.ZodDefault<z.ZodBoolean>;
+}, z.core.$strict>;
+export type SceneBrief = z.input<typeof sceneBriefSchema>;
+export type SceneRequest = z.input<typeof sceneOperation>;
+export type TextSpec = {
+  text: string;
+  width: number;
+  fontSize: number;
+  fontWeight: number;
+  lineHeight: number;
+  fontFamily: (typeof FONT_STACK_IDS)[number];
+};
+export type SceneMetrics = {
+  version: string;
+  measure: (spec: TextSpec) => {
+    height: number;
+    width: number;
+  };
+};
+export declare const estimatedMetrics: SceneMetrics;
+type SceneFinding = {
+  code: string;
+  role: string;
+  elementId: string;
+  path: string;
+  suggestion: string;
+};
+declare function checkScene(project: Project, roleMap: Record<string, string>, metrics: SceneMetrics, gutter: number): {
+  bounds: Record<string, {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    measuredWidth?: number;
+    measuredHeight?: number;
+  }>;
+  findings: SceneFinding[];
+  focalHeuristic: {
+    role: string;
+    score: number;
+  }[];
+  review: string;
+};
+export declare function composeScenes(source: Project, request: SceneRequest, metrics?: SceneMetrics): SceneCandidate[];
+export type SceneCandidate = {
+  project: Project;
+  roleMap: Record<string, string>;
+  rules: {
+    gutter: number;
+    column: number;
+    columns: number;
+    gap: number;
+    spans: number;
+    spacing: number;
+    align: "left" | "center" | "right";
+  };
+  variant: number;
+  metricVersion: string;
+  brand: ReturnType<typeof sceneOperation.parse>["brief"]["brand"];
+  fingerprint: string;
+  resets: SceneFinding[];
+} & ReturnType<typeof checkScene>;
+export declare function scenePlanner(metrics?: SceneMetrics, review?: (family: SceneCandidate[]) => void): OperationHandler;
+export declare function planScene(source: Project, request: SceneRequest, metrics?: SceneMetrics): ReturnType<typeof planOperations>;
+export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SceneFinding, SequenceReport, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };

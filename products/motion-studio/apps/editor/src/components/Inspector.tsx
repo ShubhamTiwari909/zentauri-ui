@@ -1,3 +1,4 @@
+import { Composer } from "./composition/Composer";
 import { BehaviorFields } from "./behavior/BehaviorFields";
 import { EffectPreview } from "./effects/EffectPreview";
 import { RecipeLibrary } from "./recipes/Library";
@@ -753,6 +754,7 @@ export function Inspector({ project }: { project: Project }) {
       aria-label="Inspector"
       className="relative flex min-h-0 flex-col overflow-y-auto border-l border-rule bg-surface"
     >
+      <Composer project={project} />
       {selectedIds.length > 1 ? (
         <>
           <div className="flex h-10 shrink-0 items-center gap-2 border-b border-rule px-4">

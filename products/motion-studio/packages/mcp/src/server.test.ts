@@ -850,3 +850,55 @@ it("reviews and commits a behavior and replays only normalized events", async ()
     ).isError,
   ).toBe(true);
 });
+
+import { heroBrief } from "@motion-studio/fixtures";
+it("previews a compact family then commits only the chosen artboard and analyzes it", async () => {
+  const {
+    value: { projectId },
+  } = await call("create_project", { name: "Family" });
+  const op = { op: "composeScene", mode: "layout", brief: heroBrief, choice: 4 };
+  const args = {
+    version: 1,
+    projectId,
+    baseRevision: 0,
+    requestId: "hero",
+    operations: [op],
+    target: "vanilla-css-waapi-js",
+  };
+  const { value: preview } = await call("apply_operations", args);
+  expect(preview.scenes).toHaveLength(6);
+  expect(preview.scenes[4]).toMatchObject({
+    target: "allow",
+    size: [375, 812],
+    roleMap: { title: "scene-title" },
+    digest: preview.candidateDigest,
+  });
+  expect(preview.scenes[4]).not.toHaveProperty("project");
+  const commit = {
+    ...args,
+    requestId: "select",
+    candidateDigest: preview.candidateDigest,
+    dryRun: false,
+  };
+  expect(
+    (
+      await call("apply_operations", {
+        ...commit,
+        requestId: "wrong",
+        operations: [{ ...op, choice: 3 }],
+      })
+    ).value.issues[0].code,
+  ).toBe("DIGEST_MISMATCH");
+  expect((await call("apply_operations", commit)).value.revision).toBe(1);
+  const analysis = await call("apply_operations", {
+    ...args,
+    baseRevision: 1,
+    requestId: "inspect",
+    operations: [{ ...op, mode: "analyze", choice: 0 }],
+  });
+  expect(analysis.value.scenes).toHaveLength(1);
+  expect(analysis.value.changes).toEqual([]);
+  expect(
+    (await call("apply_operations", { ...args, requestId: "stale" })).value.issues[0].code,
+  ).toBe("STALE_REVISION");
+});
