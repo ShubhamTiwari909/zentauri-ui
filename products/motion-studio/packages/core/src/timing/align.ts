@@ -17,10 +17,8 @@ export function alignmentDelta(
   const start = Math.min(
     ...tracks.map((t) => {
       const stagger = t.stagger;
-      const delay =
-        stagger?.from === "center" && staggerChildren(project, t.target).length % 2 === 0
-          ? stagger.each / 2
-          : 0;
+      const count = stagger?.from === "center" ? staggerChildren(project, t.target).length : 0;
+      const delay = stagger && count > 0 && count % 2 === 0 ? stagger.each / 2 : 0;
       return t.keyframes[0]!.t + delay;
     }),
   );

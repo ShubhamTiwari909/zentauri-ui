@@ -1,7 +1,6 @@
 import {
   planOperations,
   staggerChildren,
-  staggerDelays,
   timelineDuration,
   type Timeline,
   type Project,
@@ -21,16 +20,16 @@ const field =
 
 function initialRows({ project, timeline }: Props) {
   return timeline.tracks.map((track, i) => {
-    const delays = track.stagger
-      ? staggerDelays(track.stagger, staggerChildren(project, track.target).length)
-      : [0];
+    const count =
+      track.stagger?.from === "center" ? staggerChildren(project, track.target).length : 0;
+    const firstDelay = track.stagger && count > 0 && count % 2 === 0 ? track.stagger.each / 2 : 0;
     const name = project.elements.find((e) => e.id === track.target)?.name ?? track.id;
     return {
       id: "row-" + i,
       name,
       trackIds: [track.id],
       anchor: "absolute",
-      offset: String(track.keyframes[0]!.t + Math.min(...delays)),
+      offset: String(track.keyframes[0]!.t + firstDelay),
       percent: "100",
       duration: "",
       reverse: false,
