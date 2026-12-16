@@ -129,7 +129,10 @@ export function timelineDuration(timeline: Timeline, project?: Project) {
 export function projectDuration(project: Project): number {
   return project.timelines
     .filter((timeline) => !isInteractive(timeline))
-    .reduce((max, timeline) => Math.max(max, timelineDuration(timeline, project)), 0);
+    .reduce(
+      (max, timeline) => Math.max(max, timelineDuration(timeline, project)),
+      project.depth?.durationMs ?? 0,
+    );
 }
 
 /** How long playback runs: the load timelines, or one interaction timeline when it is active. */

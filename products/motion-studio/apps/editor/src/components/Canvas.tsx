@@ -1,3 +1,5 @@
+import { World } from "./depth/World";
+import { useDepth } from "./depth/useDepth";
 import {
   ancestorsOf,
   childrenOf,
@@ -444,20 +446,22 @@ function EditCanvas({ project }: { project: Project }) {
             lineHeight: RENDER_DEFAULTS.lineHeight,
           }}
         >
-          {roots.map((element) => (
-            <LayerNode
-              key={element.id}
-              project={project}
-              element={element}
-              sampled={sampled}
-              selectedIds={selectedIds}
-              zoom={zoom}
-              editable={editable}
-              onElementPointerDown={onElementPointerDown}
-              onElementContextMenu={onElementContextMenu}
-              onHandlePointerDown={onHandlePointerDown}
-            />
-          ))}
+          <World project={project} time={time}>
+            {roots.map((element) => (
+              <LayerNode
+                key={element.id}
+                project={project}
+                element={element}
+                sampled={sampled}
+                selectedIds={selectedIds}
+                zoom={zoom}
+                editable={editable}
+                onElementPointerDown={onElementPointerDown}
+                onElementContextMenu={onElementContextMenu}
+                onHandlePointerDown={onHandlePointerDown}
+              />
+            ))}
+          </World>
           {project.elements.length === 0 && (
             <p
               className="absolute inset-0 grid place-items-center text-center font-sans text-ink-soft"
@@ -556,7 +560,7 @@ const LayerNode = memo(
   function LayerNode(props: LayerProps) {
     const { project, element, sampled, selectedIds, zoom, editable } = props;
     const values = sampled?.get(element.id);
-    const animated = animatedStyle(values);
+    const animated = useDepth(project, element, animatedStyle(values));
     const selected = selectedIds.includes(element.id);
     const single = selected && selectedIds.length === 1;
     const t = selected ? transformsOf(project, sampled, element.id) : null;
@@ -640,6 +644,7 @@ const LayerNode = memo(
               width: element.frame.width,
               height: element.frame.height,
               transform: animated.transform,
+              visibility: animated.visibility,
               outline: `${1.5 * unit}px solid var(--color-accent)`,
               outlineOffset: `${2 * unit}px`,
             }}

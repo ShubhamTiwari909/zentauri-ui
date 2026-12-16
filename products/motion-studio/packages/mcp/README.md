@@ -268,3 +268,30 @@ The response lists six `scenes` in size order, with A before B. Zero-based choic
 - `analyze` runs on the current artboard in preview only. Use choice 0. It leaves the revision unchanged.
 
 All templates require title and action. Body is optional. The `feature-grid` template requires two to six strings in `roles.features`. A `product-showcase` requires a visual. A `hero` may omit it. Use `"dashboard"` or reference an embedded raster layer with `{"imageId":"photo","alt":"Blue shoe","aspect":1.5}`. The `cta` template uses text only. No remote asset fetches or generated scripts are needed. The editor's ZIP contains separate project files, without runtime reflow.
+
+### Preview a camera move
+
+For a project containing a layer named by ID `card`, send this to `apply_operations` with the returned project ID and revision.
+
+```json
+{
+  "version": 1,
+  "projectId": "replace-with-project-id",
+  "baseRevision": 0,
+  "requestId": "camera-preview",
+  "target": "vanilla-css-waapi-js",
+  "operations": [
+    {
+      "op": "setDepth",
+      "depth": {
+        "version": 1,
+        "durationMs": 800,
+        "camera": { "perspectivePx": 800 },
+        "layers": [{ "id": "card", "to": { "translateZ": 200 } }]
+      }
+    }
+  ]
+}
+```
+
+Check the returned `projection` at the start, midpoint and end. A centered 200 × 100 card ends at 266.67 × 133.33 CSS pixels with a plane distance of 600. Commit the reviewed payload with a new request ID, `dryRun: false` and its `candidateDigest`. The operation replaces the whole depth scene. Send `{"op":"setDepth","depth":null}` to clear it.

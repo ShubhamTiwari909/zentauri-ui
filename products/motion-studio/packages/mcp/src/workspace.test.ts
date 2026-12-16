@@ -187,7 +187,7 @@ describe("editing a draft", () => {
   });
 
   it("turns any object into a draft without losing fields", () => {
-    const draft = toDraft({ schemaVersion: 10, project: { name: "X" }, extensions: { gsap: {} } });
+    const draft = toDraft({ schemaVersion: 11, project: { name: "X" }, extensions: { gsap: {} } });
     expect(draft.elements).toEqual([]);
     expect(draft.timelines).toEqual([]);
     expect(draft.extensions).toEqual({ gsap: {} });

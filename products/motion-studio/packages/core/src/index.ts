@@ -127,3 +127,5 @@ export { compileSequence, SequenceSchema, type SequenceReport } from "./choreogr
 export { passDuration } from "./sample";
 
 export * from "./composition";
+
+export * from "./depth";

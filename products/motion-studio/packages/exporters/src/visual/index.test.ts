@@ -3,7 +3,7 @@ import { ProjectSchema } from "@motion-studio/core";
 import { diagnoseScene, probeTimes } from "./index";
 it("probes repeat gaps, keys and both sides of discontinuities", () => {
   const scene = ProjectSchema.parse({
-    schemaVersion: 10,
+    schemaVersion: 11,
     project: { name: "test", width: 320, height: 240 },
     elements: [
       { id: "child", name: "Child", type: "rect", frame: { x: 0, y: 0, width: 40, height: 40 } },

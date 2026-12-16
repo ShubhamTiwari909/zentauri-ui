@@ -72,19 +72,27 @@ export function createDocumentStore(fileName: string, load: LoadResult) {
     change(label, recipe, options) {
       const { project, past } = get();
       if (!project) return;
-      const [next, patches, inverse] = produceWithPatches(project, recipe);
+      const [next, patches, inverse] = produceWithPatches(project, (draft) => {
+        recipe(draft);
+        if (project.depth && draft.depth && draft.elements.length < project.elements.length) {
+          const remaining = new Set(draft.elements.map((el) => el.id));
+          if (draft.depth.layers.some((layer) => !remaining.has(layer.id)))
+            draft.depth.layers = draft.depth.layers.filter((layer) => remaining.has(layer.id));
+        }
+      });
       if (patches.length === 0) return;
       // Ordinary timeline edits can invalidate a repeat, e.g. by deleting the last key.
       if (
-        next.timelines.some((t) => t.playback) &&
-        patches.some(
-          ({ path }) =>
-            path[0] === "timelines" ||
-            (path[0] === "elements" &&
-              path[2] !== "frame" &&
-              path[2] !== "style" &&
-              path[2] !== "name"),
-        )
+        next.depth ||
+        (next.timelines.some((t) => t.playback) &&
+          patches.some(
+            ({ path }) =>
+              path[0] === "timelines" ||
+              (path[0] === "elements" &&
+                path[2] !== "frame" &&
+                path[2] !== "style" &&
+                path[2] !== "name"),
+          ))
       ) {
         const parsed = ProjectSchema.safeParse(next);
         if (!parsed.success) {

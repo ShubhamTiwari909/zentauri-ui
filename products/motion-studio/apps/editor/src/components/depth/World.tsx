@@ -1,7 +1,7 @@
-import { createContext, useContext, type ReactNode, type CSSProperties } from "react";
-import { cameraPose, depthPose, type Project, type MotionElement } from "@motion-studio/core";
+import type { ReactNode } from "react";
+import { cameraPose, type Project } from "@motion-studio/core";
+import { Clock } from "./useDepth";
 
-const Clock = createContext(0);
 export function World({
   project,
   time,
@@ -29,24 +29,4 @@ export function World({
       </div>
     </Clock.Provider>
   );
-}
-export function useDepth(
-  project: Project,
-  element: MotionElement,
-  flat: CSSProperties,
-): CSSProperties {
-  const time = useContext(Clock);
-  const scene = project.depth;
-  if (!scene) return flat;
-  const layer = scene.layers.find((l) => l.id === element.id);
-  const pose = depthPose(scene, element.id, time);
-  return {
-    ...flat,
-    ...(element.type === "group" && { transformStyle: "preserve-3d" }),
-    ...(layer && {
-      backfaceVisibility: layer.backface,
-      transform: [flat.transform, pose.transform].filter(Boolean).join(" "),
-    }),
-    ...(pose.hidden && { visibility: "hidden", pointerEvents: "none" }),
-  };
 }

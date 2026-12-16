@@ -376,7 +376,7 @@ export declare const clipOwner: (key: string) => "circle" | "wipe" | "polygonMix
 export declare function effectNumber(key: EffectProperty): string;
 export declare function effectCss(active: ReadonlySet<string>, data?: Data): [string, string][];
 /** Current schema version. Bump only with a migration in migrate.ts. */
-export declare const SCHEMA_VERSION = 10;
+export declare const SCHEMA_VERSION = 11;
 /** v0 accepts hex colours only: #rgb, #rrggbb or #rrggbbaa. Interpolated in sRGB. */
 export declare const ColorSchema: z.ZodString;
 /**
@@ -395,10 +395,10 @@ export declare const SpringSchema: z.ZodObject<{
  * A preset name, cubic-bezier control points [x1, y1, x2, y2] with x in [0, 1], or a spring.
  */
 export declare const EaseSchema: z.ZodUnion<readonly [z.ZodEnum<{
-  linear: "linear";
   easeIn: "easeIn";
   easeOut: "easeOut";
   easeInOut: "easeInOut";
+  linear: "linear";
 }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
   type: z.ZodLiteral<"spring">;
   stiffness: z.ZodNumber;
@@ -409,10 +409,10 @@ export declare const KeyframeSchema: z.ZodObject<{
   t: z.ZodNumber;
   v: z.ZodUnion<readonly [z.ZodNumber, z.ZodString, z.ZodString]>;
   ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
-    linear: "linear";
     easeIn: "easeIn";
     easeOut: "easeOut";
     easeInOut: "easeInOut";
+    linear: "linear";
   }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
     type: z.ZodLiteral<"spring">;
     stiffness: z.ZodNumber;
@@ -454,25 +454,25 @@ export declare const TrackSchema: z.ZodObject<{
     polygonMix: "polygonMix";
     gradientMix: "gradientMix";
     shadowMix: "shadowMix";
-    backgroundColor: "backgroundColor";
     opacity: "opacity";
+    scale: "scale";
+    rotate: "rotate";
+    backgroundColor: "backgroundColor";
+    draw: "draw";
+    shape: "shape";
     brightness: "brightness";
     saturate: "saturate";
     grayscale: "grayscale";
-    scale: "scale";
-    rotate: "rotate";
-    draw: "draw";
-    shape: "shape";
     along: "along";
   }>;
   keyframes: z.ZodArray<z.ZodObject<{
     t: z.ZodNumber;
     v: z.ZodUnion<readonly [z.ZodNumber, z.ZodString, z.ZodString]>;
     ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
-      linear: "linear";
       easeIn: "easeIn";
       easeOut: "easeOut";
       easeInOut: "easeInOut";
+      linear: "linear";
     }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
       type: z.ZodLiteral<"spring">;
       stiffness: z.ZodNumber;
@@ -584,25 +584,25 @@ export declare const TimelineSchema: z.ZodObject<{
       polygonMix: "polygonMix";
       gradientMix: "gradientMix";
       shadowMix: "shadowMix";
-      backgroundColor: "backgroundColor";
       opacity: "opacity";
+      scale: "scale";
+      rotate: "rotate";
+      backgroundColor: "backgroundColor";
+      draw: "draw";
+      shape: "shape";
       brightness: "brightness";
       saturate: "saturate";
       grayscale: "grayscale";
-      scale: "scale";
-      rotate: "rotate";
-      draw: "draw";
-      shape: "shape";
       along: "along";
     }>;
     keyframes: z.ZodArray<z.ZodObject<{
       t: z.ZodNumber;
       v: z.ZodUnion<readonly [z.ZodNumber, z.ZodString, z.ZodString]>;
       ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
-        linear: "linear";
         easeIn: "easeIn";
         easeOut: "easeOut";
         easeInOut: "easeInOut";
+        linear: "linear";
       }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
         type: z.ZodLiteral<"spring">;
         stiffness: z.ZodNumber;
@@ -1711,7 +1711,41 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   hidden: z.ZodOptional<z.ZodLiteral<true>>;
 }, z.core.$strict>], "type">;
 export declare const ProjectSchema: z.ZodObject<{
-  schemaVersion: z.ZodLiteral<10>;
+  schemaVersion: z.ZodLiteral<11>;
+  depth: z.ZodOptional<z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    camera: z.ZodPrefault<z.ZodObject<{
+      panX: z.ZodDefault<z.ZodNumber>;
+      panY: z.ZodDefault<z.ZodNumber>;
+      dolly: z.ZodDefault<z.ZodNumber>;
+      zoom: z.ZodDefault<z.ZodNumber>;
+      perspectivePx: z.ZodDefault<z.ZodNumber>;
+      origin: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+      to: z.ZodOptional<z.ZodObject<{
+        panX: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        panY: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        dolly: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        zoom: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    layers: z.ZodArray<z.ZodObject<{
+      translateZ: z.ZodDefault<z.ZodNumber>;
+      rotateX: z.ZodDefault<z.ZodNumber>;
+      rotateY: z.ZodDefault<z.ZodNumber>;
+      id: z.ZodString;
+      tiltDeg: z.ZodOptional<z.ZodNumber>;
+      backface: z.ZodDefault<z.ZodEnum<{
+        visible: "visible";
+        hidden: "hidden";
+      }>>;
+      to: z.ZodOptional<z.ZodObject<{
+        translateZ: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        rotateX: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        rotateY: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
   project: z.ZodObject<{
     name: z.ZodString;
     width: z.ZodNumber;
@@ -2845,25 +2879,25 @@ export declare const ProjectSchema: z.ZodObject<{
         polygonMix: "polygonMix";
         gradientMix: "gradientMix";
         shadowMix: "shadowMix";
-        backgroundColor: "backgroundColor";
         opacity: "opacity";
+        scale: "scale";
+        rotate: "rotate";
+        backgroundColor: "backgroundColor";
+        draw: "draw";
+        shape: "shape";
         brightness: "brightness";
         saturate: "saturate";
         grayscale: "grayscale";
-        scale: "scale";
-        rotate: "rotate";
-        draw: "draw";
-        shape: "shape";
         along: "along";
       }>;
       keyframes: z.ZodArray<z.ZodObject<{
         t: z.ZodNumber;
         v: z.ZodUnion<readonly [z.ZodNumber, z.ZodString, z.ZodString]>;
         ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
-          linear: "linear";
           easeIn: "easeIn";
           easeOut: "easeOut";
           easeInOut: "easeInOut";
+          linear: "linear";
         }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
           type: z.ZodLiteral<"spring">;
           stiffness: z.ZodNumber;
@@ -2961,6 +2995,42 @@ type Result$1 = {
 /** Bake once. No rules, labels or group metadata enter the project file. */
 export declare function compileSequence(input: Project, spec: unknown): Result$1;
 export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  op: z.ZodLiteral<"setDepth">;
+  depth: z.ZodNullable<z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    camera: z.ZodPrefault<z.ZodObject<{
+      panX: z.ZodDefault<z.ZodNumber>;
+      panY: z.ZodDefault<z.ZodNumber>;
+      dolly: z.ZodDefault<z.ZodNumber>;
+      zoom: z.ZodDefault<z.ZodNumber>;
+      perspectivePx: z.ZodDefault<z.ZodNumber>;
+      origin: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+      to: z.ZodOptional<z.ZodObject<{
+        panX: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        panY: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        dolly: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        zoom: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+    layers: z.ZodArray<z.ZodObject<{
+      translateZ: z.ZodDefault<z.ZodNumber>;
+      rotateX: z.ZodDefault<z.ZodNumber>;
+      rotateY: z.ZodDefault<z.ZodNumber>;
+      id: z.ZodString;
+      tiltDeg: z.ZodOptional<z.ZodNumber>;
+      backface: z.ZodDefault<z.ZodEnum<{
+        visible: "visible";
+        hidden: "hidden";
+      }>>;
+      to: z.ZodOptional<z.ZodObject<{
+        translateZ: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        rotateX: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+        rotateY: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+      }, z.core.$strict>>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+}, z.core.$strict>, z.ZodObject<{
   op: z.ZodLiteral<"setBehavior">;
   target: z.ZodString;
   behavior: z.ZodNullable<z.ZodObject<{
@@ -2997,10 +3067,10 @@ export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   durationMs: z.ZodNumber;
   startMs: z.ZodDefault<z.ZodNumber>;
   ease: z.ZodDefault<z.ZodUnion<readonly [z.ZodEnum<{
-    linear: "linear";
     easeIn: "easeIn";
     easeOut: "easeOut";
     easeInOut: "easeInOut";
+    linear: "linear";
   }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
     type: z.ZodLiteral<"spring">;
     stiffness: z.ZodNumber;
@@ -3061,10 +3131,10 @@ export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   }>>;
 }, z.core.$strict>, z.ZodObject<{
   ease: z.ZodUnion<readonly [z.ZodEnum<{
-    linear: "linear";
     easeIn: "easeIn";
     easeOut: "easeOut";
     easeInOut: "easeInOut";
+    linear: "linear";
   }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
     type: z.ZodLiteral<"spring">;
     stiffness: z.ZodNumber;
@@ -3160,10 +3230,10 @@ export declare const ApplyEffectSchema: z.ZodObject<{
   durationMs: z.ZodNumber;
   startMs: z.ZodDefault<z.ZodNumber>;
   ease: z.ZodDefault<z.ZodUnion<readonly [z.ZodEnum<{
-    linear: "linear";
     easeIn: "easeIn";
     easeOut: "easeOut";
     easeInOut: "easeInOut";
+    linear: "linear";
   }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
     type: z.ZodLiteral<"spring">;
     stiffness: z.ZodNumber;
@@ -3775,10 +3845,10 @@ export declare const TokenPackSchema: z.ZodObject<{
   }, z.core.$strict>, z.ZodObject<{
     unit: z.ZodLiteral<"ease">;
     value: z.ZodUnion<readonly [z.ZodEnum<{
-      linear: "linear";
       easeIn: "easeIn";
       easeOut: "easeOut";
       easeInOut: "easeInOut";
+      linear: "linear";
     }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
       type: z.ZodLiteral<"spring">;
       stiffness: z.ZodNumber;
@@ -3832,10 +3902,10 @@ export declare const RecipeSchema: z.ZodObject<{
     eachMs: z.ZodOptional<z.ZodNumber>;
     distancePx: z.ZodOptional<z.ZodNumber>;
     ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
-      linear: "linear";
       easeIn: "easeIn";
       easeOut: "easeOut";
       easeInOut: "easeInOut";
+      linear: "linear";
     }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
       type: z.ZodLiteral<"spring">;
       stiffness: z.ZodNumber;
@@ -3861,10 +3931,10 @@ export declare const RecipeSchema: z.ZodObject<{
         subtract: "subtract";
       }>>;
       ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodUnion<readonly [z.ZodEnum<{
-        linear: "linear";
         easeIn: "easeIn";
         easeOut: "easeOut";
         easeInOut: "easeInOut";
+        linear: "linear";
       }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
         type: z.ZodLiteral<"spring">;
         stiffness: z.ZodNumber;
@@ -3882,10 +3952,10 @@ export declare const RecipeInputSchema: z.ZodObject<{
   bindings: z.ZodRecord<z.ZodString, z.ZodArray<z.ZodString>>;
   params: z.ZodOptional<z.ZodObject<{
     durationMs: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodUnion<readonly [z.ZodEnum<{
-      linear: "linear";
       easeIn: "easeIn";
       easeOut: "easeOut";
       easeInOut: "easeInOut";
+      linear: "linear";
     }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
       type: z.ZodLiteral<"spring">;
       stiffness: z.ZodNumber;
@@ -3895,10 +3965,10 @@ export declare const RecipeInputSchema: z.ZodObject<{
       token: z.ZodString;
     }, z.core.$strict>]>>;
     distancePx: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodUnion<readonly [z.ZodEnum<{
-      linear: "linear";
       easeIn: "easeIn";
       easeOut: "easeOut";
       easeInOut: "easeInOut";
+      linear: "linear";
     }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
       type: z.ZodLiteral<"spring">;
       stiffness: z.ZodNumber;
@@ -3908,10 +3978,10 @@ export declare const RecipeInputSchema: z.ZodObject<{
       token: z.ZodString;
     }, z.core.$strict>]>>;
     eachMs: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodUnion<readonly [z.ZodEnum<{
-      linear: "linear";
       easeIn: "easeIn";
       easeOut: "easeOut";
       easeInOut: "easeInOut";
+      linear: "linear";
     }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
       type: z.ZodLiteral<"spring">;
       stiffness: z.ZodNumber;
@@ -3921,10 +3991,10 @@ export declare const RecipeInputSchema: z.ZodObject<{
       token: z.ZodString;
     }, z.core.$strict>]>>;
     ease: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodUnion<readonly [z.ZodEnum<{
-      linear: "linear";
       easeIn: "easeIn";
       easeOut: "easeOut";
       easeInOut: "easeInOut";
+      linear: "linear";
     }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
       type: z.ZodLiteral<"spring">;
       stiffness: z.ZodNumber;
@@ -3944,10 +4014,10 @@ export declare const RecipeInputSchema: z.ZodObject<{
     }, z.core.$strict>, z.ZodObject<{
       unit: z.ZodLiteral<"ease">;
       value: z.ZodUnion<readonly [z.ZodEnum<{
-        linear: "linear";
         easeIn: "easeIn";
         easeOut: "easeOut";
         easeInOut: "easeInOut";
+        linear: "linear";
       }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
         type: z.ZodLiteral<"spring">;
         stiffness: z.ZodNumber;
@@ -3969,12 +4039,12 @@ export declare function resolveParameters(recipe: Recipe, input: RecipeInput): {
   durationMs: number;
   eachMs?: number | undefined;
   distancePx?: number | undefined;
-  ease?: "linear" | [number, number, number, number] | "easeIn" | "easeOut" | "easeInOut" | {
+  ease?: "easeIn" | "easeOut" | "easeInOut" | {
     type: "spring";
     stiffness: number;
     damping: number;
     mass: number;
-  } | undefined;
+  } | "linear" | [number, number, number, number] | undefined;
 };
 export declare function recipeIssue(message: string, path: string, code?: string): OperationIssue;
 type Expansion = {
@@ -4215,4 +4285,90 @@ export type SceneCandidate = {
 } & ReturnType<typeof checkScene>;
 export declare function scenePlanner(metrics?: SceneMetrics, review?: (family: SceneCandidate[]) => void): OperationHandler;
 export declare function planScene(source: Project, request: SceneRequest, metrics?: SceneMetrics): ReturnType<typeof planOperations>;
-export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SceneFinding, SequenceReport, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };
+type DepthMatrix = number[];
+type Point3 = [number, number, number];
+export declare function projectPoint(m: DepthMatrix, [x, y, z]: Point3): {
+  x: number;
+  y: number;
+  z: number;
+  w: number;
+};
+export declare function corners(m: DepthMatrix, width: number, height: number): {
+  x: number;
+  y: number;
+  z: number;
+  w: number;
+}[];
+/** Invert the planar homography at local z=0. An edge-on face has no hit area. */
+export declare function localPoint(m: DepthMatrix, x: number, y: number): {
+  x: number;
+  y: number;
+};
+export declare const DepthSchema: z.ZodObject<{
+  version: z.ZodLiteral<1>;
+  durationMs: z.ZodDefault<z.ZodNumber>;
+  camera: z.ZodPrefault<z.ZodObject<{
+    panX: z.ZodDefault<z.ZodNumber>;
+    panY: z.ZodDefault<z.ZodNumber>;
+    dolly: z.ZodDefault<z.ZodNumber>;
+    zoom: z.ZodDefault<z.ZodNumber>;
+    perspectivePx: z.ZodDefault<z.ZodNumber>;
+    origin: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    to: z.ZodOptional<z.ZodObject<{
+      panX: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+      panY: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+      dolly: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+      zoom: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+  layers: z.ZodArray<z.ZodObject<{
+    translateZ: z.ZodDefault<z.ZodNumber>;
+    rotateX: z.ZodDefault<z.ZodNumber>;
+    rotateY: z.ZodDefault<z.ZodNumber>;
+    id: z.ZodString;
+    tiltDeg: z.ZodOptional<z.ZodNumber>;
+    backface: z.ZodDefault<z.ZodEnum<{
+      visible: "visible";
+      hidden: "hidden";
+    }>>;
+    to: z.ZodOptional<z.ZodObject<{
+      translateZ: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+      rotateX: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+      rotateY: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+    }, z.core.$strict>>;
+  }, z.core.$strict>>;
+}, z.core.$strict>;
+export type DepthScene = z.output<typeof DepthSchema>;
+export type DepthLayer = DepthScene["layers"][number];
+export declare function depthPose(scene: DepthScene, id: string, time: number): {
+  translateZ: number;
+  rotateX: number;
+  rotateY: number;
+  hidden: boolean;
+  transform: string;
+};
+export declare function cameraPose(scene: DepthScene, time: number): {
+  panX: number;
+  panY: number;
+  dolly: number;
+  zoom: number;
+  transformOrigin: string;
+  transform: string;
+};
+export declare function projectDepth(project: Project, time: number): {
+  id: string;
+  matrix: DepthMatrix;
+  points: {
+    x: number;
+    y: number;
+    z: number;
+    w: number;
+  }[];
+  planeDistance: number;
+  hidden: boolean;
+}[];
+export declare function depthIssues(doc: Project): {
+  id: string;
+  message: string;
+}[];
+export type { AnimatableProperty, AnimationPlayer, CssDeclaration, DepthMatrix, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SceneFinding, SequenceReport, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };

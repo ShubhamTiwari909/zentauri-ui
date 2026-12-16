@@ -1,7 +1,13 @@
 import { scenePlanner, sceneOperation, type SceneCandidate } from "@motion-studio/core";
 import { recipeHandlers, recipeOperation } from "../catalog";
 import { createHash } from "node:crypto";
-import { canonicalJson, OperationSchema, planOperations } from "@motion-studio/core";
+import {
+  canonicalJson,
+  OperationSchema,
+  planOperations,
+  projectDepth,
+  cameraPose,
+} from "@motion-studio/core";
 import {
   analyzeExport,
   DEFAULT_EXPORT_OPTIONS,
@@ -122,6 +128,26 @@ export function applyBatch(workspace: Workspace, args: Batch): Response {
     dryRun,
     revision: entry.revision,
     candidateDigest,
+    ...(candidate.project.depth &&
+      operations.some((op) => op.op === "setDepth") && {
+        projection: [0, 0.5, 1].map((progress) => {
+          const depth = candidate.project.depth!;
+          const time = progress * depth.durationMs;
+          const targets = new Set(depth.layers.map((l) => l.id));
+          return {
+            time,
+            camera: cameraPose(depth, time),
+            layers: projectDepth(candidate.project, time)
+              .filter((l) => targets.has(l.id))
+              .map(({ id, points, hidden, planeDistance }) => ({
+                id,
+                points,
+                hidden,
+                planeDistance,
+              })),
+          };
+        }),
+      }),
     ...(scene && {
       scenes: family.map(({ project, ...summary }, choice) => ({
         ...summary,

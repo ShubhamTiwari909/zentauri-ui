@@ -1,3 +1,4 @@
+import { DepthSchema, depthIssues } from "./depth";
 import { BehaviorSchema } from "./behavior";
 import { EffectStyleSchema, isEffect, supportsEffect, clipOwner } from "./effects";
 import { PlaybackSchema, sequenceDuration } from "./timing/clock";
@@ -9,7 +10,7 @@ import { FONT_STACK_IDS } from "./render";
 import { staggerChildren } from "./split";
 
 /** Current schema version. Bump only with a migration in migrate.ts. */
-export const SCHEMA_VERSION = 10;
+export const SCHEMA_VERSION = 11;
 
 const id = z
   .string()
@@ -333,6 +334,7 @@ export const ElementSchema = z.discriminatedUnion("type", [
 export const ProjectSchema = z
   .strictObject({
     schemaVersion: z.literal(SCHEMA_VERSION),
+    depth: DepthSchema.optional(),
     project: z.strictObject({
       name: z.string().min(1),
       width: z.number().int().positive(),
@@ -344,6 +346,8 @@ export const ProjectSchema = z
     extensions: z.record(z.string(), z.unknown()).optional(),
   })
   .superRefine((doc, ctx) => {
+    for (const issue of depthIssues(doc))
+      ctx.addIssue({ code: "custom", path: ["depth", issue.id], message: issue.message });
     const elementIds = new Set<string>();
     doc.elements.forEach((element, index) => {
       if (elementIds.has(element.id)) {

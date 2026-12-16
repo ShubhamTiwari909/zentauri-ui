@@ -9,7 +9,7 @@ for (const direction of ["normal", "alternate"])
       const frame = { x: 0, y: 0, width: 20, height: 20 };
       const children = ["one", "two"];
       const project = ProjectSchema.parse({
-        schemaVersion: 10,
+        schemaVersion: 11,
         project: { name: "Test", width: 200, height: 200 },
         elements: [
           { id: "row", name: "Row", type: "group", frame },

@@ -1,3 +1,4 @@
+import { DepthPanel } from "./depth/DepthPanel";
 import { Composer } from "./composition/Composer";
 import { BehaviorFields } from "./behavior/BehaviorFields";
 import { EffectPreview } from "./effects/EffectPreview";
@@ -754,6 +755,7 @@ export function Inspector({ project }: { project: Project }) {
       aria-label="Inspector"
       className="relative flex min-h-0 flex-col overflow-y-auto border-l border-rule bg-surface"
     >
+      <DepthPanel project={project} />
       <Composer project={project} />
       {selectedIds.length > 1 ? (
         <>

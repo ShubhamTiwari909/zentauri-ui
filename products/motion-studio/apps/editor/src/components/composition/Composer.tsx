@@ -188,6 +188,7 @@ function Review({ project, close }: { project: Project; close: () => void }) {
     if (JSON.stringify(plan.project) !== JSON.stringify(selected.project))
       return fail("Measurements changed. Review the preview again.");
     doc.change("Apply scene", (draft) => {
+      if (!plan.project.depth) delete draft.depth;
       Object.assign(draft, plan.project);
     });
     useSessionStore.getState().select(null);

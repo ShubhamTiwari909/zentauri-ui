@@ -128,7 +128,11 @@ export function TopBar({ fileName }: { fileName: string }) {
     [project, repeat],
   );
   const blocked = (id: PreviewEngine) =>
-    id === "waapi" ? waapiBlocked : repeat && id !== "reference";
+    project?.depth
+      ? id !== "reference"
+      : id === "waapi"
+        ? waapiBlocked
+        : repeat && id !== "reference";
   const engine = usePlaybackStore((state) => state.engine);
   const canUndo = useDocumentStore((state) => state.past.length > 0);
   const canRedo = useDocumentStore((state) => state.future.length > 0);
@@ -288,7 +292,9 @@ export function TopBar({ fileName }: { fileName: string }) {
             <label
               key={id}
               title={
-                blocked(id) ? "Use Reference preview for finite repeats" : `Preview with ${label}`
+                blocked(id)
+                  ? "Use Reference preview for depth or finite repeats"
+                  : `Preview with ${label}`
               }
               className={`flex cursor-pointer items-center px-3 py-1.5 max-[80rem]:px-2 text-label font-semibold text-ink hover:bg-row-hover has-disabled:opacity-50 has-checked:bg-ink has-checked:text-surface has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-accent ${
                 index > 0 ? "border-l border-rule" : ""

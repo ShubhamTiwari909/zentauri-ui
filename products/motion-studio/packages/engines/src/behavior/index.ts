@@ -35,6 +35,9 @@ export function attachControl(
   if (validateOnly) return () => {};
   const machine = create(config);
   let state = machine.initial;
+  const tilt = Math.min(12, Math.max(0, Number(host.dataset.msTilt) || 0));
+  const originalRotate = visual.style.rotate;
+  let ownedRotate = originalRotate;
   const original = visual.style.translate;
   let owned = original;
   const stop = new AbortController(),
@@ -66,6 +69,13 @@ export function attachControl(
     if (style.translate !== owned) return;
     style.translate = x || y ? x + "px " + y + "px" : original;
     owned = style.translate;
+    if (tilt && config.maxTravelPx && style.rotate === ownedRotate) {
+      const magnitude = Math.hypot(x, y);
+      style.rotate = magnitude
+        ? [-y, x, 0].join(" ") + " " + Math.min(1, magnitude / config.maxTravelPx) * tilt + "deg"
+        : originalRotate;
+      ownedRotate = style.rotate;
+    }
   }
   function schedule() {
     if (frame === undefined) frame = requestAnimationFrame(write);

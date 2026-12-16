@@ -1,3 +1,4 @@
+import { DepthSchema } from "../depth";
 import { BehaviorSchema } from "../behavior";
 import { isEffect } from "../effects";
 import { ApplyEffectSchema, applyEffect } from "../effects/operation";
@@ -15,6 +16,7 @@ const time = z.number().int().nonnegative();
 const policy = z.enum(["scale", "keep"]);
 const location = { trackId: z.string(), atMs: time };
 export const OperationSchema = z.discriminatedUnion("op", [
+  z.strictObject({ op: z.literal("setDepth"), depth: DepthSchema.nullable() }),
   z.strictObject({
     op: z.literal("setBehavior"),
     target: z.string(),
@@ -155,6 +157,21 @@ export function planOperations(
         };
       }
       const op = parsed.data;
+      if (op.op === "setDepth") {
+        const before = project.depth ?? null;
+        for (const el of project.elements)
+          if (
+            isLocked(project, el.id) &&
+            canonicalJson(before?.layers.find((l) => l.id === el.id) ?? null) !==
+              canonicalJson(op.depth?.layers.find((l) => l.id === el.id) ?? null)
+          )
+            fail("LOCKED_LAYER", "Unlock " + el.id + " before changing depth.");
+        if (op.depth) project.depth = op.depth;
+        else delete project.depth;
+        if (canonicalJson(before) !== canonicalJson(op.depth))
+          changes.push({ timelineId: "", path: "depth", before, after: op.depth });
+        continue;
+      }
       if (op.op === "setBehavior") {
         const el = project.elements.find((el) => el.id === op.target);
         if (!el) fail("UNKNOWN_TARGET", "Missing control " + op.target);
