@@ -96,3 +96,17 @@ To reuse your own animation, select one unlocked layer with X, Y or opacity trac
 Choose a named token under a parameter or enter a literal. To make a personal pack, export the default pack, change its ID to `local/my-pack`, edit the literal values and import the JSON. Use milliseconds for durations, pixels for distances and a supported easing value. A token cannot refer to another token. An applied project retains resolved values even if the pack is removed. Reapplying requires another preview and explicit confirmation.
 
 Personal entries stay in this browser. Export them before clearing site data. Each file holds one recipe or pack up to 256 KiB. The library holds up to 64 entries and 1 MiB total. Matching IDs and versions prompt before replacement.
+
+## Compose actions with Sequence
+
+Choose **Sequence** beside **Timing** on a timeline with tracks. Each row starts with the current first visible key. Name rows for the action they represent. Choose an absolute start, a marker, the previous row’s end or another action. **At %** places the row partway through another action. Enter a negative offset for an overlap. Move rows with the arrow buttons to change which action counts as previous. Explicit links follow the named action through reordering.
+
+Try the launch sample in `packages/fixtures/src/choreography/launch.motionstudio.json` in the Motion Studio source tree.
+
+1. Keep Title at zero. For Dashboard, choose Title and set **At %** to 70.
+2. For CTA, choose **Previous end** and enter −100 ms. The rows now run from 0–1000, 700–1500 and 1400–1700 ms.
+3. Change Title’s duration to 2000 ms. Dashboard starts at 1400 ms. Clear the duration to restore the original spacing. Toggle **Reverse** to mirror the keys and their easing.
+4. Choose Dashboard as Title’s start to try a circular dependency. **Go to row** focuses the conflicting control. Restore **Timeline start**, then scrub the source and preview together.
+5. **Cancel** leaves the project alone. **Bake sequence** writes one undoable edit. Save, reopen, and adjust the keys with **Retime**. Moving a marker later has no effect on the baked keys.
+
+Use **Timing** for finite playback of an entire load timeline. The transport’s **Loop** only affects preview. Nested groups and partial key ranges are available through the core compiler and MCP. Only the resulting ordinary keys, stagger settings and optional whole-timeline playback are saved.

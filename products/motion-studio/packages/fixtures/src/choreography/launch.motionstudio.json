@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 8,
+  "project": {
+    "name": "Launch sequence",
+    "width": 720,
+    "height": 420
+  },
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "name": "Title",
+      "frame": {
+        "x": 60,
+        "y": 36,
+        "width": 590,
+        "height": 64
+      },
+      "content": "Your workspace",
+      "style": {
+        "backgroundColor": "#ffffff",
+        "color": "#181748",
+        "fontSize": 38,
+        "textAlign": "center"
+      }
+    },
+    {
+      "id": "dashboard",
+      "type": "rect",
+      "name": "Dashboard",
+      "frame": {
+        "x": 60,
+        "y": 114,
+        "width": 600,
+        "height": 196
+      },
+      "style": {
+        "backgroundColor": "#e0e7ff"
+      }
+    },
+    {
+      "id": "cta",
+      "type": "text",
+      "name": "CTA",
+      "frame": {
+        "x": 60,
+        "y": 332,
+        "width": 167,
+        "height": 52
+      },
+      "content": "Start exploring",
+      "style": {
+        "backgroundColor": "#4948cc",
+        "color": "#ffffff",
+        "fontSize": 18,
+        "textAlign": "center"
+      }
+    }
+  ],
+  "timelines": [
+    {
+      "id": "intro",
+      "name": "Intro",
+      "trigger": {
+        "type": "load"
+      },
+      "markers": [
+        {
+          "id": "beat",
+          "label": "Beat",
+          "t": 700
+        }
+      ],
+      "tracks": [
+        {
+          "id": "title-y",
+          "target": "title",
+          "property": "y",
+          "keyframes": [
+            {
+              "t": 0,
+              "v": -24,
+              "ease": "easeOut"
+            },
+            {
+              "t": 1000,
+              "v": 0
+            }
+          ]
+        },
+        {
+          "id": "panel-x",
+          "target": "dashboard",
+          "property": "x",
+          "keyframes": [
+            {
+              "t": 0,
+              "v": 48,
+              "ease": [0.2, 0.05, 0.4, 1]
+            },
+            {
+              "t": 800,
+              "v": 0
+            }
+          ]
+        },
+        {
+          "id": "cta-opacity",
+          "target": "cta",
+          "property": "opacity",
+          "keyframes": [
+            {
+              "t": 0,
+              "v": 0,
+              "ease": "linear"
+            },
+            {
+              "t": 300,
+              "v": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

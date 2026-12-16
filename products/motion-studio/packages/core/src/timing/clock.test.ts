@@ -61,4 +61,5 @@ it("accounts for the earliest centered child without permitting negative keys", 
   expect(alignmentDelta(project, tracks, "start", 500)).toBe(350);
   expect(alignmentDelta(project, tracks, "end", 500)).toBe(-50);
   expect(alignmentDelta(project, tracks, "start", 10)).toBeNull();
+  expect(alignmentDelta({ ...project, elements: [] }, tracks, "start", 500)).toBe(400);
 });

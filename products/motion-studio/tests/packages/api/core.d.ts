@@ -2461,7 +2461,71 @@ export declare function withoutHidden(input: Project): {
   project: Project;
   leftOut: LeftOut;
 };
+export declare const SequenceSchema: z.ZodObject<{
+  version: z.ZodLiteral<1>;
+  timelineId: z.ZodString;
+  items: z.ZodArray<z.ZodUnknown>;
+  playback: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+    plays: z.ZodDefault<z.ZodNumber>;
+    direction: z.ZodDefault<z.ZodEnum<{
+      normal: "normal";
+      alternate: "alternate";
+    }>>;
+    gapMs: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>>;
+}, z.core.$strict>;
+type SequenceReport = {
+  timelineId: string;
+  placements: {
+    id: string;
+    name: string;
+    startMs: number;
+    endMs: number;
+  }[];
+  trackIds: string[];
+  sourceMap: {
+    itemId: string;
+    trackId: string;
+    fromMs: number[];
+    toMs: number[];
+  }[];
+  durationMs: number;
+};
+type Failure = {
+  code: string;
+  message: string;
+  path: string;
+  suggestion: string;
+  timelineId?: string;
+  itemId?: string;
+  trackId?: string;
+  cycle?: string[];
+};
+type Result$1 = {
+  ok: true;
+  project: Project;
+  sequence: SequenceReport;
+  warnings: string[];
+} | {
+  ok: false;
+  issues: Failure[];
+};
+/** Bake once. No rules, labels or group metadata enter the project file. */
+export declare function compileSequence(input: Project, spec: unknown): Result$1;
 export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  version: z.ZodLiteral<1>;
+  timelineId: z.ZodString;
+  items: z.ZodArray<z.ZodUnknown>;
+  playback: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+    plays: z.ZodDefault<z.ZodNumber>;
+    direction: z.ZodDefault<z.ZodEnum<{
+      normal: "normal";
+      alternate: "alternate";
+    }>>;
+    gapMs: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>>;
+  op: z.ZodLiteral<"composeSequence">;
+}, z.core.$strict>, z.ZodObject<{
   op: z.ZodLiteral<"setPlayback">;
   timelineId: z.ZodString;
   playback: z.ZodNullable<z.ZodObject<{
@@ -2557,6 +2621,8 @@ type OperationChange = {
   after: unknown;
 };
 type OperationIssue = {
+  itemId?: string;
+  cycle?: string[];
   code: string;
   message: string;
   path: string;
@@ -2569,6 +2635,7 @@ type Result = {
   project: Project;
   changes: OperationChange[];
   warnings: string[];
+  sequences?: SequenceReport[];
 } | {
   ok: false;
   issues: OperationIssue[];
@@ -2810,4 +2877,4 @@ export declare function playbackPosition(elapsed: number, d: number, p: Playback
   localMs: number;
 };
 export declare function markerTimes(at: number, d: number, p: Playback): number[];
-export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };
+export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SequenceReport, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };

@@ -229,6 +229,10 @@ Every target: ${EXPORT_TARGETS.map((t) => `\`${targetId(t)}\``).join(", ")}.`;
 
 export const GUIDANCE = `# Making good animation with ${BRAND.name}
 
+## Sequence authoring
+Use apply_operations with { "op":"composeSequence", "version":1, "timelineId":"intro", "items":[{"id":"title","trackIds":["title-y"],"atMs":0},{"id":"panel","trackIds":["panel-x"],"after":{"id":"title","progress":0.7}},{"id":"cta","trackIds":["cta-opacity"],"previous":true,"offsetMs":-100}] }. Use actual track IDs. Rows can instead hold nested items or label:true. IDs are unique. Choose one start rule per row (atMs, markerId, previous:true, after with sibling id and progress from 0 to 1). Optional signed offsetMs, speed or durationMs, reverse, name and inclusive rangeMs key pair. A group uses local milliseconds. Preview sequences for resolved placements and sourceMap, then commit the same operations with the reviewed digest. Use playback only for the entire load timeline. No live links, cross-trigger anchors, per-clip loops, reverse springs or outside-in stagger. Limits are 8 levels, 256 items and 20000 expanded keys.
+
+
 Workflow:
 
 1. Read the reference (\`get_reference\`), and open a tour sample close to what you're making (\`list_samples\`, \`get_sample\`) to copy its patterns.

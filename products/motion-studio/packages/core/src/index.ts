@@ -119,4 +119,5 @@ export {
 export * from "./recipes";
 
 export * from "./timing/clock";
+export { compileSequence, SequenceSchema, type SequenceReport } from "./choreography";
 export { passDuration } from "./sample";

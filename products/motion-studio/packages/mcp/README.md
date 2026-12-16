@@ -141,3 +141,31 @@ Use the same local Playwright installation and `MOTION_STUDIO_INSPECT=1` opt-in 
 `frame` takes one time and width. `sheet` and `preview` produce a contact sheet and a timed set of frames. Without times, the runner probes endpoints, midpoint, boundaries, gaps and key times as the budget permits. Maximum three widths from 320 to 1920, 900 px height, scale 1, 24 captures including comparisons, 32 MiB output, 30 seconds and one active render per workspace in this server. Projects are limited to 1 MiB, 256 layers, 32 timelines, 256 tracks, 512 expanded tracks and 50,000 expanded keys. Images must be embedded PNG, JPEG or WebP. A cancelled or stale job does not publish a report. Delete finished report folders when no longer needed. They contain private project imagery.
 
 `passed` covers only sampled observations. Drift above 0.5 CSS px or 0.01 opacity, clipping or differences over 12 channel levels in more than 0.1% of pixels result in `failed`. Overlaps and hidden terminal poses are advisory. Failed image decoding and unverifiable non-system font stacks yield `incomplete`, as do cancellation and exceeded limits. A missing runner or unsupported export yields `unavailable`. Metrics use axis-aligned bounds. These checks cannot establish design quality, text legibility or intentional occlusion. The editor verifies project and generated file digests against the current content. An offline file has no MCP revision counter. A matching digest is a freshness check, not proof of authorship.
+
+## Schedule actions
+
+Read `get_project` with `includeRevision: true`. Use the IDs returned for the current timeline. For the launch example in `packages/fixtures/src/choreography`, submit the following to `apply_operations` with the current project ID and revision.
+
+```json
+{
+  "version": 1,
+  "projectId": "launch-sequence",
+  "baseRevision": 0,
+  "requestId": "review-launch",
+  "dryRun": true,
+  "operations": [
+    {
+      "op": "composeSequence",
+      "version": 1,
+      "timelineId": "intro",
+      "items": [
+        { "id": "title", "trackIds": ["title-y"] },
+        { "id": "panel", "trackIds": ["panel-x"], "after": { "id": "title", "progress": 0.7 } },
+        { "id": "cta", "trackIds": ["cta-opacity"], "previous": true, "offsetMs": -100 }
+      ]
+    }
+  ]
+}
+```
+
+Inspect `sequences[0].placements`, `sourceMap`, warnings and capabilities. The expected final time is 1700 ms. Include a target to review delivery restrictions. To commit, repeat the reviewed inputs with a new request ID, `dryRun: false` and the returned `candidateDigest`. Any intervening track or marker edit requires a fresh review. Use local `render_scene` on the committed revision for optional thumbnails. The hosted MCP excludes rendering. See `get_reference` topic `guidance` for nested clips, labels and limits.

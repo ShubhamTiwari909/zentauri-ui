@@ -409,6 +409,66 @@ it("binds approximation approval to the reviewed project and target", async () =
   }
 });
 
+import demo from "../../fixtures/src/choreography/launch.motionstudio.json" with { type: "json" };
+import spec from "../../fixtures/src/choreography/sequence.json" with { type: "json" };
+it("previews precise placements and commits only the reviewed sequence", async () => {
+  const {
+    value: { projectId },
+  } = await call("set_project", { project: demo });
+  const args = {
+    version: 1,
+    projectId,
+    baseRevision: 0,
+    requestId: "review",
+    operations: [{ op: "composeSequence", ...spec }],
+  };
+  const { value: preview } = await call("apply_operations", args);
+  expect(preview).toMatchObject({
+    ok: true,
+    revision: 0,
+    capabilities: { liveDependencies: false },
+    sequences: [{ durationMs: 1700 }],
+  });
+  expect(preview.sequences[0].sourceMap[2].toMs).toEqual([1400, 1700]);
+  const commit = {
+    ...args,
+    requestId: "bake",
+    candidateDigest: preview.candidateDigest,
+    dryRun: false,
+  };
+  const changed = structuredClone(commit);
+  changed.operations[0]!.items[1]!.after!.progress = 0.3;
+  expect((await call("apply_operations", changed)).value.issues[0].code).toBe("DIGEST_MISMATCH");
+  expect((await call("apply_operations", commit)).value.revision).toBe(1);
+  const { value: doc } = await call("get_project", { projectId });
+  expect(doc.timelines[0].tracks[2].keyframes[1].t).toBe(1700);
+  const again = {
+    ...args,
+    requestId: "again",
+    baseRevision: 1,
+    operations: [
+      {
+        op: "composeSequence",
+        version: 1,
+        timelineId: "intro",
+        items: [{ id: "title", trackIds: ["title-y"], markerId: "beat" }],
+      },
+    ],
+  };
+  const review = await call("apply_operations", again);
+  doc.timelines[0].markers[0].t = 800;
+  await call("set_project", { projectId, project: doc });
+  expect(
+    (
+      await call("apply_operations", {
+        ...again,
+        requestId: "late",
+        dryRun: false,
+        candidateDigest: review.value.candidateDigest,
+      })
+    ).value.issues[0].code,
+  ).toBe("STALE_REVISION");
+});
 describe("atomic operations", () => {
   const projectId = "hero-entrance";
   const batch = {
