@@ -72,3 +72,17 @@ The inspector edits the selected layer's frame (X, Y, width, height and rotation
 Fonts are system font stacks, so exports need no font files.
 
 What can be animated is listed in [the timeline guide](../timeline/#properties). Everything else in this table is a static style.
+
+## Compose a scene
+
+Choose **Compose scene** at the top of the Inspector. Start with a hero, feature grid, product showcase or call to action. Edit the heading, supporting text and action label. You can use the dashboard illustration or choose an embedded image with a description. Adjust the font stack, colors, spacing, type scale, alignment and vertical distribution.
+
+Compare A and B at 1440, 768 and 375 pixels. The desktop hero has two 624 px columns at the default spacing. The mobile version uses a single 335 px column. The layout switches margins at 600 and 960 px. Each preview is an independent artboard with ordinary editable layers. The exported page keeps the chosen size when the window changes.
+
+Review **Findings** at each width. The editor measures text after fonts load, keeps your copy intact and flags overlap, off-screen content, hidden layers and overflow. Solid text colors are checked against a contrast ratio of 4.5 to 1, or 3 to 1 for large text (24 px or 18.67 px bold). Review gradients, transparency, language direction, platform font differences and the suggested focal point yourself. Motion checks sample load translation and opacity, including the last fifth of playback.
+
+- **Save a copy** downloads the selected project without editing the current document.
+- **Save all sizes** downloads a ZIP with all six projects and a review file containing the role IDs, bounds, findings and export analysis for each project.
+- **Apply scene** changes the current document in one undo step. Replacing unrelated layers and timelines requires explicit selection. Locked layers prevent replacement.
+
+When reopening a generated project, **Fit existing layers** keeps the scene IDs and timelines. Use **Pin visual** to preserve its current frame. Review any proposed resets before changing templates. To start over, clear **Fit existing layers** and save a separate copy. The brief and pin choices are session controls. Saved files contain resolved layers.

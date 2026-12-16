@@ -1,3 +1,4 @@
+export { default as heroBrief } from "./composition/hero.json" with { type: "json" };
 import type { ProjectInput } from "@motion-studio/core";
 import { eventTicket } from "./projects/event-ticket";
 import { heroEntrance } from "./projects/hero-entrance";

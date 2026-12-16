@@ -231,3 +231,40 @@ Read `get_project` with `includeRevision: true`. Use the IDs returned for the cu
 ```
 
 Inspect `sequences[0].placements`, `sourceMap`, warnings and capabilities. The expected final time is 1700 ms. Include a target to review delivery restrictions. To commit, repeat the reviewed inputs with a new request ID, `dryRun: false` and the returned `candidateDigest`. Any intervening track or marker edit requires a fresh review. Use local `render_scene` on the committed revision for optional thumbnails. The hosted MCP excludes rendering. See `get_reference` topic `guidance` for nested clips, labels and limits.
+
+## Compose artboards
+
+Create an empty project and get its revision. Pass the following as the only operation in an `apply_operations` dry run. Set the batch target to `vanilla-css-waapi-js` to check standalone delivery.
+
+```json
+{
+  "op": "composeScene",
+  "mode": "layout",
+  "choice": 4,
+  "brief": {
+    "version": 1,
+    "template": "hero",
+    "sizes": [
+      [1440, 900],
+      [768, 1024],
+      [375, 812]
+    ],
+    "roles": {
+      "title": "Build with confidence",
+      "body": "Ship motion your team can edit.",
+      "action": "Try it",
+      "visual": "dashboard"
+    },
+    "brand": { "accent": "#2046d9", "spacing": 8 },
+    "variants": 2
+  }
+}
+```
+
+The response lists six `scenes` in size order, with A before B. Zero-based choice 4 selects the first mobile design. Check the role map, bounds, findings, target decision and SHA-256 digest. The offline text estimate is deterministic. Review font wrapping and contrast in the editor. Preview each choice before committing with its candidate digest, base revision and a fresh request ID. Save each result to a distinct file using `save_project_file`. To keep all sources intact, start each layout on its own empty project.
+
+- `layout` creates static layers. Replacing existing unlocked content requires `replace: true`. The brief accepts one to six sizes and one or two variants.
+- `fit` preserves layer IDs and timing. Set `brief.bindings` to map roles to existing IDs, for example `{"title":"headline","action":"button"}` on a CTA. Pass layer IDs in `pinned` and direct X or Y track IDs in `relativeTracks` to scale offsets by their parent size. Other offsets stay absolute. Resolve incompatible layers before retrying.
+- `analyze` runs on the current artboard in preview only. Use choice 0. It leaves the revision unchanged.
+
+All templates require title and action. Body is optional. The `feature-grid` template requires two to six strings in `roles.features`. A `product-showcase` requires a visual. A `hero` may omit it. Use `"dashboard"` or reference an embedded raster layer with `{"imageId":"photo","alt":"Blue shoe","aspect":1.5}`. The `cta` template uses text only. No remote asset fetches or generated scripts are needed. The editor's ZIP contains separate project files, without runtime reflow.

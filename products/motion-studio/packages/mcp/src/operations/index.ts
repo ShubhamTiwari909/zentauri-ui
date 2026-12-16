@@ -1,3 +1,4 @@
+import { scenePlanner, sceneOperation, type SceneCandidate } from "@motion-studio/core";
 import { recipeHandlers, recipeOperation } from "../catalog";
 import { createHash } from "node:crypto";
 import { canonicalJson, OperationSchema, planOperations } from "@motion-studio/core";
@@ -19,7 +20,7 @@ export const batchSchema = z.strictObject({
   dryRun: z.boolean().default(true),
   candidateDigest: z.string().optional(),
   operations: z
-    .array(z.union([OperationSchema, recipeOperation]))
+    .array(z.union([OperationSchema, recipeOperation, sceneOperation]))
     .min(1)
     .max(100),
   target: z.string().optional(),
@@ -68,7 +69,17 @@ export function applyBatch(workspace: Workspace, args: Batch): Response {
       ),
       validation: report(validation),
     };
-  const candidate = planOperations(validation.project, operations, recipeHandlers);
+  const scene = operations.find((op) => op.op === "composeScene");
+  if (scene && operations.length > 1)
+    return error("SCENE_BATCH", "Review a single composition before adding motion.");
+  if (scene?.mode === "analyze" && !dryRun) return error("READ_ONLY", "Analyze is preview-only.");
+  const family: SceneCandidate[] = [];
+  const handlers = new Map(recipeHandlers);
+  handlers.set(
+    "composeScene",
+    scenePlanner(undefined, (items) => family.push(...items)),
+  );
+  const candidate = planOperations(validation.project, operations, handlers);
   if (!candidate.ok) return candidate;
   const candidateDigest = digest(candidate.project);
   const preview = digest({
@@ -111,6 +122,17 @@ export function applyBatch(workspace: Workspace, args: Batch): Response {
     dryRun,
     revision: entry.revision,
     candidateDigest,
+    ...(scene && {
+      scenes: family.map(({ project, ...summary }, choice) => ({
+        ...summary,
+        choice,
+        size: [project.project.width, project.project.height],
+        digest: digest(project),
+        target: analyzeExport(project, options ?? DEFAULT_EXPORT_OPTIONS, {
+          noScript: args.noScript,
+        }).decision,
+      })),
+    }),
     changes: candidate.changes,
     warnings: candidate.warnings,
     ...(candidate.sequences && {
