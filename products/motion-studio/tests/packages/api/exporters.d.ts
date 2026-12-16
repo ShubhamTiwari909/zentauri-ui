@@ -145,7 +145,7 @@ export declare function zipBundle(bundle: ExportBundle): Uint8Array<ArrayBuffer>
 type MotionSlot = {
   name: string;
   required: true;
-  properties: ("x" | "y" | "opacity")[];
+  properties: ("x" | "y" | "opacity" | "behavior")[];
 };
 export declare const MANIFEST = "motion-manifest.json";
 type IntegrationMode = "binding" | "component";

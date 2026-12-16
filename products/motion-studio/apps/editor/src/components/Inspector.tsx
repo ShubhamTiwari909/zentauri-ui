@@ -1,3 +1,4 @@
+import { BehaviorFields } from "./behavior/BehaviorFields";
 import { EffectPreview } from "./effects/EffectPreview";
 import { RecipeLibrary } from "./recipes/Library";
 import {
@@ -318,6 +319,7 @@ function AnimationList({ project, element }: { project: Project; element: Motion
   // Draw reveals a path's stroke; a path has no box to fill.
   const available = ANIMATABLE_PROPERTIES.filter(
     (property) =>
+      (!element.behavior || property === "opacity") &&
       !taken.has(property) &&
       (!isEffect(property) ||
         (supportsEffect(element.type, property, element.style.effects) &&
@@ -418,6 +420,9 @@ function AnimationList({ project, element }: { project: Project; element: Motion
             </li>
           ))}
         </ul>
+      )}
+      {(element.type === "rect" || element.type === "text") && (
+        <BehaviorFields key={"behavior-" + element.id} project={project} element={element} />
       )}
       <EffectPreview
         key={element.id}

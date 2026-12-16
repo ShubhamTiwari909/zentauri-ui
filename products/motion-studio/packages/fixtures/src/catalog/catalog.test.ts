@@ -15,7 +15,7 @@ const card = RECIPES[0]!,
   word = RECIPES[2]!;
 const ids = ["one", "two", "three"];
 const project = ProjectSchema.parse({
-  schemaVersion: 9,
+  schemaVersion: 10,
   project: { name: "Cards", width: 600, height: 400 },
   timelines: [],
   elements: ids.map((id, index) => ({

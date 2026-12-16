@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 10,
+  "project": {
+    "name": "Native controls",
+    "width": 600,
+    "height": 320
+  },
+  "elements": [
+    {
+      "id": "cta0",
+      "name": "Magnetic",
+      "type": "text",
+      "content": "Reserve a seat",
+      "frame": {
+        "x": 160,
+        "y": 30,
+        "width": 280,
+        "height": 64
+      },
+      "style": {
+        "backgroundColor": "#5050cc",
+        "color": "#ffffff",
+        "fontSize": 24
+      },
+      "behavior": {
+        "version": 1,
+        "preset": "magnetic"
+      }
+    },
+    {
+      "id": "cta1",
+      "name": "Lift",
+      "type": "text",
+      "content": "Learn more",
+      "frame": {
+        "x": 160,
+        "y": 122,
+        "width": 280,
+        "height": 64
+      },
+      "style": {
+        "backgroundColor": "#5050cc",
+        "color": "#ffffff",
+        "fontSize": 24
+      },
+      "behavior": {
+        "version": 1,
+        "preset": "hoverLift"
+      }
+    },
+    {
+      "id": "cta2",
+      "name": "Swipe",
+      "type": "text",
+      "content": "Next slide",
+      "frame": {
+        "x": 160,
+        "y": 214,
+        "width": 280,
+        "height": 64
+      },
+      "style": {
+        "backgroundColor": "#5050cc",
+        "color": "#ffffff",
+        "fontSize": 24
+      },
+      "behavior": {
+        "version": 1,
+        "preset": "dragX"
+      }
+    }
+  ],
+  "timelines": []
+}

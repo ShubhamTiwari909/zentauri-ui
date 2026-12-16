@@ -52,6 +52,15 @@ export function prepareExport(
         ? "Choose another engine or remove this feature."
         : "Review the difference before exporting.",
   }));
+  const control = project.elements.find((el) => el.behavior);
+  if (control && !["vanilla-css-waapi-js", "react-css-waapi-ts"].includes(targetId(options)))
+    issues.push({
+      code: "UNSUPPORTED_FEATURE",
+      severity: "error",
+      elementId: control.id,
+      message: "Native control behaviors require a JavaScript controller.",
+      suggestion: "Choose Vanilla CSS WAAPI JS or React CSS WAAPI TS.",
+    });
   const hostScript = target.framework.runtime !== "module";
   for (const t of project.timelines)
     if (
@@ -68,7 +77,7 @@ export function prepareExport(
         message: "Repeats over five seconds require accessible pause and replay controls.",
         suggestion: "Shorten the sequence to five seconds or less.",
       });
-  const requiresScript = hostScript || target.engine.script(project);
+  const requiresScript = Boolean(control) || hostScript || target.engine.script(project);
   if (constraints.noScript && requiresScript) {
     const interaction = project.timelines.find((t) => t.trigger.type !== "load");
     const trigger = interaction?.trigger;

@@ -1,3 +1,4 @@
+import { BehaviorSchema } from "./behavior";
 import { EffectStyleSchema, isEffect, supportsEffect, clipOwner } from "./effects";
 import { PlaybackSchema, sequenceDuration } from "./timing/clock";
 import { lastDelay } from "./timing/align";
@@ -8,7 +9,7 @@ import { FONT_STACK_IDS } from "./render";
 import { staggerChildren } from "./split";
 
 /** Current schema version. Bump only with a migration in migrate.ts. */
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 const id = z
   .string()
@@ -292,6 +293,7 @@ const BaseStyleSchema = z.strictObject({
 });
 
 const elementBase = {
+  behavior: BehaviorSchema.optional(),
   id,
   name: z.string().min(1),
   frame: FrameSchema,
@@ -383,6 +385,30 @@ export const ProjectSchema = z
       }
     });
 
+    const controls = new Set<string>();
+    doc.elements.forEach((el, i) => {
+      if (!el.behavior) return;
+      controls.add(el.id);
+      const problem = (message: string) =>
+        ctx.addIssue({ code: "custom", message, path: ["elements", i, "behavior"] });
+      if (!["text", "rect"].includes(el.type) || el.frame.rotation)
+        problem("Choose an unrotated rectangle or text layer for a native control.");
+      if (!(el.type === "text" ? el.content : el.name).trim())
+        problem("Give the native button an accessible name.");
+      const ancestors = new Set([el.id]);
+      let parent = el.parentId;
+      while (parent && !ancestors.has(parent)) {
+        ancestors.add(parent);
+        parent = byId.get(parent)?.parentId;
+      }
+      if (
+        doc.timelines.some(
+          ({ trigger }) =>
+            (trigger.type === "hover" || trigger.type === "click") && ancestors.has(trigger.target),
+        )
+      )
+        problem("Remove competing click or hover triggers on this control or its parent.");
+    });
     // Each element property is animated by one timeline at most, so triggers can't fight.
     const clips = new Map<string, string>();
     const animatedBy = new Map<string, string>();
@@ -594,6 +620,16 @@ export const ProjectSchema = z
             animatedBy.set(pair, timeline.id);
           }
 
+        if (
+          animated.some((id) => controls.has(id)) &&
+          (track.property !== "opacity" || track.stagger)
+        )
+          ctx.addIssue({
+            code: "custom",
+            message:
+              "A native behavior owns the visual layer. Only independent opacity can share its target.",
+            path: [...path, "property"],
+          });
         if (isEffect(track.property)) {
           const target = byId.get(track.target);
           const key = track.property,

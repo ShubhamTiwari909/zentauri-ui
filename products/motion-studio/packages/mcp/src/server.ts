@@ -1,3 +1,4 @@
+import { replayBehavior, replaySchema } from "@motion-studio/core";
 import { renderScene, visualSchema } from "./visual";
 import { recipeFilters, findRecipes } from "./recipe-search";
 import { catalog, discover, detail } from "./catalog";
@@ -173,24 +174,31 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "Read the project format reference",
       description:
-        'What a project can contain and how to animate well, by topic: catalog (optional id for recipe data and tokens), overview, elements, styles, properties, eases, stagger, triggers, rules, exports, guidance. "all" is every topic; "json-schema" is the project\'s JSON Schema.',
+        'What a project can contain and how to animate well, by topic: behavior (optional replay with behavior and ordered events), catalog (optional id for recipe data and tokens), overview, elements, styles, properties, eases, stagger, triggers, rules, exports, guidance. "all" is every topic; "json-schema" is the project\'s JSON Schema.',
       inputSchema: {
-        topic: z.enum([...REFERENCE_TOPICS, "catalog", "all", "json-schema"]).default("overview"),
+        replay: replaySchema.optional(),
+        topic: z
+          .enum([...REFERENCE_TOPICS, "behavior", "catalog", "all", "json-schema"])
+          .default("overview"),
         id: z.string().optional(),
       },
       annotations: read,
     },
-    ({ topic, id }) =>
+    ({ topic, id, replay }) =>
       run(() =>
-        topic === "catalog"
-          ? id
-            ? detail(id)
-            : catalog
-          : topic === "all"
-            ? `${SCHEMA_SUMMARY}\n\n${GUIDANCE}`
-            : topic === "json-schema"
-              ? projectJsonSchema()
-              : REFERENCE[topic],
+        topic === "behavior"
+          ? replay
+            ? replayBehavior(replay)
+            : "setBehavior accepts target and behavior {version:1,preset:magnetic|hoverLift|press|dragX|dragY} or null. Use a static text or rectangle and Vanilla CSS WAAPI JS or React CSS WAAPI TS. Replay up to 128 events with at in ms, type enter/leave/focus/blur/reset/escape, press/release with key Enter or space, down/move/up/cancel with id,x,y or arrow with direction -1 or 1."
+          : topic === "catalog"
+            ? id
+              ? detail(id)
+              : catalog
+            : topic === "all"
+              ? `${SCHEMA_SUMMARY}\n\n${GUIDANCE}`
+              : topic === "json-schema"
+                ? projectJsonSchema()
+                : REFERENCE[topic],
       ),
   );
 
@@ -294,7 +302,7 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "Preview or commit an atomic animation edit",
       description:
-        "Use get_project with includeRevision first. Preview scaleTime (optional keys, markers and stagger policy), setEase (including springs), setTransform, setTrigger, setPlayback (load timeline, playback or null), alignMarker (trackIds, markerId, edge and offsetMs), composeSequence (version 1, timelineId, items with id and trackIds or nested items, atMs or after with id and progress, offsetMs, speed or durationMs, reverse, optional whole-timeline playback, see get_reference guidance), applyEffect (timelineId, target, effect, durationMs, optional startMs and ease, see properties), or applyRecipe (discover with list_samples kind recipe). Supply target for export diagnostics. Commit the same operations and baseRevision using a fresh requestId, dryRun false and candidateDigest. Retry with the same commit requestId. Does not save a file.",
+        "Use get_project with includeRevision first. Preview setBehavior (see get_reference behavior), scaleTime (optional keys, markers and stagger policy), setEase (including springs), setTransform, setTrigger, setPlayback (load timeline, playback or null), alignMarker (trackIds, markerId, edge and offsetMs), composeSequence (version 1, timelineId, items with id and trackIds or nested items, atMs or after with id and progress, offsetMs, speed or durationMs, reverse, optional whole-timeline playback, see get_reference guidance), applyEffect (timelineId, target, effect, durationMs, optional startMs and ease, see properties), or applyRecipe (discover with list_samples kind recipe). Supply target for export diagnostics. Commit the same operations and baseRevision using a fresh requestId, dryRun false and candidateDigest. Retry with the same commit requestId. Does not save a file.",
       inputSchema: batchSchema,
       annotations: edit,
     },

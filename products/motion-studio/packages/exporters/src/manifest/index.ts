@@ -65,6 +65,11 @@ export async function createDelivery(
   let slots: MotionSlot[] = [];
   let instructions: string, cleanup: string;
   const assumptions: string[] = [];
+  const buttons = project.elements.some((el) => el.behavior);
+  if (buttons)
+    assumptions.push(
+      "Behaviors require native buttons with one block child marked data-ms-visual and free transform and translate. Keep native activation. Arrow keys and drag presets emit ms-swipe. Touch, coarse pointers and reduced motion disable travel.",
+    );
   if (mode === "binding") {
     if (options.images === "separate")
       throw Error("Bindings use host assets. Choose embedded images or component mode.");
@@ -87,7 +92,8 @@ export async function createDelivery(
       ? "Unmount the component to cancel its animations."
       : "Call handle.destroy() on unmount.";
     assumptions.push(
-      "Load only. Each slot needs its own visible wrapper with positive bounds. Keep layout, assets and content in the host.",
+      (buttons ? "Load timelines and native behaviors. " : "Load only. ") +
+        "Each slot needs its own visible wrapper with positive bounds. Keep layout, assets and content in the host.",
       "Use neutral transforms and opacity on animated properties. X and Y are additive CSS pixel offsets. Reduced motion displays the final keys.",
     );
   } else {

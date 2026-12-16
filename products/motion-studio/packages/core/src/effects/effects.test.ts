@@ -10,7 +10,7 @@ import {
   TrackSchema,
 } from "../index";
 const base = ProjectSchema.parse({
-  schemaVersion: 9,
+  schemaVersion: 10,
   project: { name: "Reveal", width: 400, height: 300 },
   elements: [
     {

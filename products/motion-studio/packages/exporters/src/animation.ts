@@ -1,3 +1,4 @@
+import { controls } from "./behavior";
 import type { Project } from "@motion-studio/core";
 import {
   GSAP_INTERACTIONS,
@@ -281,6 +282,7 @@ export function motionModule(project: Project, ts: boolean, mount = false): stri
  * or mountable. It needs no package: the browser's own animations play it.
  */
 export function waapiModule(project: Project, ts: boolean, mount = false): string {
+  const hasControls = controls(project).length > 0;
   const plan = waapiPlan(project);
   const names = timelineNames(plan.interactions);
   const wiring = plan.interactions.map((i) => ({ trigger: i.trigger, name: names.get(i.id)! }));
@@ -301,10 +303,12 @@ export function waapiModule(project: Project, ts: boolean, mount = false): strin
     [
       `// The browser's own animation engine, the Web Animations API: there is nothing to install.`,
       ``,
+      ...(hasControls ? ['import { activate as mountControls } from "./behavior.js";'] : []),
       ...waapiHelperLines(plan, ts),
     ],
     [
       ...lookupLines(project, ts, { kids: false, pieces: false }, shape, mount),
+      ...(hasControls ? ["const stopControls=mountControls(el);"] : []),
       `const reduced = ${REDUCED_MOTION};`,
       ``,
       `${exported}const timeline = group(${plan.load.duration}, [`,
@@ -333,7 +337,12 @@ export function waapiModule(project: Project, ts: boolean, mount = false): strin
         wiring.length > 0
           ? `/** Stop the animations and everything that plays them: the elements go back to their own styles. */`
           : `/** Stop the animation: the elements go back to their own styles. */`,
-      lines: [...wired.cleanup, `timeline.cancel();`, ...wiring.map((w) => `${w.name}.cancel();`)],
+      lines: [
+        ...(hasControls ? ["stopControls();"] : []),
+        ...wired.cleanup,
+        `timeline.cancel();`,
+        ...wiring.map((w) => `${w.name}.cancel();`),
+      ],
     },
     ts,
     mount,

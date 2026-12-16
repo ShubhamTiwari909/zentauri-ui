@@ -1,8 +1,13 @@
+import { controls, behaviorSource } from "../behavior";
 import type { Project } from "@motion-studio/core";
 import { planWaapi } from "@motion-studio/engines";
 import type { ExportFile } from "../types";
 
-export type MotionSlot = { name: string; required: true; properties: ("x" | "y" | "opacity")[] };
+export type MotionSlot = {
+  name: string;
+  required: true;
+  properties: ("x" | "y" | "opacity" | "behavior")[];
+};
 
 export function bindingFiles(project: Project, target: string) {
   if (!["vanilla-css-waapi-js", "react-css-waapi-ts"].includes(target))
@@ -31,6 +36,12 @@ export function bindingFiles(project: Project, target: string) {
       slots.set(name, slot);
     }
   }
+  const buttons = controls(project);
+  for (const { id: name } of buttons) {
+    const slot: MotionSlot = slots.get(name) ?? { name, required: true, properties: [] };
+    slot.properties.push("behavior");
+    slots.set(name, slot);
+  }
   if (!slots.size || slots.size > 32) throw Error("Bind between 1 and 32 animated layers.");
   const list = [...slots.values()];
   const plan = planWaapi(project).load.animations.map(
@@ -46,7 +57,7 @@ export function bindingFiles(project: Project, target: string) {
       path: "attach-motion.js",
       language: "js",
       contents: `
-const slots=${JSON.stringify(list)};
+${buttons.length ? 'import {activate} from "./behavior.js";' : ""}const slots=${JSON.stringify(list)};
 const plans=${JSON.stringify(plan)};
 const transform=["transform","translate","scale","rotate"];
 
@@ -61,7 +72,7 @@ export function attachMotion(elements){
   const box=el.getBoundingClientRect();
   if(!(box.width>0&&box.height>0))fail("empty bounds");
   const css=getComputedStyle(el);
-  const moves=properties.some(key=>key!=="opacity");
+  const moves=properties.some(key=>key==="x"||key==="y");
   const fades=properties.includes("opacity");
   if(moves&&(css.display==="inline"||transform.some(key=>css[key]!=="none")))fail("transform occupied or inline");
   if(fades&&css.opacity!=="1")fail("opacity already styled");
@@ -82,11 +93,14 @@ export function attachMotion(elements){
   return new Animation(effect,document.timeline);
  });
  function finish(){ if(media.matches)for(const animation of animations)animation.finish(); }
+ let stopControls;
  function destroy(){
+ stopControls?.();
   media.removeEventListener("change",finish);
   for(const animation of animations)animation.cancel();
  }
  try{
+  ${buttons.length ? "stopControls=activate(name=>nodes.get(name));" : ""}
   media.addEventListener("change",finish);
   if(media.matches)finish();
   else for(const animation of animations)animation.play();
@@ -95,6 +109,8 @@ export function attachMotion(elements){
 }`,
     },
   ];
+  if (buttons.length)
+    files.push({ path: "behavior.js", language: "js", contents: behaviorSource(project) });
   const react = target === "react-css-waapi-ts";
   if (react) {
     const names = list.map((s) => JSON.stringify(s.name));

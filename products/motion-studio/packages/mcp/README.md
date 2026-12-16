@@ -64,6 +64,31 @@ For STALE_REVISION or DIGEST_MISMATCH, read the current revision and review a ne
 
 To bound ruler and path sampling work, retiming cannot extend a key or marker past one hour. Existing later times can be kept or shortened. With `includeRevision: true`, a successful save reports the revision written and whether it is still current. If another save to the same path is already running, wait for it to finish and compare revisions before retrying.
 
+## Preview a native button
+
+Open `examples/controls.motionstudio.json` and read the revision. In `apply_operations` preview the operation below. Use the candidate digest and the same base revision for the explicit commit. Set `behavior` to `null` to remove the behavior.
+
+```json
+{ "op": "setBehavior", "target": "cta0", "behavior": { "version": 1, "preset": "magnetic" } }
+```
+
+Use `get_reference` to replay up to 128 ordered events without editing a project.
+
+```json
+{
+  "topic": "behavior",
+  "replay": {
+    "behavior": { "version": 1, "preset": "magnetic" },
+    "events": [
+      { "type": "focus", "at": 0 },
+      { "type": "press", "at": 75, "key": "Enter" }
+    ]
+  }
+}
+```
+
+The second result has state `pressed` and starts at scale 1.02. Times are milliseconds. Available presets are `magnetic`, `hoverLift`, `press`, `dragX` and `dragY`. Use Vanilla CSS WAAPI JS or React CSS WAAPI TS. Bind native buttons with a single block child marked `data-ms-visual`. The host supplies the action for native clicks and `ms-swipe` events. Touch and coarse pointers disable travel. Use arrow keys for swipes.
+
 ## Preview an effect
 
 Use `apply_operations` with the current revision and this entry in `operations`.

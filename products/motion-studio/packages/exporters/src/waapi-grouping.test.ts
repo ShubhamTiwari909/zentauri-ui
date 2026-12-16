@@ -3,7 +3,7 @@ import { ProjectSchema } from "@motion-studio/core";
 import { waapiPlan, waapiTimelineLines } from "./waapi-code";
 it("keeps same-ID animations independent across load timelines", () => {
   const project = ProjectSchema.parse({
-    schemaVersion: 9,
+    schemaVersion: 10,
     project: { name: "Shared", width: 200, height: 100 },
     elements: [
       { id: "card", name: "Card", type: "rect", frame: { x: 0, y: 0, width: 50, height: 50 } },

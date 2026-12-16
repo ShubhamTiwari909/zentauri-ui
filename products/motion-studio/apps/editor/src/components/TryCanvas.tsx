@@ -21,6 +21,7 @@ import { staticStyle } from "../lib/static-style";
 import { useSessionStore } from "../state/session-store";
 import { tryRuntime, useTryStore } from "../state/try-runtime";
 import { CanvasModeSwitch } from "./CanvasModeSwitch";
+import { TryButton } from "./behavior/TryButton";
 import { TextContent } from "./TextContent";
 
 const PADDING = 48;
@@ -50,6 +51,15 @@ function TryNode({
   sampled: Map<string, ElementValues>;
   handlers: Handlers;
 }) {
+  if (element.behavior)
+    return (
+      <TryButton
+        element={element}
+        behavior={element.behavior}
+        live={handlers !== passive}
+        style={{ ...staticStyle(element, project), ...animatedStyle(sampled.get(element.id)) }}
+      />
+    );
   const hovers = handlers.hover.get(element.id);
   const clicks = handlers.click.get(element.id);
   const press = () =>
@@ -182,7 +192,8 @@ export function TryCanvas({ project }: { project: Project }) {
   }, [resolved]);
 
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setTrying(false);
+    const onKey = (event: KeyboardEvent) =>
+      event.key === "Escape" && !event.defaultPrevented && setTrying(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [setTrying]);
