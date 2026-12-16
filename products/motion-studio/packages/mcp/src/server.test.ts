@@ -425,6 +425,8 @@ describe("atomic operations", () => {
   it("previews and commits finite timing through the existing revision contract", async () => {
     const args = {
       ...batch,
+      target: "vanilla-css-waapi-js",
+      noScript: false,
       operations: [
         {
           op: "setPlayback",
@@ -435,6 +437,11 @@ describe("atomic operations", () => {
     };
     const { value: preview } = await call("apply_operations", args);
     expect(preview).toMatchObject({ ok: true, analysis: { decision: "block" }, revision: 0 });
+    expect(
+      preview.analysis.issues.some((i: { message: string }) =>
+        i.message.includes("transforms and opacity"),
+      ),
+    ).toBe(true);
     const { value: commit } = await call("apply_operations", {
       ...args,
       requestId: "commit-timing",
@@ -606,8 +613,13 @@ it("keeps integration files local, refuses edits and still exports with no runne
     value: { projectId },
   } = await call("get_sample", { id: "hero-entrance", open: true });
   const target = "vanilla-css-waapi-js";
-  const check = await call("inspect_export", { projectId, target });
-  expect(check.value.status).toBe("unavailable");
+  vi.stubEnv("MOTION_STUDIO_INSPECT", "0");
+  try {
+    const check = await call("inspect_export", { projectId, target });
+    expect(check.value.status).toBe("unavailable");
+  } finally {
+    vi.unstubAllEnvs();
+  }
   const args = { projectId, target, mode: "component", outDir: "delivery" };
   const first = await call("export_project", args);
   expect(first.value.manifest.mode).toBe("component");

@@ -1,3 +1,4 @@
+import { createReadStream } from "node:fs";
 import { createHash } from "node:crypto";
 import {
   chmod,
@@ -181,6 +182,16 @@ export async function writeBundle(
     ...bundle.files.map(({ path, contents }) => ({ path, data: Buffer.from(contents) })),
     ...(bundle.imageAssets?.files ?? []).map(({ path, bytes }) => ({ path, data: bytes })),
   ];
+  async function checkOwner(dest: string, path: string) {
+    if (!owned) return;
+    const expected = owned.get(path);
+    if (expected) {
+      const hash = createHash("sha256");
+      for await (const bytes of createReadStream(dest)) hash.update(bytes);
+      if (hash.digest("hex") === expected) return;
+    }
+    throw new FileError("Unowned or locally edited file: " + path + ". Save to a fresh folder.");
+  }
   for (const { path } of entries) {
     if (
       isAbsolute(path) ||
@@ -188,7 +199,12 @@ export async function writeBundle(
       resolve(dir, path) === dir
     )
       throw new FileError(`Refusing to write outside ${dir}.`);
-    await resolvePath(cwd, join(dir, path));
+    const dest = await resolvePath(cwd, join(dir, path));
+    const existing = await fileInfo(dest);
+    if (existing) {
+      if (!overwrite || !existing.isFile()) throw new FileError("Cannot replace " + dest + ".");
+      await checkOwner(dest, path);
+    }
   }
   // A new output can be published in one rename. Existing folders need per-file
   // rollback because unrelated files must remain in place.
@@ -222,13 +238,7 @@ export async function writeBundle(
         if (existing) {
           await mkdir(dirname(backup), { recursive: true });
           await chmod(source, existing.mode & 0o777);
-          if (owned) {
-            const hash = owned.get(path);
-            if (!hash || existing.size > 32 * 1024 * 1024 || digest(await readFile(dest)) !== hash)
-              throw new FileError(
-                "Unowned or locally edited file: " + path + ". Save to a fresh folder.",
-              );
-          }
+          await checkOwner(dest, path);
           await rename(dest, backup);
         }
         const change = { dest, source, ...(existing && { backup }), published: false };

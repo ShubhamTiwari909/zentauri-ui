@@ -43,3 +43,22 @@ it("moves entire tracks in integer milliseconds", () => {
   expect(alignmentDelta({} as Project, tracks, "start", 950)).toBe(700);
   expect(alignmentDelta({} as Project, tracks, "end", 100)).toBeNull();
 });
+
+it("accounts for the earliest centered child without permitting negative keys", () => {
+  const project = {
+    elements: [1, 2, 3, 4].map((id) => ({ id: String(id), parentId: "group" })),
+  } as unknown as Project;
+  const tracks = [
+    {
+      target: "group",
+      stagger: { from: "center", each: 100 },
+      keyframes: [
+        { t: 100, v: 0 },
+        { t: 400, v: 1 },
+      ],
+    },
+  ] as Track[];
+  expect(alignmentDelta(project, tracks, "start", 500)).toBe(350);
+  expect(alignmentDelta(project, tracks, "end", 500)).toBe(-50);
+  expect(alignmentDelta(project, tracks, "start", 10)).toBeNull();
+});

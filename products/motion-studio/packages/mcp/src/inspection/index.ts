@@ -165,7 +165,11 @@ export async function inspectExport(
                 message: "Outside the reference tolerance.",
                 width,
                 time,
-                ...value,
+                slot: value.slot,
+                property: value.property,
+                expected: value.expected,
+                actual: value.actual,
+                deviation: value.deviation,
               });
           }
         const failure = issues.find((i) => i.width === width);

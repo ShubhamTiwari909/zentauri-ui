@@ -11,7 +11,7 @@ import {
   Undo2,
   X,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { applyUpdate, useOfflineStore } from "../lib/offline";
 import { formatSeconds, msToFrame } from "../lib/time";
 import { documentStore, useDocumentStore } from "../state/document-store";
@@ -118,8 +118,10 @@ export function TopBar({ fileName }: { fileName: string }) {
   const repeat = useDocumentStore((s) =>
     s.project?.timelines.some((t) => (t.playback?.plays ?? 1) > 1),
   );
-  const waapiBlocked = useDocumentStore((s) =>
-    s.project ? !!repeatIssue(s.project, "waapi") : false,
+  const project = useDocumentStore((s) => s.project);
+  const waapiBlocked = useMemo(
+    () => (repeat && project ? !!repeatIssue(project, "waapi") : false),
+    [project, repeat],
   );
   const blocked = (id: PreviewEngine) =>
     id === "waapi" ? waapiBlocked : repeat && id !== "reference";

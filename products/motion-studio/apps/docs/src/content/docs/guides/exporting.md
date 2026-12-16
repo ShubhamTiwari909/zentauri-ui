@@ -99,12 +99,12 @@ Each slot name is the animated layer ID. Bind visible, connected HTML elements w
 ```js
 import { attachMotion } from "./attach-motion.js";
 
-const handle = attachMotion({ card: buttonElement });
+const handle = attachMotion({ card: wrapperElement });
 // When navigating away
 handle.destroy();
 ```
 
-React clients can call `useMotion({ card: buttonRef })` with a stable ref. The hook cancels only its own animations on unmount. Remount when changing host nodes. Reduced motion goes directly to the last keys.
+React clients can call `useMotion({ card: buttonRef })` with a stable ref. The hook cancels only its own animations on unmount. The hook rebinds when a render replaces the host node. Reduced motion goes directly to the last keys.
 
 ### Review responsive motion
 

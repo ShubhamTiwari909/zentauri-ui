@@ -82,7 +82,7 @@ A project is one JSON object, saved as a \`${BRAND.projectFileExtension}\` file,
 
 Conventions:
 
-- \`schemaVersion\` is ${SCHEMA_VERSION}. Load timelines may include playback {plays:1..100,direction:"normal"|"alternate",gapMs:0..60000}. Markers use pass time. Use setPlayback or alignMarker in batch edits. Older files are migrated when they load; newer ones are refused.
+- \`schemaVersion\` is ${SCHEMA_VERSION}. Load timelines may include playback {plays:1..100,direction:"normal"|"alternate",gapMs:0..60000}. The first pass counts. Each gap holds the previous pose. Alternate reverses the entire stagger, ending at the initial pose for even counts. Markers use pass time. Repeated exports require Web Animations, transforms or opacity, at most 5000 ms total and up to 50000 expanded keys. Use setPlayback or alignMarker in batch edits. Older files are migrated when they load; newer ones are refused.
 - Ids are lowercase kebab-case and start with a letter (\`card\`, \`hero-title-2\`). Element, timeline, track and marker ids are each unique in their list.
 - Times are whole milliseconds from the start of the timeline. Lengths are CSS pixels on the artboard.
 - Colours are hex only: \`#rgb\`, \`#rrggbb\` or \`#rrggbbaa\`.

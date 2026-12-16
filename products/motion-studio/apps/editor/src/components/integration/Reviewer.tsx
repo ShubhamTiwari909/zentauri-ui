@@ -10,6 +10,7 @@ function readReport(text: string, digest: string): Evidence {
   const data = JSON.parse(text);
   if (
     data?.artifactDigest !== digest ||
+    JSON.stringify(data.widths) !== JSON.stringify(REVIEW_WIDTHS) ||
     data.scenario !== "button-rows-v1" ||
     typeof data.browser !== "string" ||
     typeof data.reduced !== "boolean" ||
@@ -60,11 +61,13 @@ export function Reviewer({ manifest, project }: { manifest: Manifest; project: P
   const { frames, wrappers } = reference;
   const frame = frames[index] ?? frames[0]!;
   const issues: Issue[] = [];
-  for (const w of REVIEW_WIDTHS)
+  for (const w of REVIEW_WIDTHS) {
+    let top = 24;
     for (const slot of wrappers) {
       const at = frames.find((f) => {
         const x = f.values.find((v) => v.slot === slot.name && v.property === "x")?.expected ?? 0;
-        return 24 + x < 0 || 24 + x + slot.width > w;
+        const y = f.values.find((v) => v.slot === slot.name && v.property === "y")?.expected ?? 0;
+        return 24 + x < 0 || 24 + x + slot.width > w || top + y < 0 || top + y + slot.height > 900;
       });
       if (at)
         issues.push({
@@ -72,7 +75,9 @@ export function Reviewer({ manifest, project }: { manifest: Manifest; project: P
           time: at.time,
           message: slot.name + " may clip. Check whether this is intentional.",
         });
+      top += slot.height + 12;
     }
+  }
   const scale = Math.min(1, 520 / width);
   return (
     <details className="mt-2 rounded-control border border-rule p-2 text-ink">

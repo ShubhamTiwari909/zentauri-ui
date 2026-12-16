@@ -13,10 +13,22 @@ export function alignmentDelta(
   edge: "start" | "end",
   destination: number,
 ) {
-  const start = Math.min(...tracks.map((t) => t.keyframes[0]!.t));
+  const earliest = Math.min(...tracks.map((t) => t.keyframes[0]!.t));
+  const start = Math.min(
+    ...tracks.map((t) => {
+      const stagger = t.stagger;
+      const delay =
+        stagger?.from === "center" && staggerChildren(project, t.target).length % 2 === 0
+          ? stagger.each / 2
+          : 0;
+      return t.keyframes[0]!.t + delay;
+    }),
+  );
   const end = Math.max(...tracks.map((t) => t.keyframes.at(-1)!.t + lastDelay(project, t)));
   const delta = destination - (edge === "start" ? start : end);
-  return Number.isSafeInteger(delta) && start + delta >= 0 && end + delta <= Number.MAX_SAFE_INTEGER
+  return Number.isSafeInteger(delta) &&
+    earliest + delta >= 0 &&
+    end + delta <= Number.MAX_SAFE_INTEGER
     ? delta
     : null;
 }

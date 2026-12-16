@@ -39,7 +39,11 @@ for (const direction of ["normal", "alternate"])
       });
       const plan = planWaapi(project).load;
       expect(plan.duration).toBe(1800 + 2 * gapMs);
-      expect(plan.labels).toHaveLength(3);
+      expect(plan.labels.map((l) => l.at)).toEqual([
+        0.2,
+        ((direction === "alternate" ? 1000 : 800) + gapMs) / 1000,
+        (1400 + 2 * gapMs) / 1000,
+      ]);
       const nodes = children.map(() => document.body.appendChild(document.createElement("div")));
       const animations = buildWaapiAnimations(plan, (id) => nodes[children.indexOf(id)]!);
       try {

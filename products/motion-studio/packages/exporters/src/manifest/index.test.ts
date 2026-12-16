@@ -93,3 +93,32 @@ it("blocks unsupported repeat adapters before emitting delivery files", async ()
   project.timelines[0]!.playback.plays = 11;
   await expect(createDelivery(project, vanilla, "component")).rejects.toThrow(/pause/);
 });
+it("isolates each repeated clock, explains empty bindings and rejects out-of-pass markers", async () => {
+  const project = ProjectSchema.parse(source);
+  const intro = project.timelines[0]!;
+  project.timelines = intro.tracks
+    .filter((t) => t.property === "opacity")
+    .map((track, i) => ({
+      ...intro,
+      id: "test-" + i,
+      tracks: [
+        {
+          ...track,
+          keyframes: [
+            { t: 0, v: 0 },
+            { t: 200 + i * 187, v: 1 },
+          ],
+        },
+      ],
+      playback: { plays: 3, gapMs: 3, direction: "normal" as const },
+    }));
+  const { manifest } = await createDelivery(project, vanilla, "binding");
+  const { frames } = referenceFrames(project, manifest, false);
+  expect(frames.length).toBeLessThanOrEqual(96);
+  expect(frames.some((f) => f.time === 203)).toBe(true);
+  expect(() => referenceFrames({ ...project, timelines: [] }, manifest, false)).toThrow(
+    /No animated tracks/,
+  );
+  project.timelines[0]!.markers.push({ id: "late", label: "Late", t: 210 });
+  await expect(createDelivery(project, vanilla, "binding")).rejects.toThrow(/markers/);
+});

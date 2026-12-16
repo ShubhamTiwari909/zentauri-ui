@@ -137,7 +137,7 @@ export function TimelineStrip({
           })}
         </div>
         {timingError && (
-          <span role="alert" className="text-label text-ink">
+          <span role="alert" className="text-label font-semibold text-error">
             {timingError} Check Timing.
           </span>
         )}

@@ -14,6 +14,8 @@ type Clock = { time: number; direction: -1 | 0 | 1; duration: number };
 let clocks = new Map<string, Clock>();
 let handle: number | null = null;
 let last = 0;
+let preference: MediaQueryList | undefined;
+let onPreference: (() => void) | undefined;
 
 function publish() {
   useTryStore.setState({ times: Object.fromEntries([...clocks].map(([id, c]) => [id, c.time])) });
@@ -51,8 +53,11 @@ export const tryRuntime = {
   /** Start trying a project (as engines play it): load timelines play, the rest rest at 0. */
   start(project: Project) {
     tryRuntime.stop();
-    const reduced =
-      typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    preference =
+      typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : undefined;
+    const reduced = preference?.matches;
+    onPreference = () => tryRuntime.start(project);
+    preference?.addEventListener?.("change", onPreference);
     clocks = new Map(
       project.timelines.map((timeline) => [
         timeline.id,
@@ -64,9 +69,12 @@ export const tryRuntime = {
       ]),
     );
     publish();
-    run();
+    if (!reduced) run();
   },
   stop() {
+    if (onPreference) preference?.removeEventListener?.("change", onPreference);
+    preference = undefined;
+    onPreference = undefined;
     if (handle !== null) cancelAnimationFrame(handle);
     handle = null;
     clocks = new Map();
@@ -74,8 +82,7 @@ export const tryRuntime = {
   },
   /** Replay the load timelines from the start; interactions keep where they are. */
   replayLoad(project: Project) {
-    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
+    if (preference?.matches) return;
     for (const timeline of project.timelines) {
       const c = clock(timeline.id);
       if (!c || isInteractive(timeline)) continue;
@@ -87,12 +94,24 @@ export const tryRuntime = {
   forward(id: string) {
     const c = clock(id);
     if (!c) return;
+    if (preference?.matches) {
+      c.time = c.duration;
+      c.direction = 0;
+      publish();
+      return;
+    }
     c.direction = 1;
     run();
   },
   back(id: string) {
     const c = clock(id);
     if (!c) return;
+    if (preference?.matches) {
+      c.time = 0;
+      c.direction = 0;
+      publish();
+      return;
+    }
     c.direction = -1;
     run();
   },
@@ -112,6 +131,7 @@ export const tryRuntime = {
   /** Set a scroll timeline's time directly: it follows the scroll, not a clock. */
   set(id: string, time: number) {
     const c = clock(id);
+    if (preference?.matches) return;
     if (!c || c.time === time) return;
     c.time = Math.min(c.duration, Math.max(0, time));
     c.direction = 0;

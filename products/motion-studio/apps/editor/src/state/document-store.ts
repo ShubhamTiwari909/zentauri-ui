@@ -75,7 +75,17 @@ export function createDocumentStore(fileName: string, load: LoadResult) {
       const [next, patches, inverse] = produceWithPatches(project, recipe);
       if (patches.length === 0) return;
       // Ordinary timeline edits can invalidate a repeat, e.g. by deleting the last key.
-      if (next.timelines.some((t) => t.playback)) {
+      if (
+        next.timelines.some((t) => t.playback) &&
+        patches.some(
+          ({ path }) =>
+            path[0] === "timelines" ||
+            (path[0] === "elements" &&
+              path[2] !== "frame" &&
+              path[2] !== "style" &&
+              path[2] !== "name"),
+        )
+      ) {
         const parsed = ProjectSchema.safeParse(next);
         if (!parsed.success) {
           set({ timingError: parsed.error.issues[0]!.message });
