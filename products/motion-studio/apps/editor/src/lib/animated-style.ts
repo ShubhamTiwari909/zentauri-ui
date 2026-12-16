@@ -1,4 +1,4 @@
-import { FILTER_VARS, TRANSFORM_ORDER, type ElementValues } from "@motion-studio/core";
+import { EFFECT_VARS, FILTER_VARS, TRANSFORM_ORDER, type ElementValues } from "@motion-studio/core";
 import type { CSSProperties } from "react";
 
 /**
@@ -19,12 +19,12 @@ export function animatedStyle(values: ElementValues | undefined): CSSProperties 
   const style: CSSProperties = {};
   if (parts.length > 0) style.transform = parts.join(" ");
   if (typeof values.opacity === "number") style.opacity = values.opacity;
-  if (typeof values.backgroundColor === "string") style.background = values.backgroundColor;
+  if (typeof values.backgroundColor === "string") style.backgroundColor = values.backgroundColor;
   // A path's drawn share: its stroke-dashoffset follows this variable.
   if (typeof values.draw === "number")
     (style as Record<string, unknown>)["--ms-draw"] = values.draw;
   // Filters: the layer's filter reads these variables (schema v6).
-  for (const [property, variable] of Object.entries(FILTER_VARS)) {
+  for (const [property, variable] of Object.entries({ ...EFFECT_VARS, ...FILTER_VARS })) {
     const value = values[property as keyof typeof FILTER_VARS];
     if (typeof value === "number") (style as Record<string, unknown>)[variable] = value;
   }

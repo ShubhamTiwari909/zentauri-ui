@@ -150,7 +150,7 @@ const tracks: TrackInput[] = [
 ];
 
 export const tourPaths = {
-  schemaVersion: 8,
+  schemaVersion: 9,
   project: { name: "Tour: Paths and shapes", ...CANVAS },
   elements,
   timelines: [

@@ -1,5 +1,10 @@
+import { EffectPreview } from "./effects/EffectPreview";
 import { RecipeLibrary } from "./recipes/Library";
 import {
+  EFFECT_PROPERTIES,
+  isEffect,
+  supportsEffect,
+  clipOwner,
   ANIMATABLE_PROPERTIES,
   isSpring,
   PRESET_CURVES,
@@ -58,6 +63,16 @@ const change = (...args: Parameters<ReturnType<typeof documentStore.getState>["c
 
 /** Opacity reads as a percentage; other numbers in their schema units. */
 function numberSpec(property: AnimatableProperty) {
+  if (isEffect(property)) {
+    const { min, max, unit } = EFFECT_PROPERTIES[property];
+    return {
+      scale: 1,
+      step: unit === "none" ? 0.01 : 0.1,
+      min,
+      max,
+      suffix: unit === "none" ? "×" : unit,
+    };
+  }
   switch (property) {
     case "opacity":
     case "draw":
@@ -304,6 +319,10 @@ function AnimationList({ project, element }: { project: Project; element: Motion
   const available = ANIMATABLE_PROPERTIES.filter(
     (property) =>
       !taken.has(property) &&
+      (!isEffect(property) ||
+        (supportsEffect(element.type, property, element.style.effects) &&
+          (!clipOwner(property) ||
+            ![...taken].some((k) => clipOwner(k) && clipOwner(k) !== clipOwner(property))))) &&
       (property === "draw" || property === "shape"
         ? element.type === "path"
         : property === "along"
@@ -372,8 +391,12 @@ function AnimationList({ project, element }: { project: Project; element: Motion
                 <Trash2 size={13} strokeWidth={1.75} aria-hidden />
               </button>
             </div>
-            {element.type === "group" && <StaggerFields project={project} track={track} />}
-            {element.type === "text" && <SplitFields project={project} track={track} />}
+            {element.type === "group" && !isEffect(track.property) && (
+              <StaggerFields project={project} track={track} />
+            )}
+            {element.type === "text" && !isEffect(track.property) && (
+              <SplitFields project={project} track={track} />
+            )}
             {track.property === "along" && <AlongFields project={project} track={track} />}
           </li>
         ))}
@@ -396,6 +419,12 @@ function AnimationList({ project, element }: { project: Project; element: Motion
           ))}
         </ul>
       )}
+      <EffectPreview
+        key={element.id}
+        project={project}
+        element={element}
+        timelineId={timeline?.id}
+      />
       {available.length > 0 && (
         <SelectField
           label="Animate"

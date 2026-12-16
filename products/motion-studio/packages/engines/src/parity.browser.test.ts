@@ -1,6 +1,8 @@
 import {
   compileSequence,
   ProjectSchema,
+  EFFECT_VARS,
+  isEffect,
   FILTER_VARS,
   loadProject,
   parseHex,
@@ -14,7 +16,7 @@ import {
   type AnimationPlayer,
   type Project,
 } from "@motion-studio/core";
-import { SAMPLE_PROJECTS, TOUR_PROJECTS } from "@motion-studio/fixtures";
+import { effectsScene, SAMPLE_PROJECTS, TOUR_PROJECTS } from "@motion-studio/fixtures";
 import { describe, expect, it } from "vitest";
 import { createGsapPlayer } from "./gsap/player";
 import { createMotionPlayer } from "./motion/player";
@@ -45,6 +47,7 @@ import spec from "../../fixtures/src/choreography/sequence.json" with { type: "j
 const sequence = compileSequence(ProjectSchema.parse(launch), spec);
 if (!sequence.ok) throw Error(sequence.issues[0]!.message);
 const PROJECTS = {
+  "visual effects": effectsScene(),
   "baked choreography": sequence.project,
   ...SAMPLE_PROJECTS,
   ...TOUR_PROJECTS,
@@ -117,6 +120,8 @@ function transformOf(node: Element) {
 
 function read(node: HTMLElement, property: AnimatableProperty): number | readonly number[] {
   const style = getComputedStyle(node);
+  if (isEffect(property))
+    return Number(getComputedStyle(node).getPropertyValue(EFFECT_VARS[property]));
   switch (property) {
     case "x":
     case "y":

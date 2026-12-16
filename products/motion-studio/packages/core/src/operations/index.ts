@@ -1,3 +1,5 @@
+import { isEffect } from "../effects";
+import { ApplyEffectSchema, applyEffect } from "../effects/operation";
 import { compileSequence, SequenceSchema, type SequenceReport } from "../choreography";
 import { endsHidden } from "../timing/terminal";
 import { PlaybackSchema } from "../timing/clock";
@@ -12,6 +14,7 @@ const time = z.number().int().nonnegative();
 const policy = z.enum(["scale", "keep"]);
 const location = { trackId: z.string(), atMs: time };
 export const OperationSchema = z.discriminatedUnion("op", [
+  ApplyEffectSchema,
   SequenceSchema.extend({ op: z.literal("composeSequence") }),
   z.strictObject({
     op: z.literal("setPlayback"),
@@ -178,6 +181,11 @@ export function planOperations(
             after,
           });
       }
+      if (op.op === "applyEffect") {
+        const issue = applyEffect(project, op, changes);
+        if (issue) return { ok: false, issues: [issue] };
+        continue;
+      }
       if (op.op === "composeSequence") {
         const { op: _op, ...spec } = op;
         const result = compileSequence(project, spec);
@@ -332,6 +340,15 @@ export function planOperations(
     for (const timeline of result.data.timelines)
       if (timelineDuration(timeline, result.data) > Number.MAX_SAFE_INTEGER)
         failDuration(timeline.id);
+    const painted = new Set(
+      result.data.timelines.flatMap((t) =>
+        t.tracks.filter((k) => isEffect(k.property)).map((k) => k.target),
+      ),
+    );
+    if (painted.size >= 20)
+      warnings.push(
+        "Effects on 20 or more layers can increase paint work. Profile the exported scene.",
+      );
     return {
       ok: true,
       project: result.data,

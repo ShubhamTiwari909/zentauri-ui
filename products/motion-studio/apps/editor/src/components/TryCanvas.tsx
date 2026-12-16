@@ -112,6 +112,9 @@ function TryNode({
                 typeof sampled.get(element.id)?.shape === "string"
                   ? { ...element, d: sampled.get(element.id)!.shape as string }
                   : element,
+                project.timelines.some((t) =>
+                  t.tracks.some((k) => k.target === element.id && k.property === "strokeWidth"),
+                ),
               ),
             )}
             style={{ strokeDashoffset: PATH_DASH_OFFSET }}

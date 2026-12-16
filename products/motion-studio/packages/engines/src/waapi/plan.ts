@@ -1,6 +1,7 @@
 import {
   passDuration,
   markerTimes,
+  EFFECT_VARS,
   FILTER_VARS,
   isInteractive,
   isSpring,
@@ -41,6 +42,7 @@ export const WAAPI_PROPERTY: Record<AnimatableProperty, string> = {
   draw: "--ms-draw",
   // A path's outline is the CSS `d` property of the <path> inside the layer.
   shape: "d",
+  ...EFFECT_VARS,
   ...FILTER_VARS,
   // Following a path plays as X, Y and Rotate: playback bakes it before planning.
   along: "--ms-along",
@@ -52,6 +54,11 @@ export const WAAPI_PROPERTY: Record<AnimatableProperty, string> = {
  */
 export const WAAPI_VARIABLES = [
   { name: "--ms-draw", initialValue: "1", inherits: true },
+  ...Object.entries(EFFECT_VARS).map(([key, name]) => ({
+    name,
+    initialValue: String(PROPERTIES[key as keyof typeof EFFECT_VARS].default),
+    inherits: key === "strokeWidth",
+  })),
   ...(Object.keys(FILTER_VARS) as (keyof typeof FILTER_VARS)[]).map((property) => ({
     name: FILTER_VARS[property],
     initialValue: String(PROPERTIES[property].default),

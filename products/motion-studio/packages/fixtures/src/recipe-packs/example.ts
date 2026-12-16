@@ -6,7 +6,7 @@ export function example(recipe: Recipe) {
   const count = slot.count === "one" ? 1 : 3;
   const ids = Array.from({ length: count }, (_, i) => "item-" + (i + 1));
   const project = ProjectSchema.parse({
-    schemaVersion: 8,
+    schemaVersion: 9,
     project: { name: recipe.name, width: 600, height: 300 },
     timelines: [],
     elements: ids.map((id, i) => ({

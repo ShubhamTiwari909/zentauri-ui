@@ -1,4 +1,7 @@
 import {
+  EFFECT_LABELS,
+  EFFECT_PROPERTIES,
+  isEffect,
   isSpring,
   pathTemplate,
   type Ease,
@@ -102,6 +105,7 @@ export function timelineLabel(project: Project, timeline: Timeline): string {
 }
 
 const PROPERTY_LABELS: Record<Track["property"], string> = {
+  ...EFFECT_LABELS,
   opacity: "Opacity",
   x: "X",
   y: "Y",
@@ -124,6 +128,10 @@ export function formatValue(property: Track["property"], value: number | string)
     return `${Math.floor(pathTemplate(value).numbers.length / 2)} pts`;
   }
   if (typeof value === "string") return value.toUpperCase();
+  if (isEffect(property)) {
+    const unit = EFFECT_PROPERTIES[property].unit;
+    return String(value) + (unit === "none" ? "" : unit);
+  }
   switch (property) {
     case "x":
     case "y":

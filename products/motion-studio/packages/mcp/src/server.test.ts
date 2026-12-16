@@ -264,11 +264,11 @@ describe("the server", () => {
     expect(old.value.validation.valid).toBe(true);
     expect(
       (await call("get_project", { projectId: old.value.projectId })).value.schemaVersion,
-    ).toBe(8);
+    ).toBe(9);
 
     await writeFile(
       join(dir, "broken.motionstudio.json"),
-      JSON.stringify({ ...doc, schemaVersion: 8, elements: [{ id: "X" }] }),
+      JSON.stringify({ ...doc, schemaVersion: 9, elements: [{ id: "X" }] }),
     );
     const broken = await call("open_project_file", { path: "broken.motionstudio.json" });
     expect(broken.value.validation.valid).toBe(false);
@@ -766,4 +766,43 @@ it("pages compatible recipes and applies multiple versioned clips atomically", a
     "Blur rise",
     "Press response",
   ]);
+});
+
+it("previews a v9 mask and commits the same candidate at the reviewed revision", async () => {
+  const { projectId } = (await call("get_sample", { id: "hero-entrance", open: true })).value;
+  const operation = {
+    op: "applyEffect",
+    target: "backdrop",
+    effect: "circleReveal",
+    timelineId: "intro",
+    durationMs: 800,
+    centerPct: [50, 50],
+    radiusPx: [0, 250],
+    ease: "linear",
+  };
+  const batch = {
+    projectId,
+    version: 1,
+    baseRevision: 0,
+    requestId: "mask",
+    operations: [operation],
+  };
+  const preview = (await call("apply_operations", batch)).value;
+  expect(preview.candidateDigest).toBeTruthy();
+  const commit = (
+    await call("apply_operations", {
+      ...batch,
+      requestId: "mask-commit",
+      dryRun: false,
+      candidateDigest: preview.candidateDigest,
+    })
+  ).value;
+  expect(commit.revision).toBe(1);
+  const saved = (await call("get_project", { projectId })).value;
+  expect(saved.schemaVersion).toBe(9);
+  expect(saved.timelines[0].tracks.at(-1)).toMatchObject({
+    property: "maskRadius",
+    keyframes: [{ v: 0 }, { v: 250 }],
+  });
+  expect((await call("get_reference", { topic: "properties" })).value).toContain("circleReveal");
 });

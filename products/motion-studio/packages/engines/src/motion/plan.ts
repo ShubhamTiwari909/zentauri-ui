@@ -1,4 +1,5 @@
 import {
+  EFFECT_VARS,
   FILTER_VARS,
   isInteractive,
   isSpring,
@@ -29,6 +30,7 @@ export const MOTION_PROPERTY: Record<AnimatableProperty, string> = {
   // A path's outline: the d attribute of the <path> inside the layer (schema v5).
   shape: "d",
   // Filters (schema v6): CSS variables the layer's filter reads.
+  ...EFFECT_VARS,
   ...FILTER_VARS,
   // Following a path (schema v6) plays as X, Y and Rotate: playback bakes it before planning.
   along: "--ms-along",

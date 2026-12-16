@@ -8,6 +8,10 @@ An open-source animation IDE that runs in the browser. Design motion once, previ
 
 **Status:** v0.3 (Phase 7): springs, stagger, hover, click, scroll, in-view and pinned triggers, SVG path drawing and morphing, a preset library, and a Try mode that runs the canvas as a live page, on top of v0.2's canvas editing and wider exports. Phase 8 (v1.0) is built: the editor works offline and installs as an app, there is a docs site, CI runs every check on each pull request, example sites show exports in use, and `core`, `engines` and `exporters` are ready to publish to npm with a release workflow. They stay private until the name and trademark check is done (ADR 0018).
 
+## Visual effects
+
+Select a layer and open **Animation → Visual effects** in the inspector. Preview a reveal, move its center or scrub the playhead. Apply once and edit the resulting keys. See the [channel matrix and measured examples](docs/effects/README.md).
+
 ## Browse recipes
 
 Select one or more layers and open **Browse recipes** in the right inspector. The [coverage table](docs/recipe-coverage.md) lists 50 versioned recipes in ten families. Search by intent or open **Filters** to narrow by family, trigger, output and duration. **Match selected layers** checks kinds and counts. Review checks actual ownership, locked ancestors and existing motion.

@@ -615,6 +615,9 @@ const LayerNode = memo(
                     typeof values?.shape === "string"
                       ? { ...element, d: values.shape as string }
                       : element,
+                    project.timelines.some((t) =>
+                      t.tracks.some((k) => k.target === element.id && k.property === "strokeWidth"),
+                    ),
                   ),
                 )}
                 style={{ strokeDashoffset: PATH_DASH_OFFSET }}

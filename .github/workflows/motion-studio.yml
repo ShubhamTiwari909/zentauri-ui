@@ -41,7 +41,7 @@ jobs:
       - name: Engine parity
         run: pnpm --filter @motion-studio/engines test:browser
       - name: Generated sites and export controls
-        run: pnpm --filter @motion-studio/e2e test:e2e specs/exported-site.spec.ts specs/matrix.spec.ts specs/editing.spec.ts specs/bindings.spec.ts specs/inspection.spec.ts specs/advanced-timing.spec.ts specs/visual-feedback.spec.ts specs/recipes.spec.ts specs/recipe-packs.spec.ts specs/retime.spec.ts specs/choreography.spec.ts specs/timeline.spec.ts --workers=3 --reporter=github,json
+        run: pnpm --filter @motion-studio/e2e test:e2e specs/exported-site.spec.ts specs/matrix.spec.ts specs/editing.spec.ts specs/bindings.spec.ts specs/inspection.spec.ts specs/advanced-timing.spec.ts specs/visual-feedback.spec.ts specs/recipes.spec.ts specs/recipe-packs.spec.ts specs/visual-effects.spec.ts specs/styling.spec.ts specs/advanced.spec.ts specs/retime.spec.ts specs/choreography.spec.ts specs/timeline.spec.ts --workers=3 --reporter=github,json
       - name: Record results
         if: always()
         run: |

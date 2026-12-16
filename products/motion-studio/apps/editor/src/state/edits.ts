@@ -294,6 +294,10 @@ function findTrack(draft: Project, trackId: string): Track | undefined {
 
 /** The value an element shows for a property before any track animates it. */
 export function baseValue(element: MotionElement, property: AnimatableProperty): PropertyValue {
+  if (property === "contrast") return element.style.filter?.contrast ?? 1;
+  if (property === "strokeWidth") return element.style.strokeWidth ?? 4;
+  if (property === "borderRadius")
+    return typeof element.style.borderRadius === "number" ? element.style.borderRadius : 0;
   if (property === "opacity") return element.style.opacity ?? 1;
   if (property === "backgroundColor") return element.style.backgroundColor ?? "#000000";
   // A filter starts from the layer's static value, which the track then takes over.

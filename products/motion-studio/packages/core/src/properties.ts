@@ -1,3 +1,4 @@
+import { EFFECT_PROPERTIES } from "./effects";
 /**
  * The closed list of animatable properties in schema v0 (ADR 0001).
  * Units are fixed per property in v0, so tracks carry no unit field.
@@ -30,10 +31,17 @@ export const PROPERTIES = {
    * path. It plays as X and Y (and Rotate when the layer turns with the path): see path-follow.
    */
   along: { kind: "number", unit: "none", min: 0, max: 1, default: 0 },
+  ...EFFECT_PROPERTIES,
 } as const satisfies Record<string, PropertySpec>;
 
 export type PropertySpec =
-  | { kind: "number"; unit: "px" | "deg" | "none"; min?: number; max?: number; default: number }
+  | {
+      kind: "number";
+      unit: "%" | "px" | "deg" | "none";
+      min?: number;
+      max?: number;
+      default: number;
+    }
   | { kind: "color"; default: string }
   | { kind: "path"; default: string };
 

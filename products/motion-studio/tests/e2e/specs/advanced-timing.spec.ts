@@ -17,7 +17,7 @@ test("reviews and saves a finite sequence, then undoes in one step", async ({ pa
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   const doc = JSON.parse(await readFile(await (await download).path(), "utf8"));
-  expect(doc.schemaVersion).toBe(8);
+  expect(doc.schemaVersion).toBe(9);
   expect(doc.timelines[0].playback).toEqual({ plays: 3, gapMs: 100, direction: "alternate" });
   await page.keyboard.press((process.platform === "darwin" ? "Meta" : "Control") + "+z");
   await timing.click();

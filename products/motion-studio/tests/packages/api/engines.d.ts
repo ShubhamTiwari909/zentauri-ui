@@ -14,6 +14,7 @@ type EngineCapabilities = {
   /** Hover, click and in-view timelines. */
   triggers: Support;
   scroll: Support;
+  effects?: Support;
   filters?: Support;
   morph?: Support;
   draw?: Support;
@@ -239,11 +240,15 @@ export declare const WAAPI_VARIABLES: readonly [{
   readonly name: "--ms-draw";
   readonly initialValue: "1";
   readonly inherits: true;
-}, ...{
+}, ...({
+  name: "--ms-radius" | "--ms-center-x" | "--ms-center-y" | "--ms-wipe" | "--ms-corner" | "--ms-stroke-width" | "--ms-contrast" | "--ms-polygon" | "--ms-gradient" | "--ms-shadow";
+  initialValue: string;
+  inherits: boolean;
+} | {
   name: "--ms-blur" | "--ms-brightness" | "--ms-saturate" | "--ms-grayscale";
   initialValue: string;
   inherits: boolean;
-}[]];
+})[]];
 type WaapiKeyframe = {
   offset: number;
   value: string | number;

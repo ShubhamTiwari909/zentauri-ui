@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import {
+  EFFECT_VARS,
   FILTER_VARS,
   staggerChildren,
   loadProject,
@@ -38,6 +39,7 @@ const READ_AS: Record<AnimatableProperty, string> = {
   backgroundColor: "backgroundColor",
   draw: "--ms-draw",
   shape: "d",
+  ...EFFECT_VARS,
   ...FILTER_VARS,
   along: "--ms-along",
 };

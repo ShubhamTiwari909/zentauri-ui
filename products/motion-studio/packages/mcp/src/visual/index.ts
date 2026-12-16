@@ -11,6 +11,7 @@ import {
   withoutHidden,
   resolveForPlayback,
   sampleProject,
+  EFFECT_VARS,
   FILTER_VARS,
   type Project,
 } from "@motion-studio/core";
@@ -190,7 +191,7 @@ export async function renderScene(
       .map((e) => e.id);
     const frames: VisualFrame[] = [];
     let bytes = 0;
-    const vars = { ...FILTER_VARS, draw: "--ms-draw" };
+    const vars = { ...EFFECT_VARS, ...FILTER_VARS, draw: "--ms-draw" };
     for (const width of widths) {
       await ref.setViewportSize({ width, height });
       await site?.setViewportSize({ width, height });
