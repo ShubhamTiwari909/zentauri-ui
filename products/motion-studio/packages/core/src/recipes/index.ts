@@ -35,7 +35,7 @@ function allocate(used: Set<string>, base: string) {
   return id;
 }
 
-/** Expand one ordered slot into ordinary v7 tracks. No library reference survives in the project. */
+/** Expand one ordered slot into ordinary v8 tracks. No library reference survives in the project. */
 export function expandRecipe(source: Project, definition: Recipe, input: RecipeInput): Expansion {
   const fail = (message: string, path: string): Expansion => ({
     ok: false,
@@ -89,9 +89,16 @@ export function expandRecipe(source: Project, definition: Recipe, input: RecipeI
     if (isLocked(project, id)) return fail("Unlock " + el.name + " and its parent first", path);
     if (
       recipe.split &&
-      (el.type !== "text" || !splitText(el.content, "word").some((run) => run.kind === "word"))
+      (el.type !== "text" ||
+        !splitText(el.content, recipe.split).some((run) => run.kind === "word"))
     )
       return fail("Choose text containing words", path);
+    if (
+      recipe.tracks.some((t) => t.property === "draw") &&
+      (el.style.strokeWidth === 0 ||
+        (el.style.stroke?.endsWith("00") && el.style.stroke.length === 9))
+    )
+      return fail("Choose a path with a visible stroke", path);
     for (const spec of recipe.tracks) {
       let skip = false;
       const priorChanges = changes.length;
@@ -99,7 +106,7 @@ export function expandRecipe(source: Project, definition: Recipe, input: RecipeI
         for (const old of [...timeline.tracks]) {
           if (
             old.property !== spec.property &&
-            !(old.property === "along" && spec.property !== "opacity")
+            !(old.property === "along" && ["x", "y", "rotate"].includes(spec.property))
           )
             continue;
           const shared =
@@ -188,7 +195,14 @@ export function expandRecipe(source: Project, definition: Recipe, input: RecipeI
     name: recipe.name,
     markers: [],
     tracks,
-    trigger: recipe.trigger === "hover" ? { type: "hover", target: ids[0]! } : { type: "load" },
+    trigger:
+      recipe.trigger === "load"
+        ? { type: "load" }
+        : recipe.trigger === "click"
+          ? { type: "click", target: ids[0]!, action: "restart" }
+          : recipe.trigger === "scroll"
+            ? { type: "scroll", target: ids[0]!, start: [0, 1], end: [1, 0] }
+            : { type: "hover", target: ids[0]! },
   });
   const result = ProjectSchema.safeParse(project);
   if (!result.success)

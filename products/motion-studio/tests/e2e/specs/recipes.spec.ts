@@ -74,8 +74,10 @@ test("capture, download and import into a fresh local library", async ({ page })
   const file = dialog.locator('input[type="file"]');
   await file.setInputFiles(path);
   await expect(dialog.getByRole("heading", { name: "Soft fade" })).toBeVisible();
+  await button(page, "Save import").click();
   page.once("dialog", (prompt) => prompt.dismiss());
   await file.setInputFiles(path);
+  await button(page, "Save import").click();
   await expect(dialog.getByRole("button", { name: /Soft fade/ })).toHaveCount(1);
   await button(page, "Apply recipe").click();
   await expect(page.getByRole("button", { name: /Opacity keyframe at frame/ })).toHaveCount(2);

@@ -2699,8 +2699,14 @@ export declare const RecipeSchema: z.ZodObject<{
   trigger: z.ZodEnum<{
     load: "load";
     hover: "hover";
+    click: "click";
+    scroll: "scroll";
   }>;
-  split: z.ZodOptional<z.ZodLiteral<"word">>;
+  split: z.ZodOptional<z.ZodEnum<{
+    letter: "letter";
+    word: "word";
+    line: "line";
+  }>>;
   parameters: z.ZodObject<{
     durationMs: z.ZodNumber;
     eachMs: z.ZodOptional<z.ZodNumber>;
@@ -2722,6 +2728,10 @@ export declare const RecipeSchema: z.ZodObject<{
       opacity: "opacity";
       x: "x";
       y: "y";
+      scale: "scale";
+      rotate: "rotate";
+      draw: "draw";
+      blur: "blur";
     }>;
     keys: z.ZodArray<z.ZodObject<{
       t: z.ZodNumber;
@@ -2856,10 +2866,54 @@ type Expansion = {
   changes: OperationChange[];
   timelineId: string;
 };
-/** Expand one ordered slot into ordinary v7 tracks. No library reference survives in the project. */
+/** Expand one ordered slot into ordinary v8 tracks. No library reference survives in the project. */
 export declare function expandRecipe(source: Project, definition: Recipe, input: RecipeInput): Expansion;
 /** Capture one layer's load animation, keeping the delay between properties. */
 export declare function extractRecipe(project: Project, target: string, name: string, slot: string): Recipe;
+export type RecipeQuery = {
+  intent?: string | undefined;
+  family?: string | undefined;
+  trigger?: Recipe["trigger"] | undefined;
+  kinds?: Recipe["slots"][0]["kinds"] | undefined;
+  ids?: string[] | undefined;
+  text?: string | undefined;
+  durationBudgetMs?: number | undefined;
+  targetId?: string | undefined;
+  reduced?: boolean | undefined;
+  offset?: number | undefined;
+  limit?: number | undefined;
+};
+export type RecipeInfo = {
+  family: string;
+  tags: string[];
+  supportedOutputs: string[];
+  reviewOutputs: string[];
+  performance: string;
+};
+export declare function searchRecipes(recipes: Recipe[], info: (recipe: Recipe) => RecipeInfo, q?: RecipeQuery): {
+  items: {
+    id: string;
+    version: string;
+    name: string;
+    family: string;
+    trigger: "load" | "hover" | "click" | "scroll";
+    matchedTags: string[];
+    bindings: {
+      [x: string]: string[];
+    };
+    durationMs: number;
+    supportedOutputs: string[];
+    warnings: string[];
+  }[];
+  total: number;
+  nextOffset: number | null;
+  excluded: {
+    id: string;
+    version: string;
+    reason: string;
+  }[];
+  alternatives: string[];
+};
 export declare const PlaybackSchema: z.ZodObject<{
   plays: z.ZodDefault<z.ZodNumber>;
   direction: z.ZodDefault<z.ZodEnum<{

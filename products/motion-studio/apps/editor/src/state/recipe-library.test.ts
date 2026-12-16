@@ -26,3 +26,6 @@ it("validates a complete local file before storage", () => {
   expect(() => importEntry(" ".repeat(262145))).toThrow(/256/);
   expect(() => importEntry(JSON.stringify(RECIPES[0]))).toThrow(/reserved/);
 });
+it("bounds nesting before structural validation", () => {
+  expect(() => importEntry("[".repeat(40) + "0" + "]".repeat(40))).toThrow(/16 levels/);
+});

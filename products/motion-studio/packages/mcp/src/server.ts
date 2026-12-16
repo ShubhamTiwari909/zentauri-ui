@@ -1,4 +1,5 @@
 import { renderScene, visualSchema } from "./visual";
+import { recipeFilters, findRecipes } from "./recipe-search";
 import { catalog, discover, detail } from "./catalog";
 import { createHash } from "node:crypto";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -200,18 +201,21 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "List sample projects",
       description:
-        'Supply query to search all kinds, including recipes and presets. Use get_reference topic catalog with id for details. The sample projects ("sample": finished pieces) and the feature tour ("tour": every option, each layer labelled with its setting), with the triggers, properties, eases and stagger each one uses.',
+        'Use kind recipe with intent, ordered kinds and ids, text for split timing, trigger, family, durationBudgetMs, reduced or targetId. Page via offset and limit. Each outputGroup indexes supportedOutputs. Supply query to search all kinds, including recipes and presets. Use get_reference topic catalog with id for details. The sample projects ("sample": finished pieces) and the feature tour ("tour": every option, each layer labelled with its setting), with the triggers, properties, eases and stagger each one uses.',
       inputSchema: {
+        ...recipeFilters,
         kind: z.enum(["sample", "tour", "preset", "recipe"]).optional(),
         query: z.string().max(200).optional(),
       },
       annotations: read,
     },
-    ({ kind, query }) =>
+    ({ kind, query, ...filters }) =>
       run(() =>
-        query !== undefined || kind === "preset" || kind === "recipe"
-          ? discover(query ?? "", kind)
-          : listSamples(kind),
+        Object.keys(filters).length
+          ? findRecipes({ ...filters, intent: filters.intent ?? query })
+          : query !== undefined || kind === "preset" || kind === "recipe"
+            ? discover(query ?? "", kind)
+            : listSamples(kind),
       ),
   );
 

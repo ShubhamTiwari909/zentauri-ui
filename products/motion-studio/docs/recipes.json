@@ -185,6 +185,3324 @@
           ]
         }
       ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/blur-rise",
+      "version": "1.0.0",
+      "name": "Blur rise",
+      "description": "Bring a dashboard into focus as it rises.",
+      "category": "Entrances",
+      "tags": [
+        "calm",
+        "dashboard",
+        "entrance",
+        "focus"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "blur-rise",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 600,
+        "eachMs": 80,
+        "distancePx": 24,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "blur",
+          "keys": [
+            {
+              "t": 0,
+              "value": 10,
+              "ease": "parameter"
+            },
+            {
+              "t": 600,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 600,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 600,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/soft-exit",
+      "version": "1.0.0",
+      "name": "Soft exit",
+      "description": "Shrink and dissolve an outgoing panel.",
+      "category": "Exits",
+      "tags": [
+        "dismiss",
+        "fade",
+        "calm"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "soft-exit",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 360,
+        "eachMs": 70,
+        "ease": "easeIn"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 0.94
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/line-cascade",
+      "version": "1.0.0",
+      "name": "Line cascade",
+      "description": "Slide each written line in from the left.",
+      "category": "Typography",
+      "tags": [
+        "headline",
+        "lines",
+        "entrance"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "line-cascade",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "text"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "split": "line",
+      "parameters": {
+        "durationMs": 480,
+        "eachMs": 120,
+        "distancePx": 24,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 480,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 480,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/press-response",
+      "version": "1.0.0",
+      "name": "Press response",
+      "description": "Compress on click and rebound once.",
+      "category": "Buttons",
+      "tags": [
+        "tap",
+        "confirm",
+        "press"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "press-response",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "click",
+      "parameters": {
+        "durationMs": 240,
+        "ease": "easeInOut"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 80,
+              "value": 0.9,
+              "ease": "parameter"
+            },
+            {
+              "t": 160,
+              "value": 1.03,
+              "ease": "parameter"
+            },
+            {
+              "t": 240,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/stroke-draw",
+      "version": "1.0.0",
+      "name": "Stroke draw",
+      "description": "Trace a path from start to finish.",
+      "category": "SVG strokes",
+      "tags": [
+        "svg",
+        "outline",
+        "draw"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "stroke-draw",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 900,
+        "eachMs": 70,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "draw",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 900,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/spring-landing",
+      "version": "1.0.0",
+      "name": "Spring landing",
+      "description": "Drop past the baseline and settle.",
+      "category": "Entrances",
+      "tags": [
+        "bounce",
+        "entrance",
+        "playful"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "spring-landing",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 640,
+        "eachMs": 70,
+        "distancePx": 60,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 213,
+              "value": 8,
+              "ease": "parameter"
+            },
+            {
+              "t": 427,
+              "value": -3,
+              "ease": "parameter"
+            },
+            {
+              "t": 640,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 213,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 427,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 640,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/corner-glide",
+      "version": "1.0.0",
+      "name": "Corner glide",
+      "description": "Enter diagonally from the lower left.",
+      "category": "Entrances",
+      "tags": [
+        "diagonal",
+        "entrance"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "corner-glide",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 560,
+        "eachMs": 70,
+        "distancePx": 24,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 560,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 560,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 560,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/iris-pop",
+      "version": "1.0.0",
+      "name": "Iris pop",
+      "description": "Grow from a point with a small overshoot.",
+      "category": "Entrances",
+      "tags": [
+        "pop",
+        "entrance",
+        "logo"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "iris-pop",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 420,
+        "eachMs": 70,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 210,
+              "value": 1.12,
+              "ease": "parameter"
+            },
+            {
+              "t": 420,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/swipe-away",
+      "version": "1.0.0",
+      "name": "Swipe away",
+      "description": "Dismiss to the right with a slight turn.",
+      "category": "Exits",
+      "tags": [
+        "dismiss",
+        "swipe"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "swipe-away",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 400,
+        "eachMs": 70,
+        "distancePx": 120,
+        "ease": "easeIn"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 400,
+              "value": 0,
+              "distance": "add"
+            }
+          ]
+        },
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 400,
+              "value": 12
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 400,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/sink-out",
+      "version": "1.0.0",
+      "name": "Sink out",
+      "description": "Drop out of focus below the baseline.",
+      "category": "Exits",
+      "tags": [
+        "exit",
+        "blur"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "sink-out",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 440,
+        "eachMs": 70,
+        "distancePx": 24,
+        "ease": "easeIn"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 440,
+              "value": 0,
+              "distance": "add"
+            }
+          ]
+        },
+        {
+          "property": "blur",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 440,
+              "value": 14
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 440,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/pinch-shut",
+      "version": "1.0.0",
+      "name": "Pinch shut",
+      "description": "Breathe out briefly before collapsing to a point.",
+      "category": "Exits",
+      "tags": [
+        "close",
+        "exit"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "pinch-shut",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 360,
+        "eachMs": 70,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 180,
+              "value": 1.06,
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/fly-through",
+      "version": "1.0.0",
+      "name": "Fly through",
+      "description": "Zoom toward the viewer and disappear.",
+      "category": "Exits",
+      "tags": [
+        "zoom",
+        "exit"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "fly-through",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 480,
+        "eachMs": 70,
+        "ease": "easeIn"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 480,
+              "value": 1.6
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 240,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 480,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/letter-ripple",
+      "version": "1.0.0",
+      "name": "Letter ripple",
+      "description": "Send a small hop across the letters.",
+      "category": "Typography",
+      "tags": [
+        "text",
+        "wave"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "letter-ripple",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "text"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "split": "letter",
+      "parameters": {
+        "durationMs": 380,
+        "eachMs": 38,
+        "distancePx": 10,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 190,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 380,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/word-stamp",
+      "version": "1.0.0",
+      "name": "Word stamp",
+      "description": "Stamp each word down from above the page.",
+      "category": "Typography",
+      "tags": [
+        "headline",
+        "impact"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "word-stamp",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "text"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "split": "word",
+      "parameters": {
+        "durationMs": 340,
+        "eachMs": 135,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1.45,
+              "ease": "parameter"
+            },
+            {
+              "t": 170,
+              "value": 0.94,
+              "ease": "parameter"
+            },
+            {
+              "t": 340,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 170,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 340,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/line-departure",
+      "version": "1.0.0",
+      "name": "Line departure",
+      "description": "Clear a title line by line to the right.",
+      "category": "Typography",
+      "tags": [
+        "text",
+        "exit"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "line-departure",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "text"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "split": "line",
+      "parameters": {
+        "durationMs": 360,
+        "eachMs": 95,
+        "distancePx": 24,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 0,
+              "distance": "add"
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/deck-deal",
+      "version": "1.0.0",
+      "name": "Deck deal",
+      "description": "Slide tilted cards into a neat row.",
+      "category": "Cards",
+      "tags": [
+        "dashboard",
+        "deal"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "deck-deal",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "image",
+            "group"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 560,
+        "eachMs": 140,
+        "distancePx": 80,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": -14,
+              "ease": "parameter"
+            },
+            {
+              "t": 560,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 560,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 560,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/card-inspect",
+      "version": "1.0.0",
+      "name": "Card inspect",
+      "description": "Enlarge and straighten a hovered card after a slight tilt.",
+      "category": "Cards",
+      "tags": [
+        "inspect",
+        "hover"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "card-inspect",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "image",
+            "group"
+          ]
+        }
+      ],
+      "trigger": "hover",
+      "parameters": {
+        "durationMs": 320,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 320,
+              "value": 1.06
+            }
+          ]
+        },
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 160,
+              "value": -2,
+              "ease": "parameter"
+            },
+            {
+              "t": 320,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/stack-settle",
+      "version": "1.0.0",
+      "name": "Stack settle",
+      "description": "Lower a large panel and compress it on landing.",
+      "category": "Cards",
+      "tags": [
+        "dashboard",
+        "panel"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "stack-settle",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "image",
+            "group"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 600,
+        "eachMs": 70,
+        "distancePx": 24,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 300,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 600,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1.12,
+              "ease": "parameter"
+            },
+            {
+              "t": 300,
+              "value": 0.96,
+              "ease": "parameter"
+            },
+            {
+              "t": 600,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/card-shuffle",
+      "version": "1.0.0",
+      "name": "Card shuffle",
+      "description": "Pull a card sideways, tip it and return on click.",
+      "category": "Cards",
+      "tags": [
+        "shuffle",
+        "click"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "card-shuffle",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "image",
+            "group"
+          ]
+        }
+      ],
+      "trigger": "click",
+      "parameters": {
+        "durationMs": 500,
+        "distancePx": 52,
+        "ease": "easeInOut"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 250,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 500,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 250,
+              "value": 6,
+              "ease": "parameter"
+            },
+            {
+              "t": 500,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/panel-focus",
+      "version": "1.0.0",
+      "name": "Panel focus",
+      "description": "Bring a small defocused panel up to full size.",
+      "category": "Cards",
+      "tags": [
+        "calm",
+        "dashboard",
+        "focus"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "panel-focus",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "image",
+            "group"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 640,
+        "eachMs": 70,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "blur",
+          "keys": [
+            {
+              "t": 0,
+              "value": 12,
+              "ease": "parameter"
+            },
+            {
+              "t": 640,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0.86,
+              "ease": "parameter"
+            },
+            {
+              "t": 640,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/confirm-hop",
+      "version": "1.0.0",
+      "name": "Confirm hop",
+      "description": "Dip then jump on activation.",
+      "category": "Buttons",
+      "tags": [
+        "click",
+        "success"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "confirm-hop",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "click",
+      "parameters": {
+        "durationMs": 360,
+        "distancePx": 9,
+        "ease": "easeInOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 120,
+              "value": 3,
+              "ease": "parameter"
+            },
+            {
+              "t": 240,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 120,
+              "value": 0.94,
+              "ease": "parameter"
+            },
+            {
+              "t": 240,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/button-lean",
+      "version": "1.0.0",
+      "name": "Button lean",
+      "description": "Lean gently into the next action on hover.",
+      "category": "Buttons",
+      "tags": [
+        "cta",
+        "hover"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "button-lean",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "hover",
+      "parameters": {
+        "durationMs": 210,
+        "distancePx": 5,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 210,
+              "value": 4
+            }
+          ]
+        },
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 210,
+              "value": 0,
+              "distance": "add"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/button-wink",
+      "version": "1.0.0",
+      "name": "Button wink",
+      "description": "Blink and grow on hover.",
+      "category": "Buttons",
+      "tags": [
+        "cta",
+        "hover"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "button-wink",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "hover",
+      "parameters": {
+        "durationMs": 300,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 150,
+              "value": 0.55,
+              "ease": "parameter"
+            },
+            {
+              "t": 300,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 300,
+              "value": 1.08
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/link-indent",
+      "version": "1.0.0",
+      "name": "Link indent",
+      "description": "Indent a menu item on hover.",
+      "category": "Navigation",
+      "tags": [
+        "menu",
+        "hover"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "link-indent",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "hover",
+      "parameters": {
+        "durationMs": 180,
+        "distancePx": 10,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 180,
+              "value": 0,
+              "distance": "add"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/menu-roll",
+      "version": "1.0.0",
+      "name": "Menu roll",
+      "description": "Unroll a sequence of links from above.",
+      "category": "Navigation",
+      "tags": [
+        "menu",
+        "entrance"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "menu-roll",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 300,
+        "eachMs": 45,
+        "distancePx": 14,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 300,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": -5,
+              "ease": "parameter"
+            },
+            {
+              "t": 300,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 300,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/back-cue",
+      "version": "1.0.0",
+      "name": "Back cue",
+      "description": "Point left twice after pressing back.",
+      "category": "Navigation",
+      "tags": [
+        "click",
+        "arrow"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "back-cue",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "click",
+      "parameters": {
+        "durationMs": 480,
+        "distancePx": 9,
+        "ease": "easeInOut"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 120,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 240,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 480,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/chevron-turn",
+      "version": "1.0.0",
+      "name": "Chevron turn",
+      "description": "Rotate a disclosure icon on hover.",
+      "category": "Navigation",
+      "tags": [
+        "hover",
+        "expand"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "chevron-turn",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "hover",
+      "parameters": {
+        "durationMs": 240,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 240,
+              "value": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/tab-mark",
+      "version": "1.0.0",
+      "name": "Tab mark",
+      "description": "Expand a compact tab indicator with a bounce.",
+      "category": "Navigation",
+      "tags": [
+        "tab",
+        "active"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "tab-mark",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 320,
+        "eachMs": 70,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0.4,
+              "ease": "parameter"
+            },
+            {
+              "t": 160,
+              "value": 1.15,
+              "ease": "parameter"
+            },
+            {
+              "t": 320,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 6,
+              "ease": "parameter"
+            },
+            {
+              "t": 160,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 320,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/dot-plot",
+      "version": "1.0.0",
+      "name": "Dot plot",
+      "description": "Plot markers in order with a short bounce.",
+      "category": "Data displays",
+      "tags": [
+        "graph",
+        "data"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "dot-plot",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "ellipse",
+            "rect"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 300,
+        "eachMs": 100,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 150,
+              "value": 1.25,
+              "ease": "parameter"
+            },
+            {
+              "t": 300,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 150,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 300,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/metric-tick",
+      "version": "1.0.0",
+      "name": "Metric tick",
+      "description": "Flip a new value up from below and settle.",
+      "category": "Data displays",
+      "tags": [
+        "dashboard",
+        "number"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "metric-tick",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "text",
+            "group"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 420,
+        "eachMs": 70,
+        "distancePx": 24,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 210,
+              "value": -4,
+              "ease": "parameter"
+            },
+            {
+              "t": 420,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "blur",
+          "keys": [
+            {
+              "t": 0,
+              "value": 4,
+              "ease": "parameter"
+            },
+            {
+              "t": 210,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 420,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/trend-climb",
+      "version": "1.0.0",
+      "name": "Trend climb",
+      "description": "Move markers through a stepped ascent.",
+      "category": "Data displays",
+      "tags": [
+        "chart",
+        "data"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "trend-climb",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 660,
+        "eachMs": 70,
+        "distancePx": 44,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 220,
+              "value": 18,
+              "ease": "parameter"
+            },
+            {
+              "t": 440,
+              "value": 18,
+              "ease": "parameter"
+            },
+            {
+              "t": 660,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 220,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 440,
+              "value": -12,
+              "ease": "parameter"
+            },
+            {
+              "t": 660,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/series-highlight",
+      "version": "1.0.0",
+      "name": "Series highlight",
+      "description": "Bring one series forward when hovered.",
+      "category": "Data displays",
+      "tags": [
+        "chart",
+        "hover"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "series-highlight",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "hover",
+      "parameters": {
+        "durationMs": 250,
+        "distancePx": 6,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 250,
+              "value": 1.18
+            }
+          ]
+        },
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 250,
+              "value": 0,
+              "distance": "subtract"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/row-scan",
+      "version": "1.0.0",
+      "name": "Row scan",
+      "description": "Sweep a dimming pulse through rows.",
+      "category": "Data displays",
+      "tags": [
+        "table",
+        "dashboard"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "row-scan",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 460,
+        "eachMs": 110,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 230,
+              "value": 0.35,
+              "ease": "parameter"
+            },
+            {
+              "t": 460,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/stroke-erase",
+      "version": "1.0.0",
+      "name": "Stroke erase",
+      "description": "Retract an outline to its origin.",
+      "category": "SVG strokes",
+      "tags": [
+        "svg",
+        "erase",
+        "exit"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "stroke-erase",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 650,
+        "eachMs": 70,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "draw",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 650,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 217,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 433,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 650,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/ink-replay",
+      "version": "1.0.0",
+      "name": "Ink replay",
+      "description": "Retrace a completed icon on activation.",
+      "category": "SVG strokes",
+      "tags": [
+        "svg",
+        "click"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "ink-replay",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "path"
+          ]
+        }
+      ],
+      "trigger": "click",
+      "parameters": {
+        "durationMs": 720,
+        "ease": "easeInOut"
+      },
+      "tracks": [
+        {
+          "property": "draw",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 720,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/signature-flourish",
+      "version": "1.0.0",
+      "name": "Signature flourish",
+      "description": "Draw quickly then ease through the final curve.",
+      "category": "SVG strokes",
+      "tags": [
+        "svg",
+        "signature"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "signature-flourish",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 1100,
+        "eachMs": 70,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "draw",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 367,
+              "value": 0.66,
+              "ease": "parameter"
+            },
+            {
+              "t": 733,
+              "value": 0.9,
+              "ease": "parameter"
+            },
+            {
+              "t": 1100,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": -8,
+              "ease": "parameter"
+            },
+            {
+              "t": 1100,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/trace-on-scroll",
+      "version": "1.0.0",
+      "name": "Trace on scroll",
+      "description": "Tie stroke progress to viewport travel.",
+      "category": "SVG strokes",
+      "tags": [
+        "svg",
+        "scroll"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "trace-on-scroll",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "path"
+          ]
+        }
+      ],
+      "trigger": "scroll",
+      "parameters": {
+        "durationMs": 1000,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "draw",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 1000,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0.25,
+              "ease": "parameter"
+            },
+            {
+              "t": 1000,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/attention-shake",
+      "version": "1.0.0",
+      "name": "Attention shake",
+      "description": "Shake horizontally with decreasing amplitude.",
+      "category": "Emphasis",
+      "tags": [
+        "error",
+        "alert"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "attention-shake",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 460,
+        "eachMs": 70,
+        "distancePx": 12,
+        "ease": "easeInOut"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 92,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 184,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 276,
+              "value": -5,
+              "ease": "parameter"
+            },
+            {
+              "t": 368,
+              "value": 5,
+              "ease": "parameter"
+            },
+            {
+              "t": 460,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/heartbeat",
+      "version": "1.0.0",
+      "name": "Heartbeat",
+      "description": "Pulse twice with a smaller echo.",
+      "category": "Emphasis",
+      "tags": [
+        "pulse",
+        "favorite"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "heartbeat",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 720,
+        "eachMs": 70,
+        "ease": "easeInOut"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 180,
+              "value": 1.16,
+              "ease": "parameter"
+            },
+            {
+              "t": 360,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 540,
+              "value": 1.08,
+              "ease": "parameter"
+            },
+            {
+              "t": 720,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/bell-swing",
+      "version": "1.0.0",
+      "name": "Bell swing",
+      "description": "Rock a notification to rest.",
+      "category": "Emphasis",
+      "tags": [
+        "alert",
+        "rotate"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "bell-swing",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 660,
+        "eachMs": 70,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 132,
+              "value": -18,
+              "ease": "parameter"
+            },
+            {
+              "t": 264,
+              "value": 14,
+              "ease": "parameter"
+            },
+            {
+              "t": 396,
+              "value": -9,
+              "ease": "parameter"
+            },
+            {
+              "t": 528,
+              "value": 5,
+              "ease": "parameter"
+            },
+            {
+              "t": 660,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/focus-pull",
+      "version": "1.0.0",
+      "name": "Focus pull",
+      "description": "Briefly defocus then sharpen a layer.",
+      "category": "Emphasis",
+      "tags": [
+        "focus",
+        "blur"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "focus-pull",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 760,
+        "eachMs": 70,
+        "ease": "easeOut"
+      },
+      "tracks": [
+        {
+          "property": "blur",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 380,
+              "value": 7,
+              "ease": "parameter"
+            },
+            {
+              "t": 760,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/orbit-cue",
+      "version": "1.0.0",
+      "name": "Orbit cue",
+      "description": "Travel around a small diamond and return.",
+      "category": "Emphasis",
+      "tags": [
+        "loop",
+        "diamond"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "orbit-cue",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "oneOrMore",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "load",
+      "parameters": {
+        "durationMs": 960,
+        "eachMs": 70,
+        "distancePx": 24,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 240,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 480,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 720,
+              "value": 0,
+              "distance": "subtract",
+              "ease": "parameter"
+            },
+            {
+              "t": 960,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 240,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 480,
+              "value": 48,
+              "ease": "parameter"
+            },
+            {
+              "t": 720,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 960,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/slow-drift",
+      "version": "1.0.0",
+      "name": "Slow drift",
+      "description": "Move a background against page travel.",
+      "category": "Scroll storytelling",
+      "tags": [
+        "parallax",
+        "scroll"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "slow-drift",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "scroll",
+      "parameters": {
+        "durationMs": 1000,
+        "distancePx": 60,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 1000,
+              "value": 0,
+              "distance": "subtract"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/chapter-title",
+      "version": "1.0.0",
+      "name": "Chapter title",
+      "description": "Raise a heading and hold it in place as the reader passes.",
+      "category": "Scroll storytelling",
+      "tags": [
+        "scroll",
+        "text"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "chapter-title",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "scroll",
+      "parameters": {
+        "durationMs": 1200,
+        "distancePx": 24,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "opacity",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 400,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 800,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 1200,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "y",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 400,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 800,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 1200,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/panorama",
+      "version": "1.0.0",
+      "name": "Panorama",
+      "description": "Pan across a magnified image.",
+      "category": "Scroll storytelling",
+      "tags": [
+        "scroll",
+        "landscape"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "panorama",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "image",
+            "group"
+          ]
+        }
+      ],
+      "trigger": "scroll",
+      "parameters": {
+        "durationMs": 1100,
+        "distancePx": 70,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "x",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0,
+              "distance": "add",
+              "ease": "parameter"
+            },
+            {
+              "t": 1100,
+              "value": 0,
+              "distance": "subtract"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 1.2,
+              "ease": "parameter"
+            },
+            {
+              "t": 1100,
+              "value": 1.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/depth-cue",
+      "version": "1.0.0",
+      "name": "Depth cue",
+      "description": "Sharpen and enlarge a distant subject through the viewport.",
+      "category": "Scroll storytelling",
+      "tags": [
+        "scroll",
+        "zoom"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "depth-cue",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "scroll",
+      "parameters": {
+        "durationMs": 1200,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "scale",
+          "keys": [
+            {
+              "t": 0,
+              "value": 0.65,
+              "ease": "parameter"
+            },
+            {
+              "t": 600,
+              "value": 1,
+              "ease": "parameter"
+            },
+            {
+              "t": 1200,
+              "value": 1.15
+            }
+          ]
+        },
+        {
+          "property": "blur",
+          "keys": [
+            {
+              "t": 0,
+              "value": 12,
+              "ease": "parameter"
+            },
+            {
+              "t": 600,
+              "value": 0,
+              "ease": "parameter"
+            },
+            {
+              "t": 1200,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "formatVersion": 1,
+      "id": "studio/dial-sweep",
+      "version": "1.0.0",
+      "name": "Dial sweep",
+      "description": "Turn a gauge through three quarters of a circle.",
+      "category": "Scroll storytelling",
+      "tags": [
+        "scroll",
+        "progress"
+      ],
+      "owner": "Motion Studio",
+      "license": "MIT",
+      "preview": "dial-sweep",
+      "dependencies": [],
+      "reducedMotion": "rest",
+      "slots": [
+        {
+          "name": "item",
+          "count": "one",
+          "kinds": [
+            "rect",
+            "group",
+            "image",
+            "text",
+            "ellipse",
+            "path"
+          ]
+        }
+      ],
+      "trigger": "scroll",
+      "parameters": {
+        "durationMs": 1000,
+        "ease": "linear"
+      },
+      "tracks": [
+        {
+          "property": "rotate",
+          "keys": [
+            {
+              "t": 0,
+              "value": -135,
+              "ease": "parameter"
+            },
+            {
+              "t": 1000,
+              "value": 135
+            }
+          ]
+        }
+      ]
     }
   ],
   "pack": {

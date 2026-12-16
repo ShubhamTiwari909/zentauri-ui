@@ -8,6 +8,16 @@ An open-source animation IDE that runs in the browser. Design motion once, previ
 
 **Status:** v0.3 (Phase 7): springs, stagger, hover, click, scroll, in-view and pinned triggers, SVG path drawing and morphing, a preset library, and a Try mode that runs the canvas as a live page, on top of v0.2's canvas editing and wider exports. Phase 8 (v1.0) is built: the editor works offline and installs as an app, there is a docs site, CI runs every check on each pull request, example sites show exports in use, and `core`, `engines` and `exporters` are ready to publish to npm with a release workflow. They stay private until the name and trademark check is done (ADR 0018).
 
+## Browse recipes
+
+Select one or more layers and open **Browse recipes** in the right inspector. The [coverage table](docs/recipe-coverage.md) lists 50 versioned recipes in ten families. Search by intent or open **Filters** to narrow by family, trigger, output and duration. **Match selected layers** checks kinds and counts. Review checks actual ownership, locked ancestors and existing motion.
+
+1. Select three rectangles and compare Card reveal with Blur rise. Each lasts 600 ms per card. The playhead ends at 760 ms with 80 ms spacing. Set spacing to 120 ms to reach 840 ms.
+2. Open **Bind** to change playback order by clearing and checking layers in sequence. Scrub or compare against the original before choosing **Apply recipe**. Undo once to restore the previous timeline. An incompatible selection shows an example and keeps Apply disabled.
+3. To reuse a personal motion, capture a single layer with independent X, Y or opacity tracks. Export it and use **Import recipe or pack** to review JSON before saving. Replacement needs confirmation. Cloud browser entries last until reload.
+
+[Search from MCP](packages/mcp/README.md#discover-and-apply-recipes) or read the [versioned definitions and tokens](docs/recipes.json). Each selection expands to editable v8 tracks. Removing a catalog entry leaves previously applied motion intact. Masks, magnetic interactions, 3D depth and particles are deferred.
+
 ## Quick start
 
 From the Zentauri workspace root, use Node 24 and pnpm 9.

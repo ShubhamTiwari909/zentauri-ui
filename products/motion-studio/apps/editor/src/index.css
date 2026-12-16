@@ -102,6 +102,13 @@
     background-position: right 10px center;
   }
 
+  @media (forced-colors: active) {
+    .recipe-library select {
+      appearance: auto;
+      background-image: none;
+    }
+  }
+
   .recipe-library select:dir(rtl) {
     background-position: left 10px center;
   }

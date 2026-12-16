@@ -703,3 +703,67 @@ it("keeps integration files local, refuses edits and still exports with no runne
   expect(await readFile(entry, "utf8")).toBe("local changes");
   expect((await call("export_project", { projectId, target, mode: "binding" })).isError).toBe(true);
 });
+
+it("pages compatible recipes and applies multiple versioned clips atomically", async () => {
+  const filters = {
+    intent: "calm dashboard entrance",
+    kinds: ["rect", "rect", "rect"],
+    ids: ["c", "b", "a"],
+    targetId: "vanilla-css-waapi-js",
+    durationBudgetMs: 900,
+    reduced: false,
+    limit: 1,
+  };
+  const page = (await call("list_samples", filters)).value;
+  expect(page.items[0]).toMatchObject({
+    id: "studio/card-reveal",
+    durationMs: 760,
+    bindings: { card: filters.ids },
+  });
+  expect(page.supportedOutputs[page.items[0].outputGroup]).toContain(filters.targetId);
+  expect(
+    (await call("list_samples", { ...filters, offset: page.nextOffset })).value.items[0].id,
+  ).toBe("studio/blur-rise");
+  const detail = (await call("get_reference", { topic: "catalog", id: "studio/blur-rise" })).value;
+  expect(detail.metadata.key).toBe("studio/blur-rise@1.0.0");
+  const { projectId } = (await call("get_sample", { id: "hero-entrance", open: true })).value;
+  const op = (id: string) => ({
+    op: "applyRecipe",
+    recipeId: "studio/" + id,
+    version: "1.0.0",
+    bindings: { item: ["backdrop"] },
+    params: { durationMs: { token: "fast" } },
+  });
+  const args = {
+    version: 1,
+    projectId,
+    baseRevision: 0,
+    requestId: "pair",
+    operations: [op("blur-rise"), op("press-response")],
+  };
+  const original = (await call("get_project", { projectId })).value;
+  const rejected = (
+    await call("apply_operations", {
+      ...args,
+      requestId: "overlap",
+      operations: [op("blur-rise"), op("soft-exit")],
+    })
+  ).value;
+  expect(rejected.issues[0].code).toBe("RECIPE_CONFLICT");
+  expect((await call("get_project", { projectId })).value).toEqual(original);
+  const preview = (await call("apply_operations", args)).value;
+  const commit = (
+    await call("apply_operations", {
+      ...args,
+      requestId: "commit-pair",
+      candidateDigest: preview.candidateDigest,
+      dryRun: false,
+    })
+  ).value;
+  expect(commit.revision).toBe(1);
+  const saved = (await call("get_project", { projectId })).value;
+  expect(saved.timelines.slice(-2).map((t: { name: string }) => t.name)).toEqual([
+    "Blur rise",
+    "Press response",
+  ]);
+});

@@ -1,5 +1,5 @@
 import { extractRecipe, type Project, type Recipe, type TokenPack } from "@motion-studio/core";
-import { RECIPES, STUDIO_TOKENS, recipeSummary, searchCatalog } from "@motion-studio/fixtures";
+import { RECIPES, STUDIO_TOKENS } from "@motion-studio/fixtures";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   importEntry,
@@ -11,6 +11,7 @@ import {
 } from "../../state/recipe-library";
 import { playback } from "../../state/playback-store";
 import { useSessionStore } from "../../state/session-store";
+import { Browser } from "../recipe-browser/Browser";
 import { Review, control, action } from "./Review";
 
 function download(entry: Entry) {
@@ -43,6 +44,7 @@ export function RecipeLibrary({ project }: { project: Project }) {
 }
 
 function Library({ project, ids, close }: { project: Project; ids: string[]; close: () => void }) {
+  const [ordered, reorder] = useState(ids);
   const modal = useRef<HTMLDialogElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const [initial] = useState(() => {
@@ -54,6 +56,7 @@ function Library({ project, ids, close }: { project: Project; ids: string[]; clo
   });
   const [entries, setEntries] = useState<Entry[]>(initial.entries);
   const [error, setError] = useState(initial.error);
+  const [target, setTarget] = useState("");
   const [query, setQuery] = useState("");
   const [recipe, choose] = useState(RECIPES[0]!);
   const [pack, setPack] = useState(STUDIO_TOKENS);
@@ -68,8 +71,7 @@ function Library({ project, ids, close }: { project: Project; ids: string[]; clo
   }, []);
   const recipes = [...RECIPES, ...entries.filter((e): e is Recipe => "tracks" in e)];
   const packs = [STUDIO_TOKENS, ...entries.filter((e): e is TokenPack => "tokens" in e)];
-  const summaries = recipes.map(recipeSummary);
-  const hits = searchCatalog(summaries, query).map((item) => recipes[summaries.indexOf(item)]!);
+  const [incoming, previewImport] = useState<Entry>();
   function select(entry: Entry) {
     if ("tokens" in entry) setPack(entry);
     else {
@@ -84,12 +86,19 @@ function Library({ project, ids, close }: { project: Project; ids: string[]; clo
     if (
       (remove || duplicate) &&
       !window.confirm((remove ? "Remove " : "Replace ") + keyOf(entry) + " in this browser?")
-    )
+    ) {
+      if (incoming === entry) {
+        previewImport(undefined);
+        const saved = entries.find((e) => keyOf(e) === keyOf(entry));
+        if (saved) select(saved);
+      }
       return;
+    }
     try {
       setEntries(writeEntry(entry, remove ? "remove" : duplicate ? "replace" : "add"));
       select(remove ? ("tracks" in entry ? RECIPES[0]! : STUDIO_TOKENS) : entry);
       setQuery("");
+      previewImport(undefined);
     } catch (e) {
       setError(String(e));
     }
@@ -102,7 +111,7 @@ function Library({ project, ids, close }: { project: Project; ids: string[]; clo
         <button className={action} onClick={() => download(entry)}>
           Export {kind}
         </button>
-        {!builtin && entry !== pending && (
+        {!builtin && entry !== incoming && entry !== pending && (
           <button className={action} onClick={() => save(entry, true)}>
             Remove {kind}
           </button>
@@ -133,31 +142,19 @@ function Library({ project, ids, close }: { project: Project; ids: string[]; clo
       </header>
       <div className="grid sm:grid-cols-[16rem_minmax(0,1fr)]">
         <aside className="grid min-w-0 content-start gap-3 border-rule p-4 sm:border-r">
-          <input
-            type="search"
-            aria-label="Search recipes"
-            placeholder="Search recipes"
-            className={control}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+          <Browser
+            {...{
+              project,
+              recipes,
+              recipe,
+              target,
+              setTarget,
+              ids: ordered,
+              select,
+              query,
+              setQuery,
+            }}
           />
-          <div className="grid max-h-56 gap-1 overflow-auto p-1">
-            {hits.map((r) => (
-              <button
-                key={keyOf(r)}
-                className="rounded-control border border-rule px-3 py-2 text-left wrap-anywhere hover:bg-row-hover aria-pressed:border-accent aria-pressed:text-accent"
-                aria-pressed={keyOf(recipe) === keyOf(r)}
-                onClick={() => select(r)}
-              >
-                <strong>{r.name}</strong>
-                <span className="block text-label text-ink-soft">
-                  {r.slots[0].name} · {r.slots[0].count === "one" ? "one" : "one or more"} · v
-                  {r.version}
-                </span>
-              </button>
-            ))}
-            {!hits.length && <p>Try reveal, hover or text. Pointer following is unsupported.</p>}
-          </div>
           {tools(recipe)}
           <details className="border-y border-rule py-3">
             <summary className="cursor-pointer font-semibold">Capture selection</summary>
@@ -217,8 +214,12 @@ function Library({ project, ids, close }: { project: Project; ids: string[]; clo
               e.target.value = "";
               if (!picked) return;
               try {
+                previewImport(undefined);
                 if (picked.size > limit) throw Error("Files must be under 256 KiB.");
-                save(importEntry(await picked.text()));
+                const entry = importEntry(await picked.text());
+                previewImport(entry);
+                if ("tracks" in entry) select(entry);
+                setError("");
               } catch (err) {
                 setError(String(err));
               }
@@ -227,6 +228,34 @@ function Library({ project, ids, close }: { project: Project; ids: string[]; clo
           <button className={action} onClick={() => file.current?.click()}>
             Import recipe or pack
           </button>
+          {incoming && (
+            <section className="grid gap-2 wrap-anywhere">
+              <strong>Import preview · {keyOf(incoming)}</strong>
+              {"tokens" in incoming ? (
+                Object.entries(incoming.tokens).map(([key, t]) => (
+                  <p key={key}>
+                    {key} · {JSON.stringify(t.value)} {t.unit}
+                  </p>
+                ))
+              ) : (
+                <p>
+                  {incoming.name} · {incoming.owner} · {incoming.license}
+                </p>
+              )}
+              <button className={action} onClick={() => save(incoming)}>
+                Save import
+              </button>
+              <button
+                className={action}
+                onClick={() => {
+                  previewImport(undefined);
+                  if (recipe === incoming) select(RECIPES[0]!);
+                }}
+              >
+                Discard import
+              </button>
+            </section>
+          )}
           {error && (
             <p role="alert" className="wrap-anywhere">
               {error}
@@ -234,11 +263,13 @@ function Library({ project, ids, close }: { project: Project; ids: string[]; clo
           )}
         </aside>
         <Review
+          target={target}
           key={revision}
           saveCapture={pending ? save : undefined}
           recipe={recipe}
           project={project}
-          initial={ids}
+          ids={ordered}
+          setIds={reorder}
           pack={pack}
           close={close}
         />
