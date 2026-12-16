@@ -45,6 +45,19 @@ test("finds narrow clipping, missing assets and cancellation", async ({}, info) 
     "incomplete",
   );
 });
+test("checks top and bottom clipping of animated wrappers", async ({}, info) => {
+  await info.attach("run", { body: "vertical" });
+  for (const y of [-100, 950]) {
+    const project = card();
+    project.timelines[0]!.tracks[0]!.keyframes[0]!.v = y;
+    const result = await inspectExport(
+      { project, cwd: info.outputDir, options: vanilla, widths: [768] },
+      chromium,
+    );
+    if (!("issues" in result)) throw Error(result.reason);
+    expect(result.issues.some((i) => i.message.toLowerCase().includes("clip"))).toBe(true);
+  }
+});
 test("incorrect ease fails at intermediate times despite matching endpoints", async ({
   page,
 }, info) => {

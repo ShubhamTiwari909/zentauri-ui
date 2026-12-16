@@ -114,15 +114,24 @@ function checkRepeats(project: Project, supported: boolean): CompatibilityIssue 
       );
       const reason = !supported
         ? "Finite repeats require Web Animations."
-        : !passDuration(timeline, project)
-          ? "A repeated pass must have visible duration."
-          : timeline.markers.some((m) => m.t > passDuration(timeline, project))
-            ? "Move markers inside the repeated pass before exporting."
-            : frames > 50000
-              ? "Repeated animation exceeds 50,000 expanded keys."
-              : tracks.some((t) => !["x", "y", "opacity", "rotate", "scale"].includes(t.property))
-                ? "Repeated delivery supports transforms and opacity only."
-                : null;
+        : playback.direction === "alternate" &&
+            playback.plays % 2 === 0 &&
+            tracks.some(
+              (t) =>
+                ["opacity", "scale"].includes(t.property) &&
+                t.keyframes[0]?.v === 0 &&
+                t.keyframes.some((k) => k.v !== 0),
+            )
+          ? "This alternate entrance ends hidden. Use an odd play count or a visible initial pose."
+          : !passDuration(timeline, project)
+            ? "A repeated pass must have visible duration."
+            : timeline.markers.some((m) => m.t > passDuration(timeline, project))
+              ? "Move markers inside the repeated pass before exporting."
+              : frames > 50000
+                ? "Repeated animation exceeds 50,000 expanded keys."
+                : tracks.some((t) => !["x", "y", "opacity", "rotate", "scale"].includes(t.property))
+                  ? "Repeated delivery supports transforms and opacity only."
+                  : null;
       if (reason) return { feature: "repeat", timelineId, support: "none", message: reason };
     }
   }

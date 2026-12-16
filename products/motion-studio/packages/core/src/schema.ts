@@ -408,7 +408,7 @@ export const ProjectSchema = z
             (t) =>
               ["opacity", "scale"].includes(t.property) &&
               t.keyframes[0]?.v === 0 &&
-              t.keyframes.some((k) => k.v !== 0),
+              t.keyframes.at(-1)!.v !== 0,
           )
         )
           problem(

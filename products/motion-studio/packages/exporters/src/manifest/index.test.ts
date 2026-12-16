@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { loadProject, ProjectSchema } from "@motion-studio/core";
+import { loadProject, ProjectSchema, planOperations } from "@motion-studio/core";
 import { productCard } from "@motion-studio/fixtures";
 import {
   artifactDigest,
@@ -40,6 +40,7 @@ it("uses the same runtime for React and Vanilla and rejects unsupported targets"
     "binding",
   );
   expect(react.files[0]).toEqual((await createDelivery(source, vanilla, "binding")).files[0]);
+  expect(react.manifest.install).toEqual([expect.stringMatching(/^react@\d/)]);
   expect(react.main).toBe("use-motion.ts");
   await expect(createDelivery(source, { ...vanilla, engine: "gsap" }, "binding")).rejects.toThrow(
     /WAAPI/,
@@ -121,4 +122,26 @@ it("isolates each repeated clock, explains empty bindings and rejects out-of-pas
   );
   project.timelines[0]!.markers.push({ id: "late", label: "Late", t: 210 });
   await expect(createDelivery(project, vanilla, "binding")).rejects.toThrow(/markers/);
+});
+it("allows reading an older hidden pulse but blocks new hidden alternate delivery", async () => {
+  const project = ProjectSchema.parse(source);
+  const timeline = project.timelines[0]!;
+  const fade = timeline.tracks.find((t) => t.property === "opacity")!;
+  timeline.tracks = [
+    {
+      ...fade,
+      keyframes: [
+        { t: 0, v: 0 },
+        { t: 300, v: 1 },
+        { t: 600, v: 0 },
+      ],
+    },
+  ];
+  const playback = { plays: 2, direction: "alternate" as const, gapMs: 0 };
+  expect(
+    planOperations(project, [{ op: "setPlayback", timelineId: timeline.id, playback }]),
+  ).toMatchObject({ ok: false });
+  timeline.playback = playback;
+  expect(ProjectSchema.safeParse(project).success).toBe(true);
+  await expect(createDelivery(project, vanilla, "binding")).rejects.toThrow(/ends hidden/);
 });

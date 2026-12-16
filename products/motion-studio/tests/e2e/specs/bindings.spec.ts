@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { writeFile, copyFile, mkdir } from "node:fs/promises";
+import { writeFile, readFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createServer } from "vite";
@@ -80,7 +80,14 @@ test("React development StrictMode cleans up on navigation and remount", async (
   await mkdir(root, { recursive: true });
   const bundle = await createDelivery(card(), react, "binding");
   for (const file of bundle.files) await writeFile(join(root, file.path), file.contents);
-  await copyFile("../../examples/react-app/binding/Button.tsx", join(root, "Button.tsx"));
+  const example = await readFile("../../examples/react-app/binding/Button.tsx", "utf8");
+  await writeFile(
+    join(root, "Button.tsx"),
+    example
+      .replace("useRef }", "useRef, useState }")
+      .replace("useMotion({ card });", "useMotion({ card }); const [key,swap]=useState(0);")
+      .replace("<button ref=", "<button key={key} onDoubleClick={()=>swap(key+1)} ref="),
+  );
   await writeFile(
     join(root, "tsconfig.json"),
     JSON.stringify({
@@ -126,9 +133,13 @@ test("React development StrictMode cleans up on navigation and remount", async (
     const button = page.getByRole("button", { name: "Reserve a seat" });
     const original = await button.elementHandle();
     expect(await original!.evaluate((el) => el.getAnimations().length)).toBe(2);
+    await button.dispatchEvent("dblclick");
+    await expect.poll(() => original!.evaluate((el) => el.getAnimations().length)).toBe(0);
+    expect(await button.evaluate((el) => el.getAnimations().length)).toBe(2);
+    const replacement = await button.elementHandle();
     await button.press("Enter");
     await expect(page.getByText("Back")).toBeVisible();
-    expect(await original!.evaluate((el) => el.getAnimations().length)).toBe(0);
+    expect(await replacement!.evaluate((el) => el.getAnimations().length)).toBe(0);
     await page.getByText("Back").click();
     expect(await button.evaluate((el) => el.getAnimations().length)).toBe(2);
   } finally {
