@@ -57,8 +57,8 @@ export const RecipeSchema = z
           .max(6),
       }),
     ]),
-    trigger: z.enum(["load", "hover"]),
-    split: z.literal("word").optional(),
+    trigger: z.enum(["load", "hover", "click", "scroll"]),
+    split: z.enum(["word", "line", "letter"]).optional(),
     parameters: z.strictObject({
       durationMs: duration,
       eachMs: z.number().int().min(1).max(5000).optional(),
@@ -68,7 +68,7 @@ export const RecipeSchema = z
     tracks: z
       .array(
         z.strictObject({
-          property: z.enum(["x", "y", "opacity"]),
+          property: z.enum(["x", "y", "opacity", "blur", "draw", "scale", "rotate"]),
           keys: z.array(key).min(1).max(100),
         }),
       )
@@ -79,7 +79,8 @@ export const RecipeSchema = z
     const problem = (message: string, ...path: (string | number)[]) =>
       ctx.addIssue({ code: "custom", message, path });
     const slot = r.slots[0];
-    if (r.trigger === "hover" && slot.count !== "one") problem("Hover needs one target", "slots");
+    if (r.trigger !== "load" && slot.count !== "one")
+      problem("Interactive playback needs one target", "slots");
     if (
       r.split &&
       (slot.kinds.some((k) => k !== "text") || !r.parameters.eachMs || slot.count !== "one")
@@ -89,15 +90,22 @@ export const RecipeSchema = z
     r.tracks.forEach(({ property, keys }, i) => {
       if (seen.has(property)) problem("Duplicate property", "tracks", i, "property");
       seen.add(property);
+      if (property === "draw" && slot.kinds.some((k) => k !== "path"))
+        problem("Draw requires paths", "slots");
       keys.forEach((k, j) => {
         const path = ["tracks", i, "keys", j];
         if (k.t > r.parameters.durationMs || (j && keys[j - 1]!.t >= k.t))
           problem("Keys must increase within durationMs", ...path, "t");
-        if (k.distance && (property === "opacity" || r.parameters.distancePx === undefined))
+        if (k.distance && (!["x", "y"].includes(property) || r.parameters.distancePx === undefined))
           problem("Expected a position and distancePx", ...path, "distance");
         if (k.ease === "parameter" && !r.parameters.ease)
           problem("Missing ease parameter", ...path, "ease");
-        if (property === "opacity" && k.value < 0) problem("Negative opacity", ...path, "value");
+        if (
+          (["opacity", "scale", "blur", "draw"].includes(property) && k.value < 0) ||
+          (property === "blur" && k.value > 200) ||
+          (property === "draw" && k.value > 1)
+        )
+          problem("Value outside property range", ...path, "value");
       });
     });
   });
