@@ -1,4 +1,4 @@
-# 0026 · DOM camera and projected corners
+# ADR 0026: DOM camera and projected corners
 
 Status: accepted for the Reference editor, Try and standalone Vanilla CSS WAAPI JS.
 
