@@ -151,6 +151,14 @@ test("keyboard review at 1024px rejects stale evidence and jumps to clipping", a
   await expect(dialog).toContainText("Before");
   const report = await capture(info.outputDir, project, [375, 768, 1440]);
   const file = dialog.locator('input[type="file"]');
+  const invalid = structuredClone(report);
+  invalid.frames[0]!.png = "https://invalid.example/image.png";
+  await file.setInputFiles({
+    name: "report.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(invalid)),
+  });
+  await expect(dialog.getByRole("alert")).toContainText("Invalid frame");
   for (const digest of ["stale", report.digest]) {
     await file.setInputFiles({
       name: "report.json",
@@ -162,6 +170,7 @@ test("keyboard review at 1024px rejects stale evidence and jumps to clipping", a
   await expect(dialog.getByRole("button", { name: /px · \d+ ms/ })).toHaveCount(9);
   await dialog.getByRole("button", { name: /768 px · 500 ms/ }).click();
   await dialog.getByRole("button", { name: "Show diff" }).click();
+  await expect(dialog.getByRole("img", { name: "Captured frame" })).toHaveAttribute("width", "768");
   await dialog.getByRole("button", { name: /Outside viewport/ }).click();
   await expect(button).toBeFocused();
 });

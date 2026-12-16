@@ -8,7 +8,13 @@ async function hash(input: unknown) {
   return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 function validPng(value: unknown, width: number, height: number) {
-  if (typeof value !== "string" || !/^iVBORw0KGgo[A-Za-z0-9+/]+=*$/.test(value)) return false;
+  if (
+    typeof value !== "string" ||
+    value.length < 44 ||
+    value.length % 4 !== 0 ||
+    !/^iVBORw0KGgoAAAANSUhEUg[A-Za-z0-9+/]+={0,2}$/.test(value)
+  )
+    return false;
   const header = atob(value.slice(0, 32));
   const bytes = new DataView(Uint8Array.from(header, (c) => c.charCodeAt(0)).buffer);
   return bytes.getUint32(16) === width && bytes.getUint32(20) === height;

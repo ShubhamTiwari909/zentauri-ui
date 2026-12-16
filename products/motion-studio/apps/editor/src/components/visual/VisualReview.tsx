@@ -11,6 +11,51 @@ import { useSessionStore } from "../../state/session-store";
 import { PreviewFrame } from "../TryCanvas";
 import { readReport } from "./report";
 
+// Decode validated PNG bytes without making any report value an address.
+function FrameImage({ png, label, className }: { png: string; label: string; className: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const node = canvas.current!;
+    let disposed = false;
+    node.width = 0;
+    async function paint() {
+      const bytes = Uint8Array.from(atob(png), (c) => c.charCodeAt(0));
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+      try {
+        if (disposed) return;
+        node.width = bitmap.width;
+        node.height = bitmap.height;
+        node.getContext("2d")!.drawImage(bitmap, 0, 0);
+      } finally {
+        bitmap.close();
+      }
+    }
+    void paint().catch(() => {
+      if (disposed) return;
+      node.width = 240;
+      node.height = 48;
+      const ctx = node.getContext("2d");
+      if (ctx) {
+        ctx.fillStyle = "#fef2f2";
+        ctx.fillRect(0, 0, 240, 48);
+        ctx.fillStyle = "#991b1b";
+        ctx.font = "16px system-ui";
+        ctx.fillText("Unable to decode frame", 12, 30);
+      }
+    });
+    return () => {
+      disposed = true;
+    };
+  }, [png]);
+  return (
+    <canvas
+      ref={canvas}
+      className={className}
+      role={label ? "img" : "presentation"}
+      aria-label={label || undefined}
+    />
+  );
+}
 const button =
   "rounded-control px-3 py-1.5 text-label font-semibold hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-accent";
 export function VisualReview({ project }: { project: Project }) {
@@ -171,10 +216,10 @@ function Review({
                   : "Reduced motion"}
               <div className="mt-1 h-52 bg-raised">
                 {frame ? (
-                  <img
+                  <FrameImage
                     className="h-full w-full object-contain"
-                    alt="Captured frame"
-                    src={"data:image/png;base64," + (diff && frame.diff ? frame.diff : frame.png)}
+                    label="Captured frame"
+                    png={diff && frame.diff ? frame.diff : frame.png}
                   />
                 ) : (
                   <PreviewFrame project={source} active="" time={before ? at : end} />
@@ -226,11 +271,7 @@ function Review({
                   choose(i);
                 }}
               >
-                <img
-                  alt=""
-                  className="h-16 w-32 object-contain"
-                  src={"data:image/png;base64," + f.png}
-                />
+                <FrameImage label="" className="h-16 w-32 object-contain" png={f.png} />
                 {f.width} px · {f.time} ms{f.issues.length ? " · !" : ""}
               </button>
             ))}
