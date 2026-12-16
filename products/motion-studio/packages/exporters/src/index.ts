@@ -100,3 +100,4 @@ export {
   type Measurement,
   type ReferenceFrame,
 } from "./manifest/reference";
+export * from "./visual";

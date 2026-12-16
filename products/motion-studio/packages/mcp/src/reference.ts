@@ -223,6 +223,8 @@ ${EXPORT_TARGETS.length} targets: framework × styling × engine × language, ea
 
 Check validate_project with target and optional noScript first. Read \`analysis.decision\`, \`analysis.issues\`, \`analysis.requiresScript\` and \`analysis.omittedIds\`. A block prevents delivery. For review, explain the differences and obtain approval before passing reviewToken as acceptReview to export_project. Use the same target, \`images\` setting and constraints.
 
+For visual evidence call get_project with includeRevision, then render_scene with version 1, projectId, revision, source (reference or artifact), mode (frame, sheet or preview), optional timesMs, widths and reduced. Requires operator-enabled local Chromium. Only artifact compares generated load-only Vanilla CSS Web Animations JavaScript. Import report.json into Frames in the editor. Reference previews do not verify delivery. Keep inspect_export for binding measurements.
+
 Every target: ${EXPORT_TARGETS.map((t) => `\`${targetId(t)}\``).join(", ")}.`;
 
 export const GUIDANCE = `# Making good animation with ${BRAND.name}

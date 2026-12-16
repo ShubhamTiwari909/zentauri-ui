@@ -65,6 +65,7 @@ describe("the server", () => {
         "remove_keyframe",
         "remove_timeline",
         "remove_track",
+        "render_scene",
         "save_project_file",
         "set_keyframe",
         "set_project",
@@ -615,6 +616,14 @@ it("keeps integration files local, refuses edits and still exports with no runne
   const target = "vanilla-css-waapi-js";
   vi.stubEnv("MOTION_STUDIO_INSPECT", "0");
   try {
+    const {
+      value: { revision },
+    } = await call("get_project", { projectId, includeRevision: true });
+    const request = { version: 1, projectId, revision, mode: "frame", source: "reference" };
+    expect((await call("render_scene", request)).value.status).toBe("unavailable");
+    expect((await call("render_scene", { ...request, revision: revision + 1 })).value.status).toBe(
+      "incomplete",
+    );
     const check = await call("inspect_export", { projectId, target });
     expect(check.value.status).toBe("unavailable");
   } finally {

@@ -41,6 +41,7 @@ beforeAll(async () => {
       args: [join(buildDir, "cli.js"), "--dir", workDir],
       cwd: tmpdir(),
       stderr: "ignore",
+      ...(process.env.MOTION_STUDIO_INSPECT === "1" ? { env: { MOTION_STUDIO_INSPECT: "1" } } : {}),
     }),
   );
 }, 60_000);
@@ -52,6 +53,23 @@ afterAll(async () => {
 });
 
 describe("the server over stdio", () => {
+  it.runIf(process.env.MOTION_STUDIO_INSPECT === "1")(
+    "returns image content from the bundled CLI",
+    async () => {
+      const { projectId } = await call("get_sample", { id: "hero-entrance", open: true });
+      const { revision } = await call("get_project", { projectId, includeRevision: true });
+      const result = (await client.callTool({
+        name: "render_scene",
+        arguments: { version: 1, source: "reference", mode: "frame", projectId, revision },
+      })) as CallToolResult;
+      expect(result.content[1], JSON.stringify(result.content[0]).slice(0, 400)).toMatchObject({
+        type: "image",
+        mimeType: "image/png",
+      });
+      await client.callTool({ name: "close_project", arguments: { projectId } });
+    },
+    35000,
+  );
   it("introduces itself", () => {
     expect(client.getServerVersion()).toMatchObject({ name: "motion-studio" });
     expect(client.getInstructions()).toContain("validate_project");
