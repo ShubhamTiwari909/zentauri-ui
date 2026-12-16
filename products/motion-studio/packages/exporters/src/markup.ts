@@ -104,6 +104,20 @@ function element(
   // A click target is a button: focusable, announced, and pressed with Enter or Space too.
   const button = clickTargets(project).has(el.id);
   const label = html ? `"${attribute(flavour, el.name)}"` : jsxAttribute(el.name);
+  if (el.behavior && (el.type === "rect" || el.type === "text")) {
+    const { x, y, width, height } = el.frame;
+    const title = el.type === "text" ? el.content : el.name;
+    const aria = html ? '"' + attribute(flavour, title) + '"' : jsxAttribute(title);
+    const box = html
+      ? `style="position:absolute;left:${x}px;top:${y}px;width:${width}px;height:${height}px;background:transparent;padding:0;border:0;text-align:left;cursor:pointer"`
+      : `style={{position:"absolute",left:${x},top:${y},width:${width},height:${height},background:"transparent",padding:0,border:0,textAlign:"left",cursor:"pointer"}}`;
+    const inner = html
+      ? 'style="left:0;top:0;pointer-events:none"'
+      : 'style={{left:0,top:0,pointerEvents:"none"}}';
+    return [
+      `${indent}<button type="button" aria-label=${aria} data-ms-id="${el.id}" ${box}><span data-ms-visual="" ${cls(classes.element(el))} ${inner}>${el.type === "text" ? text(flavour, el.content) : ""}</span></button>`,
+    ];
+  }
   const role = button
     ? ` role="button" ${html ? `tabindex="0"` : `tabIndex={0}`}${el.type === "text" ? "" : ` aria-label=${label}`}`
     : "";

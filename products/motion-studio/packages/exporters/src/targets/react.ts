@@ -1,3 +1,4 @@
+import { behaviorSource, controls, declaration } from "../behavior";
 import { componentName } from "../naming";
 import {
   ANIMATION_CSS_NOTE,
@@ -28,6 +29,7 @@ export const react: FrameworkAdapter = {
   stylings: ["css", "tailwind", "modules"],
 
   layout(project, target) {
+    const hasControls = controls(project).length > 0;
     const { styling, engine, ts } = target;
     const name = componentName(project.project.name);
     const ext = ts ? "tsx" : "jsx";
@@ -58,11 +60,23 @@ export const react: FrameworkAdapter = {
       main: `src/${name}.${ext}`,
       buildFree: false,
       copy: [
+        ...(hasControls ? ["src/behavior.js", "src/behavior.d.ts"] : []),
         `src/${name}.${ext}`,
         ...(stylesheet ? [stylesheet] : []),
         ...(animationCss ? [`src/${name}.animation.css`] : []),
       ],
       files: [
+        ...(hasControls
+          ? [
+              file(
+                "src/behavior.js",
+                "js",
+                behaviorSource(project),
+                "Native control interactions.",
+              ),
+              file("src/behavior.d.ts", "ts", declaration, "Controller types."),
+            ]
+          : []),
         file(
           `src/${name}.${ext}`,
           ext,

@@ -1,17 +1,17 @@
 ---
 title: The project file
-description: The .motionstudio.json format, schema version 9, field by field.
+description: The .motionstudio.json format, schema version 10, field by field.
 ---
 
 A project is saved as a `.motionstudio.json` file: one JSON object holding the artboard, its layers and its timelines. It describes the animation independently of any engine, and every export is generated from it.
 
-This page describes **schema version 9**. The schema itself is `ProjectSchema` in `packages/core/src/schema.ts`, and the editor validates every file against it when opening it and after every edit.
+This page describes **schema version 10**. The schema itself is `ProjectSchema` in `packages/core/src/schema.ts`, and the editor validates every file against it when opening it and after every edit.
 
 ## An example
 
 ```json
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "project": { "name": "Hello", "width": 800, "height": 450 },
   "elements": [
     {
@@ -92,7 +92,7 @@ This page describes **schema version 9**. The schema itself is `ProjectSchema` i
 
 | Field           | Type                      | Notes                                                               |
 | --------------- | ------------------------- | ------------------------------------------------------------------- |
-| `schemaVersion` | `9`                       | Required. See [versions](#versions).                                |
+| `schemaVersion` | `10`                      | Required. See [versions](#versions).                                |
 | `project`       | `{ name, width, height }` | The artboard. `width` and `height` are whole pixels.                |
 | `elements`      | Element[]                 | The layers, bottom of the stack first.                              |
 | `timelines`     | Timeline[]                |                                                                     |
@@ -272,9 +272,23 @@ Version 9 introduces direct numeric tracks for `maskRadius` (local pixels), `mas
 
 Use **Visual effects** in the Animation inspector to preview a preset. Once applied, select its keys to change values and easing. Export a standalone animation. Repeated timelines and application bindings require simpler properties.
 
+## Native buttons
+
+On an unrotated text or rectangle layer, set `behavior` to `{"version":1,"preset":"magnetic"}`. Use the text or layer name as the accessible label. Only independent opacity tracks may share this layer. Remove hover or click triggers from the layer and its parents first.
+
+Use **Button behavior** in the inspector to simulate events. Apply once, then switch to **Try**. Focus and hover both engage the button. Space and Enter press it and retain native activation. Escape cancels active gestures. Set `engagedScale` and `pressedScale` between 0.8 and 1.2. A linear transition takes `durationMs` (default 150, maximum 2000). Zero means immediate.
+
+- `press` scales on engagement and press. `hoverLift` also rises 6 px on engagement.
+- `magnetic` follows a fine pointer within the button, normalizing each offset by the smaller of the half-size and `radiusPx` (default 120).
+- `dragX` and `dragY` emit a bubbling `ms-swipe` event after travel reaches `thresholdPx` (default 48) on release. Corresponding arrow keys also emit it. Read `detail.axis`, `direction` (−1 or 1) and `velocity` (px/ms). The host decides what to do.
+
+Visual travel is limited to `maxTravelPx` (0–12 per axis) and returns with a cubic ease-out over `returnMs` (default 450, maximum 2000). Touch and coarse pointers have no travel. Scrolling can cancel a touch gesture. Reduced motion disables movement and scaling.
+
+Choose Vanilla CSS WAAPI JS or React CSS WAAPI TS. For a binding supply a native button with a single block child marked `data-ms-visual` and leave its transform and translate free. The button keeps its hit area, focus and action. Clear the behavior in the inspector to restore a static layer.
+
 ## Versions
 
-`schemaVersion` changes only with a migration. Files from version 1 to 8 open in this editor and are upgraded as they load; none of the upgrades changes how a project plays. A file from a newer version is refused with a message to update the editor.
+`schemaVersion` changes only with a migration. Files from version 1 to 9 open in this editor and are upgraded as they load; none of the upgrades changes how a project plays. A file from a newer version is refused with a message to update the editor.
 
 | Version | Added                                                                                                                                          | Decision                                                                                                                                                 |
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -287,3 +301,4 @@ Use **Visual effects** in the Animation inspector to preview a preset. Once appl
 | 7       | Locked and hidden layers; splitting text by line; following a path that moves                                                                  | [ADR 0019](../../decisions/0019-layer-visibility-and-motion-gaps/)                                                                                       |
 | 8       | Optional finite playback on load timelines                                                                                                     | [Playback](#playback)                                                                                                                                    |
 | 9       | Animated clips, paint effects and structured endpoints                                                                                         | [Visual effects](#visual-effects)                                                                                                                        |
+| 10      | Optional native button behaviors                                                                                                               | [Native buttons](#native-buttons)                                                                                                                        |

@@ -1,6 +1,9 @@
-import { AnimatableProperty, AnimationPlayer, Ease, Project, SpringParams, Stagger, Trigger } from "@motion-studio/core";
+import { AnimatableProperty, AnimationPlayer, Behavior, Ease, Project, SpringParams, Stagger, Trigger, behaviorMachine } from "@motion-studio/core";
 import { gsap } from "gsap";
 import { AnimationSequence } from "motion";
+/** This adapter is emitted into offline deliveries. Keep it closed over parameters only. */
+export declare function attachControl(host: HTMLElement, config: Behavior, create: typeof behaviorMachine, validateOnly?: boolean): () => void;
+export declare function mountBehavior(host: HTMLElement, config: Behavior): () => void;
 /** How an engine handles a feature: as written, by an approximation, or not at all. */
 type Support = "native" | "approximated" | "none";
 type EngineCapabilities = {

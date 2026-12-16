@@ -1,3 +1,4 @@
+import { BehaviorSchema } from "../behavior";
 import { isEffect } from "../effects";
 import { ApplyEffectSchema, applyEffect } from "../effects/operation";
 import { compileSequence, SequenceSchema, type SequenceReport } from "../choreography";
@@ -14,6 +15,11 @@ const time = z.number().int().nonnegative();
 const policy = z.enum(["scale", "keep"]);
 const location = { trackId: z.string(), atMs: time };
 export const OperationSchema = z.discriminatedUnion("op", [
+  z.strictObject({
+    op: z.literal("setBehavior"),
+    target: z.string(),
+    behavior: BehaviorSchema.nullable(),
+  }),
   ApplyEffectSchema,
   SequenceSchema.extend({ op: z.literal("composeSequence") }),
   z.strictObject({
@@ -149,6 +155,23 @@ export function planOperations(
         };
       }
       const op = parsed.data;
+      if (op.op === "setBehavior") {
+        const el = project.elements.find((el) => el.id === op.target);
+        if (!el) fail("UNKNOWN_TARGET", "Missing control " + op.target);
+        if (isLocked(project, op.target))
+          fail("LOCKED_LAYER", "Unlock " + op.target + " and its ancestors.");
+        const before = el.behavior ?? null;
+        if (op.behavior) el.behavior = op.behavior;
+        else delete el.behavior;
+        if (canonicalJson(before) !== canonicalJson(op.behavior))
+          changes.push({
+            timelineId: "",
+            path: "elements/" + op.target + "/behavior",
+            before,
+            after: op.behavior,
+          });
+        continue;
+      }
       const matches = project.timelines.filter((t) =>
         "timelineId" in op
           ? t.id === op.timelineId

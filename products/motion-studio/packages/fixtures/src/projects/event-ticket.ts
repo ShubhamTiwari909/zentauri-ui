@@ -10,7 +10,7 @@ import type { ProjectInput } from "@motion-studio/core";
  * letters fade in one after another.
  */
 export const eventTicket = {
-  schemaVersion: 9,
+  schemaVersion: 10,
   project: { name: "Event ticket", width: 1440, height: 900 },
   elements: [
     {

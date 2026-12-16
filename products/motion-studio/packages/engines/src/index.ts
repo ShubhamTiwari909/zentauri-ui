@@ -1,3 +1,4 @@
+export { attachControl, mountBehavior } from "./behavior";
 import type { EngineInfo } from "./capabilities";
 
 export {

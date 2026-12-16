@@ -13,7 +13,7 @@ const STAR =
  * morphing (the shape property) and pinned scroll.
  */
 export const shapeShift = {
-  schemaVersion: 9,
+  schemaVersion: 10,
   project: { name: "Shape shift", width: 1440, height: 900 },
   elements: [
     {

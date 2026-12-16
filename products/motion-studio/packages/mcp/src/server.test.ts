@@ -264,11 +264,11 @@ describe("the server", () => {
     expect(old.value.validation.valid).toBe(true);
     expect(
       (await call("get_project", { projectId: old.value.projectId })).value.schemaVersion,
-    ).toBe(9);
+    ).toBe(10);
 
     await writeFile(
       join(dir, "broken.motionstudio.json"),
-      JSON.stringify({ ...doc, schemaVersion: 9, elements: [{ id: "X" }] }),
+      JSON.stringify({ ...doc, schemaVersion: 10, elements: [{ id: "X" }] }),
     );
     const broken = await call("open_project_file", { path: "broken.motionstudio.json" });
     expect(broken.value.validation.valid).toBe(false);
@@ -799,10 +799,54 @@ it("previews a v9 mask and commits the same candidate at the reviewed revision",
   ).value;
   expect(commit.revision).toBe(1);
   const saved = (await call("get_project", { projectId })).value;
-  expect(saved.schemaVersion).toBe(9);
+  expect(saved.schemaVersion).toBe(10);
   expect(saved.timelines[0].tracks.at(-1)).toMatchObject({
     property: "maskRadius",
     keyframes: [{ v: 0 }, { v: 250 }],
   });
   expect((await call("get_reference", { topic: "properties" })).value).toContain("circleReveal");
+});
+
+import controlsSample from "../../../examples/controls.motionstudio.json" with { type: "json" };
+it("reviews and commits a behavior and replays only normalized events", async () => {
+  const {
+    value: { projectId },
+  } = await call("set_project", { project: controlsSample });
+  const behavior = { version: 1, preset: "dragY" };
+  const args = {
+    version: 1,
+    projectId,
+    baseRevision: 0,
+    requestId: "show",
+    operations: [{ op: "setBehavior", target: "cta0", behavior }],
+  };
+  const { value: preview } = await call("apply_operations", args);
+  expect(preview.ok).toBe(true);
+  expect(
+    (
+      await call("apply_operations", {
+        ...args,
+        dryRun: false,
+        requestId: "confirm",
+        candidateDigest: preview.candidateDigest,
+      })
+    ).value.revision,
+  ).toBe(1);
+  const replay = {
+    behavior,
+    events: [
+      { type: "focus", at: 0 },
+      { type: "press", at: 75, key: "Enter" },
+    ],
+  };
+  const result = await call("get_reference", { topic: "behavior", replay });
+  expect(result.value[1]).toMatchObject({ state: "pressed", pose: { scale: 1.02 } });
+  expect(
+    (
+      await call("get_reference", {
+        topic: "behavior",
+        replay: { behavior, events: [{ type: "script", at: 0 }] },
+      })
+    ).isError,
+  ).toBe(true);
 });

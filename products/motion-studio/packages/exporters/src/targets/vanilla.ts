@@ -1,3 +1,4 @@
+import { behaviorSource, controls } from "../behavior";
 import { stageMarkup } from "../markup";
 import {
   ANIMATION_CSS_NOTE,
@@ -27,6 +28,7 @@ export const vanilla: FrameworkAdapter = {
   buildFree,
 
   layout(project, target) {
+    const hasControls = controls(project).length > 0;
     const { styling, engine, ts, options } = target;
     const classes = styling.classes(project, engine.startingState);
     const markup = stageMarkup(project, "html", classes, { tag: "section" });
@@ -75,12 +77,16 @@ export const vanilla: FrameworkAdapter = {
         main: script ? "animation.js" : "animation.css",
         buildFree: true,
         copy: [
+          ...(hasControls ? ["behavior.js"] : []),
           "styles.css",
           ...(animationCss ? ["animation.css"] : []),
           ...(script ? ["animation.js"] : []),
         ],
         copyMarkup,
         files: [
+          ...(hasControls
+            ? [file("behavior.js", "js", behaviorSource(project), "Native control interactions.")]
+            : []),
           ...(script
             ? [file("animation.js", "js", engine.module(project, false), scriptNote)]
             : []),

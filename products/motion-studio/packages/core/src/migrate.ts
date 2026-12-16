@@ -6,6 +6,8 @@ import { ProjectSchema, SCHEMA_VERSION, type Project } from "./schema";
  * One function per version bump: MIGRATIONS[n] turns a version-n document into version n + 1.
  */
 const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => Record<string, unknown>> = {
+  /** v9 → v10: an absent behavior keeps the original markup and timelines. */
+  9: (doc) => doc,
   /** v8 → v9: effect tracks and endpoint data are optional. */
   8: (doc) => doc,
   /** v7 → v8: omitted playback retains a single normal pass. */
@@ -65,6 +67,12 @@ export function loadProject(input: unknown): LoadResult {
     };
   }
 
+  if (
+    version < 10 &&
+    Array.isArray(doc.elements) &&
+    doc.elements.some((el) => el?.behavior !== undefined)
+  )
+    return { ok: false, error: new ProjectLoadError("Native controls require schema version 10.") };
   if (
     version < 9 &&
     ((Array.isArray(doc.elements) && doc.elements.some((el) => el?.style?.effects !== undefined)) ||

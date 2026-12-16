@@ -1,4 +1,158 @@
 import { z } from "zod";
+export declare const presets: readonly ["magnetic", "hoverLift", "press", "dragX", "dragY"];
+export declare const BehaviorSchema: z.ZodObject<{
+  version: z.ZodLiteral<1>;
+  preset: z.ZodEnum<{
+    magnetic: "magnetic";
+    hoverLift: "hoverLift";
+    press: "press";
+    dragX: "dragX";
+    dragY: "dragY";
+  }>;
+  durationMs: z.ZodDefault<z.ZodNumber>;
+  engagedScale: z.ZodDefault<z.ZodNumber>;
+  pressedScale: z.ZodDefault<z.ZodNumber>;
+  radiusPx: z.ZodDefault<z.ZodNumber>;
+  maxTravelPx: z.ZodDefault<z.ZodNumber>;
+  returnMs: z.ZodDefault<z.ZodNumber>;
+  thresholdPx: z.ZodDefault<z.ZodNumber>;
+}, z.core.$strict>;
+export type Behavior = z.infer<typeof BehaviorSchema>;
+export declare const InputSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  type: z.ZodEnum<{
+    enter: "enter";
+    leave: "leave";
+    focus: "focus";
+    blur: "blur";
+    escape: "escape";
+    reset: "reset";
+  }>;
+  at: z.ZodNumber;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodEnum<{
+    down: "down";
+    move: "move";
+    up: "up";
+    cancel: "cancel";
+  }>;
+  at: z.ZodNumber;
+  id: z.ZodNumber;
+  x: z.ZodNumber;
+  y: z.ZodNumber;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodEnum<{
+    press: "press";
+    release: "release";
+  }>;
+  at: z.ZodNumber;
+  key: z.ZodEnum<{
+    Enter: "Enter";
+    " ": " ";
+  }>;
+}, z.core.$strict>, z.ZodObject<{
+  type: z.ZodLiteral<"arrow">;
+  at: z.ZodNumber;
+  direction: z.ZodUnion<readonly [z.ZodLiteral<-1>, z.ZodLiteral<1>]>;
+}, z.core.$strict>], "type">;
+export type Input = z.infer<typeof InputSchema>;
+type Pose = {
+  scale: number;
+  lift: number;
+};
+type State = {
+  hover: boolean;
+  focus: boolean;
+  key: string | null;
+  pointer: number | null;
+  start: number;
+  from: Pose;
+  to: Pose;
+  name: "idle" | "engaged" | "pressed";
+  origin: number;
+  last: number;
+  lastAt: number;
+  velocity: number;
+  drag: number;
+  swipe: number;
+};
+/** Closure-free so standalone exports can use the same transition and interpolation code. */
+export declare function behaviorMachine(config: Behavior): {
+  initial: State;
+  pose: (s: State, at: number) => {
+    scale: number;
+    lift: number;
+  };
+  reduce: (previous: State, event: Input) => State;
+  normalize: (offset: number, half: number) => number;
+  axis: string | null;
+};
+export declare const replaySchema: z.ZodObject<{
+  behavior: z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    preset: z.ZodEnum<{
+      magnetic: "magnetic";
+      hoverLift: "hoverLift";
+      press: "press";
+      dragX: "dragX";
+      dragY: "dragY";
+    }>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    engagedScale: z.ZodDefault<z.ZodNumber>;
+    pressedScale: z.ZodDefault<z.ZodNumber>;
+    radiusPx: z.ZodDefault<z.ZodNumber>;
+    maxTravelPx: z.ZodDefault<z.ZodNumber>;
+    returnMs: z.ZodDefault<z.ZodNumber>;
+    thresholdPx: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>;
+  events: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+    type: z.ZodEnum<{
+      enter: "enter";
+      leave: "leave";
+      focus: "focus";
+      blur: "blur";
+      escape: "escape";
+      reset: "reset";
+    }>;
+    at: z.ZodNumber;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodEnum<{
+      down: "down";
+      move: "move";
+      up: "up";
+      cancel: "cancel";
+    }>;
+    at: z.ZodNumber;
+    id: z.ZodNumber;
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodEnum<{
+      press: "press";
+      release: "release";
+    }>;
+    at: z.ZodNumber;
+    key: z.ZodEnum<{
+      Enter: "Enter";
+      " ": " ";
+    }>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"arrow">;
+    at: z.ZodNumber;
+    direction: z.ZodUnion<readonly [z.ZodLiteral<-1>, z.ZodLiteral<1>]>;
+  }, z.core.$strict>], "type">>;
+}, z.core.$strict>;
+export declare function replayBehavior(input: z.input<typeof replaySchema>): {
+  at: number;
+  state: "idle" | "engaged" | "pressed";
+  pose: {
+    scale: number;
+    lift: number;
+  };
+  destination: Pose;
+  drag: number;
+  swipe: number;
+  velocity: number;
+}[];
 /** Layers are clipped in their border box before ancestor transforms and canvas zoom. */
 export declare function coverRadius(width: number, height: number, [x, y]?: readonly [number, number]): number;
 export declare function circleAt(radius: number, center?: readonly [number, number]): string;
@@ -222,7 +376,7 @@ export declare const clipOwner: (key: string) => "circle" | "wipe" | "polygonMix
 export declare function effectNumber(key: EffectProperty): string;
 export declare function effectCss(active: ReadonlySet<string>, data?: Data): [string, string][];
 /** Current schema version. Bump only with a migration in migrate.ts. */
-export declare const SCHEMA_VERSION = 9;
+export declare const SCHEMA_VERSION = 10;
 /** v0 accepts hex colours only: #rgb, #rrggbb or #rrggbbaa. Interpolated in sRGB. */
 export declare const ColorSchema: z.ZodString;
 /**
@@ -287,6 +441,7 @@ export declare const TrackSchema: z.ZodObject<{
   id: z.ZodString;
   target: z.ZodString;
   property: z.ZodEnum<{
+    blur: "blur";
     x: "x";
     y: "y";
     maskRadius: "maskRadius";
@@ -299,7 +454,6 @@ export declare const TrackSchema: z.ZodObject<{
     polygonMix: "polygonMix";
     gradientMix: "gradientMix";
     shadowMix: "shadowMix";
-    blur: "blur";
     backgroundColor: "backgroundColor";
     opacity: "opacity";
     brightness: "brightness";
@@ -417,6 +571,7 @@ export declare const TimelineSchema: z.ZodObject<{
     id: z.ZodString;
     target: z.ZodString;
     property: z.ZodEnum<{
+      blur: "blur";
       x: "x";
       y: "y";
       maskRadius: "maskRadius";
@@ -429,7 +584,6 @@ export declare const TimelineSchema: z.ZodObject<{
       polygonMix: "polygonMix";
       gradientMix: "gradientMix";
       shadowMix: "shadowMix";
-      blur: "blur";
       backgroundColor: "backgroundColor";
       opacity: "opacity";
       brightness: "brightness";
@@ -485,6 +639,23 @@ export declare const BLEND_MODES: readonly ["multiply", "screen", "overlay", "da
 export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   type: z.ZodLiteral<"text">;
   content: z.ZodString;
+  behavior: z.ZodOptional<z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    preset: z.ZodEnum<{
+      magnetic: "magnetic";
+      hoverLift: "hoverLift";
+      press: "press";
+      dragX: "dragX";
+      dragY: "dragY";
+    }>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    engagedScale: z.ZodDefault<z.ZodNumber>;
+    pressedScale: z.ZodDefault<z.ZodNumber>;
+    radiusPx: z.ZodDefault<z.ZodNumber>;
+    maxTravelPx: z.ZodDefault<z.ZodNumber>;
+    returnMs: z.ZodDefault<z.ZodNumber>;
+    thresholdPx: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
   id: z.ZodString;
   name: z.ZodString;
   frame: z.ZodObject<{
@@ -646,6 +817,23 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   hidden: z.ZodOptional<z.ZodLiteral<true>>;
 }, z.core.$strict>, z.ZodObject<{
   type: z.ZodLiteral<"rect">;
+  behavior: z.ZodOptional<z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    preset: z.ZodEnum<{
+      magnetic: "magnetic";
+      hoverLift: "hoverLift";
+      press: "press";
+      dragX: "dragX";
+      dragY: "dragY";
+    }>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    engagedScale: z.ZodDefault<z.ZodNumber>;
+    pressedScale: z.ZodDefault<z.ZodNumber>;
+    radiusPx: z.ZodDefault<z.ZodNumber>;
+    maxTravelPx: z.ZodDefault<z.ZodNumber>;
+    returnMs: z.ZodDefault<z.ZodNumber>;
+    thresholdPx: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
   id: z.ZodString;
   name: z.ZodString;
   frame: z.ZodObject<{
@@ -807,6 +995,23 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   hidden: z.ZodOptional<z.ZodLiteral<true>>;
 }, z.core.$strict>, z.ZodObject<{
   type: z.ZodLiteral<"ellipse">;
+  behavior: z.ZodOptional<z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    preset: z.ZodEnum<{
+      magnetic: "magnetic";
+      hoverLift: "hoverLift";
+      press: "press";
+      dragX: "dragX";
+      dragY: "dragY";
+    }>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    engagedScale: z.ZodDefault<z.ZodNumber>;
+    pressedScale: z.ZodDefault<z.ZodNumber>;
+    radiusPx: z.ZodDefault<z.ZodNumber>;
+    maxTravelPx: z.ZodDefault<z.ZodNumber>;
+    returnMs: z.ZodDefault<z.ZodNumber>;
+    thresholdPx: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
   id: z.ZodString;
   name: z.ZodString;
   frame: z.ZodObject<{
@@ -968,6 +1173,23 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   hidden: z.ZodOptional<z.ZodLiteral<true>>;
 }, z.core.$strict>, z.ZodObject<{
   type: z.ZodLiteral<"group">;
+  behavior: z.ZodOptional<z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    preset: z.ZodEnum<{
+      magnetic: "magnetic";
+      hoverLift: "hoverLift";
+      press: "press";
+      dragX: "dragX";
+      dragY: "dragY";
+    }>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    engagedScale: z.ZodDefault<z.ZodNumber>;
+    pressedScale: z.ZodDefault<z.ZodNumber>;
+    radiusPx: z.ZodDefault<z.ZodNumber>;
+    maxTravelPx: z.ZodDefault<z.ZodNumber>;
+    returnMs: z.ZodDefault<z.ZodNumber>;
+    thresholdPx: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
   id: z.ZodString;
   name: z.ZodString;
   frame: z.ZodObject<{
@@ -1131,6 +1353,23 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   type: z.ZodLiteral<"path">;
   d: z.ZodString;
   viewBox: z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>;
+  behavior: z.ZodOptional<z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    preset: z.ZodEnum<{
+      magnetic: "magnetic";
+      hoverLift: "hoverLift";
+      press: "press";
+      dragX: "dragX";
+      dragY: "dragY";
+    }>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    engagedScale: z.ZodDefault<z.ZodNumber>;
+    pressedScale: z.ZodDefault<z.ZodNumber>;
+    radiusPx: z.ZodDefault<z.ZodNumber>;
+    maxTravelPx: z.ZodDefault<z.ZodNumber>;
+    returnMs: z.ZodDefault<z.ZodNumber>;
+    thresholdPx: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
   id: z.ZodString;
   name: z.ZodString;
   frame: z.ZodObject<{
@@ -1294,6 +1533,23 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   type: z.ZodLiteral<"image">;
   src: z.ZodString;
   alt: z.ZodString;
+  behavior: z.ZodOptional<z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    preset: z.ZodEnum<{
+      magnetic: "magnetic";
+      hoverLift: "hoverLift";
+      press: "press";
+      dragX: "dragX";
+      dragY: "dragY";
+    }>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    engagedScale: z.ZodDefault<z.ZodNumber>;
+    pressedScale: z.ZodDefault<z.ZodNumber>;
+    radiusPx: z.ZodDefault<z.ZodNumber>;
+    maxTravelPx: z.ZodDefault<z.ZodNumber>;
+    returnMs: z.ZodDefault<z.ZodNumber>;
+    thresholdPx: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
   id: z.ZodString;
   name: z.ZodString;
   frame: z.ZodObject<{
@@ -1455,7 +1711,7 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   hidden: z.ZodOptional<z.ZodLiteral<true>>;
 }, z.core.$strict>], "type">;
 export declare const ProjectSchema: z.ZodObject<{
-  schemaVersion: z.ZodLiteral<9>;
+  schemaVersion: z.ZodLiteral<10>;
   project: z.ZodObject<{
     name: z.ZodString;
     width: z.ZodNumber;
@@ -1464,6 +1720,23 @@ export declare const ProjectSchema: z.ZodObject<{
   elements: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
     type: z.ZodLiteral<"text">;
     content: z.ZodString;
+    behavior: z.ZodOptional<z.ZodObject<{
+      version: z.ZodLiteral<1>;
+      preset: z.ZodEnum<{
+        magnetic: "magnetic";
+        hoverLift: "hoverLift";
+        press: "press";
+        dragX: "dragX";
+        dragY: "dragY";
+      }>;
+      durationMs: z.ZodDefault<z.ZodNumber>;
+      engagedScale: z.ZodDefault<z.ZodNumber>;
+      pressedScale: z.ZodDefault<z.ZodNumber>;
+      radiusPx: z.ZodDefault<z.ZodNumber>;
+      maxTravelPx: z.ZodDefault<z.ZodNumber>;
+      returnMs: z.ZodDefault<z.ZodNumber>;
+      thresholdPx: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
     id: z.ZodString;
     name: z.ZodString;
     frame: z.ZodObject<{
@@ -1625,6 +1898,23 @@ export declare const ProjectSchema: z.ZodObject<{
     hidden: z.ZodOptional<z.ZodLiteral<true>>;
   }, z.core.$strict>, z.ZodObject<{
     type: z.ZodLiteral<"rect">;
+    behavior: z.ZodOptional<z.ZodObject<{
+      version: z.ZodLiteral<1>;
+      preset: z.ZodEnum<{
+        magnetic: "magnetic";
+        hoverLift: "hoverLift";
+        press: "press";
+        dragX: "dragX";
+        dragY: "dragY";
+      }>;
+      durationMs: z.ZodDefault<z.ZodNumber>;
+      engagedScale: z.ZodDefault<z.ZodNumber>;
+      pressedScale: z.ZodDefault<z.ZodNumber>;
+      radiusPx: z.ZodDefault<z.ZodNumber>;
+      maxTravelPx: z.ZodDefault<z.ZodNumber>;
+      returnMs: z.ZodDefault<z.ZodNumber>;
+      thresholdPx: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
     id: z.ZodString;
     name: z.ZodString;
     frame: z.ZodObject<{
@@ -1786,6 +2076,23 @@ export declare const ProjectSchema: z.ZodObject<{
     hidden: z.ZodOptional<z.ZodLiteral<true>>;
   }, z.core.$strict>, z.ZodObject<{
     type: z.ZodLiteral<"ellipse">;
+    behavior: z.ZodOptional<z.ZodObject<{
+      version: z.ZodLiteral<1>;
+      preset: z.ZodEnum<{
+        magnetic: "magnetic";
+        hoverLift: "hoverLift";
+        press: "press";
+        dragX: "dragX";
+        dragY: "dragY";
+      }>;
+      durationMs: z.ZodDefault<z.ZodNumber>;
+      engagedScale: z.ZodDefault<z.ZodNumber>;
+      pressedScale: z.ZodDefault<z.ZodNumber>;
+      radiusPx: z.ZodDefault<z.ZodNumber>;
+      maxTravelPx: z.ZodDefault<z.ZodNumber>;
+      returnMs: z.ZodDefault<z.ZodNumber>;
+      thresholdPx: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
     id: z.ZodString;
     name: z.ZodString;
     frame: z.ZodObject<{
@@ -1947,6 +2254,23 @@ export declare const ProjectSchema: z.ZodObject<{
     hidden: z.ZodOptional<z.ZodLiteral<true>>;
   }, z.core.$strict>, z.ZodObject<{
     type: z.ZodLiteral<"group">;
+    behavior: z.ZodOptional<z.ZodObject<{
+      version: z.ZodLiteral<1>;
+      preset: z.ZodEnum<{
+        magnetic: "magnetic";
+        hoverLift: "hoverLift";
+        press: "press";
+        dragX: "dragX";
+        dragY: "dragY";
+      }>;
+      durationMs: z.ZodDefault<z.ZodNumber>;
+      engagedScale: z.ZodDefault<z.ZodNumber>;
+      pressedScale: z.ZodDefault<z.ZodNumber>;
+      radiusPx: z.ZodDefault<z.ZodNumber>;
+      maxTravelPx: z.ZodDefault<z.ZodNumber>;
+      returnMs: z.ZodDefault<z.ZodNumber>;
+      thresholdPx: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
     id: z.ZodString;
     name: z.ZodString;
     frame: z.ZodObject<{
@@ -2110,6 +2434,23 @@ export declare const ProjectSchema: z.ZodObject<{
     type: z.ZodLiteral<"path">;
     d: z.ZodString;
     viewBox: z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>;
+    behavior: z.ZodOptional<z.ZodObject<{
+      version: z.ZodLiteral<1>;
+      preset: z.ZodEnum<{
+        magnetic: "magnetic";
+        hoverLift: "hoverLift";
+        press: "press";
+        dragX: "dragX";
+        dragY: "dragY";
+      }>;
+      durationMs: z.ZodDefault<z.ZodNumber>;
+      engagedScale: z.ZodDefault<z.ZodNumber>;
+      pressedScale: z.ZodDefault<z.ZodNumber>;
+      radiusPx: z.ZodDefault<z.ZodNumber>;
+      maxTravelPx: z.ZodDefault<z.ZodNumber>;
+      returnMs: z.ZodDefault<z.ZodNumber>;
+      thresholdPx: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
     id: z.ZodString;
     name: z.ZodString;
     frame: z.ZodObject<{
@@ -2273,6 +2614,23 @@ export declare const ProjectSchema: z.ZodObject<{
     type: z.ZodLiteral<"image">;
     src: z.ZodString;
     alt: z.ZodString;
+    behavior: z.ZodOptional<z.ZodObject<{
+      version: z.ZodLiteral<1>;
+      preset: z.ZodEnum<{
+        magnetic: "magnetic";
+        hoverLift: "hoverLift";
+        press: "press";
+        dragX: "dragX";
+        dragY: "dragY";
+      }>;
+      durationMs: z.ZodDefault<z.ZodNumber>;
+      engagedScale: z.ZodDefault<z.ZodNumber>;
+      pressedScale: z.ZodDefault<z.ZodNumber>;
+      radiusPx: z.ZodDefault<z.ZodNumber>;
+      maxTravelPx: z.ZodDefault<z.ZodNumber>;
+      returnMs: z.ZodDefault<z.ZodNumber>;
+      thresholdPx: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
     id: z.ZodString;
     name: z.ZodString;
     frame: z.ZodObject<{
@@ -2474,6 +2832,7 @@ export declare const ProjectSchema: z.ZodObject<{
       id: z.ZodString;
       target: z.ZodString;
       property: z.ZodEnum<{
+        blur: "blur";
         x: "x";
         y: "y";
         maskRadius: "maskRadius";
@@ -2486,7 +2845,6 @@ export declare const ProjectSchema: z.ZodObject<{
         polygonMix: "polygonMix";
         gradientMix: "gradientMix";
         shadowMix: "shadowMix";
-        blur: "blur";
         backgroundColor: "backgroundColor";
         opacity: "opacity";
         brightness: "brightness";
@@ -2603,6 +2961,26 @@ type Result$1 = {
 /** Bake once. No rules, labels or group metadata enter the project file. */
 export declare function compileSequence(input: Project, spec: unknown): Result$1;
 export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  op: z.ZodLiteral<"setBehavior">;
+  target: z.ZodString;
+  behavior: z.ZodNullable<z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    preset: z.ZodEnum<{
+      magnetic: "magnetic";
+      hoverLift: "hoverLift";
+      press: "press";
+      dragX: "dragX";
+      dragY: "dragY";
+    }>;
+    durationMs: z.ZodDefault<z.ZodNumber>;
+    engagedScale: z.ZodDefault<z.ZodNumber>;
+    pressedScale: z.ZodDefault<z.ZodNumber>;
+    radiusPx: z.ZodDefault<z.ZodNumber>;
+    maxTravelPx: z.ZodDefault<z.ZodNumber>;
+    returnMs: z.ZodDefault<z.ZodNumber>;
+    thresholdPx: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
+}, z.core.$strict>, z.ZodObject<{
   op: z.ZodLiteral<"applyEffect">;
   timelineId: z.ZodString;
   target: z.ZodString;
@@ -3467,9 +3845,9 @@ export declare const RecipeSchema: z.ZodObject<{
   }, z.core.$strict>;
   tracks: z.ZodArray<z.ZodObject<{
     property: z.ZodEnum<{
+      blur: "blur";
       x: "x";
       y: "y";
-      blur: "blur";
       opacity: "opacity";
       scale: "scale";
       rotate: "rotate";

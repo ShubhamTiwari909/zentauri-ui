@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "project": { "name": "Card", "width": 600, "height": 400 },
   "elements": [
     {

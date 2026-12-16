@@ -75,42 +75,58 @@ test("rejects missing, duplicate and competing wrappers before any animation", a
   ]);
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
-test("React development StrictMode cleans up on navigation and remount", async ({ page }, info) => {
-  const root = info.outputPath("react");
-  await mkdir(root, { recursive: true });
-  const bundle = await createDelivery(card(), react, "binding");
-  for (const file of bundle.files) await writeFile(join(root, file.path), file.contents);
-  const example = await readFile("../../examples/react-app/binding/Button.tsx", "utf8");
-  await writeFile(
-    join(root, "Button.tsx"),
-    example
-      .replace("useRef }", "useRef, useState }")
-      .replace("useMotion({ card });", "useMotion({ card }); const [key,swap]=useState(0);")
-      .replace("<button ref=", "<button key={key} onDoubleClick={()=>swap(key+1)} ref="),
-  );
-  await writeFile(
-    join(root, "tsconfig.json"),
-    JSON.stringify({
-      compilerOptions: {
-        jsx: "react-jsx",
-        target: "ES2022",
-        module: "ESNext",
-        moduleResolution: "bundler",
-        strict: true,
-        skipLibCheck: true,
-        noEmit: true,
-      },
-      include: ["*.tsx", "*.ts"],
-    }),
-  );
-  execFileSync("node_modules/.bin/tsc", ["-p", root]);
-  await writeFile(
-    join(root, "index.html"),
-    '<div id="root"></div><script type="module" src="/host.tsx"></script>',
-  );
-  await writeFile(
-    join(root, "host.tsx"),
-    `
+import { BehaviorSchema } from "@motion-studio/core";
+for (const interactive of [false, true])
+  test(
+    "React development StrictMode cleans up on navigation and remount · " +
+      (interactive ? "native" : "load"),
+    async ({ page }, info) => {
+      const root = info.outputPath("react");
+      await mkdir(root, { recursive: true });
+      const project = card();
+      if (interactive) {
+        project.elements[0]!.behavior = BehaviorSchema.parse({ version: 1, preset: "press" });
+        project.timelines = [];
+      }
+      const bundle = await createDelivery(project, react, "binding");
+      for (const file of bundle.files) await writeFile(join(root, file.path), file.contents);
+      const example = await readFile("../../examples/react-app/binding/Button.tsx", "utf8");
+      await writeFile(
+        join(root, "Button.tsx"),
+        example
+          .replace(
+            "Reserve a seat",
+            interactive
+              ? '<span style={{display:"block"}} data-ms-visual="">Reserve a seat</span>'
+              : "Reserve a seat",
+          )
+          .replace("useRef }", "useRef, useState }")
+          .replace("useMotion({ card });", "useMotion({ card }); const [key,swap]=useState(0);")
+          .replace("<button ref=", "<button key={key} onDoubleClick={()=>swap(key+1)} ref="),
+      );
+      await writeFile(
+        join(root, "tsconfig.json"),
+        JSON.stringify({
+          compilerOptions: {
+            jsx: "react-jsx",
+            target: "ES2022",
+            module: "ESNext",
+            moduleResolution: "bundler",
+            strict: true,
+            skipLibCheck: true,
+            noEmit: true,
+          },
+          include: ["*.tsx", "*.ts"],
+        }),
+      );
+      execFileSync("node_modules/.bin/tsc", ["-p", root]);
+      await writeFile(
+        join(root, "index.html"),
+        '<div id="root"></div><script type="module" src="/host.tsx"></script>',
+      );
+      await writeFile(
+        join(root, "host.tsx"),
+        `
  import {StrictMode,useState} from "react";
  import {createRoot} from "react-dom/client";
  import {ReserveButton} from "./Button";
@@ -119,33 +135,37 @@ test("React development StrictMode cleans up on navigation and remount", async (
  return open?<ReserveButton onReserve={()=>setOpen(false)}/>:<button onClick={()=>setOpen(true)}>Back</button>
  }
  createRoot(document.getElementById("root")!).render(<StrictMode><App/></StrictMode>);`,
+      );
+      const server = await createServer({
+        root,
+        configFile: false,
+        logLevel: "error",
+        server: { host: "127.0.0.1", port: 0 },
+        cacheDir: join(root, ".vite"),
+      });
+      try {
+        await server.listen();
+        await page.goto(server.resolvedUrls!.local[0]!);
+        const button = page.getByRole("button", { name: "Reserve a seat" });
+        const count = (el: Element, behavior: boolean) =>
+          behavior ? el.querySelectorAll("[data-ms-owned]").length : el.getAnimations().length;
+        const mounted = interactive ? 1 : 2;
+        const original = await button.elementHandle();
+        expect(await original!.evaluate(count, interactive)).toBe(mounted);
+        await button.dispatchEvent("dblclick");
+        await expect.poll(() => original!.evaluate(count, interactive)).toBe(0);
+        expect(await button.evaluate(count, interactive)).toBe(mounted);
+        const replacement = await button.elementHandle();
+        await button.press("Enter");
+        await expect(page.getByText("Back")).toBeVisible();
+        expect(await replacement!.evaluate(count, interactive)).toBe(0);
+        await page.getByText("Back").click();
+        expect(await button.evaluate(count, interactive)).toBe(mounted);
+      } finally {
+        await server.close();
+      }
+    },
   );
-  const server = await createServer({
-    root,
-    configFile: false,
-    logLevel: "error",
-    server: { host: "127.0.0.1", port: 0 },
-    cacheDir: join(root, ".vite"),
-  });
-  try {
-    await server.listen();
-    await page.goto(server.resolvedUrls!.local[0]!);
-    const button = page.getByRole("button", { name: "Reserve a seat" });
-    const original = await button.elementHandle();
-    expect(await original!.evaluate((el) => el.getAnimations().length)).toBe(2);
-    await button.dispatchEvent("dblclick");
-    await expect.poll(() => original!.evaluate((el) => el.getAnimations().length)).toBe(0);
-    expect(await button.evaluate((el) => el.getAnimations().length)).toBe(2);
-    const replacement = await button.elementHandle();
-    await button.press("Enter");
-    await expect(page.getByText("Back")).toBeVisible();
-    expect(await replacement!.evaluate((el) => el.getAnimations().length)).toBe(0);
-    await page.getByText("Back").click();
-    expect(await button.evaluate((el) => el.getAnimations().length)).toBe(2);
-  } finally {
-    await server.close();
-  }
-});
 
 test("keyboard review at the minimum editor width and explicit fallback", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 800 });
