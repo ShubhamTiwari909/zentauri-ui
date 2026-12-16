@@ -117,6 +117,7 @@ export {
   type OperationIssue,
 } from "./operations";
 export * from "./recipes";
+export * from "./recipe-search";
 
 export * from "./timing/clock";
 export { compileSequence, SequenceSchema, type SequenceReport } from "./choreography";

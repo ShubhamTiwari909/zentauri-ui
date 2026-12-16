@@ -9,7 +9,8 @@ import {
   type Project,
   type TokenPack,
 } from "@motion-studio/core";
-import { analyzeExport } from "@motion-studio/exporters";
+import { metadata, recipeExample, RECIPES } from "@motion-studio/fixtures";
+import { analyzeExport, EXPORT_TARGETS, targetId } from "@motion-studio/exporters";
 import { useMemo, useState } from "react";
 import { loadExportOptions } from "../../lib/export-options";
 import { documentStore } from "../../state/document-store";
@@ -21,9 +22,11 @@ export const control =
 export const action =
   "rounded-control border border-rule bg-raised px-3 py-1.5 text-label font-semibold hover:bg-row-hover focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
 type Props = {
+  target: string;
   project: Project;
   recipe: Recipe;
-  initial: string[];
+  ids: string[];
+  setIds: (ids: string[]) => void;
   pack: TokenPack;
   close: () => void;
   saveCapture: ((entry: Recipe) => void) | undefined;
@@ -34,13 +37,20 @@ const labels = {
   distancePx: "Distance (px)",
   ease: "Easing",
 };
-export function Review({ project, recipe, initial, pack, close, saveCapture }: Props) {
-  const [ids, setIds] = useState(initial);
+export function Review({ target, project, recipe, ids, setIds, pack, close, saveCapture }: Props) {
   const [params, setParams] = useState<NonNullable<RecipeInput["params"]>>({});
   const [conflicts, setConflicts] = useState<NonNullable<RecipeInput["conflicts"]>>({});
-  const [progress, scrub] = useState(0.5);
+  const [progress, scrub] = useState(() =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? metadata(recipe).reducedPose === "end"
+        ? 1
+        : 0
+      : 0.5,
+  );
+  const info = metadata(recipe);
   const [before, compare] = useState(false);
-  const [options] = useState(loadExportOptions);
+  const [defaults] = useState(loadExportOptions);
+  const options = EXPORT_TARGETS.find((t) => targetId(t) === target) ?? defaults;
   const slot = recipe.slots[0];
   const base = useMemo(
     () => expandRecipe(project, recipe, { bindings: { [slot.name]: ids }, params, pack }),
@@ -62,8 +72,13 @@ export function Review({ project, recipe, initial, pack, close, saveCapture }: P
     () => (result.ok ? analyzeExport(result.project, options) : null),
     [result, options],
   );
-  const duration = result.ok
-    ? timelineDuration(result.project.timelines.at(-1)!, result.project)
+  const preview = useMemo(() => {
+    if (result.ok || !RECIPES.includes(recipe)) return result;
+    const { project: sample, bindings } = recipeExample(recipe);
+    return expandRecipe(sample, recipe, { bindings, params, pack });
+  }, [recipe, params, pack, result]);
+  const duration = preview.ok
+    ? timelineDuration(preview.project.timelines.at(-1)!, preview.project)
     : 0;
   const [captureError, setCaptureError] = useState("");
   function capture() {
@@ -88,8 +103,15 @@ export function Review({ project, recipe, initial, pack, close, saveCapture }: P
   function apply() {
     const doc = documentStore.getState();
     if (!result.ok || doc.project !== project) return;
+    const checked = expandRecipe(doc.project, recipe, {
+      bindings: { [slot.name]: ids },
+      params,
+      pack,
+      conflicts,
+    });
+    if (!checked.ok) return;
     doc.change("Apply " + recipe.name, (draft) => {
-      draft.timelines = result.project.timelines;
+      draft.timelines = checked.project.timelines;
     });
     useSessionStore.getState().setActiveTimeline(result.timelineId);
     close();
@@ -103,10 +125,17 @@ export function Review({ project, recipe, initial, pack, close, saveCapture }: P
         </button>
       </div>
       <p className="wrap-anywhere text-ink-soft">{recipe.description}</p>
+      <p className="text-label">
+        {info.family} · {recipe.trigger} · {recipe.tracks.map((t) => t.property).join(", ")} ·
+        Reduced motion at {info.reducedPose}. {info.performance}
+      </p>
+      {!result.ok && preview.ok && !before && (
+        <strong>Example layers · bind your selection to apply</strong>
+      )}
       <div className="h-48 overflow-hidden rounded-control border border-rule">
         <PreviewFrame
-          project={before || !result.ok ? project : result.project}
-          active={result.ok ? result.timelineId : ""}
+          project={before || !preview.ok ? project : preview.project}
+          active={preview.ok ? preview.timelineId : ""}
           time={progress * duration}
         />
       </div>

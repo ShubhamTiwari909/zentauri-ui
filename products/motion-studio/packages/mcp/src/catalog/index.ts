@@ -6,6 +6,7 @@ import {
   type OperationHandler,
 } from "@motion-studio/core";
 import {
+  recipeIndex,
   PRESET_INFO,
   RECIPES,
   STUDIO_TOKENS,
@@ -14,6 +15,7 @@ import {
   type CatalogItem,
 } from "@motion-studio/fixtures";
 import { z } from "zod";
+import { inspectRecipe } from "../recipe-search";
 import { listSamples } from "../samples";
 
 export const catalog: CatalogItem[] = [
@@ -41,6 +43,7 @@ export function detail(id: string) {
   if (recipe)
     return {
       recipe,
+      metadata: { ...recipeIndex.get(recipe.id + "@" + recipe.version), ...inspectRecipe(recipe) },
       pack: STUDIO_TOKENS,
       operation: {
         op: "applyRecipe",

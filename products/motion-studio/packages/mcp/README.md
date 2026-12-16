@@ -68,6 +68,25 @@ To bound ruler and path sampling work, retiming cannot extend a key or marker pa
 
 Call `list_samples` without arguments to get the original samples and tours. Supply `query` to search across sample, tour, preset and recipe summaries or narrow by `kind`. An exact ID ranks first, then an exact label and tag. Searching recipes for `reveal` returns card reveal before word reveal. Presets describe existing editor actions. Only recipes are accepted by `applyRecipe`. Pointer following is unsupported.
 
+For ranked local search, pass these arguments to `list_samples`.
+
+```json
+{
+  "kind": "recipe",
+  "intent": "calm dashboard entrance",
+  "kinds": ["rect", "rect", "rect"],
+  "ids": ["sales", "costs", "margin"],
+  "targetId": "vanilla-css-waapi-js",
+  "durationBudgetMs": 900,
+  "reduced": false,
+  "limit": 2
+}
+```
+
+The first two matches are `studio/card-reveal` and `studio/blur-rise`, both 760 ms including stagger. Each result carries ordered bindings and an `outputGroup` index into the page's `supportedOutputs`. Supply real IDs in layer order or replace the placeholders. Include `text` for exact split duration. Without it, the estimate covers one piece. Pass `nextOffset` as `offset` for the next page. Use `intent: ""` to page through every recipe. Check warnings and exclusions before applying. Search uses example projects. Analyze the actual candidate for final export decisions.
+
+The versioned index includes searchable tags, parameter bounds, a sample prompt and reduced pose. Click restarts, hover reverses on leave and scroll follows viewport progress. Send multiple compatible `applyRecipe` operations in one batch for atomic review. A failed binding or track conflict leaves the document unchanged.
+
 Read `motion-studio://catalog/studio/card-reveal`, or call `get_reference` with `{"topic":"catalog","id":"studio/card-reveal"}` for the definition, token pack and sample operation. To reveal three cards 80 ms apart, replace the example baseRevision of zero with the current revision and preview this batch with the actual IDs.
 
 ```json

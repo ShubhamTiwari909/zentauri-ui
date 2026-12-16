@@ -2,7 +2,7 @@ import { RecipeSchema, TokenPackSchema, type Recipe, type TokenPack } from "@mot
 
 export type Entry = Recipe | TokenPack;
 export const libraryKey = "motion-studio:library:v1";
-export const keyOf = (entry: Entry) => entry.id + "@" + entry.version;
+export const keyOf = (entry: Pick<Entry, "id" | "version">) => entry.id + "@" + entry.version;
 export const limit = 256 * 1024;
 function validate(data: unknown): Entry {
   const result =
@@ -24,6 +24,13 @@ export function importEntry(text: string) {
     data = JSON.parse(text);
   } catch {
     throw Error("Invalid JSON. Choose one recipe or token pack file.");
+  }
+  const stack = [{ value: data, depth: 0 }];
+  while (stack.length) {
+    const { value, depth } = stack.pop()!;
+    if (depth > 16) throw Error("Library JSON exceeds 16 levels.");
+    if (value && typeof value === "object")
+      for (const child of Object.values(value)) stack.push({ value: child, depth: depth + 1 });
   }
   return validate(data);
 }

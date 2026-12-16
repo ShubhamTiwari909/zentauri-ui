@@ -4,7 +4,12 @@ import hover from "./hover-lift.json" with { type: "json" };
 import words from "./word-reveal.json" with { type: "json" };
 import presets from "./presets.json" with { type: "json" };
 
-export const RECIPES = [card, hover, words].map((data) => RecipeSchema.parse(data));
+import { starters, additional } from "../recipe-packs/definitions";
+export const RECIPES = [
+  ...[card, hover, words].map((data) => RecipeSchema.parse(data)),
+  ...starters,
+  ...additional,
+];
 export const STUDIO_TOKENS = TokenPackSchema.parse({
   formatVersion: 1,
   id: "studio/default",
