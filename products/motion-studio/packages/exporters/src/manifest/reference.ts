@@ -1,4 +1,13 @@
-import { sampleTrack, withoutHidden, type Project } from "@motion-studio/core";
+import {
+  sampleProject,
+  passDuration,
+  markerTimes,
+  projectDuration,
+  timelineDuration,
+  sampleTrack,
+  withoutHidden,
+  type Project,
+} from "@motion-studio/core";
 import type { Manifest } from "./index";
 
 export const REVIEW_WIDTHS = [375, 768, 1440] as const;
@@ -19,7 +28,7 @@ export function referenceFrames(input: Project, manifest: Manifest, reduced: boo
     const element = project.elements.find((e) => e.id === name)!;
     return { name, width: element.frame.width, height: element.frame.height };
   });
-  const duration = Math.max(...tracks.map((t) => t.keyframes.at(-1)!.t));
+  const duration = projectDuration(project);
   const times = new Set([0, duration / 4, duration / 2, (3 * duration) / 4, duration]);
   for (const track of tracks) {
     for (const [i, key] of track.keyframes.entries()) {
@@ -42,6 +51,19 @@ export function referenceFrames(input: Project, manifest: Manifest, reduced: boo
       }
     }
   }
+  for (const t of project.timelines) {
+    if (!t.playback || t.playback.plays === 1) continue;
+    const d = passDuration(t);
+    const samples = [...times].filter((x) => x <= d);
+    for (const local of [0, d, ...samples, ...t.markers.map((m) => m.t)]) {
+      for (const at of markerTimes(local, d, t.playback)) {
+        times.add(at);
+        if (times.size > 96) throw Error("Inspection supports at most 96 sample times.");
+        if (local === 0 || local === d)
+          for (const x of [at - 1, at + 1]) if (x >= 0 && x <= duration) times.add(x);
+      }
+    }
+  }
   if (
     !tracks.length ||
     times.size > 96 ||
@@ -51,20 +73,29 @@ export function referenceFrames(input: Project, manifest: Manifest, reduced: boo
     throw Error("Inspection supports 8 slots up to 2048 × 1024 and 96 sample times.");
   const frames: ReferenceFrame[] = [...times]
     .sort((a, b) => a - b)
-    .map((time) => ({
-      time,
-      values: tracks.map((track) => ({
-        slot: track.target,
-        property: track.property as Measurement["property"],
-        expected: Number(sampleTrack(track, reduced ? duration : time)),
-        // Same tolerances as engines/src/parity-fixtures.ts.
-        tolerance: track.property === "opacity" ? 0.01 : 0.5,
-      })),
-    }));
+    .map((time) => {
+      const values = sampleProject(project, reduced ? duration : time);
+      return {
+        time,
+        values: tracks.map((track) => ({
+          slot: track.target,
+          property: track.property as Measurement["property"],
+          expected: Number(values.get(track.target)?.[track.property]),
+          // Same tolerances as engines/src/parity-fixtures.ts.
+          tolerance: track.property === "opacity" ? 0.01 : 0.5,
+        })),
+      };
+    });
   return {
     duration,
     wrappers,
     frames,
-    durations: tracks.map((track) => track.keyframes.at(-1)!.t).sort((a, b) => a - b),
+    durations: project.timelines
+      .flatMap((t) =>
+        t.tracks.map((track) =>
+          t.playback && t.playback.plays > 1 ? timelineDuration(t) : track.keyframes.at(-1)!.t,
+        ),
+      )
+      .sort((a, b) => a - b),
   };
 }

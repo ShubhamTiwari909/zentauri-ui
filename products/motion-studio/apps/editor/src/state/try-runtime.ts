@@ -51,12 +51,14 @@ export const tryRuntime = {
   /** Start trying a project (as engines play it): load timelines play, the rest rest at 0. */
   start(project: Project) {
     tryRuntime.stop();
+    const reduced =
+      typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
     clocks = new Map(
       project.timelines.map((timeline) => [
         timeline.id,
         {
-          time: 0,
-          direction: isInteractive(timeline) ? 0 : 1,
+          time: reduced && !isInteractive(timeline) ? timelineDuration(timeline, project) : 0,
+          direction: reduced || isInteractive(timeline) ? 0 : 1,
           duration: timelineDuration(timeline, project),
         } satisfies Clock,
       ]),
@@ -72,6 +74,8 @@ export const tryRuntime = {
   },
   /** Replay the load timelines from the start; interactions keep where they are. */
   replayLoad(project: Project) {
+    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
     for (const timeline of project.timelines) {
       const c = clock(timeline.id);
       if (!c || isInteractive(timeline)) continue;

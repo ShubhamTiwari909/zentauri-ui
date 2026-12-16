@@ -8,7 +8,7 @@ import type { ProjectInput } from "@motion-studio/core";
  * layer following a path.
  */
 export const scrollStory = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Scroll story", width: 1440, height: 900 },
   elements: [
     {

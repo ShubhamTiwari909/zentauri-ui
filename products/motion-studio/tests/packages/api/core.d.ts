@@ -132,7 +132,7 @@ export declare const isFilterProperty: (property: string) => property is FilterP
 /** translate → rotate → scale, fixed so every engine composes transforms identically. */
 export declare const TRANSFORM_ORDER: readonly ["x", "y", "rotate", "scale"];
 /** Current schema version. Bump only with a migration in migrate.ts. */
-export declare const SCHEMA_VERSION = 7;
+export declare const SCHEMA_VERSION = 8;
 /** v0 accepts hex colours only: #rgb, #rrggbb or #rrggbbaa. Interpolated in sRGB. */
 export declare const ColorSchema: z.ZodString;
 /**
@@ -305,6 +305,14 @@ export declare const TimelineSchema: z.ZodObject<{
     type: z.ZodLiteral<"pin">;
     length: z.ZodDefault<z.ZodNumber>;
   }, z.core.$strict>], "type">;
+  playback: z.ZodOptional<z.ZodObject<{
+    plays: z.ZodDefault<z.ZodNumber>;
+    direction: z.ZodDefault<z.ZodEnum<{
+      normal: "normal";
+      alternate: "alternate";
+    }>>;
+    gapMs: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
   tracks: z.ZodArray<z.ZodObject<{
     id: z.ZodString;
     target: z.ZodString;
@@ -1157,7 +1165,7 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   hidden: z.ZodOptional<z.ZodLiteral<true>>;
 }, z.core.$strict>], "type">;
 export declare const ProjectSchema: z.ZodObject<{
-  schemaVersion: z.ZodLiteral<7>;
+  schemaVersion: z.ZodLiteral<8>;
   project: z.ZodObject<{
     name: z.ZodString;
     width: z.ZodNumber;
@@ -1984,6 +1992,14 @@ export declare const ProjectSchema: z.ZodObject<{
       type: z.ZodLiteral<"pin">;
       length: z.ZodDefault<z.ZodNumber>;
     }, z.core.$strict>], "type">;
+    playback: z.ZodOptional<z.ZodObject<{
+      plays: z.ZodDefault<z.ZodNumber>;
+      direction: z.ZodDefault<z.ZodEnum<{
+        normal: "normal";
+        alternate: "alternate";
+      }>>;
+      gapMs: z.ZodDefault<z.ZodNumber>;
+    }, z.core.$strict>>;
     tracks: z.ZodArray<z.ZodObject<{
       id: z.ZodString;
       target: z.ZodString;
@@ -2162,6 +2178,7 @@ export declare const isInteractive: (timeline: Timeline) => boolean;
  * The last key across a timeline's tracks, in ms, stagger delays included when the project is
  * given. An empty timeline lasts 0 ms.
  */
+export declare function passDuration(timeline: Timeline, project?: Project): number;
 export declare function timelineDuration(timeline: Timeline, project?: Project): number;
 /** Load timelines start together on load, so the page's animation lasts as long as the longest. */
 export declare function projectDuration(project: Project): number;
@@ -2445,6 +2462,27 @@ export declare function withoutHidden(input: Project): {
   leftOut: LeftOut;
 };
 export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  op: z.ZodLiteral<"setPlayback">;
+  timelineId: z.ZodString;
+  playback: z.ZodNullable<z.ZodObject<{
+    plays: z.ZodDefault<z.ZodNumber>;
+    direction: z.ZodDefault<z.ZodEnum<{
+      normal: "normal";
+      alternate: "alternate";
+    }>>;
+    gapMs: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
+}, z.core.$strict>, z.ZodObject<{
+  op: z.ZodLiteral<"alignMarker">;
+  timelineId: z.ZodString;
+  trackIds: z.ZodArray<z.ZodString>;
+  markerId: z.ZodString;
+  edge: z.ZodEnum<{
+    start: "start";
+    end: "end";
+  }>;
+  offsetMs: z.ZodNumber;
+}, z.core.$strict>, z.ZodObject<{
   op: z.ZodLiteral<"scaleTime">;
   timelineId: z.ZodString;
   factor: z.ZodNumber;
@@ -2734,7 +2772,7 @@ export declare function resolveParameters(recipe: Recipe, input: RecipeInput): {
   durationMs: number;
   eachMs?: number | undefined;
   distancePx?: number | undefined;
-  ease?: [number, number, number, number] | "linear" | "easeIn" | "easeOut" | "easeInOut" | {
+  ease?: "linear" | [number, number, number, number] | "easeIn" | "easeOut" | "easeInOut" | {
     type: "spring";
     stiffness: number;
     damping: number;
@@ -2755,4 +2793,21 @@ type Expansion = {
 export declare function expandRecipe(source: Project, definition: Recipe, input: RecipeInput): Expansion;
 /** Capture one layer's load animation, keeping the delay between properties. */
 export declare function extractRecipe(project: Project, target: string, name: string, slot: string): Recipe;
+export declare const PlaybackSchema: z.ZodObject<{
+  plays: z.ZodDefault<z.ZodNumber>;
+  direction: z.ZodDefault<z.ZodEnum<{
+    normal: "normal";
+    alternate: "alternate";
+  }>>;
+  gapMs: z.ZodDefault<z.ZodNumber>;
+}, z.core.$strict>;
+export type Playback = z.infer<typeof PlaybackSchema>;
+export declare function sequenceDuration(d: number, p?: Playback): number;
+export declare function playbackPosition(elapsed: number, d: number, p: Playback): {
+  pass: number;
+  reverse: boolean;
+  gap: boolean;
+  localMs: number;
+};
+export declare function markerTimes(at: number, d: number, p: Playback): number[];
 export type { AnimatableProperty, AnimationPlayer, CssDeclaration, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };

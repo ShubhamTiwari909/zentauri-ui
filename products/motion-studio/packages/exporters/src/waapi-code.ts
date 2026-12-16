@@ -162,8 +162,14 @@ export function waapiTimelineLines(
 ): string[] {
   const springs = springNames(plan);
   const byTrack = new Map<string, WaapiAnimationPlan[]>();
-  for (const animation of timeline.animations)
-    byTrack.set(animation.track, [...(byTrack.get(animation.track) ?? []), animation]);
+  for (const animation of timeline.animations) {
+    const key =
+      byTrack.has(animation.track) &&
+      byTrack.get(animation.track)![0]!.keyframes !== animation.keyframes
+        ? animation.track + ":" + animation.target
+        : animation.track;
+    byTrack.set(key, [...(byTrack.get(key) ?? []), animation]);
+  }
   const lines: string[] = [];
   for (const animations of byTrack.values()) {
     const first = animations[0]!;

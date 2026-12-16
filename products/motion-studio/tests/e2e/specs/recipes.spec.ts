@@ -105,7 +105,7 @@ test("word reveal exports one reading and shows every word under reduced motion"
 }) => {
   const content = "Hello  👋🏽\nworld";
   const source = ProjectSchema.parse({
-    schemaVersion: 7,
+    schemaVersion: 8,
     project: { name: "Words", width: 600, height: 400 },
     elements: [
       {

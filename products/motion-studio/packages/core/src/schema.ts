@@ -1,3 +1,5 @@
+import { PlaybackSchema, sequenceDuration } from "./timing/clock";
+import { lastDelay } from "./timing/align";
 import { z } from "zod";
 import { pathTemplate } from "./interpolate";
 import { ANIMATABLE_PROPERTIES, PROPERTIES } from "./properties";
@@ -5,7 +7,7 @@ import { FONT_STACK_IDS } from "./render";
 import { staggerChildren } from "./split";
 
 /** Current schema version. Bump only with a migration in migrate.ts. */
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 const id = z
   .string()
@@ -92,7 +94,7 @@ export const TrackSchema = z.strictObject({
 });
 
 /**
- * When a timeline plays. Load timelines play once, together, when the page loads. Hover plays
+ * When a timeline plays. Load timelines start together, when the page loads. Hover plays
  * forward when the pointer enters the target and reverses when it leaves. Click toggles between
  * playing forward and reversing, or restarts on every click (schema v4).
  */
@@ -150,6 +152,7 @@ export const TimelineSchema = z.strictObject({
   id,
   name: z.string().min(1),
   trigger: TriggerSchema,
+  playback: PlaybackSchema.optional(),
   tracks: z.array(TrackSchema),
   markers: z.array(MarkerSchema).default([]),
 });
@@ -384,6 +387,35 @@ export const ProjectSchema = z
     const textSplitBy = new Map<string, string>();
     const timelineIds = new Set<string>();
     doc.timelines.forEach((timeline, ti) => {
+      const p = timeline.playback;
+      if (p) {
+        const problem = (message: string) =>
+          ctx.addIssue({ code: "custom", path: ["timelines", ti, "playback"], message });
+        if (timeline.trigger.type !== "load") problem("Playback applies only to load timelines.");
+        const d = timeline.tracks.reduce(
+          (max, t) => Math.max(max, (t.keyframes.at(-1)?.t ?? 0) + lastDelay(doc as Project, t)),
+          0,
+        );
+        try {
+          sequenceDuration(d, p);
+        } catch {
+          problem("Repeated playback requires a nonzero pass and safe total duration.");
+        }
+        if (
+          p.direction === "alternate" &&
+          p.plays % 2 === 0 &&
+          timeline.tracks.some(
+            (t) =>
+              ["opacity", "scale"].includes(t.property) &&
+              t.keyframes[0]?.v === 0 &&
+              t.keyframes.at(-1)!.v !== 0,
+          )
+        )
+          problem(
+            "This alternate entrance ends hidden. Use an odd play count or a visible initial pose.",
+          );
+      }
+
       if (
         timeline.trigger.type !== "load" &&
         timeline.trigger.type !== "pin" &&

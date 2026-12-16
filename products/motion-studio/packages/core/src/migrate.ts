@@ -6,6 +6,8 @@ import { ProjectSchema, SCHEMA_VERSION, type Project } from "./schema";
  */
 const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => Record<string, unknown>> = {
   /** v1 → v2: timelines gain a markers list (ADR 0005). */
+  /** v7 → v8: omitted playback retains a single normal pass. */
+  7: (doc) => doc,
   /** v6 → v7: locked and hidden layers, and splitting text by line, are additions. */
   6: (doc) => doc,
   /** v5 → v6: text styling, image fit, effects, per-side borders and outlines are additions. */

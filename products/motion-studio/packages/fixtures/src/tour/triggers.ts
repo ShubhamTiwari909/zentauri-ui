@@ -292,7 +292,7 @@ const timelines: TimelineInput[] = [
 ];
 
 export const tourTriggers = {
-  schemaVersion: 7,
+  schemaVersion: 8,
   project: { name: "Tour: Triggers", ...CANVAS },
   elements,
   timelines,

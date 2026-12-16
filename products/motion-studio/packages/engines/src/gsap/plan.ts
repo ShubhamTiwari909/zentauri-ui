@@ -163,6 +163,8 @@ function easeNamer() {
  */
 export function planGsapTimeline(input: Project): GsapPlan {
   // Static rotation becomes part of the rotate tracks (schema v3), so GSAP owns every transform.
+  if (input.timelines.some((t) => (t.playback?.plays ?? 1) > 1))
+    throw Error("Finite repeats require Web Animations.");
   const project = resolveForPlayback(input);
   const eases = easeNamer();
   const initial = new Map<string, Record<string, GsapValue>>();

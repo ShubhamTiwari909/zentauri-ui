@@ -82,7 +82,7 @@ A project is one JSON object, saved as a \`${BRAND.projectFileExtension}\` file,
 
 Conventions:
 
-- \`schemaVersion\` is ${SCHEMA_VERSION}. Older files are migrated when they load; newer ones are refused.
+- \`schemaVersion\` is ${SCHEMA_VERSION}. Load timelines may include playback {plays:1..100,direction:"normal"|"alternate",gapMs:0..60000}. Markers use pass time. Use setPlayback or alignMarker in batch edits. Older files are migrated when they load; newer ones are refused.
 - Ids are lowercase kebab-case and start with a letter (\`card\`, \`hero-title-2\`). Element, timeline, track and marker ids are each unique in their list.
 - Times are whole milliseconds from the start of the timeline. Lengths are CSS pixels on the artboard.
 - Colours are hex only: \`#rgb\`, \`#rrggbb\` or \`#rrggbbaa\`.

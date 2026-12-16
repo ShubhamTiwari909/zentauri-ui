@@ -1,4 +1,10 @@
-import { isSpring, withoutHidden, type Project } from "@motion-studio/core";
+import {
+  passDuration,
+  timelineDuration,
+  isSpring,
+  withoutHidden,
+  type Project,
+} from "@motion-studio/core";
 import { checkCompatibility } from "@motion-studio/engines";
 import { allTargets, installPackages, targetFor } from "../targets";
 import { targetId, type ExportOptions } from "../types";
@@ -47,6 +53,20 @@ export function prepareExport(
         : "Review the difference before exporting.",
   }));
   const hostScript = target.framework.runtime !== "module";
+  for (const t of project.timelines)
+    if (
+      t.playback &&
+      t.playback.plays > 1 &&
+      passDuration(t, project) > 0 &&
+      timelineDuration(t, project) > 5000
+    )
+      issues.push({
+        code: "UNSUPPORTED_FEATURE",
+        severity: "error",
+        timelineId: t.id,
+        message: "Repeats over five seconds require accessible pause and replay controls.",
+        suggestion: "Shorten the sequence to five seconds or less.",
+      });
   const requiresScript = hostScript || target.engine.script(project);
   if (constraints.noScript && requiresScript) {
     const interaction = project.timelines.find((t) => t.trigger.type !== "load");

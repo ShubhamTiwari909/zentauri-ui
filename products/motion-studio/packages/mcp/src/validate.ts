@@ -26,7 +26,14 @@ export type ProjectSummary = {
   elements: number;
   /** Length of the load timelines together, in ms. */
   loadDurationMs: number;
-  timelines: { id: string; name: string; trigger: string; tracks: number; durationMs: number }[];
+  timelines: {
+    id: string;
+    name: string;
+    trigger: string;
+    tracks: number;
+    durationMs: number;
+    playback?: Project["timelines"][number]["playback"];
+  }[];
 };
 
 export type Validation =
@@ -111,6 +118,7 @@ export function summarize(project: Project): ProjectSummary {
           : `${timeline.trigger.type} on "${timeline.trigger.target}"`,
       tracks: timeline.tracks.length,
       durationMs: timelineDuration(timeline, project),
+      ...(timeline.playback && { playback: timeline.playback }),
       ...(isInteractive(timeline) && { interactive: true }),
     })),
   };

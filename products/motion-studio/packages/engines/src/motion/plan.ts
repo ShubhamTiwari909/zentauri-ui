@@ -105,6 +105,8 @@ function motionEase(ease: Ease | undefined, segmentMs: number): MotionEase {
  */
 export function planMotionSequence(input: Project): MotionPlan {
   // Static rotation becomes part of the rotate tracks (schema v3), so Motion owns every transform.
+  if (input.timelines.some((t) => (t.playback?.plays ?? 1) > 1))
+    throw Error("Finite repeats require Web Animations.");
   const project = resolveForPlayback(input);
   // A group's layers, or a split text's letters or words (schema v6).
   const childrenOf = (id: string) => staggerChildren(project, id);

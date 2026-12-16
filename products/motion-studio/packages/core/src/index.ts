@@ -117,3 +117,6 @@ export {
   type OperationIssue,
 } from "./operations";
 export * from "./recipes";
+
+export * from "./timing/clock";
+export { passDuration } from "./sample";

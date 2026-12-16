@@ -1,4 +1,5 @@
 import {
+  ProjectSchema,
   loadProject,
   type LoadResult,
   type Project,
@@ -28,6 +29,7 @@ export type DocumentSource = "file" | "sample" | "new";
 export type DocumentState = {
   fileName: string;
   project: Project | null;
+  timingError: string | null;
   loadError: ProjectLoadError | null;
   past: Change[];
   future: Change[];
@@ -58,6 +60,7 @@ export type DocumentState = {
 export function createDocumentStore(fileName: string, load: LoadResult) {
   return createStore<DocumentState>()((set, get) => ({
     fileName,
+    timingError: null,
     project: load.ok ? load.project : null,
     loadError: load.ok ? null : load.error,
     past: [],
@@ -71,6 +74,14 @@ export function createDocumentStore(fileName: string, load: LoadResult) {
       if (!project) return;
       const [next, patches, inverse] = produceWithPatches(project, recipe);
       if (patches.length === 0) return;
+      // Ordinary timeline edits can invalidate a repeat, e.g. by deleting the last key.
+      if (next.timelines.some((t) => t.playback)) {
+        const parsed = ProjectSchema.safeParse(next);
+        if (!parsed.success) {
+          set({ timingError: parsed.error.issues[0]!.message });
+          return;
+        }
+      }
 
       const last = past.at(-1);
       const coalesceKey = options?.coalesceKey;
@@ -81,7 +92,13 @@ export function createDocumentStore(fileName: string, load: LoadResult) {
           patches: [...last.patches, ...patches],
           inverse: [...inverse, ...last.inverse],
         };
-        set({ project: next, past: [...past.slice(0, -1), merged], future: [], dirty: true });
+        set({
+          timingError: null,
+          project: next,
+          past: [...past.slice(0, -1), merged],
+          future: [],
+          dirty: true,
+        });
         return;
       }
 
@@ -92,6 +109,7 @@ export function createDocumentStore(fileName: string, load: LoadResult) {
         ...(coalesceKey !== undefined && { coalesceKey }),
       };
       set({
+        timingError: null,
         project: next,
         past: [...past, entry].slice(-HISTORY_LIMIT),
         future: [],
@@ -104,6 +122,7 @@ export function createDocumentStore(fileName: string, load: LoadResult) {
       const last = past.at(-1);
       if (!project || !last) return;
       set({
+        timingError: null,
         project: applyPatches(project, last.inverse),
         past: past.slice(0, -1),
         future: [last, ...future],
@@ -116,6 +135,7 @@ export function createDocumentStore(fileName: string, load: LoadResult) {
       const next = future[0];
       if (!project || !next) return;
       set({
+        timingError: null,
         project: applyPatches(project, next.patches),
         past: [...past, next],
         future: future.slice(1),
@@ -126,6 +146,7 @@ export function createDocumentStore(fileName: string, load: LoadResult) {
     open(nextFileName, nextLoad, source = "file") {
       set({
         fileName: nextFileName,
+        timingError: null,
         project: nextLoad.ok ? nextLoad.project : null,
         loadError: nextLoad.ok ? null : nextLoad.error,
         past: [],

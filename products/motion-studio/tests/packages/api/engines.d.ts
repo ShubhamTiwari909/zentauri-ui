@@ -4,6 +4,7 @@ import { AnimationSequence } from "motion";
 /** How an engine handles a feature: as written, by an approximation, or not at all. */
 type Support = "native" | "approximated" | "none";
 type EngineCapabilities = {
+  repeat?: Support;
   keyframes: Support;
   cubicBezier: Support;
   colors: Support;
@@ -39,6 +40,8 @@ type CompatibilityIssue = {
 };
 /** Report the first responsible location for each unsupported feature. */
 export declare function checkCompatibility(project: Project, engine: EngineInfo): CompatibilityIssue[];
+/** Check limits before allocating any repeated child animations. */
+export declare function repeatIssue(project: Project, engine: EngineInfo["id"]): CompatibilityIssue | undefined;
 /** Schema property → GSAP property. GSAP composes translate → rotate → scale, matching ADR 0001. */
 export declare const GSAP_PROPERTY: Record<AnimatableProperty, string>;
 type GsapValue = number | string;

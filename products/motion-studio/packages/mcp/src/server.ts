@@ -289,7 +289,7 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "Preview or commit an atomic animation edit",
       description:
-        "Use get_project with includeRevision first. Preview scaleTime (optional keys, markers and stagger policy), setEase (including springs), setTransform, setTrigger or applyRecipe (discover with list_samples kind recipe). Supply target for export diagnostics. Commit the same operations and baseRevision using a fresh requestId, dryRun false and candidateDigest. Retry with the same commit requestId. Does not save a file.",
+        "Use get_project with includeRevision first. Preview scaleTime (optional keys, markers and stagger policy), setEase (including springs), setTransform, setTrigger, setPlayback (load timeline, playback or null), alignMarker (trackIds, markerId, edge and offsetMs) or applyRecipe (discover with list_samples kind recipe). Supply target for export diagnostics. Commit the same operations and baseRevision using a fresh requestId, dryRun false and candidateDigest. Retry with the same commit requestId. Does not save a file.",
       inputSchema: batchSchema,
       annotations: edit,
     },
