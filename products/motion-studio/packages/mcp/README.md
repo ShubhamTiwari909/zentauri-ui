@@ -64,6 +64,24 @@ For STALE_REVISION or DIGEST_MISMATCH, read the current revision and review a ne
 
 To bound ruler and path sampling work, retiming cannot extend a key or marker past one hour. Existing later times can be kept or shortened. With `includeRevision: true`, a successful save reports the revision written and whether it is still current. If another save to the same path is already running, wait for it to finish and compare revisions before retrying.
 
+## Preview an effect
+
+Use `apply_operations` with the current revision and this entry in `operations`.
+
+```json
+{
+  "op": "applyEffect",
+  "timelineId": "intro",
+  "target": "product",
+  "effect": "circleReveal",
+  "durationMs": 800,
+  "centerPct": [50, 50],
+  "ease": "linear"
+}
+```
+
+For a 400 × 300 product this creates a `maskRadius` track from 0 to 250 px. Supply `radiusPx` as a pair to override it. Preview first, inspect export diagnostics, then commit the reviewed digest with a fresh request ID. Use `get_reference` with topic `properties` for the preset list and `json-schema` for structured endpoints. Sequence strokeDraw on multiple paths with increasing `startMs` values. Only standalone delivery supports these channels.
+
 ## Discover and apply recipes
 
 Call `list_samples` without arguments to get the original samples and tours. Supply `query` to search across sample, tour, preset and recipe summaries or narrow by `kind`. An exact ID ranks first, then an exact label and tag. Searching recipes for `reveal` returns card reveal before word reveal. Presets describe existing editor actions. Only recipes are accepted by `applyRecipe`. Pointer following is unsupported.

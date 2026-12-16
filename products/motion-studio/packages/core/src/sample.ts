@@ -1,3 +1,4 @@
+import { clampEffect, isEffect } from "./effects";
 import { sequenceDuration, playbackPosition } from "./timing/clock";
 import { resolveEase } from "./easing";
 import { lerp, mixColor, mixPath } from "./interpolate";
@@ -30,7 +31,10 @@ export function sampleTrack(track: Track, t: number): PropertyValue {
   const span = to.t - from.t;
   const progress = resolveEase(from.ease, span)((t - from.t) / span);
 
-  if (typeof from.v === "number" && typeof to.v === "number") return lerp(from.v, to.v, progress);
+  if (typeof from.v === "number" && typeof to.v === "number") {
+    const v = lerp(from.v, to.v, progress);
+    return isEffect(track.property) ? clampEffect(track.property, v) : v;
+  }
   if (typeof from.v === "string" && typeof to.v === "string")
     return PROPERTIES[track.property].kind === "path"
       ? mixPath(from.v, to.v, progress)

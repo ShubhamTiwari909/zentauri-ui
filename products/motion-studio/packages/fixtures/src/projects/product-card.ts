@@ -20,7 +20,7 @@ const PHOTO = `data:image/svg+xml,${encodeURIComponent(
  * price is struck through (schema v6).
  */
 export const productCard = {
-  schemaVersion: 8,
+  schemaVersion: 9,
   project: { name: "Product card", width: 1440, height: 900 },
   elements: [
     {

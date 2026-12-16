@@ -13,7 +13,7 @@ const bounce = (id: string, start: number) => ({
 });
 
 export const loadingDots = {
-  schemaVersion: 8,
+  schemaVersion: 9,
   project: { name: "Loading dots", width: 1440, height: 900 },
   elements: [
     {

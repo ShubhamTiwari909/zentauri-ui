@@ -155,7 +155,7 @@ const tracks: TrackInput[] = [
 ];
 
 export const tourStagger = {
-  schemaVersion: 8,
+  schemaVersion: 9,
   project: { name: "Tour: Stagger", ...CANVAS },
   elements,
   timelines: [

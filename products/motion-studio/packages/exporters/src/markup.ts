@@ -143,7 +143,12 @@ function element(
       // A morphing path starts at its first key, so engines that can't set d before their first
       // frame (Motion) don't flash the original outline.
       const rest = restShape(project, el.id);
-      const attributes = pathAttributes(rest ? { ...el, d: rest } : el).map(([name, value]) =>
+      const attributes = pathAttributes(
+        rest ? { ...el, d: rest } : el,
+        project.timelines.some((t) =>
+          t.tracks.some((k) => k.target === el.id && k.property === "strokeWidth"),
+        ),
+      ).map(([name, value]) =>
         html
           ? `${name}="${attribute(flavour, value)}"`
           : `${name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())}=${jsxAttribute(value)}`,

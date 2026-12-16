@@ -1,103 +1,72 @@
 import { z } from "zod";
-/**
- * Product identity in one place. "Motion Studio" is a working name until the
- * name and trademark check is done, so nothing else should hard-code it.
- */
-export declare const BRAND: {
-  readonly name: "Motion Studio";
-  readonly projectFileExtension: ".motionstudio.json";
-};
-/**
- * The closed list of animatable properties in schema v0 (ADR 0001).
- * Units are fixed per property in v0, so tracks carry no unit field.
- * Transforms always compose in TRANSFORM_ORDER, whatever order tracks appear in.
- */
-export declare const PROPERTIES: {
-  readonly opacity: {
-    readonly kind: "number";
-    readonly unit: "none";
-    readonly min: 0;
-    readonly max: 1;
-    readonly default: 1;
-  };
-  readonly x: {
-    readonly kind: "number";
-    readonly unit: "px";
-    readonly default: 0;
-  };
-  readonly y: {
-    readonly kind: "number";
-    readonly unit: "px";
-    readonly default: 0;
-  };
-  readonly scale: {
-    readonly kind: "number";
-    readonly unit: "none";
-    readonly min: 0;
-    readonly default: 1;
-  };
-  readonly rotate: {
-    readonly kind: "number";
-    readonly unit: "deg";
-    readonly default: 0;
-  };
-  readonly backgroundColor: {
-    readonly kind: "color";
-    readonly default: "#00000000";
-  };
-  /** How much of a path's stroke is drawn, 0 to 1 (schema v5). Paths only. */
-  readonly draw: {
-    readonly kind: "number";
-    readonly unit: "none";
-    readonly min: 0;
-    readonly max: 1;
-    readonly default: 1;
-  };
-  /**
-   * A path's outline, as SVG path data (schema v5): keys morph number by number, so every key of
-   * a track shares one template (the same commands and point count). Paths only.
-   */
-  readonly shape: {
-    readonly kind: "path";
-    readonly default: "";
-  };
-  /**
-   * Filters (schema v6), for any layer. Each animates its own CSS variable, which the layer's
-   * filter reads (FILTER_VARS), so the four can play on independent keys.
-   */
-  readonly blur: {
+/** Layers are clipped in their border box before ancestor transforms and canvas zoom. */
+export declare function coverRadius(width: number, height: number, [x, y]?: readonly [number, number]): number;
+export declare function circleAt(radius: number, center?: readonly [number, number]): string;
+export declare const EFFECT_PROPERTIES: {
+  readonly maskRadius: {
     readonly kind: "number";
     readonly unit: "px";
     readonly min: 0;
+    readonly max: 100000;
+    readonly default: 0;
+  };
+  readonly maskX: {
+    readonly kind: "number";
+    readonly unit: "%";
+    readonly min: 0;
+    readonly max: 100;
+    readonly default: 50;
+  };
+  readonly maskY: {
+    readonly kind: "number";
+    readonly unit: "%";
+    readonly min: 0;
+    readonly max: 100;
+    readonly default: 50;
+  };
+  readonly wipe: {
+    readonly default: 0;
+    readonly kind: "number";
+    readonly unit: "%";
+    readonly min: 0;
+    readonly max: 100;
+  };
+  readonly borderRadius: {
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly min: 0;
+    readonly max: 100000;
+    readonly default: 0;
+  };
+  readonly strokeWidth: {
     readonly max: 200;
-    readonly default: 0;
+    readonly default: 4;
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly min: 0;
   };
-  readonly brightness: {
+  readonly contrast: {
+    readonly max: 3;
+    readonly default: 1;
     readonly kind: "number";
     readonly unit: "none";
     readonly min: 0;
-    readonly max: 3;
-    readonly default: 1;
   };
-  readonly saturate: {
-    readonly kind: "number";
-    readonly unit: "none";
-    readonly min: 0;
-    readonly max: 3;
-    readonly default: 1;
-  };
-  readonly grayscale: {
+  readonly polygonMix: {
     readonly kind: "number";
     readonly unit: "none";
     readonly min: 0;
     readonly max: 1;
     readonly default: 0;
   };
-  /**
-   * Progress along a path layer (schema v6), 0 at its start to 1 at its end; the track names the
-   * path. It plays as X and Y (and Rotate when the layer turns with the path): see path-follow.
-   */
-  readonly along: {
+  readonly gradientMix: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 0;
+  };
+  readonly shadowMix: {
     readonly kind: "number";
     readonly unit: "none";
     readonly min: 0;
@@ -105,34 +74,155 @@ export declare const PROPERTIES: {
     readonly default: 0;
   };
 };
-type PropertySpec = {
+export type EffectProperty = keyof typeof EFFECT_PROPERTIES;
+export declare const EFFECT_VARS: {
+  readonly maskRadius: "--ms-radius";
+  readonly maskX: "--ms-center-x";
+  readonly maskY: "--ms-center-y";
+  readonly wipe: "--ms-wipe";
+  readonly borderRadius: "--ms-corner";
+  readonly strokeWidth: "--ms-stroke-width";
+  readonly contrast: "--ms-contrast";
+  readonly polygonMix: "--ms-polygon";
+  readonly gradientMix: "--ms-gradient";
+  readonly shadowMix: "--ms-shadow";
+};
+export declare const EFFECT_LABELS: {
+  maskRadius: string;
+  maskX: string;
+  maskY: string;
+  wipe: string;
+  borderRadius: string;
+  contrast: string;
+  strokeWidth: string;
+  polygonMix: string;
+  gradientMix: string;
+  shadowMix: string;
+};
+export declare function effectDescriptor(property: EffectProperty): {
+  label: string;
+  variable: "--ms-radius" | "--ms-center-x" | "--ms-center-y" | "--ms-wipe" | "--ms-corner" | "--ms-stroke-width" | "--ms-contrast" | "--ms-polygon" | "--ms-gradient" | "--ms-shadow";
+  interpolation: "clamped";
+  layout: boolean;
+  owner: string;
+  cost: string;
+  reducedPose: string;
   kind: "number";
-  unit: "px" | "deg" | "none";
-  min?: number;
-  max?: number;
-  default: number;
+  unit: "none";
+  min: 0;
+  max: 1;
+  default: 0;
+  property: "maskRadius" | "maskX" | "maskY" | "wipe" | "borderRadius" | "strokeWidth" | "contrast" | "polygonMix" | "gradientMix" | "shadowMix";
 } | {
-  kind: "color";
-  default: string;
+  label: string;
+  variable: "--ms-radius" | "--ms-center-x" | "--ms-center-y" | "--ms-wipe" | "--ms-corner" | "--ms-stroke-width" | "--ms-contrast" | "--ms-polygon" | "--ms-gradient" | "--ms-shadow";
+  interpolation: "clamped";
+  layout: boolean;
+  owner: string;
+  cost: string;
+  reducedPose: string;
+  kind: "number";
+  unit: "%";
+  min: 0;
+  max: 100;
+  default: 50;
+  property: "maskRadius" | "maskX" | "maskY" | "wipe" | "borderRadius" | "strokeWidth" | "contrast" | "polygonMix" | "gradientMix" | "shadowMix";
 } | {
-  kind: "path";
-  default: string;
+  label: string;
+  variable: "--ms-radius" | "--ms-center-x" | "--ms-center-y" | "--ms-wipe" | "--ms-corner" | "--ms-stroke-width" | "--ms-contrast" | "--ms-polygon" | "--ms-gradient" | "--ms-shadow";
+  interpolation: "clamped";
+  layout: boolean;
+  owner: string;
+  cost: string;
+  reducedPose: string;
+  kind: "number";
+  unit: "px";
+  min: 0;
+  max: 100000;
+  default: 0;
+  property: "maskRadius" | "maskX" | "maskY" | "wipe" | "borderRadius" | "strokeWidth" | "contrast" | "polygonMix" | "gradientMix" | "shadowMix";
+} | {
+  label: string;
+  variable: "--ms-radius" | "--ms-center-x" | "--ms-center-y" | "--ms-wipe" | "--ms-corner" | "--ms-stroke-width" | "--ms-contrast" | "--ms-polygon" | "--ms-gradient" | "--ms-shadow";
+  interpolation: "clamped";
+  layout: boolean;
+  owner: string;
+  cost: string;
+  reducedPose: string;
+  default: 0;
+  kind: "number";
+  unit: "%";
+  min: 0;
+  max: 100;
+  property: "maskRadius" | "maskX" | "maskY" | "wipe" | "borderRadius" | "strokeWidth" | "contrast" | "polygonMix" | "gradientMix" | "shadowMix";
+} | {
+  label: string;
+  variable: "--ms-radius" | "--ms-center-x" | "--ms-center-y" | "--ms-wipe" | "--ms-corner" | "--ms-stroke-width" | "--ms-contrast" | "--ms-polygon" | "--ms-gradient" | "--ms-shadow";
+  interpolation: "clamped";
+  layout: boolean;
+  owner: string;
+  cost: string;
+  reducedPose: string;
+  max: 200;
+  default: 4;
+  kind: "number";
+  unit: "px";
+  min: 0;
+  property: "maskRadius" | "maskX" | "maskY" | "wipe" | "borderRadius" | "strokeWidth" | "contrast" | "polygonMix" | "gradientMix" | "shadowMix";
+} | {
+  label: string;
+  variable: "--ms-radius" | "--ms-center-x" | "--ms-center-y" | "--ms-wipe" | "--ms-corner" | "--ms-stroke-width" | "--ms-contrast" | "--ms-polygon" | "--ms-gradient" | "--ms-shadow";
+  interpolation: "clamped";
+  layout: boolean;
+  owner: string;
+  cost: string;
+  reducedPose: string;
+  max: 3;
+  default: 1;
+  kind: "number";
+  unit: "none";
+  min: 0;
+  property: "maskRadius" | "maskX" | "maskY" | "wipe" | "borderRadius" | "strokeWidth" | "contrast" | "polygonMix" | "gradientMix" | "shadowMix";
 };
-type AnimatableProperty = keyof typeof PROPERTIES;
-export declare const ANIMATABLE_PROPERTIES: [AnimatableProperty, ...AnimatableProperty[]];
-/** The animatable filters, and the CSS variable each one plays through. */
-export declare const FILTER_VARS: {
-  readonly blur: "--ms-blur";
-  readonly brightness: "--ms-brightness";
-  readonly saturate: "--ms-saturate";
-  readonly grayscale: "--ms-grayscale";
-};
-type FilterProperty = keyof typeof FILTER_VARS;
-export declare const isFilterProperty: (property: string) => property is FilterProperty;
-/** translate → rotate → scale, fixed so every engine composes transforms identically. */
-export declare const TRANSFORM_ORDER: readonly ["x", "y", "rotate", "scale"];
+export declare const isEffect: (key: string) => key is EffectProperty;
+export declare function clampEffect(key: EffectProperty, value: number): number;
+export declare const EffectStyleSchema: z.ZodObject<{
+  polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+  gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+    angle: z.ZodNumber;
+    stops: z.ZodArray<z.ZodObject<{
+      at: z.ZodNumber;
+      color: z.ZodString;
+    }, z.core.$strict>>;
+  }, z.core.$strict>, z.ZodObject<{
+    angle: z.ZodNumber;
+    stops: z.ZodArray<z.ZodObject<{
+      at: z.ZodNumber;
+      color: z.ZodString;
+    }, z.core.$strict>>;
+  }, z.core.$strict>], null>>;
+  shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    blur: z.ZodNumber;
+    spread: z.ZodNumber;
+    color: z.ZodString;
+  }, z.core.$strict>, z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    blur: z.ZodNumber;
+    spread: z.ZodNumber;
+    color: z.ZodString;
+  }, z.core.$strict>], null>>;
+  gradientText: z.ZodOptional<z.ZodBoolean>;
+}, z.core.$strict>;
+type Data = z.infer<typeof EffectStyleSchema>;
+export declare function supportsEffect(kind: string, key: EffectProperty, data?: Data): boolean;
+export declare const clipOwner: (key: string) => "circle" | "wipe" | "polygonMix" | null;
+export declare function effectNumber(key: EffectProperty): string;
+export declare function effectCss(active: ReadonlySet<string>, data?: Data): [string, string][];
 /** Current schema version. Bump only with a migration in migrate.ts. */
-export declare const SCHEMA_VERSION = 8;
+export declare const SCHEMA_VERSION = 9;
 /** v0 accepts hex colours only: #rgb, #rrggbb or #rrggbbaa. Interpolated in sRGB. */
 export declare const ColorSchema: z.ZodString;
 /**
@@ -197,18 +287,28 @@ export declare const TrackSchema: z.ZodObject<{
   id: z.ZodString;
   target: z.ZodString;
   property: z.ZodEnum<{
-    opacity: "opacity";
     x: "x";
     y: "y";
-    scale: "scale";
-    rotate: "rotate";
-    backgroundColor: "backgroundColor";
-    draw: "draw";
-    shape: "shape";
+    maskRadius: "maskRadius";
+    maskX: "maskX";
+    maskY: "maskY";
+    wipe: "wipe";
+    borderRadius: "borderRadius";
+    strokeWidth: "strokeWidth";
+    contrast: "contrast";
+    polygonMix: "polygonMix";
+    gradientMix: "gradientMix";
+    shadowMix: "shadowMix";
     blur: "blur";
+    backgroundColor: "backgroundColor";
+    opacity: "opacity";
     brightness: "brightness";
     saturate: "saturate";
     grayscale: "grayscale";
+    scale: "scale";
+    rotate: "rotate";
+    draw: "draw";
+    shape: "shape";
     along: "along";
   }>;
   keyframes: z.ZodArray<z.ZodObject<{
@@ -317,18 +417,28 @@ export declare const TimelineSchema: z.ZodObject<{
     id: z.ZodString;
     target: z.ZodString;
     property: z.ZodEnum<{
-      opacity: "opacity";
       x: "x";
       y: "y";
-      scale: "scale";
-      rotate: "rotate";
-      backgroundColor: "backgroundColor";
-      draw: "draw";
-      shape: "shape";
+      maskRadius: "maskRadius";
+      maskX: "maskX";
+      maskY: "maskY";
+      wipe: "wipe";
+      borderRadius: "borderRadius";
+      strokeWidth: "strokeWidth";
+      contrast: "contrast";
+      polygonMix: "polygonMix";
+      gradientMix: "gradientMix";
+      shadowMix: "shadowMix";
       blur: "blur";
+      backgroundColor: "backgroundColor";
+      opacity: "opacity";
       brightness: "brightness";
       saturate: "saturate";
       grayscale: "grayscale";
+      scale: "scale";
+      rotate: "rotate";
+      draw: "draw";
+      shape: "shape";
       along: "along";
     }>;
     keyframes: z.ZodArray<z.ZodObject<{
@@ -385,6 +495,36 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     rotation: z.ZodOptional<z.ZodNumber>;
   }, z.core.$strict>;
   style: z.ZodDefault<z.ZodObject<{
+    effects: z.ZodOptional<z.ZodObject<{
+      polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+      gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>, z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>], null>>;
+      shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>, z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>], null>>;
+      gradientText: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>;
     backgroundColor: z.ZodOptional<z.ZodString>;
     color: z.ZodOptional<z.ZodString>;
     borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -516,6 +656,36 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     rotation: z.ZodOptional<z.ZodNumber>;
   }, z.core.$strict>;
   style: z.ZodDefault<z.ZodObject<{
+    effects: z.ZodOptional<z.ZodObject<{
+      polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+      gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>, z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>], null>>;
+      shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>, z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>], null>>;
+      gradientText: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>;
     backgroundColor: z.ZodOptional<z.ZodString>;
     color: z.ZodOptional<z.ZodString>;
     borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -647,6 +817,36 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     rotation: z.ZodOptional<z.ZodNumber>;
   }, z.core.$strict>;
   style: z.ZodDefault<z.ZodObject<{
+    effects: z.ZodOptional<z.ZodObject<{
+      polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+      gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>, z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>], null>>;
+      shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>, z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>], null>>;
+      gradientText: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>;
     backgroundColor: z.ZodOptional<z.ZodString>;
     color: z.ZodOptional<z.ZodString>;
     borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -778,6 +978,36 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     rotation: z.ZodOptional<z.ZodNumber>;
   }, z.core.$strict>;
   style: z.ZodDefault<z.ZodObject<{
+    effects: z.ZodOptional<z.ZodObject<{
+      polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+      gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>, z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>], null>>;
+      shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>, z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>], null>>;
+      gradientText: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>;
     backgroundColor: z.ZodOptional<z.ZodString>;
     color: z.ZodOptional<z.ZodString>;
     borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -911,6 +1141,36 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     rotation: z.ZodOptional<z.ZodNumber>;
   }, z.core.$strict>;
   style: z.ZodDefault<z.ZodObject<{
+    effects: z.ZodOptional<z.ZodObject<{
+      polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+      gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>, z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>], null>>;
+      shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>, z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>], null>>;
+      gradientText: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>;
     backgroundColor: z.ZodOptional<z.ZodString>;
     color: z.ZodOptional<z.ZodString>;
     borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -1044,6 +1304,36 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     rotation: z.ZodOptional<z.ZodNumber>;
   }, z.core.$strict>;
   style: z.ZodDefault<z.ZodObject<{
+    effects: z.ZodOptional<z.ZodObject<{
+      polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+      gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>, z.ZodObject<{
+        angle: z.ZodNumber;
+        stops: z.ZodArray<z.ZodObject<{
+          at: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>>;
+      }, z.core.$strict>], null>>;
+      shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>, z.ZodObject<{
+        x: z.ZodNumber;
+        y: z.ZodNumber;
+        blur: z.ZodNumber;
+        spread: z.ZodNumber;
+        color: z.ZodString;
+      }, z.core.$strict>], null>>;
+      gradientText: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strict>>;
     backgroundColor: z.ZodOptional<z.ZodString>;
     color: z.ZodOptional<z.ZodString>;
     borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -1165,7 +1455,7 @@ export declare const ElementSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
   hidden: z.ZodOptional<z.ZodLiteral<true>>;
 }, z.core.$strict>], "type">;
 export declare const ProjectSchema: z.ZodObject<{
-  schemaVersion: z.ZodLiteral<8>;
+  schemaVersion: z.ZodLiteral<9>;
   project: z.ZodObject<{
     name: z.ZodString;
     width: z.ZodNumber;
@@ -1184,6 +1474,36 @@ export declare const ProjectSchema: z.ZodObject<{
       rotation: z.ZodOptional<z.ZodNumber>;
     }, z.core.$strict>;
     style: z.ZodDefault<z.ZodObject<{
+      effects: z.ZodOptional<z.ZodObject<{
+        polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+        gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>, z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>], null>>;
+        shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>, z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>], null>>;
+        gradientText: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>;
       backgroundColor: z.ZodOptional<z.ZodString>;
       color: z.ZodOptional<z.ZodString>;
       borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -1315,6 +1635,36 @@ export declare const ProjectSchema: z.ZodObject<{
       rotation: z.ZodOptional<z.ZodNumber>;
     }, z.core.$strict>;
     style: z.ZodDefault<z.ZodObject<{
+      effects: z.ZodOptional<z.ZodObject<{
+        polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+        gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>, z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>], null>>;
+        shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>, z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>], null>>;
+        gradientText: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>;
       backgroundColor: z.ZodOptional<z.ZodString>;
       color: z.ZodOptional<z.ZodString>;
       borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -1446,6 +1796,36 @@ export declare const ProjectSchema: z.ZodObject<{
       rotation: z.ZodOptional<z.ZodNumber>;
     }, z.core.$strict>;
     style: z.ZodDefault<z.ZodObject<{
+      effects: z.ZodOptional<z.ZodObject<{
+        polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+        gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>, z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>], null>>;
+        shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>, z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>], null>>;
+        gradientText: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>;
       backgroundColor: z.ZodOptional<z.ZodString>;
       color: z.ZodOptional<z.ZodString>;
       borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -1577,6 +1957,36 @@ export declare const ProjectSchema: z.ZodObject<{
       rotation: z.ZodOptional<z.ZodNumber>;
     }, z.core.$strict>;
     style: z.ZodDefault<z.ZodObject<{
+      effects: z.ZodOptional<z.ZodObject<{
+        polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+        gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>, z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>], null>>;
+        shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>, z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>], null>>;
+        gradientText: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>;
       backgroundColor: z.ZodOptional<z.ZodString>;
       color: z.ZodOptional<z.ZodString>;
       borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -1710,6 +2120,36 @@ export declare const ProjectSchema: z.ZodObject<{
       rotation: z.ZodOptional<z.ZodNumber>;
     }, z.core.$strict>;
     style: z.ZodDefault<z.ZodObject<{
+      effects: z.ZodOptional<z.ZodObject<{
+        polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+        gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>, z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>], null>>;
+        shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>, z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>], null>>;
+        gradientText: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>;
       backgroundColor: z.ZodOptional<z.ZodString>;
       color: z.ZodOptional<z.ZodString>;
       borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -1843,6 +2283,36 @@ export declare const ProjectSchema: z.ZodObject<{
       rotation: z.ZodOptional<z.ZodNumber>;
     }, z.core.$strict>;
     style: z.ZodDefault<z.ZodObject<{
+      effects: z.ZodOptional<z.ZodObject<{
+        polygonMix: z.ZodOptional<z.ZodTuple<[z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>, z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>], null>>;
+        gradientMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>, z.ZodObject<{
+          angle: z.ZodNumber;
+          stops: z.ZodArray<z.ZodObject<{
+            at: z.ZodNumber;
+            color: z.ZodString;
+          }, z.core.$strict>>;
+        }, z.core.$strict>], null>>;
+        shadowMix: z.ZodOptional<z.ZodTuple<[z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>, z.ZodObject<{
+          x: z.ZodNumber;
+          y: z.ZodNumber;
+          blur: z.ZodNumber;
+          spread: z.ZodNumber;
+          color: z.ZodString;
+        }, z.core.$strict>], null>>;
+        gradientText: z.ZodOptional<z.ZodBoolean>;
+      }, z.core.$strict>>;
       backgroundColor: z.ZodOptional<z.ZodString>;
       color: z.ZodOptional<z.ZodString>;
       borderRadius: z.ZodOptional<z.ZodUnion<readonly [z.ZodNumber, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>]>>;
@@ -2004,18 +2474,28 @@ export declare const ProjectSchema: z.ZodObject<{
       id: z.ZodString;
       target: z.ZodString;
       property: z.ZodEnum<{
-        opacity: "opacity";
         x: "x";
         y: "y";
-        scale: "scale";
-        rotate: "rotate";
-        backgroundColor: "backgroundColor";
-        draw: "draw";
-        shape: "shape";
+        maskRadius: "maskRadius";
+        maskX: "maskX";
+        maskY: "maskY";
+        wipe: "wipe";
+        borderRadius: "borderRadius";
+        strokeWidth: "strokeWidth";
+        contrast: "contrast";
+        polygonMix: "polygonMix";
+        gradientMix: "gradientMix";
+        shadowMix: "shadowMix";
         blur: "blur";
+        backgroundColor: "backgroundColor";
+        opacity: "opacity";
         brightness: "brightness";
         saturate: "saturate";
         grayscale: "grayscale";
+        scale: "scale";
+        rotate: "rotate";
+        draw: "draw";
+        shape: "shape";
         along: "along";
       }>;
       keyframes: z.ZodArray<z.ZodObject<{
@@ -2071,6 +2551,452 @@ type MotionElement = z.infer<typeof ElementSchema>;
 type Project = z.infer<typeof ProjectSchema>;
 /** Input shape before defaults are applied (e.g. element style may be omitted). */
 type ProjectInput = z.input<typeof ProjectSchema>;
+export declare const SequenceSchema: z.ZodObject<{
+  version: z.ZodLiteral<1>;
+  timelineId: z.ZodString;
+  items: z.ZodArray<z.ZodUnknown>;
+  playback: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+    plays: z.ZodDefault<z.ZodNumber>;
+    direction: z.ZodDefault<z.ZodEnum<{
+      normal: "normal";
+      alternate: "alternate";
+    }>>;
+    gapMs: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>>;
+}, z.core.$strict>;
+type SequenceReport = {
+  timelineId: string;
+  placements: {
+    id: string;
+    name: string;
+    startMs: number;
+    endMs: number;
+  }[];
+  trackIds: string[];
+  sourceMap: {
+    itemId: string;
+    trackId: string;
+    fromMs: number[];
+    toMs: number[];
+  }[];
+  durationMs: number;
+};
+type Failure = {
+  code: string;
+  message: string;
+  path: string;
+  suggestion: string;
+  timelineId?: string;
+  itemId?: string;
+  trackId?: string;
+  cycle?: string[];
+};
+type Result$1 = {
+  ok: true;
+  project: Project;
+  sequence: SequenceReport;
+  warnings: string[];
+} | {
+  ok: false;
+  issues: Failure[];
+};
+/** Bake once. No rules, labels or group metadata enter the project file. */
+export declare function compileSequence(input: Project, spec: unknown): Result$1;
+export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  op: z.ZodLiteral<"applyEffect">;
+  timelineId: z.ZodString;
+  target: z.ZodString;
+  effect: z.ZodEnum<{
+    gradientText: "gradientText";
+    circleReveal: "circleReveal";
+    glassReveal: "glassReveal";
+    imageWipe: "imageWipe";
+    spotlight: "spotlight";
+    strokeDraw: "strokeDraw";
+    liftShadow: "liftShadow";
+    polygonReveal: "polygonReveal";
+  }>;
+  durationMs: z.ZodNumber;
+  startMs: z.ZodDefault<z.ZodNumber>;
+  ease: z.ZodDefault<z.ZodUnion<readonly [z.ZodEnum<{
+    linear: "linear";
+    easeIn: "easeIn";
+    easeOut: "easeOut";
+    easeInOut: "easeInOut";
+  }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+    type: z.ZodLiteral<"spring">;
+    stiffness: z.ZodNumber;
+    damping: z.ZodNumber;
+    mass: z.ZodNumber;
+  }, z.core.$strict>]>>;
+  centerPct: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  radiusPx: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+}, z.core.$strict>, z.ZodObject<{
+  version: z.ZodLiteral<1>;
+  timelineId: z.ZodString;
+  items: z.ZodArray<z.ZodUnknown>;
+  playback: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+    plays: z.ZodDefault<z.ZodNumber>;
+    direction: z.ZodDefault<z.ZodEnum<{
+      normal: "normal";
+      alternate: "alternate";
+    }>>;
+    gapMs: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>>;
+  op: z.ZodLiteral<"composeSequence">;
+}, z.core.$strict>, z.ZodObject<{
+  op: z.ZodLiteral<"setPlayback">;
+  timelineId: z.ZodString;
+  playback: z.ZodNullable<z.ZodObject<{
+    plays: z.ZodDefault<z.ZodNumber>;
+    direction: z.ZodDefault<z.ZodEnum<{
+      normal: "normal";
+      alternate: "alternate";
+    }>>;
+    gapMs: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>>;
+}, z.core.$strict>, z.ZodObject<{
+  op: z.ZodLiteral<"alignMarker">;
+  timelineId: z.ZodString;
+  trackIds: z.ZodArray<z.ZodString>;
+  markerId: z.ZodString;
+  edge: z.ZodEnum<{
+    start: "start";
+    end: "end";
+  }>;
+  offsetMs: z.ZodNumber;
+}, z.core.$strict>, z.ZodObject<{
+  op: z.ZodLiteral<"scaleTime">;
+  timelineId: z.ZodString;
+  factor: z.ZodNumber;
+  keys: z.ZodOptional<z.ZodArray<z.ZodObject<{
+    trackId: z.ZodString;
+    t: z.ZodNumber;
+  }, z.core.$strict>>>;
+  markers: z.ZodOptional<z.ZodEnum<{
+    scale: "scale";
+    keep: "keep";
+  }>>;
+  stagger: z.ZodOptional<z.ZodEnum<{
+    scale: "scale";
+    keep: "keep";
+  }>>;
+}, z.core.$strict>, z.ZodObject<{
+  ease: z.ZodUnion<readonly [z.ZodEnum<{
+    linear: "linear";
+    easeIn: "easeIn";
+    easeOut: "easeOut";
+    easeInOut: "easeInOut";
+  }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+    type: z.ZodLiteral<"spring">;
+    stiffness: z.ZodNumber;
+    damping: z.ZodNumber;
+    mass: z.ZodNumber;
+  }, z.core.$strict>]>;
+  trackId: z.ZodString;
+  atMs: z.ZodNumber;
+  op: z.ZodLiteral<"setEase">;
+}, z.core.$strict>, z.ZodObject<{
+  value: z.ZodNumber;
+  trackId: z.ZodString;
+  atMs: z.ZodNumber;
+  op: z.ZodLiteral<"setTransform">;
+}, z.core.$strict>, z.ZodObject<{
+  op: z.ZodLiteral<"setTrigger">;
+  timelineId: z.ZodString;
+  trigger: z.ZodDiscriminatedUnion<[z.ZodObject<{
+    type: z.ZodLiteral<"load">;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"hover">;
+    target: z.ZodString;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"click">;
+    target: z.ZodString;
+    action: z.ZodDefault<z.ZodEnum<{
+      toggle: "toggle";
+      restart: "restart";
+    }>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"scroll">;
+    target: z.ZodString;
+    start: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    end: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"view">;
+    target: z.ZodString;
+    inset: z.ZodDefault<z.ZodNumber>;
+    once: z.ZodDefault<z.ZodBoolean>;
+  }, z.core.$strict>, z.ZodObject<{
+    type: z.ZodLiteral<"pin">;
+    length: z.ZodDefault<z.ZodNumber>;
+  }, z.core.$strict>], "type">;
+}, z.core.$strict>], "op">;
+type Operation = z.infer<typeof OperationSchema>;
+type OperationChange = {
+  timelineId: string;
+  trackId?: string;
+  path: string;
+  before: unknown;
+  after: unknown;
+};
+type OperationIssue = {
+  itemId?: string;
+  cycle?: string[];
+  code: string;
+  message: string;
+  path: string;
+  suggestion: string;
+  timelineId?: string;
+  trackId?: string;
+};
+type Result = {
+  ok: true;
+  project: Project;
+  changes: OperationChange[];
+  warnings: string[];
+  sequences?: SequenceReport[];
+} | {
+  ok: false;
+  issues: OperationIssue[];
+};
+type OperationHandler = (draft: Project, operation: Readonly<Record<string, unknown>>, changes: OperationChange[]) => OperationIssue | undefined;
+/** Stable JSON for the UTF-8 SHA-256 digest used by clients. Array order is significant. */
+export declare function canonicalJson(value: unknown): string;
+/** Plan on an isolated copy. Extension handlers are trusted local code, never project data. */
+export declare function planOperations(input: Project, operations: readonly unknown[], handlers?: ReadonlyMap<string, OperationHandler>): Result;
+export declare const effectNames: readonly ["circleReveal", "glassReveal", "imageWipe", "spotlight", "gradientText", "strokeDraw", "liftShadow", "polygonReveal"];
+export declare const ApplyEffectSchema: z.ZodObject<{
+  op: z.ZodLiteral<"applyEffect">;
+  timelineId: z.ZodString;
+  target: z.ZodString;
+  effect: z.ZodEnum<{
+    gradientText: "gradientText";
+    circleReveal: "circleReveal";
+    glassReveal: "glassReveal";
+    imageWipe: "imageWipe";
+    spotlight: "spotlight";
+    strokeDraw: "strokeDraw";
+    liftShadow: "liftShadow";
+    polygonReveal: "polygonReveal";
+  }>;
+  durationMs: z.ZodNumber;
+  startMs: z.ZodDefault<z.ZodNumber>;
+  ease: z.ZodDefault<z.ZodUnion<readonly [z.ZodEnum<{
+    linear: "linear";
+    easeIn: "easeIn";
+    easeOut: "easeOut";
+    easeInOut: "easeInOut";
+  }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
+    type: z.ZodLiteral<"spring">;
+    stiffness: z.ZodNumber;
+    damping: z.ZodNumber;
+    mass: z.ZodNumber;
+  }, z.core.$strict>]>>;
+  centerPct: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  radiusPx: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+}, z.core.$strict>;
+/**
+ * Product identity in one place. "Motion Studio" is a working name until the
+ * name and trademark check is done, so nothing else should hard-code it.
+ */
+export declare const BRAND: {
+  readonly name: "Motion Studio";
+  readonly projectFileExtension: ".motionstudio.json";
+};
+/**
+ * The closed list of animatable properties in schema v0 (ADR 0001).
+ * Units are fixed per property in v0, so tracks carry no unit field.
+ * Transforms always compose in TRANSFORM_ORDER, whatever order tracks appear in.
+ */
+export declare const PROPERTIES: {
+  readonly maskRadius: {
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly min: 0;
+    readonly max: 100000;
+    readonly default: 0;
+  };
+  readonly maskX: {
+    readonly kind: "number";
+    readonly unit: "%";
+    readonly min: 0;
+    readonly max: 100;
+    readonly default: 50;
+  };
+  readonly maskY: {
+    readonly kind: "number";
+    readonly unit: "%";
+    readonly min: 0;
+    readonly max: 100;
+    readonly default: 50;
+  };
+  readonly wipe: {
+    readonly default: 0;
+    readonly kind: "number";
+    readonly unit: "%";
+    readonly min: 0;
+    readonly max: 100;
+  };
+  readonly borderRadius: {
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly min: 0;
+    readonly max: 100000;
+    readonly default: 0;
+  };
+  readonly strokeWidth: {
+    readonly max: 200;
+    readonly default: 4;
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly min: 0;
+  };
+  readonly contrast: {
+    readonly max: 3;
+    readonly default: 1;
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+  };
+  readonly polygonMix: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 0;
+  };
+  readonly gradientMix: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 0;
+  };
+  readonly shadowMix: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 0;
+  };
+  readonly opacity: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 1;
+  };
+  readonly x: {
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly default: 0;
+  };
+  readonly y: {
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly default: 0;
+  };
+  readonly scale: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly default: 1;
+  };
+  readonly rotate: {
+    readonly kind: "number";
+    readonly unit: "deg";
+    readonly default: 0;
+  };
+  readonly backgroundColor: {
+    readonly kind: "color";
+    readonly default: "#00000000";
+  };
+  /** How much of a path's stroke is drawn, 0 to 1 (schema v5). Paths only. */
+  readonly draw: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 1;
+  };
+  /**
+   * A path's outline, as SVG path data (schema v5): keys morph number by number, so every key of
+   * a track shares one template (the same commands and point count). Paths only.
+   */
+  readonly shape: {
+    readonly kind: "path";
+    readonly default: "";
+  };
+  /**
+   * Filters (schema v6), for any layer. Each animates its own CSS variable, which the layer's
+   * filter reads (FILTER_VARS), so the four can play on independent keys.
+   */
+  readonly blur: {
+    readonly kind: "number";
+    readonly unit: "px";
+    readonly min: 0;
+    readonly max: 200;
+    readonly default: 0;
+  };
+  readonly brightness: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 3;
+    readonly default: 1;
+  };
+  readonly saturate: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 3;
+    readonly default: 1;
+  };
+  readonly grayscale: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 0;
+  };
+  /**
+   * Progress along a path layer (schema v6), 0 at its start to 1 at its end; the track names the
+   * path. It plays as X and Y (and Rotate when the layer turns with the path): see path-follow.
+   */
+  readonly along: {
+    readonly kind: "number";
+    readonly unit: "none";
+    readonly min: 0;
+    readonly max: 1;
+    readonly default: 0;
+  };
+};
+type PropertySpec = {
+  kind: "number";
+  unit: "%" | "px" | "deg" | "none";
+  min?: number;
+  max?: number;
+  default: number;
+} | {
+  kind: "color";
+  default: string;
+} | {
+  kind: "path";
+  default: string;
+};
+type AnimatableProperty = keyof typeof PROPERTIES;
+export declare const ANIMATABLE_PROPERTIES: [AnimatableProperty, ...AnimatableProperty[]];
+/** The animatable filters, and the CSS variable each one plays through. */
+export declare const FILTER_VARS: {
+  readonly blur: "--ms-blur";
+  readonly brightness: "--ms-brightness";
+  readonly saturate: "--ms-saturate";
+  readonly grayscale: "--ms-grayscale";
+};
+type FilterProperty = keyof typeof FILTER_VARS;
+export declare const isFilterProperty: (property: string) => property is FilterProperty;
+/** translate → rotate → scale, fixed so every engine composes transforms identically. */
+export declare const TRANSFORM_ORDER: readonly ["x", "y", "rotate", "scale"];
 export declare class ProjectLoadError extends Error {
   readonly issues: readonly z.core.$ZodIssue[];
   constructor(message: string, issues?: readonly z.core.$ZodIssue[]);
@@ -2334,7 +3260,7 @@ export declare const camelCss: (property: string) => string;
  */
 export declare function pathAttributes(element: Extract<MotionElement, {
   type: "path";
-}>): [string, string][];
+}>, animatedWidth?: boolean): [string, string][];
 /** The path's revealed length follows the element's --ms-draw (1 when nothing animates it). */
 export declare const PATH_DASH_OFFSET = "calc(1 - var(--ms-draw, 1))";
 /**
@@ -2461,190 +3387,6 @@ export declare function withoutHidden(input: Project): {
   project: Project;
   leftOut: LeftOut;
 };
-export declare const SequenceSchema: z.ZodObject<{
-  version: z.ZodLiteral<1>;
-  timelineId: z.ZodString;
-  items: z.ZodArray<z.ZodUnknown>;
-  playback: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-    plays: z.ZodDefault<z.ZodNumber>;
-    direction: z.ZodDefault<z.ZodEnum<{
-      normal: "normal";
-      alternate: "alternate";
-    }>>;
-    gapMs: z.ZodDefault<z.ZodNumber>;
-  }, z.core.$strict>>>;
-}, z.core.$strict>;
-type SequenceReport = {
-  timelineId: string;
-  placements: {
-    id: string;
-    name: string;
-    startMs: number;
-    endMs: number;
-  }[];
-  trackIds: string[];
-  sourceMap: {
-    itemId: string;
-    trackId: string;
-    fromMs: number[];
-    toMs: number[];
-  }[];
-  durationMs: number;
-};
-type Failure = {
-  code: string;
-  message: string;
-  path: string;
-  suggestion: string;
-  timelineId?: string;
-  itemId?: string;
-  trackId?: string;
-  cycle?: string[];
-};
-type Result$1 = {
-  ok: true;
-  project: Project;
-  sequence: SequenceReport;
-  warnings: string[];
-} | {
-  ok: false;
-  issues: Failure[];
-};
-/** Bake once. No rules, labels or group metadata enter the project file. */
-export declare function compileSequence(input: Project, spec: unknown): Result$1;
-export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
-  version: z.ZodLiteral<1>;
-  timelineId: z.ZodString;
-  items: z.ZodArray<z.ZodUnknown>;
-  playback: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-    plays: z.ZodDefault<z.ZodNumber>;
-    direction: z.ZodDefault<z.ZodEnum<{
-      normal: "normal";
-      alternate: "alternate";
-    }>>;
-    gapMs: z.ZodDefault<z.ZodNumber>;
-  }, z.core.$strict>>>;
-  op: z.ZodLiteral<"composeSequence">;
-}, z.core.$strict>, z.ZodObject<{
-  op: z.ZodLiteral<"setPlayback">;
-  timelineId: z.ZodString;
-  playback: z.ZodNullable<z.ZodObject<{
-    plays: z.ZodDefault<z.ZodNumber>;
-    direction: z.ZodDefault<z.ZodEnum<{
-      normal: "normal";
-      alternate: "alternate";
-    }>>;
-    gapMs: z.ZodDefault<z.ZodNumber>;
-  }, z.core.$strict>>;
-}, z.core.$strict>, z.ZodObject<{
-  op: z.ZodLiteral<"alignMarker">;
-  timelineId: z.ZodString;
-  trackIds: z.ZodArray<z.ZodString>;
-  markerId: z.ZodString;
-  edge: z.ZodEnum<{
-    start: "start";
-    end: "end";
-  }>;
-  offsetMs: z.ZodNumber;
-}, z.core.$strict>, z.ZodObject<{
-  op: z.ZodLiteral<"scaleTime">;
-  timelineId: z.ZodString;
-  factor: z.ZodNumber;
-  keys: z.ZodOptional<z.ZodArray<z.ZodObject<{
-    trackId: z.ZodString;
-    t: z.ZodNumber;
-  }, z.core.$strict>>>;
-  markers: z.ZodOptional<z.ZodEnum<{
-    scale: "scale";
-    keep: "keep";
-  }>>;
-  stagger: z.ZodOptional<z.ZodEnum<{
-    scale: "scale";
-    keep: "keep";
-  }>>;
-}, z.core.$strict>, z.ZodObject<{
-  ease: z.ZodUnion<readonly [z.ZodEnum<{
-    linear: "linear";
-    easeIn: "easeIn";
-    easeOut: "easeOut";
-    easeInOut: "easeInOut";
-  }>, z.ZodTuple<[z.ZodNumber, z.ZodNumber, z.ZodNumber, z.ZodNumber], null>, z.ZodObject<{
-    type: z.ZodLiteral<"spring">;
-    stiffness: z.ZodNumber;
-    damping: z.ZodNumber;
-    mass: z.ZodNumber;
-  }, z.core.$strict>]>;
-  trackId: z.ZodString;
-  atMs: z.ZodNumber;
-  op: z.ZodLiteral<"setEase">;
-}, z.core.$strict>, z.ZodObject<{
-  value: z.ZodNumber;
-  trackId: z.ZodString;
-  atMs: z.ZodNumber;
-  op: z.ZodLiteral<"setTransform">;
-}, z.core.$strict>, z.ZodObject<{
-  op: z.ZodLiteral<"setTrigger">;
-  timelineId: z.ZodString;
-  trigger: z.ZodDiscriminatedUnion<[z.ZodObject<{
-    type: z.ZodLiteral<"load">;
-  }, z.core.$strict>, z.ZodObject<{
-    type: z.ZodLiteral<"hover">;
-    target: z.ZodString;
-  }, z.core.$strict>, z.ZodObject<{
-    type: z.ZodLiteral<"click">;
-    target: z.ZodString;
-    action: z.ZodDefault<z.ZodEnum<{
-      toggle: "toggle";
-      restart: "restart";
-    }>>;
-  }, z.core.$strict>, z.ZodObject<{
-    type: z.ZodLiteral<"scroll">;
-    target: z.ZodString;
-    start: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
-    end: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
-  }, z.core.$strict>, z.ZodObject<{
-    type: z.ZodLiteral<"view">;
-    target: z.ZodString;
-    inset: z.ZodDefault<z.ZodNumber>;
-    once: z.ZodDefault<z.ZodBoolean>;
-  }, z.core.$strict>, z.ZodObject<{
-    type: z.ZodLiteral<"pin">;
-    length: z.ZodDefault<z.ZodNumber>;
-  }, z.core.$strict>], "type">;
-}, z.core.$strict>], "op">;
-type Operation = z.infer<typeof OperationSchema>;
-type OperationChange = {
-  timelineId: string;
-  trackId?: string;
-  path: string;
-  before: unknown;
-  after: unknown;
-};
-type OperationIssue = {
-  itemId?: string;
-  cycle?: string[];
-  code: string;
-  message: string;
-  path: string;
-  suggestion: string;
-  timelineId?: string;
-  trackId?: string;
-};
-type Result = {
-  ok: true;
-  project: Project;
-  changes: OperationChange[];
-  warnings: string[];
-  sequences?: SequenceReport[];
-} | {
-  ok: false;
-  issues: OperationIssue[];
-};
-type OperationHandler = (draft: Project, operation: Readonly<Record<string, unknown>>, changes: OperationChange[]) => OperationIssue | undefined;
-/** Stable JSON for the UTF-8 SHA-256 digest used by clients. Array order is significant. */
-export declare function canonicalJson(value: unknown): string;
-/** Plan on an isolated copy. Extension handlers are trusted local code, never project data. */
-export declare function planOperations(input: Project, operations: readonly unknown[], handlers?: ReadonlyMap<string, OperationHandler>): Result;
 export declare const TokenPackSchema: z.ZodObject<{
   tokens: z.ZodRecord<z.ZodString, z.ZodDiscriminatedUnion<[z.ZodObject<{
     unit: z.ZodLiteral<"ms">;
@@ -2689,11 +3431,11 @@ export declare const RecipeSchema: z.ZodObject<{
     }>;
     kinds: z.ZodArray<z.ZodEnum<{
       path: "path";
-      text: "text";
       rect: "rect";
+      image: "image";
+      text: "text";
       ellipse: "ellipse";
       group: "group";
-      image: "image";
     }>>;
   }, z.core.$strict>], null>;
   trigger: z.ZodEnum<{
@@ -2725,13 +3467,13 @@ export declare const RecipeSchema: z.ZodObject<{
   }, z.core.$strict>;
   tracks: z.ZodArray<z.ZodObject<{
     property: z.ZodEnum<{
-      opacity: "opacity";
       x: "x";
       y: "y";
+      blur: "blur";
+      opacity: "opacity";
       scale: "scale";
       rotate: "rotate";
       draw: "draw";
-      blur: "blur";
     }>;
     keys: z.ZodArray<z.ZodObject<{
       t: z.ZodNumber;

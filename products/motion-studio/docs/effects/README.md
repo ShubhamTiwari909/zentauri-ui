@@ -1,0 +1,35 @@
+# Visual effects in schema v9
+
+Select a 400 × 300 rectangle and expand **Visual effects** in the Animation inspector. Circle reveal starts at 0 px, reaches 125 px at 400 ms and covers the corners at 250 px at 800 ms. Move either center slider to recalculate the farthest corner. Scrub before applying. Undo restores the original document in one step.
+
+| Start                                               | 400 ms                                                | 800 ms                                               |
+| --------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------- |
+| ![Initial gradient and hidden product](waapi-0.png) | ![Half-open circle and softened title](waapi-400.png) | ![Revealed product, title and stroke](waapi-800.png) |
+
+The [fixture](../../packages/fixtures/src/effects/index.ts) moves the center from 40%, 60% to the middle during the first half. The title sharpens while a stroke grows. The polygon clips its own shadow, so use a parent for an external shadow. The [browser test](../../tests/e2e/specs/visual-effects.spec.ts) attaches stage screenshots at 200 ms intervals. These images are documentation only.
+
+## Channel and delivery matrix
+
+| Channels                                                            | Type, rest and ownership                                                                                              | Layout and cost                                               | Chromium verification                                    |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------- |
+| maskRadius, maskX, maskY                                            | Numeric local px and percentages. Center defaults to 50%, radius uses closest side when absent. One circle per layer. | Clip before parent transforms and viewport zoom. Can repaint. | WAAPI and CSS pixels, GSAP and Motion variables          |
+| wipe, polygonMix                                                    | Numeric 0–100% or 0–1 progress between matching polygons. Mutually exclusive with circle.                             | Clip, no reflow                                               | WAAPI and CSS computed clip, GSAP and Motion variables   |
+| borderRadius                                                        | Numeric 0–100000 px on rectangles, images and text. Replaces static corners during playback.                          | Paint                                                         | WAAPI and CSS computed radius, GSAP and Motion variables |
+| contrast                                                            | Numeric 0–3, neutral 1. Follows blur and brightness before saturation and grayscale.                                  | Filter surface                                                | WAAPI and CSS computed filter, GSAP and Motion variables |
+| strokeWidth                                                         | Numeric 0–200 px, default 4 on paths. Draw owns dash progress independently.                                          | SVG paint                                                     | WAAPI and CSS computed width, GSAP and Motion variables  |
+| gradientMix, shadowMix                                              | Numeric 0–1 between two structured endpoints. Overrides static image or outer shadow.                                 | Paint, potentially expensive                                  | WAAPI and CSS computed paint, GSAP and Motion variables  |
+| backgroundColor, draw, scale                                        | Existing hex color, numeric dash progress and uniform scale                                                           | Paint or transform                                            | Existing engine parity suite                             |
+| Independent scale axes, skew, origin, hue rotation                  | Deferred numeric tracks. No second writer for uniform scale.                                                          | Transform or filter                                           | Rejected by schema                                       |
+| Width, height, font size, line height, letter spacing               | Static only pending reflow tests                                                                                      | Layout and text wrapping                                      | Rejected as tracks                                       |
+| Border color, SVG fill, stroke offset                               | Static colors or existing draw. Direct dash manipulation stays disabled.                                              | Paint                                                         | Rejected as tracks                                       |
+| Blend modes, unmatched shapes, radial transitions and shadow stacks | Static blend mode is discrete. Unmatched or unsupported transitions are blocked.                                      | Compositing or paint                                          | No implicit conversion                                   |
+
+New properties work on direct layers. A track holds its first value until its first key. Eases interpolate numbers with clamping at the channel bounds. Structured effects require two matching endpoint records in `style.effects`. Gradients interpolate ordered stops in percentages with premultiplied sRGB colors. Angle changes use literal degrees. Use 350 to 370 to cross zero by 20 degrees. Shadows interpolate one outer shadow. Removing the track restores the static style. Hidden layers are omitted from delivery. Reduced motion lands on the final load pose and rests hover and click at their initial poses.
+
+The engine suite samples all ten channels at 31 times per engine. Standalone export generation covers 96 combinations. Chromium pixel checks run on vanilla CSS and WAAPI, with registered numeric custom properties and modern CSS color mixing. Binding mode keeps its existing allowlist. Repeated effect timelines are blocked. Use a standalone single pass. Older projects migrate on load. Keep the v9 reader if disabling new creation.
+
+## Paint measurement
+
+A local Chromium trace on Apple silicon measured 31 animation frames of twenty 136 × 96 px rectangles, changing a circular clip from 0 to 90 px. The static pass recorded zero paint events after setup. The masked pass recorded 629 paint events totaling 7.878 ms and one layout event. These are cumulative DevTools Paint durations, excluding raster and GPU time. They vary by machine and do not establish a frame budget. Plans with twenty or more effect layers prompt a profiling check.
+
+Run `E2E_MATRIX=pairwise pnpm --filter @motion-studio/e2e test:e2e specs/visual-effects.spec.ts` to capture the sheets and trace summary locally.

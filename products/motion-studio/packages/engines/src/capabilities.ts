@@ -1,4 +1,5 @@
 import {
+  isEffect,
   passDuration,
   staggerChildren,
   isFilterProperty,
@@ -20,6 +21,7 @@ export type EngineCapabilities = {
   /** Hover, click and in-view timelines. */
   triggers: Support;
   scroll: Support;
+  effects?: Support;
   filters?: Support;
   morph?: Support;
   draw?: Support;
@@ -81,6 +83,7 @@ export function checkCompatibility(project: Project, engine: EngineInfo): Compat
       }
       if (stagger) use("stagger", target, id);
       if (stagger?.by) use("splitText", target, id);
+      if (isEffect(property)) use("effects", target, id);
       if (isFilterProperty(property)) use("filters", target, id);
       if (property === "backgroundColor") use("colors", target, id);
       if (property === "shape") use("morph", target, id);

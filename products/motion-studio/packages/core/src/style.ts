@@ -1,3 +1,4 @@
+import { effectCss, effectNumber } from "./effects";
 import { FILTER_VARS, type FilterProperty } from "./properties";
 import { FONT_STACKS, RENDER_DEFAULTS } from "./render";
 import type { MotionElement } from "./schema";
@@ -41,7 +42,11 @@ export function filterCss(
         ? `blur(${px(f.blur)})`
         : null,
     animatedOr("brightness", 1, (v) => `brightness(${v})`),
-    f.contrast !== undefined ? `contrast(${f.contrast})` : null,
+    animated.has("contrast")
+      ? "contrast(" + effectNumber("contrast") + ")"
+      : f.contrast !== undefined
+        ? `contrast(${f.contrast})`
+        : null,
     animatedOr("saturate", 1, (v) => `saturate(${v})`),
     animatedOr("grayscale", 0, (v) => `grayscale(${v})`),
   ].filter((part): part is string => part !== null);
@@ -166,7 +171,7 @@ export function staticCss(
 
 /** Filters, backdrop blur and blend mode (schema v6), for every kind of layer. */
 function effectsCss(style: Style, animated: ReadonlySet<string>): CssDeclaration[] {
-  const css: CssDeclaration[] = [];
+  const css: CssDeclaration[] = effectCss(animated, style.effects);
   const filter = filterCss(style.filter, animated);
   if (filter) css.push(["filter", filter]);
   if (style.backdropBlur) css.push(["backdrop-filter", `blur(${px(style.backdropBlur)})`]);
@@ -185,13 +190,14 @@ export const camelCss = (property: string) =>
  */
 export function pathAttributes(
   element: Extract<MotionElement, { type: "path" }>,
+  animatedWidth = false,
 ): [string, string][] {
   const { style } = element;
   return [
     ["d", element.d],
     ["fill", style.fill ?? "none"],
     ["stroke", style.stroke ?? "#16130f"],
-    ["stroke-width", String(style.strokeWidth ?? 4)],
+    ["stroke-width", animatedWidth ? effectNumber("strokeWidth") : String(style.strokeWidth ?? 4)],
     ["stroke-linecap", style.strokeLinecap ?? "round"],
     ["stroke-linejoin", "round"],
     ["vector-effect", "non-scaling-stroke"],

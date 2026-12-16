@@ -1,3 +1,4 @@
+import { isEffect } from "./effects";
 import type { z } from "zod";
 import { ProjectSchema, SCHEMA_VERSION, type Project } from "./schema";
 
@@ -5,7 +6,8 @@ import { ProjectSchema, SCHEMA_VERSION, type Project } from "./schema";
  * One function per version bump: MIGRATIONS[n] turns a version-n document into version n + 1.
  */
 const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => Record<string, unknown>> = {
-  /** v1 → v2: timelines gain a markers list (ADR 0005). */
+  /** v8 → v9: effect tracks and endpoint data are optional. */
+  8: (doc) => doc,
   /** v7 → v8: omitted playback retains a single normal pass. */
   7: (doc) => doc,
   /** v6 → v7: locked and hidden layers, and splitting text by line, are additions. */
@@ -18,6 +20,7 @@ const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => Record<string
   3: (doc) => doc,
   /** v2 → v3: frame rotation, groups and new style fields are all optional, so v2 is valid v3. */
   2: (doc) => doc,
+  /** v1 → v2: timelines gain a markers list (ADR 0005). */
   1: (doc) => ({
     ...doc,
     timelines: Array.isArray(doc.timelines)
@@ -62,6 +65,20 @@ export function loadProject(input: unknown): LoadResult {
     };
   }
 
+  if (
+    version < 9 &&
+    ((Array.isArray(doc.elements) && doc.elements.some((el) => el?.style?.effects !== undefined)) ||
+      (Array.isArray(doc.timelines) &&
+        doc.timelines.some(
+          (t) =>
+            Array.isArray(t?.tracks) &&
+            t.tracks.some(
+              (k: { property: string }) => typeof k?.property === "string" && isEffect(k.property),
+            ),
+        )))
+  ) {
+    return { ok: false, error: new ProjectLoadError("Effect tracks require schema version 9.") };
+  }
   for (let from = version; from < SCHEMA_VERSION; from++) {
     const step = MIGRATIONS[from];
     if (!step) {

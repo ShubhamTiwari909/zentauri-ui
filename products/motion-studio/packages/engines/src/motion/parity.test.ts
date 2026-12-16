@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import {
+  EFFECT_VARS,
+  isEffect,
   FILTER_VARS,
   staggerChildren,
   PROPERTIES,
@@ -39,6 +41,8 @@ function readTransform(transform: string, name: string, fallback: number) {
 
 function read(node: HTMLElement, property: AnimatableProperty): number | readonly number[] {
   const transform = node.style.transform || "none";
+  if (isEffect(property))
+    return Number(getComputedStyle(node).getPropertyValue(EFFECT_VARS[property]));
   switch (property) {
     case "x":
       return readTransform(transform, "translateX", 0);

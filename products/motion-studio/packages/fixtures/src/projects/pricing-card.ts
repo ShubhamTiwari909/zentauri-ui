@@ -6,7 +6,7 @@ import type { ProjectInput } from "@motion-studio/core";
  * nested group, a hover timeline and a click timeline that toggles.
  */
 export const pricingCard = {
-  schemaVersion: 8,
+  schemaVersion: 9,
   project: { name: "Pricing card", width: 1440, height: 900 },
   elements: [
     {

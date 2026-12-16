@@ -5,7 +5,7 @@ import { REFERENCE, REFERENCE_TOPICS, projectJsonSchema, SCHEMA_SUMMARY } from "
 import { validate } from "./validate";
 
 const base = {
-  schemaVersion: 8,
+  schemaVersion: 9,
   project: { name: "Test", width: 400, height: 300 },
   elements: [
     { id: "dot", name: "Dot", type: "ellipse", frame: { x: 0, y: 0, width: 40, height: 40 } },

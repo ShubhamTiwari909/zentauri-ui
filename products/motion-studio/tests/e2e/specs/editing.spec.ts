@@ -127,7 +127,7 @@ test.describe("Editing", () => {
     ).setFiles({
       name: "future.motionstudio.json",
       mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify({ schemaVersion: 9 })),
+      buffer: Buffer.from(JSON.stringify({ schemaVersion: SCHEMA_VERSION + 1 })),
     });
     await expect(page.getByRole("alert")).toContainText("newer than this editor supports");
   });

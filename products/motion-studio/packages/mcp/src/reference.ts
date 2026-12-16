@@ -1,4 +1,6 @@
 import {
+  effectNames,
+  EFFECT_LABELS,
   BLEND_MODES,
   BRAND,
   FONT_STACK_IDS,
@@ -33,6 +35,7 @@ function propertyRange(spec: PropertySpec): string {
 }
 
 const PROPERTY_NOTES: Record<keyof typeof PROPERTIES, string> = {
+  ...EFFECT_LABELS,
   opacity: "",
   x: "Added to the frame's x",
   y: "Added to the frame's y",
@@ -146,6 +149,8 @@ All optional, all static (animate with tracks instead).
 | \`blendMode\` | ${list(BLEND_MODES)} | |`;
 
 const PROPERTIES_DOC = `# Animatable properties
+
+Schema v9 adds direct effect tracks. Use apply_operations with {"op":"applyEffect","target":"product","timelineId":"intro","effect":"circleReveal","centerPct":[50,50],"radiusPx":[0,250],"durationMs":800,"ease":"linear"}. Optional startMs schedules sequential strokes. Available effects include ${list(effectNames)}. Center and radius pairs are only for circles. Omit radiusPx to calculate coverage or spotlight size. Animate maskX and maskY as percentages alongside maskRadius in local px. Choose a single clip shape. Progress tracks use matching endpoint pairs in style.effects under the property name. Polygon vertices and gradient stop positions are percentages. Shadow lengths are px. Inspect json-schema for bounds. Use direct layers and standalone exports without repeats.
 
 A track animates one \`property\` of its \`target\` element through its \`keyframes\` (at least one, times strictly increasing).
 

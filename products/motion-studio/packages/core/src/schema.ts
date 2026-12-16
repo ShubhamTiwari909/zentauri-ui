@@ -1,3 +1,4 @@
+import { EffectStyleSchema, isEffect, supportsEffect, clipOwner } from "./effects";
 import { PlaybackSchema, sequenceDuration } from "./timing/clock";
 import { lastDelay } from "./timing/align";
 import { z } from "zod";
@@ -7,7 +8,7 @@ import { FONT_STACK_IDS } from "./render";
 import { staggerChildren } from "./split";
 
 /** Current schema version. Bump only with a migration in migrate.ts. */
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 const id = z
   .string()
@@ -221,6 +222,7 @@ export const BLEND_MODES = [
 const borderWidth = z.number().nonnegative().max(64);
 
 const BaseStyleSchema = z.strictObject({
+  effects: EffectStyleSchema.optional(),
   backgroundColor: ColorSchema.optional(),
   color: ColorSchema.optional(),
   /** One radius, or per corner: top-left, top-right, bottom-right, bottom-left. */
@@ -382,6 +384,7 @@ export const ProjectSchema = z
     });
 
     // Each element property is animated by one timeline at most, so triggers can't fight.
+    const clips = new Map<string, string>();
     const animatedBy = new Map<string, string>();
     /** How each split text layer is split, so every track splits it the same way. */
     const textSplitBy = new Map<string, string>();
@@ -591,6 +594,21 @@ export const ProjectSchema = z
             animatedBy.set(pair, timeline.id);
           }
 
+        if (isEffect(track.property)) {
+          const target = byId.get(track.target);
+          const key = track.property,
+            owner = clipOwner(key);
+          const issue = (message: string) =>
+            ctx.addIssue({ code: "custom", path: [...path, "property"], message });
+          if (track.stagger) issue("Effect tracks require a direct layer target");
+          if (target && !supportsEffect(target.type, key, target.style.effects))
+            issue("Incompatible layer or missing style.effects endpoints for " + key);
+          if (owner) {
+            const prior = clips.get(track.target);
+            if (prior && prior !== owner) issue("Choose only one clip shape per layer");
+            clips.set(track.target, owner);
+          }
+        }
         const spec = PROPERTIES[track.property];
         track.keyframes.forEach((keyframe, fi) => {
           const kfPath = [...path, "keyframes", fi];

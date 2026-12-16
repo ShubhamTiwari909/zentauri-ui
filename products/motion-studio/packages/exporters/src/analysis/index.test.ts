@@ -1,5 +1,6 @@
 import { loadProject } from "@motion-studio/core";
-import { SAMPLE_PROJECTS } from "@motion-studio/fixtures";
+import { bindingFiles } from "../bindings";
+import { effectsScene, SAMPLE_PROJECTS } from "@motion-studio/fixtures";
 import { describe, expect, it } from "vitest";
 import {
   analyzeExport,
@@ -78,4 +79,27 @@ describe("export analysis", () => {
       caps.keyframes = previous;
     }
   });
+});
+
+it("preserves effects in standalone output and rejects bindings and repeats", () => {
+  const project = effectsScene();
+  for (const options of EXPORT_TARGETS) {
+    expect(analyzeExport(project, options).decision).toBe("allow");
+    const files = exportProject(project, options)
+      .files.map((f) => f.contents)
+      .join("\n");
+    for (const channel of [
+      "--ms-radius",
+      "--ms-stroke-width",
+      "--ms-polygon",
+      "--ms-gradient",
+      "--ms-shadow",
+      "--ms-contrast",
+    ])
+      expect(files).toContain(channel);
+  }
+  expect(() => bindingFiles(project, "vanilla-css-waapi-js")).toThrow(/maskRadius.*standalone/);
+  project.timelines[0]!.playback = { plays: 2, direction: "normal", gapMs: 0 };
+  for (const target of EXPORT_TARGETS)
+    expect(analyzeExport(project, target).decision).toBe("block");
 });

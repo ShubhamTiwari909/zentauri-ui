@@ -1,17 +1,17 @@
 ---
 title: The project file
-description: The .motionstudio.json format, schema version 8, field by field.
+description: The .motionstudio.json format, schema version 9, field by field.
 ---
 
 A project is saved as a `.motionstudio.json` file: one JSON object holding the artboard, its layers and its timelines. It describes the animation independently of any engine, and every export is generated from it.
 
-This page describes **schema version 8**. The schema itself is `ProjectSchema` in `packages/core/src/schema.ts`, and the editor validates every file against it when opening it and after every edit.
+This page describes **schema version 9**. The schema itself is `ProjectSchema` in `packages/core/src/schema.ts`, and the editor validates every file against it when opening it and after every edit.
 
 ## An example
 
 ```json
 {
-  "schemaVersion": 8,
+  "schemaVersion": 9,
   "project": { "name": "Hello", "width": 800, "height": 450 },
   "elements": [
     {
@@ -92,7 +92,7 @@ This page describes **schema version 8**. The schema itself is `ProjectSchema` i
 
 | Field           | Type                      | Notes                                                               |
 | --------------- | ------------------------- | ------------------------------------------------------------------- |
-| `schemaVersion` | `8`                       | Required. See [versions](#versions).                                |
+| `schemaVersion` | `9`                       | Required. See [versions](#versions).                                |
 | `project`       | `{ name, width, height }` | The artboard. `width` and `height` are whole pixels.                |
 | `elements`      | Element[]                 | The layers, bottom of the stack first.                              |
 | `timelines`     | Timeline[]                |                                                                     |
@@ -264,9 +264,17 @@ Beyond each field's own type, a file is valid only when:
 - a staggered text track splits by `letter`, `word` or `line`, every split track on a text splits it the same way, and split text animates only opacity, `x`, `y`, `scale`, `rotate` and the filters;
 - an `along` track names a sibling path layer, doesn't stagger, and counts as the layer's `x` and `y` (and `rotate` when it turns), so those play in no other track.
 
+## Visual effects
+
+Version 9 introduces direct numeric tracks for `maskRadius` (local pixels), `maskX` and `maskY` (percentages from the top left), `wipe` (percent revealed from the left), `borderRadius` (pixels), `contrast` (0–3) and `strokeWidth` (0–200 pixels). A layer can have one clip shape. Circle center and radius tracks share that shape. A missing center defaults to 50% on that axis. Without a radius track the circle uses the closest side.
+
+`polygonMix`, `gradientMix` and `shadowMix` animate progress from 0 to 1 between two endpoints in the matching `style.effects` field. Use the same number of polygon points (3–32 percentage pairs) or ordered linear gradient stops (2–8 with percentage `at` and hex `color`). The angle moves directly between degree values. Use 350 to 370 for a short clockwise turn. A single outer shadow uses x, y, blur and spread in pixels plus a hex color.
+
+Use **Visual effects** in the Animation inspector to preview a preset. Once applied, select its keys to change values and easing. Export a standalone animation. Repeated timelines and application bindings require simpler properties.
+
 ## Versions
 
-`schemaVersion` changes only with a migration. Files from version 1 to 7 open in this editor and are upgraded as they load; none of the upgrades changes how a project plays. A file from a newer version is refused with a message to update the editor.
+`schemaVersion` changes only with a migration. Files from version 1 to 8 open in this editor and are upgraded as they load; none of the upgrades changes how a project plays. A file from a newer version is refused with a message to update the editor.
 
 | Version | Added                                                                                                                                          | Decision                                                                                                                                                 |
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -278,3 +286,4 @@ Beyond each field's own type, a file is valid only when:
 | 6       | Text styling, image fit, filters, backdrop blur, blend modes, per-side borders and outlines; animated filters, split text and following a path | [ADR 0015](../../decisions/0015-styling-options/), [ADR 0016](../../decisions/0016-animated-filters/), [ADR 0017](../../decisions/0017-advanced-motion/) |
 | 7       | Locked and hidden layers; splitting text by line; following a path that moves                                                                  | [ADR 0019](../../decisions/0019-layer-visibility-and-motion-gaps/)                                                                                       |
 | 8       | Optional finite playback on load timelines                                                                                                     | [Playback](#playback)                                                                                                                                    |
+| 9       | Animated clips, paint effects and structured endpoints                                                                                         | [Visual effects](#visual-effects)                                                                                                                        |
