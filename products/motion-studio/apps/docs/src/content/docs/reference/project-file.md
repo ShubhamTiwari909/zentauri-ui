@@ -1,17 +1,17 @@
 ---
 title: The project file
-description: The .motionstudio.json format, schema version 10, field by field.
+description: The .motionstudio.json format, schema version 11, field by field.
 ---
 
 A project is saved as a `.motionstudio.json` file: one JSON object holding the artboard, its layers and its timelines. It describes the animation independently of any engine, and every export is generated from it.
 
-This page describes **schema version 10**. The schema itself is `ProjectSchema` in `packages/core/src/schema.ts`, and the editor validates every file against it when opening it and after every edit.
+This page describes **schema version 11**. The schema itself is `ProjectSchema` in `packages/core/src/schema.ts`, and the editor validates every file against it when opening it and after every edit.
 
 ## An example
 
 ```json
 {
-  "schemaVersion": 10,
+  "schemaVersion": 11,
   "project": { "name": "Hello", "width": 800, "height": 450 },
   "elements": [
     {
@@ -92,7 +92,7 @@ This page describes **schema version 10**. The schema itself is `ProjectSchema` 
 
 | Field           | Type                      | Notes                                                               |
 | --------------- | ------------------------- | ------------------------------------------------------------------- |
-| `schemaVersion` | `10`                      | Required. See [versions](#versions).                                |
+| `schemaVersion` | `11`                      | Required. See [versions](#versions).                                |
 | `project`       | `{ name, width, height }` | The artboard. `width` and `height` are whole pixels.                |
 | `elements`      | Element[]                 | The layers, bottom of the stack first.                              |
 | `timelines`     | Timeline[]                |                                                                     |
@@ -286,9 +286,21 @@ Visual travel is limited to `maxTravelPx` (0–12 per axis) and returns with a c
 
 Choose Vanilla CSS WAAPI JS or React CSS WAAPI TS. For a binding supply a native button with a single block child marked `data-ms-visual` and leave its transform and translate free. The button keeps its hit area, focus and action. Clear the behavior in the inspector to restore a static layer.
 
+## Depth and camera
+
+Open **Depth & camera** in the inspector to preview a move or try one of the four scenes. Applying a demo replaces the current layers and timelines after confirmation. Undo restores the previous project.
+
+The optional `depth` object uses `version: 1`. A positive `durationMs` up to 5000 interpolates linearly to the specified `to` values. Omit the duration for a still pose. Positive Z brings a layer toward the viewer.
+
+- `camera` accepts `perspectivePx` (100–10000), normalized `origin` coordinates, `panX`, `panY`, `dolly` and `zoom`. Animate pan, dolly and zoom with `camera.to`.
+- Each entry in `layers` references an element by `id` and accepts `translateZ` in CSS pixels and `rotateX` and `rotateY` in degrees. Animate those values with `to`. Use `backface: "hidden"` for single-axis card flips and `tiltDeg` up to 12 for magnetic buttons.
+- Keep filters and clipping on leaves. Leave enough camera clearance throughout the move. Check the final pose for readability because reduced motion skips automatic playback.
+
+Use Reference preview and the standalone Vanilla CSS WAAPI JS export. Other targets reject depth. Remove depth in the inspector to use a flat export.
+
 ## Versions
 
-`schemaVersion` changes only with a migration. Files from version 1 to 9 open in this editor and are upgraded as they load; none of the upgrades changes how a project plays. A file from a newer version is refused with a message to update the editor.
+`schemaVersion` changes only with a migration. Files from version 1 to 10 open in this editor and are upgraded as they load; none of the upgrades changes how a project plays. A file from a newer version is refused with a message to update the editor.
 
 | Version | Added                                                                                                                                          | Decision                                                                                                                                                 |
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -302,3 +314,4 @@ Choose Vanilla CSS WAAPI JS or React CSS WAAPI TS. For a binding supply a native
 | 8       | Optional finite playback on load timelines                                                                                                     | [Playback](#playback)                                                                                                                                    |
 | 9       | Animated clips, paint effects and structured endpoints                                                                                         | [Visual effects](#visual-effects)                                                                                                                        |
 | 10      | Optional native button behaviors                                                                                                               | [Native buttons](#native-buttons)                                                                                                                        |
+| 11      | Optional DOM depth and camera                                                                                                                  | [Depth and camera](#depth-and-camera)                                                                                                                    |

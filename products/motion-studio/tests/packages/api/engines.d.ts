@@ -349,6 +349,16 @@ export declare const activeMotionTimeline: (plan: MotionPlan, timelineId: string
  * behind the same AnimationPlayer contract as the reference player.
  */
 export declare function createMotionPlayer(options: MotionPlayerOptions): AnimationPlayer;
+/** Transform lists stay compatible across endpoints, so WAAPI interpolates the same scalars. */
+export declare function depthAnimations(project: Project): {
+  id: string | null;
+  frames: {
+    transform?: string;
+    visibility?: string;
+    offset?: number;
+    easing?: string;
+  }[];
+}[];
 /**
  * GSAP plays everything as written: presets are reproduced with CustomEase, springs run as a
  * function ease from the reference's own closed-form spring, and stagger uses explicit delays.

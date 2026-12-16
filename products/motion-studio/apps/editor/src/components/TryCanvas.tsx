@@ -1,3 +1,5 @@
+import { World } from "./depth/World";
+import { useDepth } from "./depth/useDepth";
 import {
   childrenOf,
   isInView,
@@ -51,13 +53,15 @@ function TryNode({
   sampled: Map<string, ElementValues>;
   handlers: Handlers;
 }) {
+  const animated = useDepth(project, element, animatedStyle(sampled.get(element.id)));
   if (element.behavior)
     return (
       <TryButton
         element={element}
         behavior={element.behavior}
+        tilt={project.depth?.layers.find((l) => l.id === element.id)?.tiltDeg}
         live={handlers !== passive}
-        style={{ ...staticStyle(element, project), ...animatedStyle(sampled.get(element.id)) }}
+        style={{ ...staticStyle(element, project), ...animated }}
       />
     );
   const hovers = handlers.hover.get(element.id);
@@ -71,7 +75,7 @@ function TryNode({
       data-try-id={element.id}
       style={{
         ...staticStyle(element, project),
-        ...animatedStyle(sampled.get(element.id)),
+        ...animated,
         ...(clicks && { cursor: "pointer" }),
       }}
       {...(hovers && {
@@ -315,15 +319,17 @@ export function TryCanvas({ project }: { project: Project }) {
                   lineHeight: RENDER_DEFAULTS.lineHeight,
                 }}
               >
-                {childrenOf(resolved, undefined).map((element) => (
-                  <TryNode
-                    key={element.id}
-                    project={resolved}
-                    element={element}
-                    sampled={sampled}
-                    handlers={handlers}
-                  />
-                ))}
+                <World project={resolved} time={times.$depth ?? 0}>
+                  {childrenOf(resolved, undefined).map((element) => (
+                    <TryNode
+                      key={element.id}
+                      project={resolved}
+                      element={element}
+                      sampled={sampled}
+                      handlers={handlers}
+                    />
+                  ))}
+                </World>
               </div>
             </div>
           </div>
@@ -389,15 +395,17 @@ export function PreviewFrame({
             lineHeight: RENDER_DEFAULTS.lineHeight,
           }}
         >
-          {childrenOf(resolved, undefined).map((element) => (
-            <TryNode
-              key={element.id}
-              project={resolved}
-              element={element}
-              sampled={sampled}
-              handlers={passive}
-            />
-          ))}
+          <World project={resolved} time={time}>
+            {childrenOf(resolved, undefined).map((element) => (
+              <TryNode
+                key={element.id}
+                project={resolved}
+                element={element}
+                sampled={sampled}
+                handlers={passive}
+              />
+            ))}
+          </World>
         </div>
       </div>
     </div>

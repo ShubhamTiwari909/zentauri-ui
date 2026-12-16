@@ -1,4 +1,5 @@
 import {
+  ProjectSchema,
   passDuration,
   timelineDuration,
   isSpring,
@@ -39,6 +40,7 @@ export function prepareExport(
 ) {
   if (!targets.has(targetId(options)))
     throw new Error("Invalid export target: " + targetId(options));
+  if (input.depth) ProjectSchema.parse(input);
   const { project, leftOut } = withoutHidden(input);
   const target = targetFor(options);
   const compatibility = checkCompatibility(project, target.engine.info);
@@ -52,6 +54,13 @@ export function prepareExport(
         ? "Choose another engine or remove this feature."
         : "Review the difference before exporting.",
   }));
+  if (project.depth && targetId(options) !== "vanilla-css-waapi-js")
+    issues.push({
+      code: "UNSUPPORTED_FEATURE",
+      severity: "error",
+      message: "Depth requires a preserve-3d camera and a Web Animations controller.",
+      suggestion: "Choose Vanilla CSS WAAPI JS or reset depth.",
+    });
   const control = project.elements.find((el) => el.behavior);
   if (control && !["vanilla-css-waapi-js", "react-css-waapi-ts"].includes(targetId(options)))
     issues.push({

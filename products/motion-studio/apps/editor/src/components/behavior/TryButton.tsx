@@ -6,17 +6,20 @@ export function TryButton({
   behavior,
   style,
   live,
+  tilt,
 }: {
   element: MotionElement;
   behavior: Behavior;
   style: CSSProperties;
   live: boolean;
+  tilt?: number | undefined;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
     if (live && ref.current) return mountBehavior(ref.current, behavior);
-  }, [behavior, live]);
-  const { left, top, width, height, opacity, ...paint } = style;
+  }, [behavior, live, tilt]);
+  const { left, top, width, height, opacity, transform, backfaceVisibility, visibility, ...paint } =
+    style;
   const label = element.type === "text" ? element.content : element.name;
   return (
     <button
@@ -25,6 +28,7 @@ export function TryButton({
       aria-label={label}
       tabIndex={live ? 0 : -1}
       data-try-id={element.id}
+      data-ms-tilt={tilt}
       style={{
         position: "absolute",
         left,
@@ -32,6 +36,9 @@ export function TryButton({
         width,
         height,
         opacity,
+        transform,
+        backfaceVisibility,
+        visibility,
         padding: 0,
         border: 0,
         background: "transparent",

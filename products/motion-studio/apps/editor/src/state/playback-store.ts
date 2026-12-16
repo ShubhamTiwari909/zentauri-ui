@@ -96,7 +96,7 @@ export function attachDomPreview(resolveTarget: (elementId: string) => Element |
 
 function needsReference(engine: PreviewEngine) {
   const project = documentStore.getState().project;
-  return project && engine !== "reference" && repeatIssue(project, engine);
+  return project && engine !== "reference" && (project.depth || repeatIssue(project, engine));
 }
 function onDocumentChange() {
   const { openCount: opened } = documentStore.getState();

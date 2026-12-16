@@ -4,7 +4,7 @@ import { sampleProject, timelineDuration } from "../sample";
 import { planOperations, canonicalJson } from "./index";
 
 const source = ProjectSchema.parse({
-  schemaVersion: 10,
+  schemaVersion: 11,
   project: { name: "Demo", width: 200, height: 100 },
   elements: [
     { id: "card", type: "rect", name: "Card", frame: { x: 0, y: 0, width: 50, height: 50 } },

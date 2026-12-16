@@ -106,6 +106,7 @@ function element(
   const label = html ? `"${attribute(flavour, el.name)}"` : jsxAttribute(el.name);
   if (el.behavior && (el.type === "rect" || el.type === "text")) {
     const { x, y, width, height } = el.frame;
+    const tilt = project.depth?.layers.find((l) => l.id === el.id)?.tiltDeg;
     const title = el.type === "text" ? el.content : el.name;
     const aria = html ? '"' + attribute(flavour, title) + '"' : jsxAttribute(title);
     const box = html
@@ -115,7 +116,7 @@ function element(
       ? 'style="left:0;top:0;pointer-events:none"'
       : 'style={{left:0,top:0,pointerEvents:"none"}}';
     return [
-      `${indent}<button type="button" aria-label=${aria} data-ms-id="${el.id}" ${box}><span data-ms-visual="" ${cls(classes.element(el))} ${inner}>${el.type === "text" ? text(flavour, el.content) : ""}</span></button>`,
+      `${indent}<button type="button" aria-label=${aria} data-ms-id="${el.id}"${tilt ? ' data-ms-tilt="' + tilt + '"' : ""} ${box}><span data-ms-visual="" ${cls(classes.element(el))} ${inner}>${el.type === "text" ? text(flavour, el.content) : ""}</span></button>`,
     ];
   }
   const role = button
@@ -210,7 +211,11 @@ export function stageMarkup(
       : `"${attribute(flavour, project.project.name)}"`;
   const stage = [
     `<${tag}${extra} ${classAttribute(flavour, classes, classes.stage)} data-ms-stage="${slug(project.project.name)}" aria-label=${label}>`,
+    ...(project.depth
+      ? ['  <div data-ms-world style="position:absolute;inset:0;transform-style:preserve-3d">']
+      : []),
     ...childrenOf(project, undefined).flatMap((el) => element(project, el, flavour, classes, "  ")),
+    ...(project.depth ? ["  </div>"] : []),
     `</${tag}>`,
   ];
   // A pinned stage sticks inside a section as tall as the pin; the pinned timeline plays across it.

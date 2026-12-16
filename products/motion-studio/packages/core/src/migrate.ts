@@ -6,6 +6,8 @@ import { ProjectSchema, SCHEMA_VERSION, type Project } from "./schema";
  * One function per version bump: MIGRATIONS[n] turns a version-n document into version n + 1.
  */
 const MIGRATIONS: Record<number, (doc: Record<string, unknown>) => Record<string, unknown>> = {
+  /** v10 → v11: existing artboards keep their flat coordinate system. */
+  10: (doc) => doc,
   /** v9 → v10: an absent behavior keeps the original markup and timelines. */
   9: (doc) => doc,
   /** v8 → v9: effect tracks and endpoint data are optional. */
@@ -67,6 +69,8 @@ export function loadProject(input: unknown): LoadResult {
     };
   }
 
+  if (version < 11 && doc.depth !== undefined)
+    return { ok: false, error: new ProjectLoadError("Camera data requires schema version 11.") };
   if (
     version < 10 &&
     Array.isArray(doc.elements) &&

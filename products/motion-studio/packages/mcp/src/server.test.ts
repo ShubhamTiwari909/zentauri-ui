@@ -264,11 +264,11 @@ describe("the server", () => {
     expect(old.value.validation.valid).toBe(true);
     expect(
       (await call("get_project", { projectId: old.value.projectId })).value.schemaVersion,
-    ).toBe(10);
+    ).toBe(11);
 
     await writeFile(
       join(dir, "broken.motionstudio.json"),
-      JSON.stringify({ ...doc, schemaVersion: 10, elements: [{ id: "X" }] }),
+      JSON.stringify({ ...doc, schemaVersion: 11, elements: [{ id: "X" }] }),
     );
     const broken = await call("open_project_file", { path: "broken.motionstudio.json" });
     expect(broken.value.validation.valid).toBe(false);
@@ -799,7 +799,7 @@ it("previews a v9 mask and commits the same candidate at the reviewed revision",
   ).value;
   expect(commit.revision).toBe(1);
   const saved = (await call("get_project", { projectId })).value;
-  expect(saved.schemaVersion).toBe(10);
+  expect(saved.schemaVersion).toBe(11);
   expect(saved.timelines[0].tracks.at(-1)).toMatchObject({
     property: "maskRadius",
     keyframes: [{ v: 0 }, { v: 250 }],
@@ -901,4 +901,41 @@ it("previews a compact family then commits only the chosen artboard and analyzes
   expect(
     (await call("apply_operations", { ...args, requestId: "stale" })).value.issues[0].code,
   ).toBe("STALE_REVISION");
+});
+
+import flipScene from "../../../examples/depth/card-flip.motionstudio.json" with { type: "json" };
+it("reviews depth projections, rejects invalid planes and commits only the reviewed camera", async () => {
+  const {
+    value: { projectId },
+  } = await call("set_project", { project: { ...flipScene, depth: undefined } });
+  const args = {
+    version: 1,
+    projectId,
+    baseRevision: 0,
+    requestId: "pose",
+    operations: [{ op: "setDepth", depth: flipScene.depth }],
+    target: "vanilla-css-waapi-js",
+  };
+  const { value: preview } = await call("apply_operations", args);
+  expect(preview.projection[0].layers[0].planeDistance).toBe(800);
+  expect(preview.projection[1].layers.every((el: { hidden: boolean }) => el.hidden)).toBe(true);
+  const invalid = await call("apply_operations", {
+    ...args,
+    requestId: "unsafe",
+    operations: [
+      { op: "setDepth", depth: { ...flipScene.depth, camera: { perspectivePx: 800, dolly: 760 } } },
+    ],
+  });
+  expect(invalid.value.issues[0].path).toContain("depth");
+  expect(
+    (
+      await call("apply_operations", {
+        ...args,
+        dryRun: false,
+        candidateDigest: preview.candidateDigest,
+        requestId: "apply-pose",
+      })
+    ).value.revision,
+  ).toBe(1);
+  expect((await call("get_project", { projectId })).value.depth.durationMs).toBe(1400);
 });

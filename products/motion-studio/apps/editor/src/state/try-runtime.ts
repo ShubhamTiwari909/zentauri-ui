@@ -68,6 +68,12 @@ export const tryRuntime = {
         } satisfies Clock,
       ]),
     );
+    if (project.depth)
+      clocks.set("$depth", {
+        time: reduced ? project.depth.durationMs : 0,
+        duration: project.depth.durationMs,
+        direction: reduced ? 0 : 1,
+      });
     publish();
     if (!reduced) run();
   },
@@ -83,6 +89,11 @@ export const tryRuntime = {
   /** Replay the load timelines from the start; interactions keep where they are. */
   replayLoad(project: Project) {
     if (preference?.matches) return;
+    const depth = clock("$depth");
+    if (depth) {
+      depth.time = 0;
+      depth.direction = 1;
+    }
     for (const timeline of project.timelines) {
       const c = clock(timeline.id);
       if (!c || isInteractive(timeline)) continue;

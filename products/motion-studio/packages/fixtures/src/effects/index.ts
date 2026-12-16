@@ -15,7 +15,7 @@ export function effectsScene() {
     { at: 100, color: "#0000ff" },
   ];
   return ProjectSchema.parse({
-    schemaVersion: 10,
+    schemaVersion: 11,
     project: { name: "Effect study", width: 800, height: 600 },
     elements: [
       {

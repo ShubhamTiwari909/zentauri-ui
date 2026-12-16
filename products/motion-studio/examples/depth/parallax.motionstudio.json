@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 11,
+  "project": {
+    "name": "Parallax",
+    "width": 640,
+    "height": 330
+  },
+  "elements": [
+    {
+      "id": "horizon",
+      "type": "text",
+      "name": "horizon",
+      "frame": {
+        "x": 68,
+        "y": 46,
+        "width": 252,
+        "height": 112
+      },
+      "style": {
+        "backgroundColor": "#132445",
+        "borderRadius": 18,
+        "fontSize": 26,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "verticalAlign": "middle",
+        "textAlign": "center"
+      },
+      "content": "01     Plan"
+    },
+    {
+      "id": "middle",
+      "type": "text",
+      "name": "middle",
+      "frame": {
+        "x": 188,
+        "y": 103,
+        "width": 252,
+        "height": 112
+      },
+      "style": {
+        "backgroundColor": "#215e61",
+        "borderRadius": 18,
+        "fontSize": 26,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "verticalAlign": "middle",
+        "textAlign": "center"
+      },
+      "content": "02     Create"
+    },
+    {
+      "id": "near",
+      "type": "text",
+      "name": "near",
+      "frame": {
+        "x": 308,
+        "y": 160,
+        "width": 252,
+        "height": 112
+      },
+      "style": {
+        "backgroundColor": "#503bc5",
+        "borderRadius": 18,
+        "fontSize": 26,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "verticalAlign": "middle",
+        "textAlign": "center"
+      },
+      "content": "03     Launch"
+    }
+  ],
+  "depth": {
+    "version": 1,
+    "durationMs": 1400,
+    "camera": {
+      "perspectivePx": 800,
+      "panX": -50,
+      "dolly": -90,
+      "to": {
+        "panX": 50,
+        "dolly": 20,
+        "zoom": 1.04
+      }
+    },
+    "layers": [
+      {
+        "id": "horizon",
+        "translateZ": -100,
+        "rotateY": 0,
+        "to": {
+          "rotateY": 0
+        }
+      },
+      {
+        "id": "middle",
+        "translateZ": 0,
+        "rotateY": 0,
+        "to": {
+          "rotateY": 0
+        }
+      },
+      {
+        "id": "near",
+        "translateZ": 100,
+        "rotateY": 0,
+        "to": {
+          "rotateY": 0
+        }
+      }
+    ]
+  },
+  "timelines": []
+}

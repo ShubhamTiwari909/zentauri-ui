@@ -28,15 +28,15 @@ const v1 = {
 };
 
 describe("migrations from v1", () => {
-  it("is at version 10", () => {
-    expect(SCHEMA_VERSION).toBe(10);
+  it("is at version 11", () => {
+    expect(SCHEMA_VERSION).toBe(11);
   });
 
   it("opens a v1 file and gives each timeline an empty markers list", () => {
     const result = loadProject(v1);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.project.schemaVersion).toBe(10);
+    expect(result.project.schemaVersion).toBe(11);
     expect(result.project.timelines[0]!.markers).toEqual([]);
     expect(result.project.timelines[0]!.tracks[0]!.keyframes).toEqual(
       v1.timelines[0]!.tracks[0]!.keyframes,
@@ -89,7 +89,7 @@ describe("migrations from v1", () => {
 });
 
 it("opens all previous files as single passes and refuses future files", () => {
-  for (let schemaVersion = 1; schemaVersion <= 9; schemaVersion++) {
+  for (let schemaVersion = 1; schemaVersion <= 10; schemaVersion++) {
     const result = loadProject({ ...v1, schemaVersion });
     if (!result.ok) throw result.error;
     expect(result.project.timelines[0]!.playback).toBeUndefined();

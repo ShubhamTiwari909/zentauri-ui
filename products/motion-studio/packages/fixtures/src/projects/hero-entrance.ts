@@ -2,7 +2,7 @@ import type { ProjectInput } from "@motion-studio/core";
 
 /** Sample project: a landing-page hero that fades and rises in, element by element. */
 export const heroEntrance = {
-  schemaVersion: 10,
+  schemaVersion: 11,
   project: { name: "Hero entrance", width: 1440, height: 900 },
   elements: [
     {

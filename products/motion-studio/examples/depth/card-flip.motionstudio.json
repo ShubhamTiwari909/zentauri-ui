@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 11,
+  "project": {
+    "name": "Card flip",
+    "width": 640,
+    "height": 330
+  },
+  "elements": [
+    {
+      "id": "front",
+      "type": "text",
+      "name": "front",
+      "frame": {
+        "x": 220,
+        "y": 115,
+        "width": 200,
+        "height": 100
+      },
+      "style": {
+        "backgroundColor": "#4939ae",
+        "borderRadius": 18,
+        "fontSize": 26,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "verticalAlign": "middle",
+        "textAlign": "center"
+      },
+      "content": "Explore",
+      "behavior": {
+        "version": 1,
+        "preset": "press"
+      }
+    },
+    {
+      "id": "back",
+      "type": "text",
+      "name": "back",
+      "frame": {
+        "x": 220,
+        "y": 115,
+        "width": 200,
+        "height": 100
+      },
+      "style": {
+        "backgroundColor": "#22524d",
+        "borderRadius": 18,
+        "fontSize": 26,
+        "fontWeight": 700,
+        "color": "#ffffff",
+        "verticalAlign": "middle",
+        "textAlign": "center"
+      },
+      "content": "Details",
+      "behavior": {
+        "version": 1,
+        "preset": "press"
+      }
+    }
+  ],
+  "depth": {
+    "version": 1,
+    "durationMs": 1400,
+    "camera": {
+      "perspectivePx": 800
+    },
+    "layers": [
+      {
+        "id": "front",
+        "rotateY": 0,
+        "to": {
+          "rotateY": 180
+        },
+        "backface": "hidden"
+      },
+      {
+        "id": "back",
+        "rotateY": -180,
+        "to": {
+          "rotateY": 0
+        },
+        "backface": "hidden"
+      }
+    ]
+  },
+  "timelines": []
+}

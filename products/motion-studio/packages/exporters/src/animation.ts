@@ -1,3 +1,4 @@
+import { depthLines } from "./depth";
 import { controls } from "./behavior";
 import type { Project } from "@motion-studio/core";
 import {
@@ -282,6 +283,7 @@ export function motionModule(project: Project, ts: boolean, mount = false): stri
  * or mountable. It needs no package: the browser's own animations play it.
  */
 export function waapiModule(project: Project, ts: boolean, mount = false): string {
+  const depth = depthLines(project);
   const hasControls = controls(project).length > 0;
   const plan = waapiPlan(project);
   const names = timelineNames(plan.interactions);
@@ -308,12 +310,21 @@ export function waapiModule(project: Project, ts: boolean, mount = false): strin
     ],
     [
       ...lookupLines(project, ts, { kids: false, pieces: false }, shape, mount),
+      ...depth.prepare,
       ...(hasControls ? ["const stopControls=mountControls(el);"] : []),
       `const reduced = ${REDUCED_MOTION};`,
       ``,
-      `${exported}const timeline = group(${plan.load.duration}, [`,
+      `${exported}const timeline = group(${Math.max(plan.load.duration, project.depth?.durationMs ?? 0)}, [`,
+      ...depth.animations,
       ...waapiTimelineLines(plan, plan.load, "  ", lookup),
       `]);`,
+      ...(project.depth
+        ? [
+            'const media = matchMedia("(prefers-reduced-motion: reduce)");',
+            "function onMotionChange(){if(media.matches){timeline.pause();timeline.seek(timeline.duration);}}",
+            'media.addEventListener("change", onMotionChange);',
+          ]
+        : []),
       ...plan.interactions.flatMap((interaction) => [
         ``,
         triggerComment(project, interaction.trigger),
@@ -338,6 +349,7 @@ export function waapiModule(project: Project, ts: boolean, mount = false): strin
           ? `/** Stop the animations and everything that plays them: the elements go back to their own styles. */`
           : `/** Stop the animation: the elements go back to their own styles. */`,
       lines: [
+        ...depth.cleanup,
         ...(hasControls ? ["stopControls();"] : []),
         ...wired.cleanup,
         `timeline.cancel();`,

@@ -194,6 +194,7 @@ export function scenePlanner(
           before: source.project,
           after: candidate.project.project,
         });
+        if (!candidate.project.depth) delete source.depth;
         Object.assign(source, candidate.project);
       }
     } catch (e) {

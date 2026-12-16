@@ -10,6 +10,7 @@ export type MotionSlot = {
 };
 
 export function bindingFiles(project: Project, target: string) {
+  if (project.depth) throw Error("Depth requires a standalone camera wrapper.");
   if (!["vanilla-css-waapi-js", "react-css-waapi-ts"].includes(target))
     throw Error("Choose Vanilla CSS WAAPI JS or React CSS WAAPI TS for a binding.");
   const slots = new Map<string, MotionSlot>();
