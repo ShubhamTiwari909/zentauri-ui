@@ -43,24 +43,36 @@ it("uses PKCE and a protected session to share the exact revision with a real HT
   try {
     const initial = await fetch(origin + "/cloud/login", { redirect: "manual" });
     const auth = await fetch(initial.headers.get("location")!, { redirect: "manual" });
+    const loginCookie = initial.headers.get("set-cookie")!.split(";")[0]!;
+    const tamper = (value: string) => value.replace(/=./, (m) => (m === "=A" ? "=B" : "=A"));
+    const denied = await fetch(auth.headers.get("location")!, {
+      redirect: "manual",
+      headers: { cookie: tamper(loginCookie) },
+    });
+    expect(denied.status).toBe(401);
     const callback = await fetch(auth.headers.get("location")!, {
       redirect: "manual",
-      headers: { cookie: initial.headers.get("set-cookie")!.split(";")[0]! },
+      headers: { cookie: loginCookie },
     });
     expect(callback.status).toBe(302);
     const cookie = callback.headers.get("set-cookie")!.split(";")[0]!;
-    const api = (data: object, session = "", from = origin) =>
+    expect(callback.headers.get("set-cookie")).toContain("Secure; HttpOnly; SameSite=Lax");
+    expect(cookie).not.toEqual(loginCookie);
+    const api = (data: object, session = "", from = origin, handle = cookie) =>
       fetch(origin + "/cloud/api", {
         method: "POST",
         headers: {
           origin: from,
-          cookie,
+          cookie: handle,
           "content-type": "application/json",
           "x-session": session,
           "x-studio-request": "editor",
         },
         body: JSON.stringify(data),
       });
+    for (const invalid of [loginCookie, tamper(cookie), cookie.slice(0, -5)]) {
+      expect((await api({ action: "list" }, "", origin, invalid)).status).toBe(401);
+    }
     const list = await api({ action: "list" });
     expect(list.status).toBe(200);
     const session = list.headers.get("x-session")!;

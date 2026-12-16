@@ -1,3 +1,4 @@
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { createServer, type IncomingMessage } from "node:http";
 import { z } from "zod";
 import { Denied, secret, type Repository, type Identity } from "./store";
@@ -63,11 +64,46 @@ async function read(req: IncomingMessage) {
   }
 }
 
+// A fresh key per host gives encrypted handles the same lifetime as the
+// in-memory session and PKCE maps. OAuth credentials never enter a cookie.
+function cookieCodec(origin: string) {
+  const key = randomBytes(32);
+  const context = Buffer.from(origin);
+  return {
+    seal(id: string) {
+      const nonce = randomBytes(12);
+      const cipher = createCipheriv("aes-256-gcm", key, nonce);
+      cipher.setAAD(context);
+      const ciphertext = Buffer.concat([cipher.update(id, "utf8"), cipher.final()]);
+      return Buffer.concat([nonce, ciphertext, cipher.getAuthTag()]).toString("base64url");
+    },
+    open(value: string) {
+      if (!value || value.length > 128) return "";
+      const bytes = Buffer.from(value, "base64url");
+      if (bytes.length <= 28 || bytes.toString("base64url") !== value) return "";
+      try {
+        const decipher = createDecipheriv("aes-256-gcm", key, bytes.subarray(0, 12), {
+          authTagLength: 16,
+        });
+        decipher.setAAD(context);
+        decipher.setAuthTag(bytes.subarray(-16));
+        return Buffer.concat([decipher.update(bytes.subarray(12, -16)), decipher.final()]).toString(
+          "utf8",
+        );
+      } catch {
+        // An invalid handle is equivalent to a missing session.
+        return "";
+      }
+    },
+  };
+}
+
 export function createHost(origin: string, provider: Provider, repo: Repository) {
   const base = new URL(origin);
   const secure = base.protocol === "https:";
   if (!secure && base.hostname !== "127.0.0.1") throw Error("HTTPS required");
-  const cookieName = secure ? "__Host-motion" : "motion-local";
+  const cookieName = "__Host-motion";
+  const handles = cookieCodec(origin);
   const metadata = origin + "/.well-known/oauth-protected-resource/mcp";
   const sessions = new Map<
     string,
@@ -94,16 +130,16 @@ export function createHost(origin: string, provider: Provider, repo: Repository)
         "Set-Cookie",
         cookieName +
           "=" +
-          id +
-          "; Path=/; HttpOnly; SameSite=Lax; Max-Age=" +
-          age +
-          (secure ? "; Secure" : ""),
+          (age === 0 ? "" : handles.seal(id)) +
+          "; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=" +
+          age,
       );
-    const key =
+    const key = handles.open(
       req.headers.cookie
         ?.split(/; */)
         .find((x) => x.startsWith(cookieName + "="))
-        ?.slice(cookieName.length + 1) ?? "";
+        ?.slice(cookieName.length + 1) ?? "",
+    );
     const now = Date.now();
     try {
       if (!req.url?.startsWith("/")) throw new Denied(400);
