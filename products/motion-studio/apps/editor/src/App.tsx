@@ -1,3 +1,4 @@
+import { CloudPanel } from "./components/cloud/Cloud";
 import { BRAND } from "@motion-studio/core";
 import { useCallback, useRef } from "react";
 import { Canvas } from "./components/Canvas";
@@ -14,6 +15,7 @@ import { openFile } from "./state/persistence";
 import { useSessionStore } from "./state/session-store";
 
 export function App() {
+  const opened = useDocumentStore((state) => state.openCount);
   const fileName = useDocumentStore((state) => state.fileName);
   const project = useDocumentStore((state) => state.project);
   const loadError = useDocumentStore((state) => state.loadError);
@@ -67,7 +69,11 @@ export function App() {
         )}
         {libraryOpen && (
           <div className="absolute top-12 bottom-0 left-0 z-20">
-            <LibraryPanel />
+            {import.meta.env.VITE_STUDIO_CLOUD === "true" ? (
+              <CloudPanel key={opened} />
+            ) : (
+              <LibraryPanel />
+            )}
           </div>
         )}
         <input

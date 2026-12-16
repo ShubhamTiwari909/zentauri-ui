@@ -54,6 +54,7 @@ worker.addEventListener("message", (event) => {
 worker.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== scope.origin) return;
+  if (new URL(request.url).pathname.startsWith("/cloud/")) return;
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
