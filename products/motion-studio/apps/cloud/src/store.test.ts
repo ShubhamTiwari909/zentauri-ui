@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Repository, Denied, type Identity } from "./store";
 import project from "../../../examples/static-site/button.motionstudio.json";
+import launch from "../../../packages/fixtures/src/choreography/launch.motionstudio.json";
+import sequence from "../../../packages/fixtures/src/choreography/sequence.json";
 import { batchSchema } from "../../../packages/mcp/src/operations";
 
 const user = (sub: string): Identity => ({
@@ -112,4 +114,29 @@ it("expires invitations and rejects expired identities without writing", () => {
   } finally {
     vi.useRealTimers();
   }
+});
+
+it("lets an invited editor bake a reviewed sequence while viewers retain read-only access", () => {
+  const { projectId } = db.save(owner, launch);
+  db.accept(editor, db.invite(owner, projectId, editor.email, "editor").code);
+  db.accept(viewer, db.invite(owner, projectId, viewer.email, "viewer").code);
+  const args = batchSchema.parse({
+    version: 1,
+    projectId,
+    baseRevision: 0,
+    requestId: "plan",
+    operations: [{ op: "composeSequence", ...sequence }],
+  });
+  const preview = db.apply(editor, args);
+  expect(preview).toMatchObject({ ok: true, revision: 0, sequences: [{ durationMs: 1700 }] });
+  expect(db.get(viewer, projectId).revision).toBe(0);
+  const commit = batchSchema.parse({
+    ...args,
+    dryRun: false,
+    requestId: "bake",
+    candidateDigest: preview.candidateDigest,
+  });
+  expect(() => db.apply(viewer, commit)).toThrow(Denied);
+  expect(db.apply(editor, commit).revision).toBe(1);
+  expect(db.get(viewer, projectId).project.timelines[0]!.tracks[2]!.keyframes.at(-1)!.t).toBe(1700);
 });
