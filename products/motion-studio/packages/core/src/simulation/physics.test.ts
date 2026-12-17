@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
-import { createSimulation, sampleSimulation, type SimulationSpec } from "./physics";
+import {
+  recordedReleases,
+  createSimulation,
+  sampleSimulation,
+  type SimulationSpec,
+} from "./physics";
 export const bounce = {
   version: 1,
   kind: "bounce",
@@ -58,4 +63,16 @@ it("invalidates from edited release and keeps streams stable", () => {
   );
   expect(() => createSimulation({ ...bounce, count: 201 })).toThrow();
   expect(() => createSimulation({ ...bounce, kind: "orbit", recordedInputs: events })).toThrow();
+});
+it("converts R10 drags to bounded momentum and respects cancellation", () => {
+  const down = { type: "down", at: 0, x: 0, y: 0, id: 1 } as const;
+  const events = recordedReleases([down, { ...down, type: "up", x: 40, y: 500, at: 100 }]);
+  expect(events).toEqual([{ atMs: 100, vx: 400, vy: 1500 }]);
+  expect(
+    recordedReleases([down, { ...down, type: "cancel", at: 80 }, { ...down, type: "up", at: 100 }]),
+  ).toEqual([]);
+  expect(sampleSimulation({ ...bounce, kind: "inertia" }, 100, events)[0]).toMatchObject({
+    vx: 400,
+    vy: 1500,
+  });
 });

@@ -6,6 +6,7 @@ import {
 } from "@motion-studio/core";
 import { useLayoutEffect, useRef, useState, useMemo } from "react";
 import { documentStore } from "../../state/document-store";
+import { useSessionStore } from "../../state/session-store";
 import { playback } from "../../state/playback-store";
 import { NumberField, SelectField } from "../fields";
 import { action } from "../recipes/Review";
@@ -77,12 +78,16 @@ function Panel({ project, close }: { project: Project; close: () => void }) {
     };
   }, []);
   const [source] = useState(project);
-  const [settings, set] = useState(defaults);
+  const [initial] = useState(() => ({
+    ...defaults,
+    radius: Math.min(80, Math.max(1, Math.min(source.project.width, source.project.height) * 0.36)),
+  }));
+  const [settings, set] = useState(initial);
   const [time, seek] = useState(0);
   const [busy, wait] = useState(false);
   const [error, fail] = useState("");
   const [candidate, review] = useState<ReturnType<typeof planOperations>>();
-  const { kind, count, durationMs, seed, gravityY, quality, keyBudget } = settings;
+  const { kind, count, durationMs, seed, gravityY, radius, quality, keyBudget } = settings;
   const { width, height } = source.project;
   const origin = [
     width * (kind === "bounce" || kind === "wave" ? 0.3 : 0.5),
@@ -97,7 +102,7 @@ function Panel({ project, close }: { project: Project; close: () => void }) {
       durationMs,
       gravityY,
       floorY: Math.min(200, height * 0.6),
-      radius: Math.min(80, Math.max(1, Math.min(width, height) * 0.36)),
+      radius,
       initial: {
         x: 0,
         y: 0,
@@ -107,16 +112,40 @@ function Panel({ project, close }: { project: Project; close: () => void }) {
       lifetimeMs: durationMs,
       spawnMs: kind === "confetti" ? Math.min(durationMs - 100, 120) : 0,
     }),
-    [kind, count, durationMs, gravityY, seed, width, height],
+    [kind, count, durationMs, gravityY, seed, radius, height],
   );
   const simulation = useMemo(() => createSimulation(spec), [spec]);
   const particles = simulation.sample(time);
+  const [started, start] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    if (started === null) return;
+    let frame = 0;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    function stop() {
+      cancelAnimationFrame(frame);
+      start(null);
+      seek(durationMs);
+    }
+    const tick = (now: number) => {
+      const elapsed = Math.max(0, now - started!);
+      if (elapsed >= durationMs) return stop();
+      seek(elapsed);
+      frame = requestAnimationFrame(tick);
+    };
+    media.addEventListener("change", stop);
+    frame = requestAnimationFrame(tick);
+    return () => {
+      media.removeEventListener("change", stop);
+      cancelAnimationFrame(frame);
+    };
+  }, [started, durationMs]);
   function cancel() {
     worker.current?.terminate();
     worker.current = null;
     wait(false);
   }
   function update(next: Partial<typeof settings>) {
+    start(null);
     cancel();
     fail("");
     review(undefined);
@@ -124,6 +153,7 @@ function Panel({ project, close }: { project: Project; close: () => void }) {
     seek(Math.min(time, next.durationMs ?? durationMs));
   }
   function prepare() {
+    start(null);
     cancel();
     wait(true);
     fail("");
@@ -162,6 +192,7 @@ function Panel({ project, close }: { project: Project; close: () => void }) {
       draft.elements.push(...candidate.project.elements.slice(source.elements.length));
       draft.timelines.push(...candidate.project.timelines.slice(source.timelines.length));
     });
+    useSessionStore.getState().setActiveTimeline(candidate.project.timelines.at(-1)!.id);
     playback.seek(matchMedia("(prefers-reduced-motion: reduce)").matches ? durationMs : time);
     close();
   }
@@ -216,7 +247,7 @@ function Panel({ project, close }: { project: Project; close: () => void }) {
             <button
               className={action}
               onClick={() => {
-                update(defaults);
+                update(initial);
                 seek(0);
               }}
             >
@@ -232,6 +263,17 @@ function Panel({ project, close }: { project: Project; close: () => void }) {
             value={durationMs}
             onCommit={(v) => update({ durationMs: Math.round(v) })}
           />
+          {["orbit", "noise", "wave"].includes(kind) && (
+            <NumberField
+              label={kind === "orbit" ? "Radius" : "Amplitude"}
+              wide
+              suffix="px"
+              min={1}
+              max={500}
+              value={radius}
+              onCommit={(v) => update({ radius: v })}
+            />
+          )}
           {["bounce", "confetti"].includes(kind) && (
             <NumberField
               label="Gravity"
@@ -302,6 +344,14 @@ function Panel({ project, close }: { project: Project; close: () => void }) {
               )}
             </g>
           </svg>
+          <button
+            className={action}
+            onClick={() =>
+              start(started === null ? performance.now() - (time >= durationMs ? 0 : time) : null)
+            }
+          >
+            {started === null ? "Play preview" : "Pause preview"}
+          </button>
           <label className="flex items-center gap-3">
             Scrub
             <input
@@ -311,9 +361,12 @@ function Panel({ project, close }: { project: Project; close: () => void }) {
               min={0}
               max={durationMs}
               value={time}
-              onChange={(e) => seek(e.target.valueAsNumber)}
+              onChange={(e) => {
+                start(null);
+                seek(e.target.valueAsNumber);
+              }}
             />
-            {time} ms
+            {Math.round(time)} ms
           </label>
           <p className="font-mono text-label">
             X {particles[0]!.x.toFixed(2)} · Y {particles[0]!.y.toFixed(2)}

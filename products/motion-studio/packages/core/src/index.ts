@@ -129,3 +129,4 @@ export { passDuration } from "./sample";
 export * from "./composition";
 
 export * from "./depth";
+export * from "./simulation";

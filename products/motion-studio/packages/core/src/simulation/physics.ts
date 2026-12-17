@@ -230,21 +230,36 @@ export function createParticle(s: Settings, index: number) {
     if (["orbit", "wave", "noise"].includes(s.kind)) {
       const w = (2 * Math.PI) / s.periodMs,
         t = w * ageMs + phase;
-      const noise = s.kind === "noise",
-        orbit = s.kind === "orbit";
-      const angle = noise ? t * 2 + rand(4) * 6 : t;
-      const scale = noise ? 0.4 : 1;
+      if (s.kind === "noise") {
+        // Smooth value noise. Address two independent lattice streams directly on seek.
+        const u = ageMs / s.periodMs,
+          n = Math.floor(u),
+          f = u - n;
+        const axis = (offset: number) => {
+          const a = rand(offset + 2 * n),
+            b = rand(offset + 2 * n + 2);
+          return {
+            position: s.radius * (2 * (a + (b - a) * f * f * (3 - 2 * f)) - 1),
+            velocity: (12000 * s.radius * (b - a) * f * (1 - f)) / s.periodMs,
+          };
+        };
+        const x = axis(5),
+          y = axis(6);
+        return {
+          ...meta,
+          x: initial.x + x.position,
+          y: initial.y + y.position,
+          vx: x.velocity,
+          vy: y.velocity,
+        };
+      }
+      const orbit = s.kind === "orbit";
       return {
         ...meta,
-        x:
-          initial.x +
-          s.radius * (orbit ? Math.cos(t) : noise ? 0.6 * Math.sin(t) : ageMs / s.durationMs),
-        y: initial.y + s.radius * scale * Math.sin(angle),
-        vx:
-          s.radius *
-          1000 *
-          (orbit ? -w * Math.sin(t) : noise ? 0.6 * w * Math.cos(t) : 1 / s.durationMs),
-        vy: s.radius * scale * w * (noise ? 2 : 1) * 1000 * Math.cos(angle),
+        x: initial.x + s.radius * (orbit ? Math.cos(t) : ageMs / s.durationMs),
+        y: initial.y + s.radius * Math.sin(t),
+        vx: s.radius * 1000 * (orbit ? -w * Math.sin(t) : 1 / s.durationMs),
+        vy: s.radius * w * 1000 * Math.cos(t),
       };
     }
     const end = Math.floor((ageMs * 120) / 1000 + 1e-8);

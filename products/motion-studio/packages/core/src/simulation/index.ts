@@ -75,10 +75,18 @@ function reduce(points: Point[], anchors: Set<number>, tolerance: number) {
   }
   return [...keep].sort((a, b) => a - b).map((i) => points[i]!);
 }
+export type SimulationReport = {
+  layers: number;
+  keys: number;
+  bytes: number;
+  positionError: number;
+  opacityError: number;
+  impacts: { target: string; timeMs: number; axis: "x" | "y" }[];
+};
 export function bakeSimulation(
   request: z.input<typeof BakeSimulationSchema>,
   signal?: { readonly aborted: boolean },
-) {
+): { elements: MotionElement[]; timeline: Timeline; report: SimulationReport } {
   const { id, spec: s, quality, origin, keyBudget } = BakeSimulationSchema.parse(request);
   const elements: MotionElement[] = [];
   const timeline: Timeline = {

@@ -939,3 +939,41 @@ it("reviews depth projections, rejects invalid planes and commits only the revie
   ).toBe(1);
   expect((await call("get_project", { projectId })).value.depth.durationMs).toBe(1400);
 });
+
+it("reviews and commits a bounded simulation exactly once", async () => {
+  const {
+    value: { projectId },
+  } = await call("set_project", { project: heroEntrance });
+  const spec = { version: 1, kind: "bounce", durationMs: 1500, seed: 42 };
+  const args = {
+    version: 1,
+    projectId,
+    baseRevision: 0,
+    requestId: "review",
+    operations: [{ op: "bakeSimulation", id: "fall", spec }],
+    target: "vanilla-css-waapi-js",
+  };
+  const { value: preview } = await call("apply_operations", args);
+  expect(preview.simulation.impacts[0].timeMs).toBeCloseTo(707.10678, 4);
+  expect(preview.simulation.positionError).toBeLessThan(0.5);
+  const budget = await call("apply_operations", {
+    ...args,
+    requestId: "budget",
+    operations: [{ op: "bakeSimulation", spec, keyBudget: 2 }],
+  });
+  expect(budget.value.issues[0]).toMatchObject({
+    code: "SIMULATION_BUDGET",
+    path: "operations[0]",
+  });
+  const commit = {
+    ...args,
+    dryRun: false,
+    candidateDigest: preview.candidateDigest,
+    requestId: "bake",
+  };
+  expect((await call("apply_operations", commit)).value.revision).toBe(1);
+  expect((await call("apply_operations", commit)).value.revision).toBe(1);
+  const project = (await call("get_project", { projectId })).value;
+  expect(project.timelines.at(-1).tracks[0].target).toBe("fall-1");
+  expect(project.simulation).toBeUndefined();
+});
