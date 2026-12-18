@@ -174,11 +174,11 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "Read the project format reference",
       description:
-        'What a project can contain and how to animate well, by topic: behavior (optional replay with behavior and ordered events), catalog (optional id for recipe data and tokens), overview, elements, styles, properties, eases, stagger, triggers, rules, exports, guidance. "all" is every topic; "json-schema" is the project\'s JSON Schema.',
+        'What a project can contain and how to animate well, by topic: simulation, behavior (optional replay with behavior and ordered events), catalog (optional id for recipe data and tokens), overview, elements, styles, properties, eases, stagger, triggers, rules, exports, guidance. "all" is every topic; "json-schema" is the project\'s JSON Schema.',
       inputSchema: {
         replay: replaySchema.optional(),
         topic: z
-          .enum([...REFERENCE_TOPICS, "behavior", "catalog", "all", "json-schema"])
+          .enum([...REFERENCE_TOPICS, "simulation", "behavior", "catalog", "all", "json-schema"])
           .default("overview"),
         id: z.string().optional(),
       },
@@ -186,19 +186,21 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     },
     ({ topic, id, replay }) =>
       run(() =>
-        topic === "behavior"
-          ? replay
-            ? replayBehavior(replay)
-            : "setBehavior accepts target and behavior {version:1,preset:magnetic|hoverLift|press|dragX|dragY} or null. Use a static text or rectangle and Vanilla CSS WAAPI JS or React CSS WAAPI TS. Replay up to 128 events with at in ms, type enter/leave/focus/blur/reset/escape, press/release with key Enter or space, down/move/up/cancel with id,x,y or arrow with direction -1 or 1."
-          : topic === "catalog"
-            ? id
-              ? detail(id)
-              : catalog
-            : topic === "all"
-              ? `${SCHEMA_SUMMARY}\n\n${GUIDANCE}`
-              : topic === "json-schema"
-                ? projectJsonSchema()
-                : REFERENCE[topic],
+        topic === "simulation"
+          ? "Use apply_operations with one bakeSimulation operation. Choose a fresh id, origin [x,y], quality standard or fine and optional keyBudget up to 20000. spec requires version 1, kind bounce, spring, inertia, orbit, wave, noise or confetti, uint32 seed and durationMs 100–10000. Optional count 1–200, stepHz 120, initial {x,y,vx,vy}, gravityY, floorY, walls, damping, restitution, radius, periodMs, spread, spawnMs, lifetimeMs, palette, force {x,y,strength}, recordedInputs [{atMs,vx,vy}]. Positions in local CSS pixels, velocities per second. Dynamic forces need finite recorded inputs. Inspect simulation error, keys, bytes and impact times. Commit the reviewed digest to append ordinary editable load tracks."
+          : topic === "behavior"
+            ? replay
+              ? replayBehavior(replay)
+              : "setBehavior accepts target and behavior {version:1,preset:magnetic|hoverLift|press|dragX|dragY} or null. Use a static text or rectangle and Vanilla CSS WAAPI JS or React CSS WAAPI TS. Replay up to 128 events with at in ms, type enter/leave/focus/blur/reset/escape, press/release with key Enter or space, down/move/up/cancel with id,x,y or arrow with direction -1 or 1."
+            : topic === "catalog"
+              ? id
+                ? detail(id)
+                : catalog
+              : topic === "all"
+                ? `${SCHEMA_SUMMARY}\n\n${GUIDANCE}`
+                : topic === "json-schema"
+                  ? projectJsonSchema()
+                  : REFERENCE[topic],
       ),
   );
 
@@ -302,7 +304,7 @@ export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpSe
     {
       title: "Preview or commit an atomic animation edit",
       description:
-        "Use get_project with includeRevision first. Preview setDepth (depth null to reset or {version:1,durationMs:0..5000,camera:{perspectivePx,origin:[0.5,0.5],panX,panY,dolly,zoom,to:{panX,panY,dolly,zoom}},layers:[{id,translateZ,rotateX,rotateY,backface:visible|hidden,to:{translateZ,rotateX,rotateY}}]}. Linear load motion, Vanilla CSS WAAPI JS only), composeScene (one operation, mode layout, fit or analyze, version 1 brief with template hero, feature-grid, product-showcase or cta, sizes [[1440,900],[375,812]], roles with title and action, optional brand and variants, zero-based choice. Start on an empty project or explicitly replace unlocked layers. Inspect scenes, preview your choice then commit and save each copy separately), setBehavior (see get_reference behavior), scaleTime (optional keys, markers and stagger policy), setEase (including springs), setTransform, setTrigger, setPlayback (load timeline, playback or null), alignMarker (trackIds, markerId, edge and offsetMs), composeSequence (version 1, timelineId, items with id and trackIds or nested items, atMs or after with id and progress, offsetMs, speed or durationMs, reverse, optional whole-timeline playback, see get_reference guidance), applyEffect (timelineId, target, effect, durationMs, optional startMs and ease, see properties), or applyRecipe (discover with list_samples kind recipe). Supply target for export diagnostics. Commit the same operations and baseRevision using a fresh requestId, dryRun false and candidateDigest. Retry with the same commit requestId. Does not save a file.",
+        "Use get_project with includeRevision first. Preview bakeSimulation (see get_reference simulation), setDepth (depth null to reset or {version:1,durationMs:0..5000,camera:{perspectivePx,origin:[0.5,0.5],panX,panY,dolly,zoom,to:{panX,panY,dolly,zoom}},layers:[{id,translateZ,rotateX,rotateY,backface:visible|hidden,to:{translateZ,rotateX,rotateY}}]}. Linear load motion, Vanilla CSS WAAPI JS only), composeScene (one operation, mode layout, fit or analyze, version 1 brief with template hero, feature-grid, product-showcase or cta, sizes [[1440,900],[375,812]], roles with title and action, optional brand and variants, zero-based choice. Start on an empty project or explicitly replace unlocked layers. Inspect scenes, preview your choice then commit and save each copy separately), setBehavior (see get_reference behavior), scaleTime (optional keys, markers and stagger policy), setEase (including springs), setTransform, setTrigger, setPlayback (load timeline, playback or null), alignMarker (trackIds, markerId, edge and offsetMs), composeSequence (version 1, timelineId, items with id and trackIds or nested items, atMs or after with id and progress, offsetMs, speed or durationMs, reverse, optional whole-timeline playback, see get_reference guidance), applyEffect (timelineId, target, effect, durationMs, optional startMs and ease, see properties), or applyRecipe (discover with list_samples kind recipe). Supply target for export diagnostics. Commit the same operations and baseRevision using a fresh requestId, dryRun false and candidateDigest. Retry with the same commit requestId. Does not save a file.",
       inputSchema: batchSchema,
       annotations: edit,
     },

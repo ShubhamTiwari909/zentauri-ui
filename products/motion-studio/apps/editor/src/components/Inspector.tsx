@@ -1,3 +1,4 @@
+import { SimulationPanel } from "./simulation/SimulationPanel";
 import { DepthPanel } from "./depth/DepthPanel";
 import { Composer } from "./composition/Composer";
 import { BehaviorFields } from "./behavior/BehaviorFields";
@@ -756,6 +757,7 @@ export function Inspector({ project }: { project: Project }) {
       className="relative flex min-h-0 flex-col overflow-y-auto border-l border-rule bg-surface"
     >
       <DepthPanel project={project} />
+      {!selectedKey && <SimulationPanel project={project} />}
       <Composer project={project} />
       {selectedIds.length > 1 ? (
         <>
@@ -778,6 +780,7 @@ export function Inspector({ project }: { project: Project }) {
             <KeyframeFields track={keyTrack} selection={selectedKey} elementId={element.id} />
           )}
           {selectedKeys.length > 1 && <MultiKeyFields project={project} keys={selectedKeys} />}
+          {selectedKey && <SimulationPanel project={project} />}
           <AnimationList project={project} element={element} />
           <PresetList project={project} element={element} />
           <ParallaxFields key={element.id} project={project} element={element} />

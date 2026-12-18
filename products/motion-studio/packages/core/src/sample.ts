@@ -29,7 +29,9 @@ export function sampleTrack(track: Track, t: number): PropertyValue {
   const from = keys[i]!;
   const to = keys[i + 1]!;
   const span = to.t - from.t;
-  const progress = resolveEase(from.ease, span)((t - from.t) / span);
+  const easing = resolveEase(from.ease, span);
+  if (typeof easing !== "function") throw new TypeError("Invalid easing function");
+  const progress = easing((t - from.t) / span);
 
   if (typeof from.v === "number" && typeof to.v === "number") {
     const v = lerp(from.v, to.v, progress);

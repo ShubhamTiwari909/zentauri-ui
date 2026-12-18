@@ -59,6 +59,12 @@ describe("cubicBezier", () => {
 });
 
 describe("resolveEase", () => {
+  it("rejects unknown and inherited preset names from untyped callers", () => {
+    for (const name of ["constructor", "__proto__", "toString", "unknown"]) {
+      expect(() => resolveEase(name as never)).toThrow("Unknown easing preset");
+    }
+  });
+
   it("treats a missing ease and 'linear' as identity", () => {
     expect(resolveEase(undefined)(0.37)).toBe(0.37);
     expect(resolveEase("linear")(0.37)).toBe(0.37);

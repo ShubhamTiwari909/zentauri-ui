@@ -295,3 +295,30 @@ For a project containing a layer named by ID `card`, send this to `apply_operati
 ```
 
 Check the returned `projection` at the start, midpoint and end. A centered 200 × 100 card ends at 266.67 × 133.33 CSS pixels with a plane distance of 600. Commit the reviewed payload with a new request ID, `dryRun: false` and its `candidateDigest`. The operation replaces the whole depth scene. Send `{"op":"setDepth","depth":null}` to clear it.
+
+### Bake a deterministic animation
+
+Call `get_reference` with `{"topic":"simulation"}`. Send this single operation to `apply_operations` with the current project ID, base revision, version 1, a fresh request ID and `dryRun: true`.
+
+```json
+{
+  "op": "bakeSimulation",
+  "id": "ball",
+  "origin": [60, 40],
+  "spec": {
+    "version": 1,
+    "kind": "bounce",
+    "seed": 42,
+    "durationMs": 1500,
+    "stepHz": 120,
+    "initial": { "x": 0, "y": 0, "vx": 100, "vy": 0 },
+    "gravityY": 800,
+    "floorY": 200,
+    "restitution": 0.5
+  }
+}
+```
+
+At 500 ms the ball has moved 50 px right and 100 px down from its center at (60, 40). Inspect `simulation` for layer count, keys, compact JSON bytes, measured position and opacity error, and unrounded impact times. Include a target for delivery checks. Commit the same request with a new request ID, `dryRun: false` and the reviewed `candidateDigest`. Choose another ID to append a second copy. Save the project separately.
+
+For an orbit use `{"version":1,"kind":"orbit","seed":42,"durationMs":1500,"count":30}`. For confetti add `"spawnMs":120` and `"lifetimeMs":1000` to a confetti spec of the same duration. The last frame of a burst is transparent. Supply ordered `recordedInputs` like `[{"atMs":200,"vx":120,"vy":-80}]` for release velocities on dynamic trajectories. Live callbacks and camera projects are unsupported. The resulting layers have ordinary editable v11 keys. Keep the request if you want to change the physical parameters later.

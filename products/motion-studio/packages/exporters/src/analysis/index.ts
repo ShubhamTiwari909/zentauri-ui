@@ -54,6 +54,13 @@ export function prepareExport(
         ? "Choose another engine or remove this feature."
         : "Review the difference before exporting.",
   }));
+  if ("simulation" in input)
+    issues.push({
+      code: "UNSUPPORTED_FEATURE",
+      severity: "error",
+      message: "Unbaked simulation cannot be exported.",
+      suggestion: "Use bakeSimulation with recorded inputs before exporting.",
+    });
   if (project.depth && targetId(options) !== "vanilla-css-waapi-js")
     issues.push({
       code: "UNSUPPORTED_FEATURE",

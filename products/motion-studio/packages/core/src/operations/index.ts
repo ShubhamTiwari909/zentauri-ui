@@ -1,3 +1,4 @@
+import { BakeSimulationSchema, bakeSimulation, SimulationError } from "../simulation";
 import { DepthSchema } from "../depth";
 import { BehaviorSchema } from "../behavior";
 import { isEffect } from "../effects";
@@ -16,6 +17,7 @@ const time = z.number().int().nonnegative();
 const policy = z.enum(["scale", "keep"]);
 const location = { trackId: z.string(), atMs: time };
 export const OperationSchema = z.discriminatedUnion("op", [
+  BakeSimulationSchema,
   z.strictObject({ op: z.literal("setDepth"), depth: DepthSchema.nullable() }),
   z.strictObject({
     op: z.literal("setBehavior"),
@@ -77,6 +79,7 @@ type Result =
       changes: OperationChange[];
       warnings: string[];
       sequences?: SequenceReport[];
+      simulation?: ReturnType<typeof bakeSimulation>["report"];
     }
   | { ok: false; issues: OperationIssue[] };
 export type OperationHandler = (
@@ -106,6 +109,7 @@ export function planOperations(
   operations: readonly unknown[],
   handlers?: ReadonlyMap<string, OperationHandler>,
 ): Result {
+  let simulation: ReturnType<typeof bakeSimulation>["report"] | undefined;
   const changes: OperationChange[] = [];
   const warnings: string[] = [];
   const sequences: SequenceReport[] = [];
@@ -157,6 +161,43 @@ export function planOperations(
         };
       }
       const op = parsed.data;
+      if (op.op === "bakeSimulation") {
+        if (operations.length !== 1)
+          fail(
+            "SIMULATION_BATCH",
+            "Review one simulation at a time.",
+            "Send a single bakeSimulation operation.",
+          );
+        if (project.depth)
+          fail(
+            "SIMULATION_DEPTH",
+            "A camera changes projected error.",
+            "Remove depth before baking.",
+          );
+        if (project.timelines.some((t) => t.id === op.id))
+          fail("SIMULATION_ID", "Timeline already exists.", "Choose a fresh simulation ID.", {
+            timelineId: op.id,
+          });
+        try {
+          const baked = bakeSimulation(op);
+          simulation = baked.report;
+          project.elements.push(...baked.elements);
+          project.timelines.push(baked.timeline);
+          changes.push({
+            timelineId: op.id,
+            path: "timelines",
+            before: null,
+            after: { layers: baked.elements.map((e) => e.id), keys: simulation.keys },
+          });
+        } catch (err) {
+          if (err instanceof SimulationError)
+            fail(err.code, err.message, "Reduce speed, duration or particle count.", {
+              timelineId: op.id,
+            });
+          throw err;
+        }
+        continue;
+      }
       if (op.op === "setDepth") {
         const before = project.depth ?? null;
         for (const el of project.elements)
@@ -394,6 +435,7 @@ export function planOperations(
       project: result.data,
       changes,
       warnings,
+      ...(simulation && { simulation }),
       ...(sequences.length && { sequences }),
     };
   } catch (error) {
