@@ -1083,3 +1083,49 @@ it("returns an outline and counted changes for large projects, and the full form
   expect(JSON.stringify(outline)).not.toContain("keyframes");
   expect(JSON.stringify(outline).length).toBeLessThan(JSON.stringify(whole).length / 3);
 });
+
+it("keeps sequence placements but counts the source map in summary detail", async () => {
+  const {
+    value: { projectId },
+  } = await call("set_project", { project: heroEntrance });
+  const outline = (await call("get_project", { projectId, includeRevision: true, summary: true }))
+    .value;
+  const timeline = outline.project.timelines.find((t: { id: string }) => t.id === "intro");
+  const trackIds: string[] = timeline.tracks.map((t: { id: string }) => t.id);
+  const request = {
+    version: 1,
+    projectId,
+    baseRevision: outline.revision,
+    operations: [
+      {
+        op: "composeSequence",
+        version: 1,
+        timelineId: "intro",
+        items: [
+          { id: "first", trackIds: trackIds.slice(0, 2), atMs: 0 },
+          { id: "rest", trackIds: trackIds.slice(2), after: { id: "first", progress: 0.5 } },
+        ],
+      },
+    ],
+  };
+  const full = (await call("apply_operations", { ...request, requestId: "seq-full" })).value;
+  const short = (
+    await call("apply_operations", { ...request, requestId: "seq-short", detail: "summary" })
+  ).value;
+  const [fullSeq] = full.sequences;
+  const [shortSeq] = short.sequences;
+  expect(fullSeq.sourceMap.length).toBe(trackIds.length);
+  expect(shortSeq).not.toHaveProperty("sourceMap");
+  expect(shortSeq).not.toHaveProperty("trackIds");
+  expect(shortSeq.placements).toEqual(fullSeq.placements);
+  expect(shortSeq.trackCount).toBe(trackIds.length);
+  expect(shortSeq.sourceMapSummary.map((i: { itemId: string }) => i.itemId)).toEqual([
+    "first",
+    "rest",
+  ]);
+  expect(
+    shortSeq.sourceMapSummary.reduce((n: number, i: { tracks: number }) => n + i.tracks, 0),
+  ).toBe(trackIds.length);
+  expect(short.candidateDigest).toBe(full.candidateDigest);
+  expect(JSON.stringify(short).length).toBeLessThan(JSON.stringify(full).length);
+});

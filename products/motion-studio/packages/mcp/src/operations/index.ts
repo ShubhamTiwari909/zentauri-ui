@@ -60,6 +60,27 @@ function summarize(changes: { timelineId: string }[]) {
   return { count: changes.length, byTimeline, first: changes.slice(0, 5) };
 }
 
+type Sequence = {
+  trackIds: string[];
+  sourceMap: { itemId: string; fromMs: number[] }[];
+};
+/**
+ * Placements say where each item landed. The source map lists every key's old and new time for
+ * every track, which is most of a large sequence's response, so a summary keeps counts per item.
+ */
+function summarizeSequences<T extends Sequence>(sequences: T[]) {
+  return sequences.map(({ trackIds, sourceMap, ...rest }) => {
+    const items = new Map<string, { itemId: string; tracks: number; keys: number }>();
+    for (const entry of sourceMap) {
+      const item = items.get(entry.itemId) ?? { itemId: entry.itemId, tracks: 0, keys: 0 };
+      item.tracks += 1;
+      item.keys += entry.fromMs.length;
+      items.set(entry.itemId, item);
+    }
+    return { ...rest, trackCount: trackIds.length, sourceMapSummary: [...items.values()] };
+  });
+}
+
 /** Synchronous compare-and-swap. No yield between the revision check and replacement. */
 export function applyBatch(workspace: Workspace, args: Batch): Response {
   const { projectId, requestId, dryRun, baseRevision, operations } = args;
@@ -185,7 +206,8 @@ export function applyBatch(workspace: Workspace, args: Batch): Response {
       : { changes: candidate.changes }),
     warnings: candidate.warnings,
     ...(candidate.sequences && {
-      sequences: candidate.sequences,
+      sequences:
+        args.detail === "summary" ? summarizeSequences(candidate.sequences) : candidate.sequences,
       capabilities: {
         bakedKeys: true,
         liveDependencies: false,
