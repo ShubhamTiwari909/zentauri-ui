@@ -42,3 +42,40 @@ it("stops before oversized work or cancellation and rejects unrecorded forces", 
     bakeSimulation({ ...req, spec: { ...base, live: true } as SimulationSpec }),
   ).toThrow();
 });
+
+it("fades layers out after the simulation only when asked, without changing the default bake", () => {
+  const spec: SimulationSpec = { version: 1, kind: "orbit", seed: 7, durationMs: 1200, count: 4 };
+  const plain = bakeSimulation({ op: "bakeSimulation", spec });
+  const none = bakeSimulation({ op: "bakeSimulation", spec, fadeOutMs: 0 });
+  expect(none.timeline).toEqual(plain.timeline);
+  expect(plain.timeline.tracks.some((t) => t.property === "opacity")).toBe(false);
+
+  const faded = bakeSimulation({ op: "bakeSimulation", spec, fadeOutMs: 400 });
+  const opacity = faded.timeline.tracks.filter((t) => t.property === "opacity");
+  expect(opacity).toHaveLength(4);
+  for (const track of opacity)
+    expect(track.keyframes).toEqual([
+      { t: 1200, v: 1 },
+      { t: 1600, v: 0 },
+    ]);
+  expect(faded.report.keys).toBe(plain.report.keys + 8);
+  ProjectSchema.parse({
+    schemaVersion: 11,
+    project: { name: "Fade", width: 640, height: 400 },
+    elements: faded.elements,
+    timelines: [faded.timeline],
+  });
+});
+
+it("extends a layer's own opacity track instead of adding a second one", () => {
+  const spec: SimulationSpec = {
+    version: 1,
+    kind: "confetti",
+    seed: 3,
+    durationMs: 1500,
+    count: 2,
+  };
+  const plain = bakeSimulation({ op: "bakeSimulation", spec });
+  const faded = bakeSimulation({ op: "bakeSimulation", spec, fadeOutMs: 300 });
+  expect(faded.timeline.tracks).toHaveLength(plain.timeline.tracks.length);
+});

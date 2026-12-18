@@ -164,7 +164,10 @@ export function depthIssues(doc: Project) {
         k.stagger ||
         !["x", "y", "rotate", "opacity", "scale", "backgroundColor"].includes(k.property)
       )
-        fail(k.id, "Depth supports direct 2D transforms, opacity and background color only.");
+        fail(
+          k.id,
+          `Depth supports direct 2D transforms, opacity and background color only; "${k.id}" animates ${k.property}${k.stagger ? " with stagger" : ""} on "${k.target}".`,
+        );
       const target = ids.get(k.target);
       if (k.property === "scale")
         magnification.set(

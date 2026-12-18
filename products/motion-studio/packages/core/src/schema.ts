@@ -641,8 +641,21 @@ export const ProjectSchema = z
           const issue = (message: string) =>
             ctx.addIssue({ code: "custom", path: [...path, "property"], message });
           if (track.stagger) issue("Effect tracks require a direct layer target");
-          if (target && !supportsEffect(target.type, key, target.style.effects))
-            issue("Incompatible layer or missing style.effects endpoints for " + key);
+          if (target && !supportsEffect(target.type, key, target.style.effects)) {
+            const layers: Partial<Record<string, string>> = {
+              shadowMix: "rect, image or ellipse",
+              gradientMix: "rect, text or ellipse",
+              borderRadius: "rect, image or text",
+              strokeWidth: "path",
+            };
+            issue(
+              `Incompatible layer or missing style.effects endpoints for ${key}: "${target.id}" is a ${target.type}` +
+                (layers[key] ? `, and ${key} needs a ${layers[key]} layer with endpoints` : "") +
+                (target.type === "group"
+                  ? ". A group cannot carry it; choose one of its child layers."
+                  : "."),
+            );
+          }
           if (owner) {
             const prior = clips.get(track.target);
             if (prior && prior !== owner) issue("Choose only one clip shape per layer");

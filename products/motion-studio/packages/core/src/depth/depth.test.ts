@@ -69,3 +69,24 @@ it("inverts nested projection at each sampled pose and reports edge-on faces", (
   }
   expect(projectDepth(ProjectSchema.parse(flip), 700).every((f) => f.hidden)).toBe(true);
 });
+it("names the track that conflicts with depth and says how to resolve it", () => {
+  const depth = ProjectSchema.parse(iso).depth!;
+  const base = ProjectSchema.parse({ ...iso, depth: undefined });
+  const target = base.elements[0]!;
+  base.timelines[0]!.tracks.push({
+    id: "extra-blur",
+    target: target.id,
+    property: "blur",
+    keyframes: [
+      { t: 0, v: 8 },
+      { t: 400, v: 0 },
+    ],
+  });
+  expect(ProjectSchema.safeParse(base).success).toBe(true);
+  const result = planOperations(base, [{ op: "setDepth", depth }]);
+  expect(result.ok).toBe(false);
+  if (result.ok) return;
+  const issue = result.issues.find((i) => i.path === "depth.extra-blur");
+  expect(issue?.message).toContain(`"extra-blur" animates blur on "${target.id}"`);
+  expect(issue?.suggestion).toContain("own project");
+});

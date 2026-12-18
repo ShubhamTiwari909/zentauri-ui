@@ -1020,3 +1020,66 @@ it("reviews two directions without edits and commits only the selected digest on
   );
   expect((await read()).project.timelines.at(-1).name).toBe("Launch · slide");
 }, 30000);
+
+it("returns an outline and counted changes for large projects, and the full forms by default", async () => {
+  const {
+    value: { projectId },
+  } = await call("set_project", { project: heroEntrance });
+  const spec = { version: 1, kind: "confetti", durationMs: 1500, seed: 9, count: 12 };
+  const bake = {
+    version: 1,
+    projectId,
+    baseRevision: 0,
+    operations: [{ op: "bakeSimulation", id: "burst", spec, fadeOutMs: 200 }],
+  };
+  const baked = (await call("apply_operations", { ...bake, requestId: "bake-preview" })).value;
+  const commit = await call("apply_operations", {
+    ...bake,
+    requestId: "bake-commit",
+    dryRun: false,
+    candidateDigest: baked.candidateDigest,
+    detail: "summary",
+  });
+  expect(commit.value.revision).toBe(1);
+  expect(commit.value.changeSummary).toMatchObject({ count: 1, byTimeline: { burst: 1 } });
+
+  // A retime changes every key, which is what makes a full response large.
+  const retime = {
+    version: 1,
+    projectId,
+    baseRevision: 1,
+    operations: [{ op: "scaleTime", timelineId: "intro", factor: 1.5 }],
+  };
+  const full = (await call("apply_operations", { ...retime, requestId: "full" })).value;
+  const short = (
+    await call("apply_operations", { ...retime, requestId: "short", detail: "summary" })
+  ).value;
+  expect(full.changes.length).toBeGreaterThan(5);
+  expect(full).not.toHaveProperty("changeSummary");
+  expect(short).not.toHaveProperty("changes");
+  expect(short.changeSummary).toMatchObject({
+    count: full.changes.length,
+    byTimeline: { intro: full.changes.length },
+  });
+  expect(short.changeSummary.first).toHaveLength(5);
+  expect(short.candidateDigest).toBe(full.candidateDigest);
+  expect(JSON.stringify(short).length).toBeLessThan(JSON.stringify(full).length);
+
+  const whole = (await call("get_project", { projectId, includeRevision: true })).value;
+  const outline = (await call("get_project", { projectId, includeRevision: true, summary: true }))
+    .value;
+  expect(outline.revision).toBe(1);
+  expect(outline.project.elements.map((e: { id: string }) => e.id)).toEqual(
+    whole.project.elements.map((e: { id: string }) => e.id),
+  );
+  const burst = outline.project.timelines.find((t: { id: string }) => t.id === "burst");
+  expect(burst.tracks).toContainEqual({
+    id: "burst-1-x",
+    target: "burst-1",
+    property: "x",
+    startMs: expect.any(Number),
+    endMs: expect.any(Number),
+  });
+  expect(JSON.stringify(outline)).not.toContain("keyframes");
+  expect(JSON.stringify(outline).length).toBeLessThan(JSON.stringify(whole).length / 3);
+});

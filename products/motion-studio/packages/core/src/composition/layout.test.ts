@@ -221,3 +221,26 @@ it("keeps an embedded asset in the project and reports an incompatible redesign"
   ).toBeGreaterThan(0);
   expect(planScene(first.project, { ...request, mode: "fit" }).ok).toBe(false);
 });
+
+it("reports a layer outside the template's roles that no longer fits after a fit", () => {
+  const project = composeScenes(empty, request)[0]!.project;
+  const original = ProjectSchema.parse({
+    ...project,
+    elements: [
+      ...project.elements,
+      {
+        id: "extra-card",
+        name: "Extra card",
+        type: "rect",
+        frame: { x: 900, y: 600, width: 300, height: 120 },
+        style: { backgroundColor: "#f3f6ff" },
+      },
+    ],
+  });
+  const mobile = composeScenes(original, { ...request, mode: "fit" })[4]!;
+  expect(mobile.findings.some((f) => f.code === "OFF_SCREEN" && f.elementId === "extra-card")).toBe(
+    true,
+  );
+  // The layer itself is untouched: fit only reports it.
+  expect(mobile.project.elements.find((e) => e.id === "extra-card")!.frame.x).toBe(900);
+});

@@ -68,6 +68,27 @@ export function prepareExport(
       message: "Depth requires a preserve-3d camera and a Web Animations controller.",
       suggestion: "Choose Vanilla CSS WAAPI JS or reset depth.",
     });
+  // The stroke keeps its width as the frame stretches the path (non-scaling stroke), and browsers
+  // then measure the dash in screen pixels. A drawn path is exact only at scale 1.
+  const drawn = new Set(
+    project.timelines.flatMap((t) =>
+      t.tracks.filter((k) => k.property === "draw").map((k) => k.target),
+    ),
+  );
+  for (const el of project.elements)
+    if (el.type === "path" && drawn.has(el.id)) {
+      const [, , w, h] = el.viewBox;
+      const sx = el.frame.width / w;
+      const sy = el.frame.height / h;
+      if (Math.abs(sx - 1) > 0.01 || Math.abs(sy - 1) > 0.01)
+        issues.push({
+          code: "APPROXIMATED_FEATURE",
+          severity: "warning",
+          elementId: el.id,
+          message: `Draw is exact only when the path's viewBox matches its frame. This path stretches a ${w} × ${h} viewBox into a ${el.frame.width} × ${el.frame.height} frame, so the stroke can draw in broken segments.`,
+          suggestion: `Set the viewBox to [0, 0, ${el.frame.width}, ${el.frame.height}] and write the path data in those units.`,
+        });
+    }
   const control = project.elements.find((el) => el.behavior);
   if (control && !["vanilla-css-waapi-js", "react-css-waapi-ts"].includes(targetId(options)))
     issues.push({

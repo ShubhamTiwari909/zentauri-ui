@@ -88,6 +88,15 @@ export type OperationHandler = (
   changes: OperationChange[],
 ) => OperationIssue | undefined;
 
+/** What to try next, by kind of rejection. Falls back to the generic advice. */
+function suggestionFor(path: string, message: string) {
+  if (path.startsWith("depth."))
+    return "Depth is checked against every track in the project. Remove or move the listed tracks, or build the depth scene in its own project.";
+  if (message.startsWith("A native behavior owns"))
+    return "Keep only an independent opacity track on this layer, or remove the behavior first.";
+  return "Correct the operation and preview again.";
+}
+
 /** Stable JSON for the UTF-8 SHA-256 digest used by clients. Array order is significant. */
 export function canonicalJson(value: unknown): string {
   return JSON.stringify(value, (_key, item: unknown) =>
@@ -415,7 +424,7 @@ export function planOperations(
           code: "INVALID_PROJECT",
           path: i.path.join("."),
           message: i.message,
-          suggestion: "Correct the operation and preview again.",
+          suggestion: suggestionFor(i.path.join("."), i.message),
         })),
       };
     for (const timeline of result.data.timelines)

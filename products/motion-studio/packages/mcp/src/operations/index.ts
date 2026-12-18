@@ -32,6 +32,12 @@ export const batchSchema = z.strictObject({
     .max(100),
   target: z.string().optional(),
   noScript: z.boolean().default(false),
+  detail: z
+    .enum(["full", "summary"])
+    .default("full")
+    .describe(
+      "summary replaces the per-key changes list with counts per timeline and the first five changes. Use it for large edits such as baked simulations.",
+    ),
 });
 type Batch = z.infer<typeof batchSchema>;
 type Response = Record<string, unknown>;
@@ -45,6 +51,14 @@ type Cached = { at: number; hash: string; preview?: string; result: Response };
 type Entry = ReturnType<Workspace["get"]>;
 /** One cache per open entry. Closing and reopening the same ID starts a new session. */
 const requests = new WeakMap<Entry, Map<string, Cached>>();
+
+/** Counts instead of every key: a bake or a 100-track sequence is hundreds of thousands of characters. */
+function summarize(changes: { timelineId: string }[]) {
+  const byTimeline: Record<string, number> = {};
+  for (const { timelineId } of changes)
+    byTimeline[timelineId || "(project)"] = (byTimeline[timelineId || "(project)"] ?? 0) + 1;
+  return { count: changes.length, byTimeline, first: changes.slice(0, 5) };
+}
 
 /** Synchronous compare-and-swap. No yield between the revision check and replacement. */
 export function applyBatch(workspace: Workspace, args: Batch): Response {
@@ -158,13 +172,17 @@ export function applyBatch(workspace: Workspace, args: Batch): Response {
         choice,
         size: [project.project.width, project.project.height],
         digest: digest(project),
+        // The export decision for this target, which is the default target unless one is given.
+        targetId: targetId(options ?? DEFAULT_EXPORT_OPTIONS),
         target: analyzeExport(project, options ?? DEFAULT_EXPORT_OPTIONS, {
           noScript: args.noScript,
         }).decision,
       })),
     }),
     ...(candidate.simulation && { simulation: candidate.simulation }),
-    changes: candidate.changes,
+    ...(args.detail === "summary"
+      ? { changeSummary: summarize(candidate.changes) }
+      : { changes: candidate.changes }),
     warnings: candidate.warnings,
     ...(candidate.sequences && {
       sequences: candidate.sequences,
