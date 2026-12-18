@@ -1,5 +1,11 @@
 # @zentauri-ui/zentauri-components Changelog
 
+## 3.5.0
+
+### Minor Changes
+
+- d6e584f: Add Release Beacon, a responsive deployment confirmation with an optional animated entry, emerald, blue, violet, and slate appearances, light and dark tokens, and CLI vendoring support.
+
 ## 3.4.0
 
 ### Minor Changes
