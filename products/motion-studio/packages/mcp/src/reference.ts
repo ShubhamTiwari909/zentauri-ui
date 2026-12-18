@@ -267,7 +267,7 @@ Motion design:
 - **Each timeline is separate.** applyRecipe, directMotion and bakeSimulation each add a timeline of their own, and composeSequence and scaleTime act on a single timeline. Place them with absolute atMs per timeline.
 - **Simulations hold their last pose.** Pass fadeOutMs on bakeSimulation, or add opacity tracks, if the layers should disappear.
 - **Media budget.** Width × height × frames must stay within 150 million pixels, and the aspect ratio should match the project's.
-- **Large projects.** get_project with summary returns an outline, apply_operations and render_scene accept detail summary, and render_scene always saves the full report.json.
+- **Large projects.** get_project with summary returns an outline, apply_operations (key changes and sequence source maps) and render_scene accept detail summary, and render_scene always saves the full report.json.
 
 Worked examples, the feature tour (every layer labelled with the setting that makes it):
 
