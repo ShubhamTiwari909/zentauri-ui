@@ -23,6 +23,8 @@ export const BakeSimulationSchema = z.strictObject({
     .default([0, 0]),
   quality: z.enum(["standard", "fine"]).default("standard"),
   keyBudget: z.number().int().min(1).max(20000).default(20000),
+  /** Fades each layer out over this long after the simulation ends (0 keeps its final pose). */
+  fadeOutMs: z.number().int().min(0).max(5000).default(0),
 });
 type Point = Pick<Body, "x" | "y" | "opacity"> & { t: number };
 export class SimulationError extends Error {
@@ -87,7 +89,14 @@ export function bakeSimulation(
   request: z.input<typeof BakeSimulationSchema>,
   signal?: { readonly aborted: boolean },
 ): { elements: MotionElement[]; timeline: Timeline; report: SimulationReport } {
-  const { id, spec: s, quality, origin, keyBudget } = BakeSimulationSchema.parse(request);
+  const {
+    id,
+    spec: s,
+    quality,
+    origin,
+    keyBudget,
+    fadeOutMs,
+  } = BakeSimulationSchema.parse(request);
   const elements: MotionElement[] = [];
   const timeline: Timeline = {
     id,
@@ -164,6 +173,21 @@ export function bakeSimulation(
         property,
         keyframes: values.map((p) => ({ t: p.t, v: p[property] })),
       });
+    }
+    if (fadeOutMs) {
+      // A baked layer otherwise holds its last pose, and visibility, for the rest of the piece.
+      const existing = timeline.tracks.find((t) => t.id === target + "-opacity");
+      const faded = { t: s.durationMs + fadeOutMs, v: 0 };
+      keys += existing ? 1 : 2;
+      if (keys > keyBudget) budget();
+      if (!existing)
+        timeline.tracks.push({
+          id: target + "-opacity",
+          target,
+          property: "opacity",
+          keyframes: [{ t: s.durationMs, v: 1 }, faded],
+        });
+      else if (existing.keyframes.at(-1)!.v !== 0) existing.keyframes.push(faded);
     }
     // Verify dense independent probes, including exact impacts between millisecond keys.
     for (let t = start; t < end; t += 2) probes.push(t);

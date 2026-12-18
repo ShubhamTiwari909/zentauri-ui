@@ -51,8 +51,12 @@ export function mediaClock(plan: MediaPlan) {
     (BigInt(end - start) * BigInt(num) + BigInt(1000 * den - 1)) / BigInt(1000 * den),
   );
   const pixels = count * width * height;
-  if (pixels > 150000000)
-    throw Error("Reduce dimensions, duration or fps to stay within 150 million pixels.");
+  if (pixels > 150000000) {
+    const fits = Math.floor(150000000 / (width * height));
+    throw Error(
+      `Reduce dimensions, duration or fps to stay within 150 million pixels: ${width} × ${height} × ${count} frames is ${Math.ceil(pixels / 1e6)} million, and this size allows at most ${fits} frames.`,
+    );
+  }
   return {
     count,
     pixels,
@@ -66,12 +70,22 @@ export function mediaClock(plan: MediaPlan) {
 export const frameName = (i: number) => String(i).padStart(6, "0") + ".png";
 export function mediaSource(project: Project) {
   const visible = withoutHidden(project).project;
-  if (
-    project.depth ||
-    visible.timelines.some((t) => t.trigger.type !== "load") ||
-    visible.elements.some((e) => e.behavior)
-  )
-    throw Error("Bake interactions and remove depth before media export.");
+  const triggered = visible.timelines.filter((t) => t.trigger.type !== "load").map((t) => t.id);
+  const controls = visible.elements.filter((e) => e.behavior).map((e) => e.id);
+  if (project.depth || triggered.length || controls.length)
+    throw Error(
+      "Bake interactions and remove depth before media export. Media renders one fixed load timeline, so " +
+        [
+          project.depth && "remove depth with setDepth null",
+          triggered.length &&
+            `replace the ${triggered.join(", ")} trigger timelines with load timelines`,
+          controls.length &&
+            `remove the behavior from ${controls.join(", ")} with setBehavior null`,
+        ]
+          .filter(Boolean)
+          .join("; ") +
+        ". Do this on a copy to keep the original.",
+    );
   if (
     visible.elements.length > 256 ||
     visible.timelines.length > 32 ||

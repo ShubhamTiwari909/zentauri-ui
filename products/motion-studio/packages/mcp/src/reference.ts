@@ -259,6 +259,16 @@ Motion design:
 - **Name things.** Kebab-case ids that say what a thing is (\`hero-title\`, \`cta-button\`), and track ids \`<element>-<property>\`. Exports use them.
 - **Accessibility.** Exports honour reduced motion; still, avoid flashing (no more than three flashes a second) and large, fast rotations.
 
+## What cannot be combined
+- **Depth is project-wide.** setDepth is checked against every track in the project and accepts only direct x, y, rotate, opacity, linear positive scale and backgroundColor tracks. Mask, gradient, draw, blur, contrast, polygon and shadow effects, eased scale, and group opacity are rejected, so a piece that uses recipes or effects cannot also have depth. Build the 3D scene in its own project.
+- **A native behavior owns its layer.** Only an independent opacity track can share a layer that has a behavior, and a hover or click timeline cannot target it. Media export refuses a project with a behavior, a trigger timeline or depth: remove them on a copy first.
+- **Effects need the right layer.** liftShadow (shadowMix) cannot target a group; use a solid child such as the card's background rect. gradientText needs a text layer; strokeDraw needs a path.
+- **Draw is exact at scale 1.** A path with a draw track should have its viewBox match its frame size ([0, 0, width, height]); a stretched viewBox draws in broken segments, and the export analysis says so.
+- **Each timeline is separate.** applyRecipe, directMotion and bakeSimulation each add a timeline of their own, and composeSequence and scaleTime act on a single timeline. Place them with absolute atMs per timeline.
+- **Simulations hold their last pose.** Pass fadeOutMs on bakeSimulation, or add opacity tracks, if the layers should disappear.
+- **Media budget.** Width × height × frames must stay within 150 million pixels, and the aspect ratio should match the project's.
+- **Large projects.** get_project with summary returns an outline, apply_operations and render_scene accept detail summary, and render_scene always saves the full report.json.
+
 Worked examples, the feature tour (every layer labelled with the setting that makes it):
 
 - \`tour-properties\`: every animatable property, one card each.

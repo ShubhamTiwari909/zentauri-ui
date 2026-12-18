@@ -117,7 +117,9 @@ export function composeScenes(
             for (const key of track.keyframes) if (typeof key.v === "number") key.v *= ratio;
           }
       }
-      if (mode === "analyze") {
+      if (mode === "analyze" || mode === "fit") {
+        // Fit re-lays only the template's roles. Check every other top-level layer too, so one
+        // that ends up off the new artboard is reported instead of silently left behind.
         for (const el of source.elements)
           if (!Object.values(roleMap).includes(el.id) && !el.parentId)
             roleMap["layer-" + el.id] = el.id;

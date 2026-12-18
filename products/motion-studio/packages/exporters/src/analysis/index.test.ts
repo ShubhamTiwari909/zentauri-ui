@@ -1,4 +1,4 @@
-import { loadProject } from "@motion-studio/core";
+import { loadProject, SCHEMA_VERSION } from "@motion-studio/core";
 import { bindingFiles } from "../bindings";
 import { effectsScene, SAMPLE_PROJECTS } from "@motion-studio/fixtures";
 import { describe, expect, it } from "vitest";
@@ -102,4 +102,62 @@ it("preserves effects in standalone output and rejects bindings and repeats", ()
   project.timelines[0]!.playback = { plays: 2, direction: "normal", gapMs: 0 };
   for (const target of EXPORT_TARGETS)
     expect(analyzeExport(project, target).decision).toBe("block");
+});
+
+describe("drawn paths", () => {
+  const drawn = (viewBox: [number, number, number, number], d: string) => {
+    const result = loadProject({
+      schemaVersion: SCHEMA_VERSION,
+      project: { name: "Underline", width: 400, height: 200 },
+      elements: [
+        {
+          id: "line",
+          name: "Line",
+          type: "path",
+          frame: { x: 40, y: 40, width: 260, height: 8 },
+          d,
+          viewBox,
+          style: { stroke: "#2046d9", strokeWidth: 6, strokeLinecap: "round" },
+        },
+      ],
+      timelines: [
+        {
+          id: "intro",
+          name: "Intro",
+          trigger: { type: "load" },
+          tracks: [
+            {
+              id: "line-draw",
+              target: "line",
+              property: "draw",
+              keyframes: [
+                { t: 0, v: 0 },
+                { t: 700, v: 1 },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+    if (!result.ok) throw result.error;
+    return result.project;
+  };
+
+  it("asks for a matching viewBox when the frame stretches a drawn path", () => {
+    const report = analyzeExport(drawn([0, 0, 100, 8], "M0 4 H100"), DEFAULT_EXPORT_OPTIONS);
+    expect(report.decision).toBe("review");
+    expect(report.issues).toMatchObject([
+      {
+        code: "APPROXIMATED_FEATURE",
+        severity: "warning",
+        elementId: "line",
+        suggestion: expect.stringContaining("[0, 0, 260, 8]"),
+      },
+    ]);
+  });
+
+  it("allows a drawn path whose viewBox matches its frame", () => {
+    const report = analyzeExport(drawn([0, 0, 260, 8], "M0 4 H260"), DEFAULT_EXPORT_OPTIONS);
+    expect(report).toMatchObject({ decision: "allow", issues: [] });
+  });
 });

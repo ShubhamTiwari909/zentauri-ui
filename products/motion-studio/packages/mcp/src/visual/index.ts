@@ -37,6 +37,12 @@ export const visualSchema = z.strictObject({
   timesMs: z.array(z.number().nonnegative()).min(1).max(24).optional(),
   widths: z.array(z.number().int().min(320).max(1920)).min(1).max(3).optional(),
   reduced: z.boolean().default(false),
+  detail: z
+    .enum(["full", "summary"])
+    .default("full")
+    .describe(
+      "summary leaves out each frame's per-layer boxes and the routine overlap warnings, keeping errors and counts. The saved report.json is always complete.",
+    ),
 });
 type Job = {
   request: z.input<typeof visualSchema>;
@@ -52,19 +58,38 @@ const max = 32 * 1024 * 1024;
 const incomplete = (reason: string) => ({ status: "incomplete" as const, reason });
 const unavailable = (reason: string) => ({ status: "unavailable" as const, reason });
 
-async function load(page: Page, files: Map<string, string>) {
+const CONTENT_TYPES: Record<string, string> = {
+  html: "text/html",
+  css: "text/css",
+  js: "text/javascript",
+};
+
+/** The content type of a generated file, by extension; undefined for anything we do not serve. */
+export function contentTypeFor(name: string): string | undefined {
+  const extension = /\.([a-z0-9]+)$/.exec(name)?.[1];
+  return extension ? CONTENT_TYPES[extension] : undefined;
+}
+
+/**
+ * Serves an export's own files from memory and nothing else. Every generated file is served by
+ * extension, so modules the entry script imports (for example behavior.js) load. A request for
+ * a file the export does not contain is recorded, and loading fails rather than comparing a
+ * page whose scripts never ran. `animated` pages must start at least one animation.
+ */
+async function load(page: Page, files: Map<string, string>, animated = false) {
   const origin = "https://motion.invalid/";
-  const types = new Map([
-    ["index.html", "text/html"],
-    ["styles.css", "text/css"],
-    ["animation.js", "text/javascript"],
-  ]);
+  const refused: string[] = [];
   await page.route("**/*", (route) => {
     const url = route.request().url();
-    const name = url.slice(origin.length);
-    if (!url.startsWith(origin) || !types.has(name) || !files.has(name)) return route.abort();
+    const name = url.startsWith(origin) ? url.slice(origin.length) : "";
+    const type = contentTypeFor(name);
+    if (name === "favicon.ico") return route.fulfill({ status: 204 });
+    if (!type || !files.has(name)) {
+      refused.push(name || "(external)");
+      return route.abort();
+    }
     return route.fulfill({
-      contentType: types.get(name)! + ";charset=utf-8",
+      contentType: type + ";charset=utf-8",
       body: files.get(name)!,
       headers: {
         "Content-Security-Policy":
@@ -72,8 +97,15 @@ async function load(page: Page, files: Map<string, string>) {
       },
     });
   });
+  const failures: string[] = [];
+  page.on("pageerror", (error) => failures.push(error.message));
   await page.goto(origin + "index.html");
   await page.evaluate(ready);
+  if (refused.length)
+    throw Error("The generated page requested files it does not contain: " + refused.join(", "));
+  if (failures.length) throw Error("The generated page raised an error: " + failures[0]);
+  if (animated && !(await page.evaluate(() => document.getAnimations().length)))
+    throw Error("The generated page did not start any animation.");
 }
 
 export async function renderScene(
@@ -184,7 +216,12 @@ export async function renderScene(
     const ref = await context.newPage();
     await load(ref, files);
     const site = artifact ? await context.newPage() : null;
-    if (site) await load(site, runtime);
+    if (site)
+      await load(
+        site,
+        runtime,
+        visible.timelines.some((t) => t.tracks.length > 0),
+      );
     const canvas = await context.newPage();
     const fonts = visible.elements
       .filter((e) => e.type === "text" && e.style.fontFamily && e.style.fontFamily !== "system")
@@ -263,11 +300,23 @@ export async function renderScene(
     const json = JSON.stringify(report);
     const summary = {
       ...report,
-      frames: frames.map(({ png: _png, diff: _diff, ...f }, i) => ({
-        ...f,
-        image: "report.json#/frames/" + i + "/png",
-        ...(_diff ? { diff: "report.json#/frames/" + i + "/diff" } : {}),
-      })),
+      frames: frames.map(({ png: _png, diff: _diff, ...f }, i) => {
+        const full = {
+          ...f,
+          image: "report.json#/frames/" + i + "/png",
+          ...(_diff ? { diff: "report.json#/frames/" + i + "/diff" } : {}),
+        };
+        if (input.detail === "full") return full;
+        const { layers, issues, ...rest } = full;
+        const counts: Record<string, number> = {};
+        for (const issue of issues) counts[issue.code] = (counts[issue.code] ?? 0) + 1;
+        return {
+          ...rest,
+          layerCount: layers.length,
+          issueCounts: counts,
+          issues: issues.filter((issue) => issue.severity !== "warning"),
+        };
+      }),
     };
     if (
       Buffer.byteLength(json) +
