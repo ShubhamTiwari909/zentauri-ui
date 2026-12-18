@@ -19,6 +19,7 @@
     "node": ">=20.19"
   },
   "exports": {
+    "./direction": "./src/direction/index.ts",
     ".": "./src/index.ts"
   },
   "files": [

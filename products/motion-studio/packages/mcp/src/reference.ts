@@ -272,6 +272,8 @@ The samples (\`hero-entrance\`, \`product-card\`, \`loading-dots\`, \`event-tick
 
 /** The reference by topic. */
 export const REFERENCE = {
+  direction:
+    "Use plan_direction with projectId, baseRevision and a version 1 brief. Set roles to visible static layer IDs. Missing IDs create text placeholders. Style and role order drive the motion. Intent is a review note. Optional capture writes local reference and binding reports. Review the candidate preview via apply_operations, compare candidateDigest, then retry the same operations with dryRun false and a fresh requestId. Save separately.",
   overview: OVERVIEW,
   elements: ELEMENTS,
   styles: STYLES,

@@ -1,3 +1,4 @@
+import { direct, directionOp } from "@motion-studio/core/direction";
 import { scenePlanner, sceneOperation, type SceneCandidate } from "@motion-studio/core";
 import { recipeHandlers, recipeOperation } from "../catalog";
 import { createHash } from "node:crypto";
@@ -26,7 +27,7 @@ export const batchSchema = z.strictObject({
   dryRun: z.boolean().default(true),
   candidateDigest: z.string().optional(),
   operations: z
-    .array(z.union([OperationSchema, recipeOperation, sceneOperation]))
+    .array(z.union([OperationSchema, recipeOperation, sceneOperation, directionOp]))
     .min(1)
     .max(100),
   target: z.string().optional(),
@@ -81,6 +82,9 @@ export function applyBatch(workspace: Workspace, args: Batch): Response {
   if (scene?.mode === "analyze" && !dryRun) return error("READ_ONLY", "Analyze is preview-only.");
   const family: SceneCandidate[] = [];
   const handlers = new Map(recipeHandlers);
+  if (operations.some((op) => op.op === "directMotion") && operations.length !== 1)
+    return error("DIRECTION_BATCH", "Review one direction at a time.");
+  handlers.set("directMotion", direct);
   handlers.set(
     "composeScene",
     scenePlanner(undefined, (items) => family.push(...items)),

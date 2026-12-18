@@ -1,3 +1,4 @@
+import { Direction } from "./direction/Direction";
 import { VisualReview } from "./visual/VisualReview";
 import { Sequence } from "./choreography/Sequence";
 import { Timing } from "./advanced-motion/Timing";
@@ -143,6 +144,7 @@ export function TimelineStrip({
             {timingError} Check Timing.
           </span>
         )}
+        <Direction project={project} />
         <VisualReview project={project} />
         {active && <Sequence project={project} timeline={active} />}
         {active && <Timing project={project} timeline={active} />}

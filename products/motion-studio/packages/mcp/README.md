@@ -356,3 +356,34 @@ Call `media_capabilities`, open the [slider fixture](../../examples/media-fixtur
 Use `media_status` with `{"id":"<returned UUID>"}` in the same server session. A completed job returns the relative directory and SHA-256 of its manifest. Read the manifest for timestamps, frame hashes, asset digests, waveform, caption sidecar and encoder metadata. For PNG the files run from `000000.png` to `000059.png`. Use `media_cancel` with the same ID during work. Job history retains the latest 64 entries. Files remain in the workspace.
 
 Set `format` to `webm` and `alpha` to false to encode VP9. Accepted beats create a local click track. To mix user audio, supply `audio` with `pcmWavBase64` (canonical 48 kHz mono PCM16 WAV), `trimMs`, `atMs`, `fadeMs` and `gain` (0–2). No source paths, URLs or encoder flags are accepted. Use `scenes` entries such as `[{"inMs":0,"durationMs":1100,"fadeMs":0},{"inMs":900,"durationMs":1100,"fadeMs":200}]` to overlap two trims of the selected artboard. Caption and beat times start at zero within the output.
+
+### Compare creative directions
+
+Create an empty 1440 × 900 project named Launch. Read its projectId and revision with get_project and includeRevision. Call `plan_direction` using those values.
+
+```json
+{
+  "projectId": "launch",
+  "baseRevision": 0,
+  "brief": {
+    "version": 1,
+    "intent": "Introduce a UI kit",
+    "durationMs": 12000,
+    "style": "premium",
+    "roles": ["logo", "dashboard", "feature", "cta"],
+    "sizes": [
+      [1440, 900],
+      [375, 812]
+    ],
+    "outputs": ["react-css-waapi-ts", "mp4"],
+    "maxVariants": 2,
+    "maxRevisions": 2
+  }
+}
+```
+
+The intent is a human review note. Roles are layer IDs. Missing roles use editable placeholders. Choose minimal, premium, playful, cinematic, technical, editorial, futuristic or organic. Compare the returned changes, observations and stop reasons. MP4 stays unavailable. No project is saved.
+
+For local visual reports only, enable MOTION_STUDIO_INSPECT=1 with Playwright Chromium and pass `capture: true` alongside the brief. Capture writes evidence under the local working directory. Review the reference report, the generated binding measurements and reduced-motion results separately.
+
+After choosing, send the candidate's preview object unchanged to `apply_operations`. Check that candidateDigest matches the chosen digest. To commit, repeat the operation with that candidateDigest, a new requestId and dryRun false. Reuse the commit requestId only for an identical retry. Replan after any intervening edit. Saving and exporting are separate choices.
