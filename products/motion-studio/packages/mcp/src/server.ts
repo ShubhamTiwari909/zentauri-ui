@@ -1,3 +1,4 @@
+import { MediaJobs, requestSchema } from "./media-jobs/jobs";
 import { replayBehavior, replaySchema } from "@motion-studio/core";
 import { renderScene, visualSchema } from "./visual";
 import { recipeFilters, findRecipes } from "./recipe-search";
@@ -57,6 +58,8 @@ import {
 } from "./workspace";
 
 export type ServerOptions = {
+  /** Explicit opt-in for a trusted local server only. */
+  mediaJobs?: boolean;
   /** Root for local file access and relative paths. Defaults to the process's working directory. */
   cwd?: string;
 };
@@ -149,13 +152,86 @@ const edit = {
   openWorldHint: false,
 } as const;
 
-export function createServer({ cwd = process.cwd() }: ServerOptions = {}): McpServer {
+export function createServer({
+  cwd = process.cwd(),
+  mediaJobs = false,
+}: ServerOptions = {}): McpServer {
   const server = new McpServer(
     { name: "motion-studio", title: BRAND.name, version: packageJson.version },
     { instructions: INSTRUCTIONS },
   );
   const workspace = new Workspace();
   const saving = new Set<string>();
+  if (mediaJobs) {
+    const jobs = new MediaJobs(cwd);
+    function mediaError(error: unknown, path: string) {
+      const message =
+        error instanceof Error && !error.message.includes("/")
+          ? error.message
+          : "Local media operation failed.";
+      const value = {
+        status: "blocked",
+        issues: [
+          {
+            code: "MEDIA_BLOCKED",
+            path,
+            message,
+            suggestion:
+              "Check media_capabilities, refresh the revision and reduce range or dimensions.",
+          },
+        ],
+      };
+      return { ...text(value), structuredContent: value, isError: true };
+    }
+    server.registerTool(
+      "media_capabilities",
+      {
+        description: "Discover local PNG, alpha, WebM, audio and work limits.",
+        inputSchema: {},
+        annotations: read,
+      },
+      () => run(() => jobs.capabilities()),
+    );
+    server.registerTool(
+      "media_start",
+      {
+        description:
+          "Start one local offline render of a project revision. Use a half-open rangeMs, fps {num,den}, width, height, format and alpha. Only png-sequence and opaque WebM are supported. Poll media_status for the manifest and result directory. Optional sidecar times are clip-relative except scene inMs.",
+        inputSchema: requestSchema,
+        annotations: edit,
+      },
+      async (request) => {
+        try {
+          const entry = workspace.get(request.projectId);
+          if (entry.revision !== request.revision)
+            return mediaError(Error("Stale revision."), "revision");
+          const doc = validate(entry.draft);
+          if (!doc.ok) return mediaError(Error("Invalid project."), "projectId");
+          return text(await jobs.start(request, doc.project));
+        } catch (error) {
+          return mediaError(error, "request");
+        }
+      },
+    );
+    for (const cancel of [false, true])
+      server.registerTool(
+        cancel ? "media_cancel" : "media_status",
+        {
+          description: cancel
+            ? "Cancel an active render in this session. Completed files are preserved."
+            : "Read local job progress, relative output directory, manifest path and SHA-256.",
+          inputSchema: { id: z.string().uuid() },
+          annotations: cancel ? edit : read,
+        },
+        ({ id }) => {
+          try {
+            return text(jobs.get(id, cancel));
+          } catch (error) {
+            return mediaError(error, "id");
+          }
+        },
+      );
+  }
 
   /** Apply an edit to an open project and report it with the project's validation. */
   const editProject = (id: string, change: (draft: Draft) => string) =>

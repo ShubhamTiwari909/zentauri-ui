@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 11,
+  "project": {
+    "name": "Slider",
+    "width": 640,
+    "height": 360
+  },
+  "elements": [
+    {
+      "type": "rect",
+      "id": "box",
+      "name": "Box",
+      "frame": {
+        "x": 0,
+        "y": 160,
+        "width": 40,
+        "height": 40
+      },
+      "style": {
+        "backgroundColor": "#ff4400"
+      }
+    }
+  ],
+  "timelines": [
+    {
+      "id": "move",
+      "name": "Move",
+      "trigger": {
+        "type": "load"
+      },
+      "tracks": [
+        {
+          "id": "travel",
+          "property": "x",
+          "target": "box",
+          "keyframes": [
+            {
+              "t": 0,
+              "v": 0
+            },
+            {
+              "t": 2000,
+              "v": 600
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

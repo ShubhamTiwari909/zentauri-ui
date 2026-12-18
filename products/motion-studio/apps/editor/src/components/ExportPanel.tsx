@@ -23,6 +23,7 @@ import {
   type Styling,
 } from "@motion-studio/exporters";
 import { Check, Copy, Download, FileArchive, X } from "lucide-react";
+import {MediaPanel} from "./media/MediaPanel";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSessionStore } from "../state/session-store";
 
@@ -255,6 +256,7 @@ export function ExportPanel({ project }: { project: Project }) {
           Export{" "}
           {bundle && <span className="font-mono text-label text-ink-soft">· {bundle.name}/</span>}
         </h2>
+        <MediaPanel project={project}/>
         <button
           ref={closeRef}
           type="button"

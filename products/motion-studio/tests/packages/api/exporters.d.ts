@@ -255,6 +255,89 @@ export type VisualReport = {
   status: "passed" | "failed" | "incomplete";
 };
 export declare function diagnoseScene(scene: SceneMetrics, width: number, height: number, terminal: boolean, expected?: SceneMetrics): SceneIssue[];
+export declare const rate = 48000;
+export declare function clicks(durationMs: number, times: number[]): Float32Array<ArrayBuffer>;
+export declare function waveform(data: Float32Array): {
+  peaks: number[];
+  suggestions: {
+    atMs: number;
+    confidence: number;
+  }[];
+};
+export declare function mixAudio(durationMs: number, tracks: {
+  data: Float32Array;
+  trimMs: number;
+  atMs: number;
+  fadeMs: number;
+  gain: number;
+}[]): Float32Array<ArrayBuffer>;
+export declare function wav(data: Float32Array): Uint8Array<ArrayBuffer>;
+export declare function decodeWav(bytes: Uint8Array): Float32Array<ArrayBuffer>;
+export type Cue = {
+  startMs: number;
+  endMs: number;
+  text: string;
+};
+export type Scene = {
+  inMs: number;
+  durationMs: number;
+  fadeMs: number;
+};
+export type Sidecar = {
+  version: 1;
+  scenes: Scene[];
+  captions: Cue[];
+  burn: boolean;
+  beats: number[];
+};
+export declare function mediaTimeline(duration: number, sidecar: Sidecar): {
+  vtt: string;
+  at(t: number): {
+    caption?: string;
+    layers: {
+      time: number;
+      opacity: number;
+    }[];
+  };
+};
+export declare function mediaArchive(files: Record<string, Uint8Array>): Uint8Array<ArrayBuffer>;
+export type MediaPlan = {
+  version: 1;
+  rangeMs: [number, number];
+  fps: {
+    num: number;
+    den: number;
+  };
+  width: number;
+  height: number;
+  format: "png-sequence" | "webm" | "mp4" | "gif";
+  alpha: boolean;
+};
+export declare function mediaClock(plan: MediaPlan): {
+  count: number;
+  pixels: number;
+  estimatedBytes: number;
+  time(i: number): number;
+};
+export declare const frameName: (i: number) => string;
+export declare function mediaSource(project: Project): (time: number) => {
+  html: string;
+  css: string;
+  width: number;
+  height: number;
+  vars: Record<string, string>;
+  values: [string, Partial<Record<"blur" | "x" | "y" | "maskRadius" | "maskX" | "maskY" | "wipe" | "borderRadius" | "strokeWidth" | "contrast" | "polygonMix" | "gradientMix" | "shadowMix" | "opacity" | "scale" | "rotate" | "backgroundColor" | "draw" | "shape" | "brightness" | "saturate" | "grayscale" | "along", import("@motion-studio/core").PropertyValue>>][];
+};
+export type MediaFrame = {
+  plan: MediaPlan;
+  layers: {
+    source: ReturnType<ReturnType<typeof mediaSource>>;
+    opacity: number;
+  }[];
+  caption?: string;
+  video?: string;
+};
+export declare function rasterFrame({ plan, layers, caption, video }: MediaFrame): Promise<string>;
 /** Every target: each framework × styling × engine × language in the adapter registry. */
 export declare const EXPORT_TARGETS: ExportOptions[];
 /**

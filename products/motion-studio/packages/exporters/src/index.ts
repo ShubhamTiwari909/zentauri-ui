@@ -101,3 +101,4 @@ export {
   type ReferenceFrame,
 } from "./manifest/reference";
 export * from "./visual";
+export * from "./media-plan";
