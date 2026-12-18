@@ -143,7 +143,22 @@ export function resolveEase(ease: Ease | undefined, segmentMs = 1000): EasingFun
     }
     return fn;
   }
-  const points = typeof ease === "string" ? PRESET_CURVES[ease] : ease;
+  // Plain JS callers can bypass the project schema. Never index a prototype with their input.
+  let points: readonly [number, number, number, number];
+  switch (ease) {
+    case "easeIn":
+      points = PRESET_CURVES.easeIn;
+      break;
+    case "easeOut":
+      points = PRESET_CURVES.easeOut;
+      break;
+    case "easeInOut":
+      points = PRESET_CURVES.easeInOut;
+      break;
+    default:
+      if (!Array.isArray(ease)) throw new TypeError("Unknown easing preset");
+      points = ease;
+  }
   const key = points.join(",");
   let fn = cache.get(key);
   if (!fn) {
