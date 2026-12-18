@@ -47,6 +47,7 @@ describe("the server", () => {
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual(
       [
+        "plan_direction",
         "apply_operations",
         "add_element",
         "add_timeline",
@@ -977,3 +978,45 @@ it("reviews and commits a bounded simulation exactly once", async () => {
   expect(project.timelines.at(-1).tracks[0].target).toBe("fall-1");
   expect(project.simulation).toBeUndefined();
 });
+
+it("reviews two directions without edits and commits only the selected digest once", async () => {
+  const { launch } = await import("@motion-studio/core/direction");
+  const {
+    value: { projectId },
+  } = await call("create_project", { name: "Product", width: 1440, height: 900 });
+  const read = async () => (await call("get_project", { projectId, includeRevision: true })).value;
+  const before = await read();
+  const files = await readdir(dir);
+  const args = { projectId, baseRevision: 0, brief: launch };
+  const { value: plan } = await call("plan_direction", args);
+  expect(plan.candidates).toHaveLength(2);
+  expect(plan.candidates[0].evidence.status).not.toBe("passed");
+  expect(await read()).toEqual(before);
+  expect(await readdir(dir)).toEqual(files);
+  const choice = plan.candidates[1];
+  const { value: preview } = await call("apply_operations", choice.preview);
+  expect(preview.candidateDigest).toBe(choice.digest);
+  const batch = {
+    ...choice.preview,
+    requestId: "commit-direction",
+    dryRun: false,
+    candidateDigest: choice.digest,
+  };
+  expect(
+    (
+      await call("apply_operations", {
+        ...batch,
+        requestId: "mismatch",
+        candidateDigest: plan.candidates[0].digest,
+      })
+    ).value.issues[0].code,
+  ).toBe("DIGEST_MISMATCH");
+  expect(await read()).toEqual(before);
+  expect((await call("apply_operations", batch)).value.revision).toBe(1);
+  expect((await call("apply_operations", batch)).value.revision).toBe(1);
+  expect((await call("plan_direction", args)).value.issues[0].code).toBe("STALE_REVISION");
+  expect((await call("apply_operations", plan.candidates[0].preview)).value.issues[0].code).toBe(
+    "STALE_REVISION",
+  );
+  expect((await read()).project.timelines.at(-1).name).toBe("Launch · slide");
+}, 30000);

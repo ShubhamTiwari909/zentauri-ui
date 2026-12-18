@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 11,
+  "timelines": [],
+  "project": {
+    "name": "UI kit launch",
+    "width": 960,
+    "height": 600
+  },
+  "elements": [
+    {
+      "id": "paper",
+      "name": "paper",
+      "type": "rect",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 960,
+        "height": 600
+      },
+      "style": {
+        "backgroundColor": "#f6f6ee"
+      }
+    },
+    {
+      "id": "panel",
+      "name": "panel",
+      "type": "rect",
+      "frame": {
+        "x": 530,
+        "y": 36,
+        "width": 394,
+        "height": 528
+      },
+      "style": {
+        "backgroundColor": "#111a37",
+        "borderRadius": 32
+      }
+    },
+    {
+      "id": "wave-0",
+      "name": "wave-0",
+      "type": "rect",
+      "frame": {
+        "x": 562,
+        "y": 240,
+        "width": 27,
+        "height": 64
+      },
+      "style": {
+        "backgroundColor": "#365983",
+        "borderRadius": 14
+      }
+    },
+    {
+      "id": "wave-1",
+      "name": "wave-1",
+      "type": "rect",
+      "frame": {
+        "x": 608,
+        "y": 195,
+        "width": 27,
+        "height": 154
+      },
+      "style": {
+        "backgroundColor": "#5082b1",
+        "borderRadius": 14
+      }
+    },
+    {
+      "id": "wave-2",
+      "name": "wave-2",
+      "type": "rect",
+      "frame": {
+        "x": 654,
+        "y": 159,
+        "width": 27,
+        "height": 226
+      },
+      "style": {
+        "backgroundColor": "#74bade",
+        "borderRadius": 14
+      }
+    },
+    {
+      "id": "wave-3",
+      "name": "wave-3",
+      "type": "rect",
+      "frame": {
+        "x": 700,
+        "y": 124,
+        "width": 27,
+        "height": 296
+      },
+      "style": {
+        "backgroundColor": "#8bffbb",
+        "borderRadius": 14
+      }
+    },
+    {
+      "id": "wave-4",
+      "name": "wave-4",
+      "type": "rect",
+      "frame": {
+        "x": 746,
+        "y": 179,
+        "width": 27,
+        "height": 186
+      },
+      "style": {
+        "backgroundColor": "#74bade",
+        "borderRadius": 14
+      }
+    },
+    {
+      "id": "wave-5",
+      "name": "wave-5",
+      "type": "rect",
+      "frame": {
+        "x": 792,
+        "y": 216,
+        "width": 27,
+        "height": 112
+      },
+      "style": {
+        "backgroundColor": "#5082b1",
+        "borderRadius": 14
+      }
+    },
+    {
+      "id": "wave-6",
+      "name": "wave-6",
+      "type": "rect",
+      "frame": {
+        "x": 838,
+        "y": 248,
+        "width": 27,
+        "height": 48
+      },
+      "style": {
+        "backgroundColor": "#365983",
+        "borderRadius": 14
+      }
+    },
+    {
+      "id": "caption",
+      "name": "caption",
+      "type": "text",
+      "frame": {
+        "x": 564,
+        "y": 486,
+        "width": 300,
+        "height": 32
+      },
+      "style": {
+        "color": "#8bffbb",
+        "fontSize": 19,
+        "fontWeight": 600,
+        "lineHeight": 1.15,
+        "letterSpacing": 0.08
+      },
+      "content": "01    /    AMPLITUDE"
+    },
+    {
+      "id": "logo",
+      "name": "logo",
+      "type": "text",
+      "frame": {
+        "x": 58,
+        "y": 60,
+        "width": 370,
+        "height": 52
+      },
+      "style": {
+        "color": "#111a37",
+        "fontSize": 30,
+        "fontWeight": 700,
+        "lineHeight": 1.15,
+        "letterSpacing": -0.04
+      },
+      "content": "Zentauri UI"
+    },
+    {
+      "id": "dashboard",
+      "name": "dashboard",
+      "type": "text",
+      "frame": {
+        "x": 54,
+        "y": 148,
+        "width": 449,
+        "height": 190
+      },
+      "style": {
+        "color": "#111a37",
+        "fontSize": 78,
+        "fontWeight": 700,
+        "lineHeight": 1.15,
+        "letterSpacing": -0.055
+      },
+      "content": "Motion,\ncomposed."
+    },
+    {
+      "id": "feature",
+      "name": "feature",
+      "type": "text",
+      "frame": {
+        "x": 58,
+        "y": 360,
+        "width": 440,
+        "height": 88
+      },
+      "style": {
+        "color": "#39466b",
+        "fontSize": 26,
+        "fontWeight": 500,
+        "lineHeight": 1.15
+      },
+      "content": "Build and preview animation\nwith editable keyframes."
+    },
+    {
+      "id": "cta",
+      "name": "cta",
+      "type": "text",
+      "frame": {
+        "x": 58,
+        "y": 478,
+        "width": 274,
+        "height": 64
+      },
+      "style": {
+        "color": "#8bffbb",
+        "fontSize": 24,
+        "fontWeight": 650,
+        "lineHeight": 2.5,
+        "backgroundColor": "#111a37",
+        "borderRadius": 32,
+        "textAlign": "center"
+      },
+      "content": "Explore the kit  →"
+    }
+  ]
+}
