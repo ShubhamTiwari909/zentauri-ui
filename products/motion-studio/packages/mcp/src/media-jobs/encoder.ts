@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { dirname, isAbsolute, join } from "node:path";
-import type { MediaPlan } from "../../../exporters/src/media-plan";
+import type * as media from "@motion-studio/exporters";
 const run = promisify(execFile);
 export async function encoder() {
   const exe = process.env.MOTION_STUDIO_FFMPEG;
@@ -17,7 +17,7 @@ export async function encoder() {
       version,
       async encode(
         cwd: string,
-        plan: MediaPlan,
+        plan: media.MediaPlan,
         count: number,
         audio: boolean,
         signal: AbortSignal,

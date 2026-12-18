@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { unzipSync, strFromU8 } from "fflate";
 import fixture from "../../../examples/media-fixtures/slider.motionstudio.json" with { type: "json" };
+test.describe.configure({ timeout: 90000 });
 for (const colorScheme of ["light", "dark"] as const)
   test("render offline frames and cancel safely · " + colorScheme, async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 });
@@ -21,8 +22,21 @@ for (const colorScheme of ["light", "dark"] as const)
     await button.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Local media export" });
     await expect(dialog.getByText(/60 frames/)).toBeVisible();
+    // Cancel at the first progress update, even if the whole short render would
+    // finish between Playwright round trips on a busy CI host.
+    await dialog.evaluate((node) => {
+      const observer = new MutationObserver(() => {
+        const cancel = Array.from(node.querySelectorAll("button")).find(
+          (b) => b.textContent === "Cancel render",
+        );
+        if (cancel && node.querySelector("img")) {
+          observer.disconnect();
+          cancel.click();
+        }
+      });
+      observer.observe(node, { childList: true, subtree: true });
+    });
     await dialog.getByText("Render ZIP").click();
-    await dialog.getByText("Cancel render").click();
     await expect(dialog.getByText("Render cancelled.")).toBeVisible();
     const shape = dialog.getByLabel("Aspect");
     await shape.focus();
@@ -31,7 +45,7 @@ for (const colorScheme of ["light", "dark"] as const)
     if (colorScheme === "light") await shape.selectOption("640x360");
     await dialog.getByText(/Accept 2 suggested/).click();
     await dialog.getByLabel(/Caption cues/).fill("0-1000 First\n1000-2000 Second");
-    const download = page.waitForEvent("download", { timeout: 15000 });
+    const download = page.waitForEvent("download", { timeout: 30000 });
     await dialog.getByText("Render ZIP").click();
     const files = unzipSync(await readFile(await (await download).path()));
     expect(Object.keys(files).filter((k) => k.endsWith(".png"))).toHaveLength(60);

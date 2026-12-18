@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { canonicalJson, projectDuration, type Project } from "@motion-studio/core";
-import { media } from "@motion-studio/exporters";
+import * as media from "@motion-studio/exporters";
 import { NumberField, SelectField } from "../fields";
 import { action } from "../recipes/Review";
 import { videoLayer } from "./video";

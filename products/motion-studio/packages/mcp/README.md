@@ -295,3 +295,37 @@ For a project containing a layer named by ID `card`, send this to `apply_operati
 ```
 
 Check the returned `projection` at the start, midpoint and end. A centered 200 × 100 card ends at 266.67 × 133.33 CSS pixels with a plane distance of 600. Commit the reviewed payload with a new request ID, `dryRun: false` and its `candidateDigest`. The operation replaces the whole depth scene. Send `{"op":"setDepth","depth":null}` to clear it.
+
+### Local media jobs
+
+The local stdio CLI exposes media tools only when the operator sets `MOTION_STUDIO_MEDIA=1`. Install Playwright with its matching Chromium build alongside the server and set `MOTION_STUDIO_INSPECT=1`. Optionally set `MOTION_STUDIO_FFMPEG` to an absolute trusted FFmpeg executable with ffprobe in the same directory. No binary is bundled. Leave that variable unset for PNG-only operation. Hosted jobs are disabled.
+
+Call `media_capabilities`, open the [slider fixture](../../examples/media-fixtures/slider.motionstudio.json), and use `get_project` with `includeRevision`. Replace the ID and revision below before calling `media_start`.
+
+```json
+{
+  "version": 1,
+  "projectId": "slider",
+  "revision": 0,
+  "rangeMs": [0, 2000],
+  "fps": { "num": 30, "den": 1 },
+  "width": 640,
+  "height": 360,
+  "format": "png-sequence",
+  "alpha": true,
+  "sidecar": {
+    "version": 1,
+    "scenes": [],
+    "beats": [500, 1500],
+    "captions": [
+      { "startMs": 0, "endMs": 1000, "text": "First" },
+      { "startMs": 1000, "endMs": 2000, "text": "Second" }
+    ],
+    "burn": false
+  }
+}
+```
+
+Use `media_status` with `{"id":"<returned UUID>"}` in the same server session. A completed job returns the relative directory and SHA-256 of its manifest. Read the manifest for timestamps, frame hashes, asset digests, waveform, caption sidecar and encoder metadata. For PNG the files run from `000000.png` to `000059.png`. Use `media_cancel` with the same ID during work. Job history retains the latest 64 entries. Files remain in the workspace.
+
+Set `format` to `webm` and `alpha` to false to encode VP9. Accepted beats create a local click track. To mix user audio, supply `audio` with `pcmWavBase64` (canonical 48 kHz mono PCM16 WAV), `trimMs`, `atMs`, `fadeMs` and `gain` (0–2). No source paths, URLs or encoder flags are accepted. Use `scenes` entries such as `[{"inMs":0,"durationMs":1100,"fadeMs":0},{"inMs":900,"durationMs":1100,"fadeMs":200}]` to overlap two trims of the selected artboard. Caption and beat times start at zero within the output.

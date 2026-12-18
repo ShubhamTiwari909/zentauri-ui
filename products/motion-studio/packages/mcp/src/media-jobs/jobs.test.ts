@@ -25,6 +25,10 @@ it("rejects missing space, caller flags, foreign jobs and unsupported formats", 
   expect(() => jobs.get("foreign")).toThrow();
   await expect(jobs.start({ ...input, format: "gif" }, project)).rejects.toThrow("Unsupported");
   await expect(jobs.start({ ...input, format: "webm" }, project)).rejects.toThrow("even");
+  if (!process.env.MOTION_STUDIO_FFMPEG)
+    await expect(jobs.start({ ...input, format: "webm", alpha: false }, project)).rejects.toThrow(
+      "requires local FFmpeg",
+    );
 });
 async function wait(jobs: MediaJobs, id: string, until = Infinity) {
   for (let i = 0; i < 1200; i++) {

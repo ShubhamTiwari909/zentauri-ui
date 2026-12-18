@@ -5,15 +5,18 @@ import { join } from "node:path";
 import { z } from "zod";
 import type { Browser } from "playwright";
 import { canonicalJson, type Project } from "@motion-studio/core";
-import { mediaSource, mediaClock, rasterFrame, frameName } from "../../../exporters/src/media-plan";
-import { mediaTimeline } from "../../../exporters/src/media-plan/timeline";
 import {
+  mediaSource,
+  mediaClock,
+  rasterFrame,
+  frameName,
+  mediaTimeline,
   wav,
   clicks,
   mixAudio,
   decodeWav,
   waveform,
-} from "../../../exporters/src/media-plan/audio";
+} from "@motion-studio/exporters";
 import { resolvePath } from "../files";
 import { localRunner } from "../inspection";
 import { encoder } from "./encoder";
