@@ -1,4 +1,4 @@
-# ADR 0029 · Review creative direction locally
+# ADR 0029: Review creative direction locally
 
 A structured brief is transient input. The MCP client can interpret prose, while the local planner treats the intent as a note for the reviewer. Only role IDs, timing, style, output targets, sizes and explicit budgets control execution. No model key or network service is needed.
 
