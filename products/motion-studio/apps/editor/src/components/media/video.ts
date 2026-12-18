@@ -2,7 +2,13 @@
 export async function videoLayer(file: File, trim: number, duration: number, signal: AbortSignal) {
   if (file.size > 32 * 1024 * 1024 || file.type !== "video/webm")
     throw Error("Choose a local WebM up to 32 MiB.");
-  const url = URL.createObjectURL(file),
+  // Picker metadata can be forged. Require the EBML signature and never
+  // propagate an input-controlled MIME type to the browser's media sink.
+  const header = new DataView(await file.slice(0, 4).arrayBuffer());
+  if (header.byteLength !== 4 || header.getUint32(0) !== 0x1a45dfa3)
+    throw Error("Invalid WebM header.");
+  signal.throwIfAborted();
+  const url = URL.createObjectURL(new Blob([file], { type: "video/webm" })),
     video = document.createElement("video");
   video.muted = true;
   video.preload = "auto";
@@ -36,6 +42,7 @@ export async function videoLayer(file: File, trim: number, duration: number, sig
   }
   try {
     const loaded = wait("loadeddata");
+    if (!url.startsWith("blob:")) throw Error("Expected local video data.");
     video.src = url;
     await loaded;
     if (

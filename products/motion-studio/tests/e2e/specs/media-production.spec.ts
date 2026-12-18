@@ -22,6 +22,15 @@ for (const colorScheme of ["light", "dark"] as const)
     await button.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Local media export" });
     await expect(dialog.getByText(/60 frames/)).toBeVisible();
+    const video = dialog.locator('input[type=file]');
+    await video.setInputFiles({
+      name: "invalid.webm",
+      mimeType: "video/webm",
+      buffer: Buffer.from("<html>invalid video</html>"),
+    });
+    await dialog.getByText("Render ZIP").click();
+    await expect(dialog.getByText("Invalid WebM header.")).toBeVisible();
+    await video.setInputFiles([]);
     // Cancel at the first progress update, even if the whole short render would
     // finish between Playwright round trips on a busy CI host.
     await dialog.evaluate((node) => {
