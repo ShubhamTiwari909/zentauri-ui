@@ -159,6 +159,7 @@ export function applyBatch(workspace: Workspace, args: Batch): Response {
         }).decision,
       })),
     }),
+    ...(candidate.simulation && { simulation: candidate.simulation }),
     changes: candidate.changes,
     warnings: candidate.warnings,
     ...(candidate.sequences && {

@@ -2943,6 +2943,155 @@ type MotionElement = z.infer<typeof ElementSchema>;
 type Project = z.infer<typeof ProjectSchema>;
 /** Input shape before defaults are applied (e.g. element style may be omitted). */
 type ProjectInput = z.input<typeof ProjectSchema>;
+declare const input: z.ZodObject<{
+  atMs: z.ZodNumber;
+  vx: z.ZodNumber;
+  vy: z.ZodNumber;
+}, z.core.$strict>;
+/** Convert ordered R10 pointer recordings to bounded velocity impulses. */
+export declare function recordedReleases(events: Input[]): {
+  atMs: number;
+  vx: number;
+  vy: number;
+}[];
+type Release = z.infer<typeof input>;
+export declare const SimulationSchema: z.ZodObject<{
+  version: z.ZodLiteral<1>;
+  units: z.ZodDefault<z.ZodLiteral<"css-px/s">>;
+  stepHz: z.ZodDefault<z.ZodLiteral<120>>;
+  kind: z.ZodEnum<{
+    spring: "spring";
+    bounce: "bounce";
+    inertia: "inertia";
+    orbit: "orbit";
+    wave: "wave";
+    noise: "noise";
+    confetti: "confetti";
+  }>;
+  seed: z.ZodNumber;
+  durationMs: z.ZodNumber;
+  initial: z.ZodDefault<z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    vx: z.ZodNumber;
+    vy: z.ZodNumber;
+  }, z.core.$strict>>;
+  floorY: z.ZodDefault<z.ZodNumber>;
+  walls: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  gravityY: z.ZodDefault<z.ZodNumber>;
+  restitution: z.ZodDefault<z.ZodNumber>;
+  damping: z.ZodOptional<z.ZodNumber>;
+  force: z.ZodOptional<z.ZodObject<{
+    x: z.ZodNumber;
+    y: z.ZodNumber;
+    strength: z.ZodNumber;
+  }, z.core.$strict>>;
+  radius: z.ZodDefault<z.ZodNumber>;
+  periodMs: z.ZodDefault<z.ZodNumber>;
+  count: z.ZodDefault<z.ZodNumber>;
+  spread: z.ZodDefault<z.ZodNumber>;
+  lifetimeMs: z.ZodDefault<z.ZodNumber>;
+  spawnMs: z.ZodDefault<z.ZodNumber>;
+  palette: z.ZodDefault<z.ZodArray<z.ZodString>>;
+  recordedInputs: z.ZodDefault<z.ZodArray<z.ZodObject<{
+    atMs: z.ZodNumber;
+    vx: z.ZodNumber;
+    vy: z.ZodNumber;
+  }, z.core.$strict>>>;
+}, z.core.$strict>;
+type SimulationSpec = z.input<typeof SimulationSchema>;
+type Body = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  opacity: number;
+  id: string;
+  color: string;
+  ageMs: number;
+};
+export declare function createSimulation(spec: SimulationSpec): {
+  sample(timeMs: number): Body[];
+  replaceInputs(next: Release[]): void;
+};
+export declare function sampleSimulation(spec: SimulationSpec, timeMs: number, recordedInputs?: Release[]): Body[];
+export declare const BakeSimulationSchema: z.ZodObject<{
+  op: z.ZodLiteral<"bakeSimulation">;
+  spec: z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    units: z.ZodDefault<z.ZodLiteral<"css-px/s">>;
+    stepHz: z.ZodDefault<z.ZodLiteral<120>>;
+    kind: z.ZodEnum<{
+      spring: "spring";
+      bounce: "bounce";
+      inertia: "inertia";
+      orbit: "orbit";
+      wave: "wave";
+      noise: "noise";
+      confetti: "confetti";
+    }>;
+    seed: z.ZodNumber;
+    durationMs: z.ZodNumber;
+    initial: z.ZodDefault<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      vx: z.ZodNumber;
+      vy: z.ZodNumber;
+    }, z.core.$strict>>;
+    floorY: z.ZodDefault<z.ZodNumber>;
+    walls: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    gravityY: z.ZodDefault<z.ZodNumber>;
+    restitution: z.ZodDefault<z.ZodNumber>;
+    damping: z.ZodOptional<z.ZodNumber>;
+    force: z.ZodOptional<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      strength: z.ZodNumber;
+    }, z.core.$strict>>;
+    radius: z.ZodDefault<z.ZodNumber>;
+    periodMs: z.ZodDefault<z.ZodNumber>;
+    count: z.ZodDefault<z.ZodNumber>;
+    spread: z.ZodDefault<z.ZodNumber>;
+    lifetimeMs: z.ZodDefault<z.ZodNumber>;
+    spawnMs: z.ZodDefault<z.ZodNumber>;
+    palette: z.ZodDefault<z.ZodArray<z.ZodString>>;
+    recordedInputs: z.ZodDefault<z.ZodArray<z.ZodObject<{
+      atMs: z.ZodNumber;
+      vx: z.ZodNumber;
+      vy: z.ZodNumber;
+    }, z.core.$strict>>>;
+  }, z.core.$strict>;
+  id: z.ZodDefault<z.ZodString>;
+  origin: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  quality: z.ZodDefault<z.ZodEnum<{
+    standard: "standard";
+    fine: "fine";
+  }>>;
+  keyBudget: z.ZodDefault<z.ZodNumber>;
+}, z.core.$strict>;
+export declare class SimulationError extends Error {
+  readonly code: string;
+  constructor(code: string, message: string);
+}
+export type SimulationReport = {
+  layers: number;
+  keys: number;
+  bytes: number;
+  positionError: number;
+  opacityError: number;
+  impacts: {
+    target: string;
+    timeMs: number;
+    axis: "x" | "y";
+  }[];
+};
+export declare function bakeSimulation(request: z.input<typeof BakeSimulationSchema>, signal?: {
+  readonly aborted: boolean;
+}): {
+  elements: MotionElement[];
+  timeline: Timeline;
+  report: SimulationReport;
+};
 export declare const SequenceSchema: z.ZodObject<{
   version: z.ZodLiteral<1>;
   timelineId: z.ZodString;
@@ -2995,6 +3144,59 @@ type Result$1 = {
 /** Bake once. No rules, labels or group metadata enter the project file. */
 export declare function compileSequence(input: Project, spec: unknown): Result$1;
 export declare const OperationSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
+  op: z.ZodLiteral<"bakeSimulation">;
+  spec: z.ZodObject<{
+    version: z.ZodLiteral<1>;
+    units: z.ZodDefault<z.ZodLiteral<"css-px/s">>;
+    stepHz: z.ZodDefault<z.ZodLiteral<120>>;
+    kind: z.ZodEnum<{
+      spring: "spring";
+      bounce: "bounce";
+      inertia: "inertia";
+      orbit: "orbit";
+      wave: "wave";
+      noise: "noise";
+      confetti: "confetti";
+    }>;
+    seed: z.ZodNumber;
+    durationMs: z.ZodNumber;
+    initial: z.ZodDefault<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      vx: z.ZodNumber;
+      vy: z.ZodNumber;
+    }, z.core.$strict>>;
+    floorY: z.ZodDefault<z.ZodNumber>;
+    walls: z.ZodOptional<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    gravityY: z.ZodDefault<z.ZodNumber>;
+    restitution: z.ZodDefault<z.ZodNumber>;
+    damping: z.ZodOptional<z.ZodNumber>;
+    force: z.ZodOptional<z.ZodObject<{
+      x: z.ZodNumber;
+      y: z.ZodNumber;
+      strength: z.ZodNumber;
+    }, z.core.$strict>>;
+    radius: z.ZodDefault<z.ZodNumber>;
+    periodMs: z.ZodDefault<z.ZodNumber>;
+    count: z.ZodDefault<z.ZodNumber>;
+    spread: z.ZodDefault<z.ZodNumber>;
+    lifetimeMs: z.ZodDefault<z.ZodNumber>;
+    spawnMs: z.ZodDefault<z.ZodNumber>;
+    palette: z.ZodDefault<z.ZodArray<z.ZodString>>;
+    recordedInputs: z.ZodDefault<z.ZodArray<z.ZodObject<{
+      atMs: z.ZodNumber;
+      vx: z.ZodNumber;
+      vy: z.ZodNumber;
+    }, z.core.$strict>>>;
+  }, z.core.$strict>;
+  id: z.ZodDefault<z.ZodString>;
+  origin: z.ZodDefault<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+  quality: z.ZodDefault<z.ZodEnum<{
+    standard: "standard";
+    fine: "fine";
+  }>>;
+  keyBudget: z.ZodDefault<z.ZodNumber>;
+}, z.core.$strict>, z.ZodObject<{
   op: z.ZodLiteral<"setDepth">;
   depth: z.ZodNullable<z.ZodObject<{
     version: z.ZodLiteral<1>;
@@ -3203,6 +3405,7 @@ type Result = {
   changes: OperationChange[];
   warnings: string[];
   sequences?: SequenceReport[];
+  simulation?: ReturnType<typeof bakeSimulation>["report"];
 } | {
   ok: false;
   issues: OperationIssue[];
@@ -4371,4 +4574,4 @@ export declare function depthIssues(doc: Project): {
   id: string;
   message: string;
 }[];
-export type { AnimatableProperty, AnimationPlayer, CssDeclaration, DepthMatrix, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Rgba, SampleOptions, SceneFinding, SequenceReport, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };
+export type { AnimatableProperty, AnimationPlayer, Body, CssDeclaration, DepthMatrix, Ease, EasingFunction, ElementValues, FilterProperty, FontStackId, FrameValues, Keyframe, LeftOut, LoadResult, Marker, MeasuredPath, MotionElement, Operation, OperationChange, OperationHandler, OperationIssue, Point, Project, ProjectInput, PropertySpec, PropertyValue, ReferencePlayerOptions, Release, Rgba, SampleOptions, SceneFinding, SequenceReport, SimulationSpec, SplitBy, SpringEase, SpringParams, Stagger, TextRun, Ticker, Timeline, Track, Trigger, ViewportRect };
