@@ -66,6 +66,10 @@ export const sidebarRecipeGroup: SidebarNavGroup = {
     { title: "Inbox", href: "/preview/recipes/inbox" },
     { title: "Issue Triage", href: "/preview/recipes/issue-triage" },
     { title: "Saved Views", href: "/preview/recipes/saved-views" },
+    {
+      title: "Workspace Settings",
+      href: "/preview/recipes/workspace-settings",
+    },
   ],
 };
 

@@ -1,6 +1,30 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "workspace-settings": {
+    description:
+      "Autosave a workspace name and weekly digest preference, preview viewer access and confirm a reset.",
+    tasks: [
+      "workspace settings",
+      "autosave preferences",
+      "role based settings",
+    ],
+    componentDependencies: [
+      "buttons",
+      "card",
+      "confirmation-dialog",
+      "field",
+      "inputs",
+      "toggle",
+    ],
+    hookDependencies: ["useAutosave"],
+    peerDependencies: [],
+    docsPath: "/preview/recipes/workspace-settings",
+    code: readFileSync(
+      new URL("../cli/recipes/workspace-settings.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "issue-triage": {
     description:
       "Triage issues in a table or board, share filters through the URL, save named views locally, and edit a rich text description.",
