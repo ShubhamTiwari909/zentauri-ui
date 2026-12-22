@@ -22,6 +22,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/recipes/analytics-dashboard": [
+    "dashboard",
+    "sales dashboard",
+    "analytics dashboard",
+    "order analytics",
+  ],
   "/preview/recipes/workspace-settings": [
     "workspace settings",
     "autosave preferences",
