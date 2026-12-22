@@ -39950,6 +39950,66 @@
         }
       ]
     },
+    "upload-queue": {
+      "slug": "upload-queue",
+      "subcomponents": [
+        {
+          "name": "static:UploadQueue",
+          "displayName": "UploadQueue",
+          "propsType": "UploadQueueProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "accept",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Comma-separated extensions and MIME types, including wildcards like image/*.",
+              "deprecated": false
+            },
+            {
+              "name": "concurrency",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Maximum simultaneous attempts. Defaults to two.",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Accessible name for the queue.",
+              "deprecated": false
+            },
+            {
+              "name": "maxFileSize",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Maximum size of each file in bytes.",
+              "deprecated": false
+            },
+            {
+              "name": "upload",
+              "type": "(file: File, context: UploadContext) => Promise<void>",
+              "required": true,
+              "group": "behavior",
+              "description": "Called once per attempt. Reject to offer a retry. Honor the signal to stop network activity.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "visual-preset-picker": {
       "slug": "visual-preset-picker",
       "subcomponents": [

@@ -2,6 +2,13 @@ import { ComponentHighlight } from "./types";
 
 export const componentsData: ComponentHighlight[] = [
   {
+    id: "upload-queue",
+    name: "Upload Queue",
+    description:
+      "Track uploads with per-file progress, cancellation and retry.",
+    href: "/preview/components/upload-queue",
+  },
+  {
     id: "filter-builder",
     name: "Filter Builder",
     description:

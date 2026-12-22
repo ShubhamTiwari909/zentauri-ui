@@ -130,6 +130,7 @@
     "tree-view",
     "typing-indicator",
     "typography",
+    "upload-queue",
     "visual-preset-picker",
     "wheel-picker",
     "wizard",
@@ -387,6 +388,7 @@
     "tree-view",
     "typing-indicator",
     "typography",
+    "upload-queue",
     "visual-preset-picker",
     "wheel-picker",
     "wizard",
@@ -563,6 +565,11 @@
     ],
     "toolbar": [
       "popover"
+    ],
+    "upload-queue": [
+      "buttons",
+      "file-upload",
+      "progress"
     ]
   },
   "peerHints": {

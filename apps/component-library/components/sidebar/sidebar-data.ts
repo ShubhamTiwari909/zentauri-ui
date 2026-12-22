@@ -65,6 +65,7 @@ export const sidebarRecipeGroup: SidebarNavGroup = {
       title: "Analytics Dashboard",
       href: "/preview/recipes/analytics-dashboard",
     },
+    { title: "File Manager", href: "/preview/recipes/file-manager" },
     { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
     { title: "Gallery Lightbox", href: "/preview/recipes/gallery-lightbox" },
     { title: "Inbox", href: "/preview/recipes/inbox" },
@@ -672,6 +673,7 @@ export const sidebarComponentGroups: SidebarNavGroup[] = sortSidebarItems([
         title: "Typing indicator",
         href: "/preview/components/typing-indicator",
       },
+      { title: "Upload Queue", href: "/preview/components/upload-queue" },
       {
         title: "Visual Preset Picker",
         href: "/preview/components/visual-preset-picker",

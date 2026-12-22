@@ -34,6 +34,7 @@ export * from "./dynamic-stepper";
 export * from "./electric-border";
 export * from "./empty-state";
 export * from "./file-upload";
+export * from "./upload-queue";
 export * from "./gauge";
 export * from "./glass-card";
 export * from "./field";

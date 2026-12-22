@@ -22,6 +22,8 @@ const recipeDescriptions = {
     "Share a filtered workspace and edit issues from a table or board.",
   "Agent Workspace":
     "Compose an AI workspace with a conversation, tools, and source citations.",
+  "File Manager":
+    "Browse folders, move files and queue uploads to a chosen destination.",
   "Filter Bar": "Build shareable filters that stay in sync with the URL.",
   "Gallery Lightbox":
     "Open images in a keyboard-friendly viewer with zoom and navigation.",
