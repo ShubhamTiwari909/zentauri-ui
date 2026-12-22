@@ -12,6 +12,8 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "Onboarding Wizard":
+    "Set up a profile and workspace in three steps with inline validation and a final review.",
   "Login and OTP":
     "Try passwordless sign-in with an email address and a six-digit demo code.",
   "API Explorer":
