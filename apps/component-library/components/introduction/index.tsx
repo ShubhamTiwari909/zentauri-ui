@@ -12,6 +12,8 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "Analytics Dashboard":
+    "Explore daily revenue, average order value and sortable orders with one shared date range.",
   "Workspace Settings":
     "Autosave a workspace name and weekly digest preference, preview viewer access and confirm a reset.",
   "Issue Triage":

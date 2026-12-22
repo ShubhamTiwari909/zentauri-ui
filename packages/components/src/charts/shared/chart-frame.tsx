@@ -90,6 +90,7 @@ export function ChartFrame({
       <div ref={measureRef} className="h-full min-h-0 w-full min-w-0">
         {canRenderChart ? (
           <ResponsiveContainer
+            initialDimension={size}
             width="100%"
             height="100%"
             minWidth={0}

@@ -1,6 +1,29 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "analytics-dashboard": {
+    description:
+      "Explore daily revenue, average order value and sortable orders with one shared date range.",
+    tasks: [
+      "dashboard",
+      "sales dashboard",
+      "analytics dashboard",
+      "order analytics",
+    ],
+    componentDependencies: [
+      "buttons",
+      "date-picker",
+      "data-table",
+      "charts/bar",
+    ],
+    hookDependencies: [],
+    peerDependencies: ["recharts"],
+    docsPath: "/preview/recipes/analytics-dashboard",
+    code: readFileSync(
+      new URL("../cli/recipes/analytics-dashboard.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "workspace-settings": {
     description:
       "Autosave a workspace name and weekly digest preference, preview viewer access and confirm a reset.",
