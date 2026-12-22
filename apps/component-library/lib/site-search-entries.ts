@@ -22,6 +22,17 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/upload-queue": [
+    "batch upload",
+    "cancel upload",
+    "retry file uploads",
+    "upload progress",
+  ],
+  "/preview/recipes/file-manager": [
+    "file browser",
+    "organize files",
+    "folder uploads",
+  ],
   "/preview/components/data-table": [
     "data grid",
     "server-side pagination",

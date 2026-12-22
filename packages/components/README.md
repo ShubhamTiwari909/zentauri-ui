@@ -21,7 +21,7 @@ Counted from the entry lists in `tsup.config.ts`. Refresh with `pnpm --filter @z
 
 | Surface             | Count | Import shape                                          |
 | ------------------- | ----: | ----------------------------------------------------- |
-| Static UI entries   |   132 | `@zentauri-ui/zentauri-components/ui/<name>`          |
+| Static UI entries   |   133 | `@zentauri-ui/zentauri-components/ui/<name>`          |
 | Animated UI entries |    53 | `@zentauri-ui/zentauri-components/ui/<name>/animated` |
 | Animation entries   |    45 | `@zentauri-ui/zentauri-components/animations/<name>`  |
 | Chart entries       |    10 | `@zentauri-ui/zentauri-components/charts/<type>`      |
@@ -35,12 +35,12 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 
 | Metric     | Result           |
 | ---------- | ---------------- |
-| Test files | 224 passed (224)   |
-| Tests      | 2330 passed (2330) |
+| Test files | 225 passed (225)   |
+| Tests      | 2334 passed (2334) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
-| Components and UI utilities    | 155        | 1793  |
+| Components and UI utilities    | 156        | 1797  |
 | Standalone animations          | 2          | 49    |
 | React hooks                    | 59         | 305   |
 | Design system facade           | 1          | 28    |
@@ -212,6 +212,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/tag-input/tag-input.test.tsx`                                   |     4 |
 | `src/ui/tooltip/tooltip.test.tsx`                                       |     4 |
 | `src/ui/typography/typography.types.test.tsx`                           |     4 |
+| `src/ui/upload-queue/upload-queue.test.tsx`                             |     4 |
 | `src/hooks/useClickOutside/useClickOutside.test.tsx`                    |     3 |
 | `src/hooks/useDocumentTitle/useDocumentTitle.test.ts`                   |     3 |
 | `src/hooks/useFocusManagement/useFocusManagement.test.tsx`              |     3 |
@@ -425,6 +426,17 @@ Validate saved views and incoming requests with `parseFilterGroup(json, fields)`
 It returns null for unsupported operators, invalid dates and incomplete or reversed
 ranges. Read these helpers from `@zentauri-ui/zentauri-components/ui/filter-builder/filters`
 in server code. See the [local and server example](https://zentauri-ui.vercel.app/preview/components/filter-builder).
+
+### Upload Queue
+
+Import `UploadQueue` and `UploadContext` from `@zentauri-ui/zentauri-components/ui/upload-queue`.
+Pass an async `upload(file, { id, signal, onProgress })` callback. Forward the signal
+to your transfer, report percentage progress and resolve on success. Reject with
+a message safe to show in the interface to allow retry. Two files run at once by
+default. Each entry keeps the destination callback it received when added.
+Removal cancels pending work and clears the entry without deleting stored files.
+Use `accept` and `maxFileSize` (bytes) for local feedback and enforce service limits
+independently. Try the [File Manager recipe](https://zentauri-ui.vercel.app/preview/recipes/file-manager).
 
 ## Typography
 
@@ -1147,7 +1159,7 @@ From this package directory in the monorepo:
 
 - `pnpm build` (or `npm run build`) — production bundle via `tsup` (Rollup treeshake + `scripts/prepend-use-client.mjs` via `onSuccess` so each UI entry under `dist/ui/`, animation entry under `dist/animations/`, chart entry under `dist/charts/`, and `dist/ui/<name>/animated.*` starts with `"use client"` where needed)
 - `pnpm dev` — `tsup` watch mode (same `onSuccess` hook after each rebuild)
-- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2330 test cases in total
+- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2334 test cases in total
 - `pnpm test:a11y` — focused accessibility coverage for package-level UI primitives and compound components: **axe-core** audits for every interactive component plus **keyboard-interaction** tests (focus order, arrow-key nav, Home/End, Escape/Enter) for the compound components
 - `pnpm check:tokens` — enforce the `--zui-*` token contract across design-system, variant, and local custom-property usage without generating a large checked-in token catalog
 - **`pnpm run generate:registry`** — runs `scripts/generate-registry.mjs`, which reads **`uiComponentNames`**, **`uiAnimatedComponentNames`**, **`animationEntryNames`**, **`chartEntryNames`**, and **`hooksEntryNames`** from `tsup.config.ts`, applies fixed **`nameAliases`**, scans each component/chart source to build **`peerHints`**, and writes **`cli/registry.json`** (`components` + `animations` + `hooks` + `peerHints`). Run this after adding or renaming UI, animation, chart, or hook entries so the CLI stays in sync (the script prints counts).

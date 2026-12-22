@@ -220,6 +220,10 @@ export const cssVariableReferences = {
   "dynamic-stepper": dynamicStepperCssVariables,
   "empty-state": emptyStateCssVariables,
   "file-upload": fileUploadCssVariables,
+  "upload-queue": referenceFromDesignSystem(
+    "upload-queue",
+    "Theme queue rows, file picker focus and errors.",
+  ),
   gauge: gaugeCssVariables,
   "hash-generator": hashGeneratorCssVariables,
   inputs: inputsCssVariables,

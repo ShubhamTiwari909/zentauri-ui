@@ -1,0 +1,56 @@
+{
+  "category": "Forms",
+  "title": "Upload Queue for React",
+  "description": "Queue multiple files, track individual progress and retry interrupted uploads with a transfer function you control.",
+  "keywords": [
+    "upload queue",
+    "file upload progress",
+    "cancel and retry",
+    "React"
+  ],
+  "og": {
+    "title": "Upload Queue for React",
+    "description": "Queue multiple files, track individual progress and retry interrupted uploads with a transfer function you control.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Upload Queue for React",
+    "description": "Queue multiple files, track individual progress and retry interrupted uploads with a transfer function you control.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/upload-queue",
+  "headings": {
+    "h1": "Upload Queue",
+    "h2": [
+      "Connect an upload service",
+      "Validation and cancellation",
+      "Common use cases",
+      "FAQ"
+    ]
+  },
+  "intro": "Queue multiple files, track individual progress and retry interrupted uploads with a transfer function you control.",
+  "useCases": [
+    "Add documents to a project folder.",
+    "Upload attachments with independent retry controls."
+  ],
+  "faqs": [
+    {
+      "question": "What happens when two files have the same name?",
+      "answer": "Each entry has a distinct ID. A retry reuses its ID with a fresh AbortSignal. Removing an entry clears it from this queue only."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Connect an upload service",
+      "body": "Pass an async upload callback. It receives the file and a context containing id, signal and onProgress. Report percentages from 0 to 100 and resolve only once the service accepts the file. Reject with a user-facing message to offer retry. Two transfers run at once by default."
+    },
+    {
+      "heading": "Validation and cancellation",
+      "body": "Use accept for extensions or MIME types and maxFileSize for a byte limit. Check files again on the server. Forward the signal to your transport so cancel, removal and unmount stop the transfer. Late callbacks are ignored."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

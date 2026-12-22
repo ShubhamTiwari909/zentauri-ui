@@ -12,6 +12,8 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "File Manager":
+    "Browse folders, move files and queue uploads to a chosen destination.",
   "Issue Triage":
     "Share a filtered workspace and edit issues from a table or board.",
   "Agent Workspace":

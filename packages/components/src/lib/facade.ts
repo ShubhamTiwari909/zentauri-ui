@@ -113,6 +113,7 @@ const componentSlugs = [
   "empty-state",
   "field",
   "file-upload",
+  "upload-queue",
   "inputs",
   "kbd",
   "marquee",

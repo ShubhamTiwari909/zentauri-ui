@@ -3,6 +3,29 @@ import { catalogSearchExamples } from "./catalog-search-examples.mjs";
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
   ...catalogSearchExamples,
+  "upload-queue": {
+    tasks: [
+      "upload queue",
+      "batch upload",
+      "cancel upload",
+      "retry file uploads",
+      "upload progress",
+    ],
+    description:
+      "Queue file transfers with progress, cancellation and retries.",
+    code: `"use client";
+import { UploadQueue } from "@zentauri-ui/zentauri-components/ui/upload-queue";
+
+export default function Attachments() {
+  return <UploadQueue concurrency={2} upload={async (file, { signal, onProgress }) => {
+    const body = new FormData();
+    body.append("file", file);
+    const result = await fetch("/api/uploads", { method: "POST", body, signal });
+    if (!result.ok) throw new Error("Could not upload this file.");
+    onProgress(100);
+  }} />;
+}`,
+  },
   "filter-builder": {
     tasks: [
       "nested filters",

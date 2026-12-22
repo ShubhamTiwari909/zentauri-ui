@@ -41,6 +41,7 @@ const uiComponentNames = [
   "empty-state",
   "field",
   "file-upload",
+  "upload-queue",
   "gauge",
   "grid",
   "hash-generator",

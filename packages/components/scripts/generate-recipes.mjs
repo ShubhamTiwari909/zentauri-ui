@@ -1,6 +1,24 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "file-manager": {
+    description:
+      "Select a folder, move files and upload new ones with per-file progress. Transfers are simulated locally and files never leave this browser.",
+    tasks: ["file manager", "browse folders", "move files", "folder uploads"],
+    componentDependencies: [
+      "upload-queue",
+      "buttons",
+      "tree-view",
+      "breadcrumb",
+      "context-menu",
+    ],
+    peerDependencies: ["react-icons"],
+    docsPath: "/preview/recipes/file-manager",
+    code: readFileSync(
+      new URL("../cli/recipes/file-manager.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "issue-triage": {
     description:
       "Triage issues in a table or board, share filters through the URL, save named views locally, and edit a rich text description.",
