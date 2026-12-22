@@ -19,4 +19,17 @@ it("finds each catalog component by its display name and route slug", () => {
   });
 
   expect(missing).toEqual([]);
+  for (const [query, slug] of Object.entries({
+    switch: "toggle",
+    breadcrumbs: "breadcrumb",
+    "data grid": "data-table",
+    autocomplete: "combobox",
+  })) {
+    expect(
+      filterSearchSuggestions({ query, items: entries }),
+      query,
+    ).toContainEqual(
+      expect.objectContaining({ href: `/preview/components/${slug}` }),
+    );
+  }
 });
