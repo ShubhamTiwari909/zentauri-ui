@@ -1,6 +1,30 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "live-job-monitor": {
+    description:
+      "Track catalog indexing with progress updates, searchable worker logs and a retry action.",
+    tasks: [
+      "live job monitor",
+      "worker logs",
+      "retry failed job",
+      "job progress",
+    ],
+    componentDependencies: [
+      "buttons",
+      "card",
+      "log-viewer",
+      "progress",
+      "tool-run-card",
+    ],
+    hookDependencies: [],
+    peerDependencies: [],
+    docsPath: "/preview/recipes/live-job-monitor",
+    code: readFileSync(
+      new URL("../cli/recipes/live-job-monitor.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "analytics-dashboard": {
     description:
       "Explore daily revenue, average order value and sortable orders with one shared date range.",
