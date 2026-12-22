@@ -12,6 +12,8 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "Login and OTP":
+    "Try passwordless sign-in with an email address and a six-digit demo code.",
   "API Explorer":
     "Inspect HTTP requests, response headers, status codes and timing using local job fixtures.",
   "Live Job Monitor":

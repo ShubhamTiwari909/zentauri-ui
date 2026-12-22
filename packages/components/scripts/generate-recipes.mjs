@@ -1,6 +1,24 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "login-otp": {
+    description:
+      "Try passwordless sign-in with an email address and a six-digit demo code.",
+    tasks: [
+      "passwordless login",
+      "email sign in",
+      "verify one time password",
+      "resend otp",
+    ],
+    componentDependencies: ["inputs", "otp-input", "buttons"],
+    hookDependencies: [],
+    peerDependencies: [],
+    docsPath: "/preview/recipes/login-otp",
+    code: readFileSync(
+      new URL("../cli/recipes/login-otp.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "api-explorer": {
     description:
       "Inspect HTTP requests, response headers, status codes and timing using local job fixtures.",
