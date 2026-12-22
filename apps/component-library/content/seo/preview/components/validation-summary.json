@@ -1,0 +1,51 @@
+{
+  "category": "Forms",
+  "title": "Validation Summary for React",
+  "description": "List form errors in reading order and let people move directly to the fields that need attention.",
+  "keywords": [
+    "validation summary",
+    "form errors",
+    "jump to invalid fields",
+    "error summary"
+  ],
+  "og": {
+    "title": "Validation Summary for React",
+    "description": "List form errors in reading order and let people move directly to the fields that need attention.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Validation Summary for React",
+    "description": "List form errors in reading order and let people move directly to the fields that need attention.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/validation-summary",
+  "headings": {
+    "h1": "Validation Summary",
+    "h2": ["Connect fields", "Manage focus", "Common use cases", "FAQ"]
+  },
+  "intro": "List form errors in reading order and let people move directly to the fields that need attention.",
+  "useCases": [
+    "Review invalid profile fields.",
+    "Show a server rejection above a checkout form."
+  ],
+  "faqs": [
+    {
+      "question": "Can I include errors without a field?",
+      "answer": "Yes. Omit fieldId for a plain message, such as a failed save. An empty array hides the summary."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Connect fields",
+      "body": "Pass errors with a message and the fieldId of a visible, focusable control. Keep inline messages next to the controls. Use IDs unique to this form."
+    },
+    {
+      "heading": "Manage focus",
+      "body": "Increment focusKey after each failed submit to focus the summary. Keep it stable while editing, or omit it to leave focus alone."
+    },
+    {
+      "heading": "Common use cases",
+      "body": ""
+    }
+  ]
+}

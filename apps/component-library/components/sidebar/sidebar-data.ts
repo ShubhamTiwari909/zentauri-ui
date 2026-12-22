@@ -677,6 +677,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = sortSidebarItems([
         title: "Typing indicator",
         href: "/preview/components/typing-indicator",
       },
+      {
+        title: "Validation Summary",
+        href: "/preview/components/validation-summary",
+      },
       { title: "Upload Queue", href: "/preview/components/upload-queue" },
       {
         title: "Visual Preset Picker",

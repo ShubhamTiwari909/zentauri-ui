@@ -3,6 +3,25 @@ import { catalogSearchExamples } from "./catalog-search-examples.mjs";
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
   ...catalogSearchExamples,
+  "validation-summary": {
+    tasks: [
+      "validation summary",
+      "form errors",
+      "jump to invalid fields",
+      "error summary",
+    ],
+    description:
+      "List form errors and link each message to its invalid control.",
+    code: `import { ValidationSummary } from "@zentauri-ui/zentauri-components/ui/validation-summary";
+
+export default function Profile() {
+  return <form>
+    <ValidationSummary errors={[{ fieldId: "name", message: "Enter your name." }]} />
+    <label htmlFor="name">Name</label>
+    <input id="name" aria-invalid="true" required />
+  </form>;
+}`,
+  },
   "upload-queue": {
     tasks: [
       "upload queue",

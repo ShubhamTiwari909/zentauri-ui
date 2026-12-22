@@ -2,6 +2,13 @@ import { ComponentHighlight } from "./types";
 
 export const componentsData: ComponentHighlight[] = [
   {
+    id: "validation-summary",
+    name: "Validation Summary",
+    description:
+      "List form errors in reading order and let people move directly to the fields that need attention.",
+    href: "/preview/components/validation-summary",
+  },
+  {
     id: "upload-queue",
     name: "Upload Queue",
     description:
