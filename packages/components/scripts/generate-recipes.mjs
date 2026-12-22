@@ -1,6 +1,24 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "onboarding-wizard": {
+    description:
+      "Set up a profile and workspace in three steps with inline validation and a final review.",
+    tasks: [
+      "onboarding wizard",
+      "multi step form",
+      "workspace setup",
+      "review form",
+    ],
+    componentDependencies: ["inputs", "wizard", "buttons"],
+    hookDependencies: [],
+    peerDependencies: [],
+    docsPath: "/preview/recipes/onboarding-wizard",
+    code: readFileSync(
+      new URL("../cli/recipes/onboarding-wizard.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "login-otp": {
     description:
       "Try passwordless sign-in with an email address and a six-digit demo code.",
