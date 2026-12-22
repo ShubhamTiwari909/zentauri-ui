@@ -12,6 +12,12 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "Live Job Monitor":
+    "Track catalog indexing with progress updates, searchable worker logs and a retry action.",
+  "Analytics Dashboard":
+    "Explore daily revenue, average order value and sortable orders with one shared date range.",
+  "Workspace Settings":
+    "Autosave a workspace name and weekly digest preference, preview viewer access and confirm a reset.",
   "Issue Triage":
     "Share a filtered workspace and edit issues from a table or board.",
   "Agent Workspace":

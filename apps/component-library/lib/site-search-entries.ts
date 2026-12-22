@@ -26,6 +26,23 @@ const navKeywords: Record<string, readonly string[]> = {
   "/preview/components/breadcrumb": ["breadcrumbs"],
   "/preview/components/data-table": ["data grid"],
   "/preview/components/combobox": ["autocomplete"],
+  "/preview/recipes/live-job-monitor": [
+    "live job monitor",
+    "worker logs",
+    "retry failed job",
+    "job progress",
+  ],
+  "/preview/recipes/analytics-dashboard": [
+    "dashboard",
+    "sales dashboard",
+    "analytics dashboard",
+    "order analytics",
+  ],
+  "/preview/recipes/workspace-settings": [
+    "workspace settings",
+    "autosave preferences",
+    "role based settings",
+  ],
   "/preview/components/release-beacon": [
     "deployment success",
     "release status",

@@ -61,11 +61,20 @@ export const sidebarRecipeGroup: SidebarNavGroup = {
   showCount: false,
   items: [
     { title: "Agent Workspace", href: "/preview/recipes/agent-workspace" },
+    {
+      title: "Analytics Dashboard",
+      href: "/preview/recipes/analytics-dashboard",
+    },
     { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
     { title: "Gallery Lightbox", href: "/preview/recipes/gallery-lightbox" },
     { title: "Inbox", href: "/preview/recipes/inbox" },
     { title: "Issue Triage", href: "/preview/recipes/issue-triage" },
+    { title: "Live Job Monitor", href: "/preview/recipes/live-job-monitor" },
     { title: "Saved Views", href: "/preview/recipes/saved-views" },
+    {
+      title: "Workspace Settings",
+      href: "/preview/recipes/workspace-settings",
+    },
   ],
 };
 
