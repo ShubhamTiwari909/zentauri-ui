@@ -57,6 +57,24 @@ export type DataTableSearchOptions<TKey extends string = string> = {
   filterColumnIds?: readonly TKey[];
 };
 
+/** The app owns this query and fetches one page per change. */
+export type DataTableQuery<TKey extends string = string> = {
+  /** One-based page number. */
+  page: number;
+  pageSize: number;
+  search: string;
+  sortKey?: TKey;
+  sortDirection: TableSortDirection;
+};
+
+export type DataTableServerOptions<TKey extends string = string> = {
+  query: DataTableQuery<TKey>;
+  /** Matching records before pagination. */
+  totalRows: number;
+  /** Search and sort changes include a reset to page one. */
+  onQueryChange: (query: DataTableQuery<TKey>) => void;
+};
+
 export type DataTablePaginationOptions = {
   pageSize?: number;
   page?: number;
@@ -84,8 +102,11 @@ export type DataTableProps<TData, TKey extends string = string> = Omit<
   "children" | "onChange"
 > &
   Pick<TableProps, "appearance" | "size" | "stickyHeader" | "textAlign"> & {
+    /** Supply a single page and control its query. Bypasses client filtering, sorting and slicing. */
+    serverSide?: DataTableServerOptions<TKey>;
     data: readonly TData[];
     columns: readonly DataTableColumn<TData, TKey>[];
+    /** Required for server-side selection. IDs must be stable across pages. */
     getRowId?: (row: TData, index: number) => string;
     caption?: ReactNode;
     tableClassName?: string;
@@ -102,6 +123,7 @@ export type DataTableProps<TData, TKey extends string = string> = Omit<
     enableRowSelection?: boolean;
     selectedRowIds?: readonly string[];
     defaultSelectedRowIds?: readonly string[];
+    /** IDs span pages. In server mode row objects come from the supplied page only. */
     onRowSelectionChange?: (
       selectedRowIds: string[],
       selectedRows: TData[],
@@ -110,6 +132,7 @@ export type DataTableProps<TData, TKey extends string = string> = Omit<
     visibleColumnIds?: readonly TKey[];
     defaultVisibleColumnIds?: readonly TKey[];
     onColumnVisibilityChange?: (visibleColumnIds: TKey[]) => void;
+    /** In server mode actions only receive selected rows on this page. */
     bulkActions?: readonly DataTableBulkAction<TData>[];
     pagination?: boolean | DataTablePaginationOptions;
     virtualization?: DataTableVirtualizationOptions;

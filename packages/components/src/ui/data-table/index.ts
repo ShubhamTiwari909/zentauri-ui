@@ -10,7 +10,9 @@ export type {
   DataTableHeaderContext,
   DataTablePaginationOptions,
   DataTableProps,
+  DataTableQuery,
   DataTableSearchOptions,
+  DataTableServerOptions,
   DataTableVirtualizationOptions,
 } from "./types";
 export {

@@ -11866,6 +11866,7 @@
               "type": "readonly DataTableBulkAction<TData>[] | undefined",
               "required": false,
               "group": "behavior",
+              "description": "In server mode actions only receive selected rows on this page.",
               "deprecated": false
             },
             {
@@ -11943,6 +11944,7 @@
               "type": "((row: TData, index: number) => string) | undefined",
               "required": false,
               "group": "behavior",
+              "description": "Required for server-side selection. IDs must be stable across pages.",
               "deprecated": false
             },
             {
@@ -11971,6 +11973,7 @@
               "type": "((selectedRowIds: string[], selectedRows: TData[]) => void) | undefined",
               "required": false,
               "group": "behavior",
+              "description": "IDs span pages. In server mode row objects come from the supplied page only.",
               "deprecated": false
             },
             {
@@ -12007,6 +12010,14 @@
               "type": "readonly string[] | undefined",
               "required": false,
               "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "serverSide",
+              "type": "DataTableServerOptions<TKey> | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Supply a single page and control its query. Bypasses client filtering, sorting and slicing.",
               "deprecated": false
             },
             {

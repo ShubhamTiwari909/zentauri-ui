@@ -394,3 +394,82 @@ describe("DataTable", () => {
     expect(screen.getByText("No people found")).toBeVisible();
   });
 });
+
+describe("server-side DataTable", () => {
+  const query = {
+    page: 2,
+    pageSize: 2,
+    search: "remote",
+    sortKey: "name",
+    sortDirection: "ascending" as const,
+  };
+  it("preserves the supplied page and emits one complete query per interaction", () => {
+    const onQueryChange = vi.fn();
+    renderPeopleTable({
+      data: people.slice(0, 2).reverse(),
+      search: true,
+      serverSide: { query, totalRows: 21, onQueryChange },
+    });
+    expect(getBodyRows()[0]).toHaveTextContent("Grace Hopper");
+    expect(screen.getByText("Showing 2 of 21")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Page 3" }));
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "Ada" },
+    });
+    fireEvent.click(screen.getByRole("columnheader", { name: "Name" }));
+    expect(onQueryChange.mock.calls).toEqual([
+      [{ ...query, page: 3 }],
+      [{ ...query, page: 1, search: "Ada" }],
+      [{ ...query, page: 1, sortDirection: "descending" }],
+    ]);
+    expect(screen.getByRole("searchbox")).toHaveValue("remote");
+  });
+
+  it("retains stable IDs across pages but limits bulk actions to loaded rows", () => {
+    const onSelect = vi.fn();
+    const onRowSelectionChange = vi.fn();
+    const page = (number: number, loading = false) => (
+      <DataTable
+        columns={columns}
+        data={people.slice(number - 1, number)}
+        serverSide={{
+          query: { ...query, page: number, pageSize: 1 },
+          totalRows: 3,
+          onQueryChange: vi.fn(),
+        }}
+        getRowId={(row) => row.id}
+        enableRowSelection
+        loading={loading}
+        onRowSelectionChange={onRowSelectionChange}
+        bulkActions={[{ label: "Archive", onSelect }]}
+      />
+    );
+    const { rerender } = render(page(1));
+    fireEvent.click(screen.getByLabelText("Select Ada Lovelace"));
+    rerender(page(2));
+    expect(screen.getByText("Archive")).toBeDisabled();
+    fireEvent.click(screen.getByLabelText("Select all rows on this page"));
+    expect(onRowSelectionChange).toHaveBeenLastCalledWith(
+      ["ada", "grace"],
+      [people[1]],
+    );
+    fireEvent.click(screen.getByText("Archive"));
+    expect(onSelect).toHaveBeenCalledWith([people[1]]);
+    rerender(page(1, true));
+    expect(screen.getByText("Loading data")).toBeVisible();
+    expect(screen.getByText("Archive")).toBeDisabled();
+    rerender(page(1));
+    expect(screen.getByLabelText("Select Ada Lovelace")).toBeChecked();
+  });
+
+  it("shows empty results without an extra page or a query callback", () => {
+    const onQueryChange = vi.fn();
+    renderPeopleTable({
+      data: [],
+      serverSide: { query: { ...query, page: 1 }, totalRows: 0, onQueryChange },
+    });
+    expect(screen.getByText("No results found")).toBeVisible();
+    expect(screen.queryByRole("navigation")).toBeNull();
+    expect(onQueryChange).not.toHaveBeenCalled();
+  });
+});

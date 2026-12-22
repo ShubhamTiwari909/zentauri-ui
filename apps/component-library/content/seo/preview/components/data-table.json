@@ -1,24 +1,25 @@
 {
   "category": "Data",
   "title": "DataTable component for React admin grids",
-  "description": "A typed React DataTable for search, sorting, row selection, column visibility, pagination, loading states, and bulk actions in product dashboards.",
+  "description": "A typed React DataTable for search, sorting, row selection, column visibility, local or server-side pagination, loading states, and bulk actions in product dashboards.",
   "keywords": [
     "data table component",
     "React",
     "Next.js",
     "admin table",
     "data grid",
+    "server-side pagination",
     "row selection",
     "Tailwind CSS"
   ],
   "og": {
     "title": "DataTable · Zentauri UI",
-    "description": "A typed React DataTable for search, sorting, row selection, column visibility, pagination, loading states, and bulk actions in product dashboards.",
+    "description": "A typed React DataTable for search, sorting, row selection, column visibility, local or server-side pagination, loading states, and bulk actions in product dashboards.",
     "type": "website"
   },
   "twitter": {
     "title": "DataTable · Zentauri UI",
-    "description": "A typed React DataTable for search, sorting, row selection, column visibility, pagination, loading states, and bulk actions in product dashboards.",
+    "description": "A typed React DataTable for search, sorting, row selection, column visibility, local or server-side pagination, loading states, and bulk actions in product dashboards.",
     "card": "summary_large_image"
   },
   "canonicalPath": "/preview/components/data-table",
@@ -42,6 +43,10 @@
   ],
   "faqs": [
     {
+      "question": "Can I fetch a page from my own API?",
+      "answer": "Yes. Pass serverSide with query, totalRows and onQueryChange. Supply only the returned rows. Search and sort changes reset the one-based page in a single callback."
+    },
+    {
       "question": "Does DataTable replace the Table primitive?",
       "answer": "No. DataTable is the composed, batteries-included layer. Use Table when you want full markup control and DataTable when you want typed columns plus common data interactions."
     },
@@ -51,7 +56,7 @@
     },
     {
       "question": "Does DataTable support bulk actions?",
-      "answer": "Yes. Enable row selection and pass bulkActions. Each action receives the selected row objects."
+      "answer": "Yes. Enable row selection and pass bulkActions. Server-side actions receive selected rows from the supplied page only. Keep stable IDs with getRowId across pages."
     }
   ],
   "sections": [
