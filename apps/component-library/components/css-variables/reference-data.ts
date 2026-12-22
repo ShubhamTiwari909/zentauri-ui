@@ -220,6 +220,10 @@ export const cssVariableReferences = {
   "dynamic-stepper": dynamicStepperCssVariables,
   "empty-state": emptyStateCssVariables,
   "file-upload": fileUploadCssVariables,
+  "validation-summary": referenceFromDesignSystem(
+    "validation-summary",
+    "Customize the error panel, text and focus ring.",
+  ),
   "upload-queue": referenceFromDesignSystem(
     "upload-queue",
     "Theme queue rows, file picker focus and errors.",

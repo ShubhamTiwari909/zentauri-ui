@@ -40010,6 +40010,78 @@
         }
       ]
     },
+    "validation-summary": {
+      "slug": "validation-summary",
+      "subcomponents": [
+        {
+          "name": "static:ValidationSummary",
+          "displayName": "ValidationSummary",
+          "propsType": "ValidationSummaryProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "errors",
+              "type": "readonly ValidationSummaryError[]",
+              "required": true,
+              "group": "behavior",
+              "description": "Errors in reading order. An empty list hides the summary.",
+              "deprecated": false
+            },
+            {
+              "name": "focusKey",
+              "type": "string | number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Pass the failed submission count to focus the summary after each attempt. Omit to leave focus unchanged.",
+              "deprecated": false
+            },
+            {
+              "name": "heading",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Visible heading and default accessible name.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "visual-preset-picker": {
       "slug": "visual-preset-picker",
       "subcomponents": [

@@ -46,6 +46,12 @@ const navKeywords: Record<string, readonly string[]> = {
     "debug API responses",
     "http status codes",
   ],
+  "/preview/components/validation-summary": [
+    "validation summary",
+    "form errors",
+    "jump to invalid fields",
+    "error summary",
+  ],
   "/preview/components/upload-queue": [
     "batch upload",
     "cancel upload",
