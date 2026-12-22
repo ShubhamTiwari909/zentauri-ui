@@ -690,6 +690,7 @@ export default function ReportDates() {
   },
   combobox: {
     tasks: [
+      "autocomplete",
       "multi select",
       "multiple teams",
       "multiple statuses",
@@ -742,6 +743,7 @@ export default function OrderNotes() {
   },
   "data-table": {
     tasks: [
+      "data grid",
       "orders table",
       "sortable table",
       "searchable table",
