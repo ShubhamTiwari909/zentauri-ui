@@ -172,7 +172,7 @@ export function FilterBuilder({
               key={node.id}
               role="group"
               aria-label={`Rule ${ruleNumber}`}
-              className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_auto]"
+              className="grid min-w-0 grid-cols-1 items-start gap-2 @min-[35rem]/filter-group:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.15fr)_auto]"
             >
               <FilterSelect
                 aria-label="Field"
@@ -225,7 +225,7 @@ export function FilterBuilder({
                   ))}
               </FilterSelect>
               {unary(node.operator) ? (
-                <span className="hidden sm:block" />
+                <span className="hidden @min-[35rem]/filter-group:block" />
               ) : field?.options ? (
                 <FilterSelect
                   aria-label="Value"
@@ -286,7 +286,7 @@ export function FilterBuilder({
                 type="button"
                 size="sm"
                 appearance="ghost"
-                className="self-start justify-self-start"
+                className="justify-self-start"
                 onClick={removeNode}
               >
                 Remove rule
