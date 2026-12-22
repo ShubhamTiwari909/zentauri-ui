@@ -34,7 +34,7 @@ export default function LoginOTP() {
       </p>
       {!challenge ? (
         <form
-          className="space-y-4"
+          className="space-y-4 [&_label]:text-slate-800 dark:[&_label]:text-slate-100"
           onSubmit={(event) => {
             event.preventDefault();
             setChallenge(1);
