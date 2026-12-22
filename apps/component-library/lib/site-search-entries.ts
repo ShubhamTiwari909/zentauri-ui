@@ -22,6 +22,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/components/data-table": [
+    "data grid",
+    "server-side pagination",
+    "remote sorting",
+    "server side data table",
+  ],
   "/preview/components/release-beacon": [
     "deployment success",
     "release status",

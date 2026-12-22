@@ -743,8 +743,12 @@ export default function OrderNotes() {
       "searchable table",
       "paginated rows",
       "filterable data grid",
+      "server-side pagination",
+      "server side data table",
+      "remote sorting",
     ],
-    description: "Display rows with column sorting, search, and pagination.",
+    description:
+      "Display rows with local or server-side sorting, search and pagination.",
     code: `import { DataTable } from "@zentauri-ui/zentauri-components/ui/data-table";
 
 export default function OrdersTable() {

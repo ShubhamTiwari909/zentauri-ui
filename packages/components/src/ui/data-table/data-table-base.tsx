@@ -183,6 +183,7 @@ export function DataTableBase<TData, TKey extends string = string>(
     onColumnVisibilityChange,
     bulkActions = [],
     pagination,
+    serverSide,
     virtualization,
     showRowCount = true,
     loading = false,
@@ -192,6 +193,12 @@ export function DataTableBase<TData, TKey extends string = string>(
     "aria-label": ariaLabel = "Data table",
     ...rest
   } = props;
+  const query = serverSide?.query;
+  if (serverSide && enableRowSelection && !getRowId) {
+    throw new Error(
+      "DataTable server-side selection requires a stable getRowId.",
+    );
+  }
   const searchOptions = resolveSearchOptions(search);
   validateSearchOptions(searchOptions);
 
@@ -234,7 +241,8 @@ export function DataTableBase<TData, TKey extends string = string>(
   const [internalSearchValue, setInternalSearchValue] = useState(
     () => searchOptions?.defaultValue ?? "",
   );
-  const searchValue = searchOptions?.value ?? internalSearchValue;
+  const searchValue =
+    query?.search ?? searchOptions?.value ?? internalSearchValue;
   const isSearchControlled = searchOptions?.value !== undefined;
 
   const searchableColumns = useMemo(() => {
@@ -250,9 +258,8 @@ export function DataTableBase<TData, TKey extends string = string>(
     });
   }, [searchOptions?.filterColumnIds, visibleColumns]);
 
-  const filterState = searchValue
-    ? { [globalFilterKey]: searchValue }
-    : undefined;
+  const filterState =
+    !serverSide && searchValue ? { [globalFilterKey]: searchValue } : undefined;
 
   const { filteredData } = useTableFilter<KeyedRow, string>({
     data: keyedData,
@@ -273,16 +280,25 @@ export function DataTableBase<TData, TKey extends string = string>(
     },
   });
 
-  const tableSort = useTableSort<TKey>({
-    sortKey,
-    defaultSortKey,
-    sortDirection,
-    defaultSortDirection,
-    onSortChange,
-  });
+  const tableSort = useTableSort<TKey>(
+    serverSide
+      ? {
+          sortKey: serverSide.query.sortKey,
+          sortDirection: serverSide.query.sortDirection,
+          onSortChange: (next) =>
+            serverSide.onQueryChange({ ...serverSide.query, ...next, page: 1 }),
+        }
+      : {
+          sortKey,
+          defaultSortKey,
+          sortDirection,
+          defaultSortDirection,
+          onSortChange,
+        },
+  );
 
   const sortedData = useMemo(() => {
-    if (!tableSort.sortKey || tableSort.sortDirection === "none") {
+    if (query || !tableSort.sortKey || tableSort.sortDirection === "none") {
       return filteredData;
     }
 
@@ -304,30 +320,43 @@ export function DataTableBase<TData, TKey extends string = string>(
 
       return compareValues(leftValue, rightValue) * direction;
     });
-  }, [columns, filteredData, tableSort.sortDirection, tableSort.sortKey]);
+  }, [
+    query,
+    columns,
+    filteredData,
+    tableSort.sortDirection,
+    tableSort.sortKey,
+  ]);
 
   const paginationOptions =
     pagination && pagination !== true ? pagination : undefined;
-  const paginationEnabled = Boolean(pagination);
-  const pageSize = Math.max(1, paginationOptions?.pageSize ?? 10);
-  const pageCount = paginationEnabled
-    ? Math.ceil(sortedData.length / pageSize)
-    : 1;
+  const paginationEnabled = serverSide
+    ? pagination !== false
+    : Boolean(pagination);
+  const totalRows = serverSide?.totalRows ?? sortedData.length;
+  const pageSize = Math.max(
+    1,
+    query?.pageSize ?? paginationOptions?.pageSize ?? 10,
+  );
+  const pageCount = paginationEnabled ? Math.ceil(totalRows / pageSize) : 1;
   const paginationState = usePagination({
     pageCount,
-    page: paginationOptions?.page,
+    page: query?.page ?? paginationOptions?.page,
     defaultPage: paginationOptions?.defaultPage,
     siblingCount: paginationOptions?.siblingCount,
     boundaryCount: paginationOptions?.boundaryCount,
-    onPageChange: paginationOptions?.onPageChange,
+    onPageChange: serverSide
+      ? (page) => serverSide.onQueryChange({ ...serverSide.query, page })
+      : paginationOptions?.onPageChange,
   });
 
-  const processedRows = paginationEnabled
-    ? sortedData.slice(
-        (paginationState.currentPage - 1) * pageSize,
-        paginationState.currentPage * pageSize,
-      )
-    : sortedData;
+  const processedRows =
+    !serverSide && paginationEnabled
+      ? sortedData.slice(
+          (paginationState.currentPage - 1) * pageSize,
+          paginationState.currentPage * pageSize,
+        )
+      : sortedData;
 
   const virtualizationEnabled =
     Boolean(virtualization?.enabled) && processedRows.length > 0;
@@ -393,12 +422,20 @@ export function DataTableBase<TData, TKey extends string = string>(
 
   const handleSearchChange = useCallback(
     (value: string) => {
+      if (serverSide) {
+        serverSide.onQueryChange({
+          ...serverSide.query,
+          search: value,
+          page: 1,
+        });
+        return;
+      }
       if (!isSearchControlled) {
         setInternalSearchValue(value);
       }
       searchOptions?.onValueChange?.(value);
     },
-    [isSearchControlled, searchOptions],
+    [isSearchControlled, searchOptions, serverSide],
   );
 
   const headerColSpan =
@@ -470,6 +507,7 @@ export function DataTableBase<TData, TKey extends string = string>(
   const tableElement = (
     <Table
       aria-label={ariaLabel}
+      aria-busy={loading}
       appearance={resolvedAppearance}
       size={resolvedSize}
       stickyHeader={stickyHeader}
@@ -483,7 +521,12 @@ export function DataTableBase<TData, TKey extends string = string>(
           {enableRowSelection ? (
             <TableHead className="w-10">
               <Checkbox
-                aria-label="Select all rows"
+                aria-label={
+                  serverSide
+                    ? "Select all rows on this page"
+                    : "Select all rows"
+                }
+                disabled={loading || !selectableIds.length}
                 checked={selection.allSelected}
                 indeterminate={selection.isIndeterminate}
                 onCheckedChange={selection.toggleAll}
@@ -554,6 +597,7 @@ export function DataTableBase<TData, TKey extends string = string>(
             {selectedRows.length > 0 ? (
               <span className={dataTableStatusVariants()} aria-live="polite">
                 {selectedRows.length} selected
+                {serverSide ? " on this page" : ""}
               </span>
             ) : null}
           </div>
@@ -567,7 +611,9 @@ export function DataTableBase<TData, TKey extends string = string>(
                 type="button"
                 appearance="outline"
                 size="sm"
-                disabled={action.disabled || selectedRows.length === 0}
+                disabled={
+                  loading || action.disabled || selectedRows.length === 0
+                }
                 onClick={() => action.onSelect(selectedRows)}
               >
                 {action.label}
@@ -648,7 +694,7 @@ export function DataTableBase<TData, TKey extends string = string>(
         >
           {showRowCount ? (
             <span className={dataTableStatusVariants()}>
-              Showing {processedRows.length} of {sortedData.length}
+              Showing {loading ? 0 : processedRows.length} of {totalRows}
             </span>
           ) : null}
           <Pagination
