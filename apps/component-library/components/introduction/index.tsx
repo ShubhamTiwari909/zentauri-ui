@@ -12,6 +12,8 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "API Explorer":
+    "Inspect HTTP requests, response headers, status codes and timing using local job fixtures.",
   "Live Job Monitor":
     "Track catalog indexing with progress updates, searchable worker logs and a retry action.",
   "Analytics Dashboard":

@@ -1,6 +1,30 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "api-explorer": {
+    description:
+      "Inspect HTTP requests, response headers, status codes and timing using local job fixtures.",
+    tasks: [
+      "api explorer",
+      "inspect HTTP requests",
+      "debug API responses",
+      "http status codes",
+    ],
+    componentDependencies: [
+      "api-endpoint-card",
+      "http-request-viewer",
+      "api-response-viewer",
+      "json-viewer",
+      "buttons",
+    ],
+    hookDependencies: [],
+    peerDependencies: ["react-icons"],
+    docsPath: "/preview/recipes/api-explorer",
+    code: readFileSync(
+      new URL("../cli/recipes/api-explorer.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "file-manager": {
     description:
       "Select a folder, move files and upload new ones with per-file progress. Transfers are simulated locally and files never leave this browser.",

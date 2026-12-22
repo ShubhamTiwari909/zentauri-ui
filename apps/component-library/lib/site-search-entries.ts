@@ -22,6 +22,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/recipes/api-explorer": [
+    "api explorer",
+    "inspect HTTP requests",
+    "debug API responses",
+    "http status codes",
+  ],
   "/preview/components/upload-queue": [
     "batch upload",
     "cancel upload",

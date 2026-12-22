@@ -60,6 +60,7 @@ export const sidebarRecipeGroup: SidebarNavGroup = {
   title: "Recipes",
   showCount: false,
   items: [
+    { title: "API Explorer", href: "/preview/recipes/api-explorer" },
     { title: "Agent Workspace", href: "/preview/recipes/agent-workspace" },
     {
       title: "Analytics Dashboard",
