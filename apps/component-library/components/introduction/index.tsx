@@ -12,6 +12,8 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "Account Recovery":
+    "Walk through a password reset, handle an expired link and confirm a replacement password.",
   "Onboarding Wizard":
     "Set up a profile and workspace in three steps with inline validation and a final review.",
   "Login and OTP":

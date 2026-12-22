@@ -22,6 +22,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/recipes/account-recovery": [
+    "account recovery",
+    "forgot password",
+    "reset password",
+    "expired reset link",
+  ],
   "/preview/recipes/onboarding-wizard": [
     "onboarding wizard",
     "multi step form",
