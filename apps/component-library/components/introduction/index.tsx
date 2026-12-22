@@ -12,12 +12,18 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
-  "File Manager":
-    "Browse folders, move files and queue uploads to a chosen destination.",
+  "Live Job Monitor":
+    "Track catalog indexing with progress updates, searchable worker logs and a retry action.",
+  "Analytics Dashboard":
+    "Explore daily revenue, average order value and sortable orders with one shared date range.",
+  "Workspace Settings":
+    "Autosave a workspace name and weekly digest preference, preview viewer access and confirm a reset.",
   "Issue Triage":
     "Share a filtered workspace and edit issues from a table or board.",
   "Agent Workspace":
     "Compose an AI workspace with a conversation, tools, and source citations.",
+  "File Manager":
+    "Browse folders, move files and queue uploads to a chosen destination.",
   "Filter Bar": "Build shareable filters that stay in sync with the URL.",
   "Gallery Lightbox":
     "Open images in a keyboard-friendly viewer with zoom and navigation.",

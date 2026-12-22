@@ -126,6 +126,62 @@ describe("zentauri-ui CLI", () => {
     }
   });
 
+  it(
+    "previews, installs and preserves edited recipes and shared files",
+    { timeout: 30000 },
+    () => {
+      const dir = mkdtempSync(join(tmpdir(), "recipe-"));
+      try {
+        const args = ["add", "recipe", "saved-views"];
+        const output = join(dir, "src/components/recipes/saved-views.tsx");
+        expect(runCli(dir, [...args, "--dry-run"])).toContain("react-icons");
+        expect(existsSync(output)).toBe(false);
+        expect(runCliError(dir, ["add", "recipe", "../invalid"])).toContain(
+          "Usage",
+        );
+        runCli(dir, args);
+        expect(readFileSync(output, "utf8")).toBe(
+          readFileSync(
+            join(packageRoot, "cli/recipes/saved-views.tsx"),
+            "utf8",
+          ),
+        );
+        expect(runCli(dir, args)).toContain("Keep");
+        writeFileSync(output, "local edits");
+        runCli(dir, ["init"]);
+        expect(runCliError(dir, [...args, "--vendor"])).toContain(
+          "local changes",
+        );
+        expect(readFileSync(output, "utf8")).toBe("local edits");
+        expect(existsSync(join(dir, "src/components/ui"))).toBe(false);
+        rmSync(output);
+        const configPath = join(dir, "components.json");
+        const cfg = JSON.parse(readFileSync(configPath, "utf8"));
+        cfg.aliases.ui = "~/controls";
+        cfg.aliases.hooks = "~/hooks";
+        cfg.resolvedPaths.ui = "src/controls";
+        cfg.resolvedPaths.recipes = "src/components/recipes";
+        writeFileSync(configPath, JSON.stringify(cfg));
+        runCli(dir, [...args, "--vendor"]);
+        expect(readFileSync(output, "utf8")).toContain("~/controls/data-table");
+        expect(readFileSync(output, "utf8")).toContain("~/hooks/useQueryState");
+        const dependency = join(dir, "src/controls/buttons/index.ts");
+        writeFileSync(dependency, "custom button");
+        expect(runCliError(dir, [...args, "--vendor"])).toContain(
+          "buttons/index.ts",
+        );
+        expect(readFileSync(dependency, "utf8")).toBe("custom button");
+        for (const name of ["gallery-lightbox", "issue-triage"]) {
+          expect(runCli(dir, ["add", "recipe", name, "--dry-run"])).toContain(
+            name + ".tsx",
+          );
+        }
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+
   it("finds the Filter Bar recipe and returns the exact copyable source and dependencies", () => {
     const cwd = tmpdir();
     const source = readFileSync(
@@ -293,6 +349,19 @@ describe("zentauri-ui CLI", () => {
     expect(entries.length).toBeGreaterThan(0);
 
     const registry = loadRegistry();
+    for (const [query, expected] of Object.entries({
+      switch: "toggle",
+      "data grid": "data-table",
+      "layout grid": "grid",
+      breadcrumbs: "breadcrumb",
+      autocomplete: "combobox",
+      textarea: "inputs",
+      "multi select": "combobox",
+      "date range": "date-picker",
+      sheet: "drawer",
+    })) {
+      expect(searchEntries(query, registry)[0]?.name, query).toBe(expected);
+    }
     for (const { title, slug } of entries) {
       const results = searchEntries(title, registry);
       expect(results[0], title).toMatchObject({

@@ -5,8 +5,8 @@ export const PACKAGE_TEST_HEALTH = {
     passed: 225,
   },
   tests: {
-    total: 2334,
-    passed: 2334,
+    total: 2335,
+    passed: 2335,
   },
   areas: [
     {
@@ -32,7 +32,7 @@ export const PACKAGE_TEST_HEALTH = {
     {
       area: "CLI and import rewriting",
       files: 4,
-      tests: 56,
+      tests: 57,
     },
     {
       area: "Accessibility (axe + keyboard)",

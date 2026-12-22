@@ -19,6 +19,77 @@ const recipes = {
       "utf8",
     ),
   },
+  "live-job-monitor": {
+    description:
+      "Track catalog indexing with progress updates, searchable worker logs and a retry action.",
+    tasks: [
+      "live job monitor",
+      "worker logs",
+      "retry failed job",
+      "job progress",
+    ],
+    componentDependencies: [
+      "buttons",
+      "card",
+      "log-viewer",
+      "progress",
+      "tool-run-card",
+    ],
+    hookDependencies: [],
+    peerDependencies: [],
+    docsPath: "/preview/recipes/live-job-monitor",
+    code: readFileSync(
+      new URL("../cli/recipes/live-job-monitor.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
+  "analytics-dashboard": {
+    description:
+      "Explore daily revenue, average order value and sortable orders with one shared date range.",
+    tasks: [
+      "dashboard",
+      "sales dashboard",
+      "analytics dashboard",
+      "order analytics",
+    ],
+    componentDependencies: [
+      "buttons",
+      "date-picker",
+      "data-table",
+      "charts/bar",
+    ],
+    hookDependencies: [],
+    peerDependencies: ["recharts"],
+    docsPath: "/preview/recipes/analytics-dashboard",
+    code: readFileSync(
+      new URL("../cli/recipes/analytics-dashboard.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
+  "workspace-settings": {
+    description:
+      "Autosave a workspace name and weekly digest preference, preview viewer access and confirm a reset.",
+    tasks: [
+      "workspace settings",
+      "autosave preferences",
+      "role based settings",
+    ],
+    componentDependencies: [
+      "buttons",
+      "card",
+      "confirmation-dialog",
+      "field",
+      "inputs",
+      "toggle",
+    ],
+    hookDependencies: ["useAutosave"],
+    peerDependencies: [],
+    docsPath: "/preview/recipes/workspace-settings",
+    code: readFileSync(
+      new URL("../cli/recipes/workspace-settings.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "issue-triage": {
     description:
       "Triage issues in a table or board, share filters through the URL, save named views locally, and edit a rich text description.",
