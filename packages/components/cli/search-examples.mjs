@@ -9,22 +9,26 @@ export const searchExamples = {
       "filter builder",
       "combine AND OR rules",
       "advanced query builder",
+      "number range",
+      "date filters",
+      "empty values",
     ],
-    description: "Edit a controlled tree of filter rules and AND/OR groups.",
+    description:
+      "Combine text, choice, number and calendar date rules in nested AND/OR groups.",
     code: `"use client";
 import { useState } from "react";
 import { FilterBuilder, emptyFilterGroup, matchesFilter } from "@zentauri-ui/zentauri-components/ui/filter-builder";
 
-const fields = [{ id: "title", label: "Title" }];
-const issues = ["Restore saved filters", "Review mobile spacing"];
+const fields = [{ id: "amount", label: "Amount", type: "number" }, { id: "due", label: "Due date", type: "date" }] as const;
+const issues = [{ amount: 0, due: "2027-01-01" }, { amount: 500, due: "2027-03-01" }];
 
 export default function IssueFilters() {
   const [filters, setFilters] = useState(emptyFilterGroup);
-  const visible = issues.filter(title => matchesFilter(filters, () => title));
+  const visible = issues.filter(row => matchesFilter(filters, field => field === "due" ? row.due : row.amount, fields));
   return (
     <div>
       <FilterBuilder fields={fields} value={filters} onValueChange={setFilters} />
-      <ul>{visible.map(title => <li key={title}>{title}</li>)}</ul>
+      <ul>{visible.map(row => <li key={row.due}>{row.amount} · {row.due}</li>)}</ul>
     </div>
   );
 }`,

@@ -15574,7 +15574,7 @@
               "type": "readonly FilterField[]",
               "required": true,
               "group": "behavior",
-              "description": "Fields available to each rule. Fields with options use exact comparisons.",
+              "description": "Fields available to each rule. Set type to number or date for ordered comparisons and ranges.",
               "deprecated": false
             },
             {

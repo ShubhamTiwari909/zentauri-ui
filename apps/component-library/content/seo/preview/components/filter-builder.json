@@ -1,20 +1,22 @@
 {
   "category": "Forms",
   "title": "Filter Builder for React and Next.js",
-  "description": "Build a controlled tree of filter rules and nested AND or OR groups with text and choice fields.",
+  "description": "Build a controlled tree of filter rules and nested AND or OR groups with text, choice, number and date fields.",
   "keywords": [
     "React filter builder",
     "nested filters",
+    "numeric range filters",
+    "date comparison",
     "AND OR query builder"
   ],
   "og": {
     "title": "Filter Builder \u00b7 Zentauri UI",
-    "description": "Build a controlled tree of filter rules and nested AND or OR groups with text and choice fields.",
+    "description": "Build a controlled tree of filter rules and nested AND or OR groups with text, choice, number and date fields.",
     "type": "website"
   },
   "twitter": {
     "title": "Filter Builder \u00b7 Zentauri UI",
-    "description": "Build a controlled tree of filter rules and nested AND or OR groups with text and choice fields.",
+    "description": "Build a controlled tree of filter rules and nested AND or OR groups with text, choice, number and date fields.",
     "card": "summary_large_image"
   },
   "canonicalPath": "/preview/components/filter-builder",
@@ -27,7 +29,7 @@
       "FAQ"
     ]
   },
-  "intro": "Build a controlled tree of filter rules and nested AND or OR groups with text and choice fields.",
+  "intro": "Build a controlled tree of filter rules and nested AND or OR groups with text, choice, number and date fields.",
   "useCases": [
     "Combine issue status and priority rules.",
     "Save named views or store filters in a shareable URL."
@@ -41,11 +43,11 @@
   "sections": [
     {
       "heading": "Create rules and groups",
-      "body": "Pass fields with an id and label. Add options to render a choice field with exact comparisons. Text fields also support Contains. Use All rules for AND and Any rule for OR. Each group can contain up to eight children. The builder supports three group levels and sixteen total nodes."
+      "body": "Pass fields with an id and label. Add options to render a choice field with exact comparisons. Text fields also support Contains. Use number or date as the field type for ordered comparisons. Between includes both bounds. Dates are calendar days in YYYY-MM-DD format. Convert timestamps to days in your chosen timezone first. Use All rules for AND and Any rule for OR. Each group can contain up to eight children. The builder supports three group levels and sixteen total nodes."
     },
     {
       "heading": "Apply and store filters",
-      "body": "Pass the filter tree to matchesFilter with a function that reads a field from a record. Comparisons ignore case and surrounding spaces. Empty groups and blank rules are ignored. Store the controlled value as JSON and call parseFilterGroup with the allowed fields when restoring it from a URL or saved view. An invalid value returns null. For server code, import both helpers from @zentauri-ui/zentauri-components/ui/filter-builder/filters. The tree can also be translated to your own server query."
+      "body": "Pass the filter tree to matchesFilter with a function that reads a field from a record and the fields array as the third argument. Text comparisons ignore case and surrounding spaces. Is empty matches null, undefined and blank strings. Zero is a number. Incomplete or reversed ranges cannot be restored. Empty groups and blank rules are ignored. Store the controlled value as JSON and call parseFilterGroup with the allowed fields when restoring it from a URL or saved view. An invalid value returns null. For server code, import both helpers from @zentauri-ui/zentauri-components/ui/filter-builder/filters. The tree can also be translated to your own server query."
     },
     {
       "heading": "Common use cases",
