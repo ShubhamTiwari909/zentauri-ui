@@ -504,6 +504,7 @@ const examples = {
   breadcrumb: example(
     "Show where the current page sits in a navigation hierarchy.",
     [
+      "breadcrumbs",
       "breadcrumb navigation",
       "show parent pages",
       "hierarchical navigation trail",
@@ -1358,7 +1359,12 @@ const examples = {
   ),
   toggle: example(
     "Turn a setting on or off with a switch.",
-    ["on off switch", "toggle notification setting", "boolean setting control"],
+    [
+      "switch",
+      "on off switch",
+      "toggle notification setting",
+      "boolean setting control",
+    ],
     "Toggle",
     `<Toggle aria-label="Order notifications" defaultChecked />`,
   ),

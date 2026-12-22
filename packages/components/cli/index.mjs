@@ -96,6 +96,8 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
+import { installRecipe } from "./install-recipe.mjs";
+
 import {
   extractSiblingHookImports,
   rewriteImports,
@@ -157,6 +159,7 @@ Usage:
   zentauri-components add <component> [...]       Copy UI components (and their hooks)
   zentauri-components add --animated <component>  Copy and validate an animated UI entry
   zentauri-components add hook <hook> [...]       Copy hook source only (plus transitive hook deps)
+  zentauri-components add recipe <name> [--vendor] [--dry-run]  Write an editable recipe
   zentauri-components list                        List components, charts, animations, hooks, and recipes
   zentauri-components search <task> [--json]      Find components and recipes by task or name
   zentauri-components info <name> [--json]         Show install/import details for one entry
@@ -639,7 +642,7 @@ function describeEntry(name, kind, registry) {
       tasks: usage.tasks,
       packageImport: null,
       animatedImport: null,
-      addCommand: null,
+      addCommand: `pnpm dlx @zentauri-ui/zentauri-components add recipe ${name}`,
       infoCommand,
       componentDependencies: usage.componentDependencies,
       ...(usage.hookDependencies?.length && {
@@ -767,6 +770,7 @@ function printInfo(input, registry) {
   if (kind === "recipe") {
     console.log(`Name: ${name}`);
     console.log("Type: recipe");
+    console.log(`Add command: ${entry.addCommand}`);
     console.log(`Preview: ${entry.docsPath}`);
     console.log(`Vendor dependencies: ${entry.vendorDependenciesCommand}`);
     if (entry.vendorHooksCommand)
@@ -1341,7 +1345,12 @@ async function copyDesignSystemFiles(
  * // Created src/lib/utils.ts
  * // Second `add` prints nothing here (file already exists).
  */
-async function ensureUtilsFile(config, configDir, packageRoot) {
+async function ensureUtilsFile(
+  config,
+  configDir,
+  packageRoot,
+  log = console.log,
+) {
   const dest = join(configDir, config.resolvedPaths.utils);
   if (existsSync(dest)) {
     return;
@@ -1355,7 +1364,7 @@ async function ensureUtilsFile(config, configDir, packageRoot) {
     uiAlias: config.aliases.ui,
   });
   await writeFile(dest, code, "utf8");
-  console.log(`Created ${relative(configDir, dest)}`);
+  log(`Created ${relative(configDir, dest)}`);
 }
 
 /**
@@ -1551,15 +1560,35 @@ async function cmdAdd(names, cwd, options = {}) {
   }
   const namesToCopy = expandComponentDependencies(requestedNames, registry);
 
+  await vendorComponents({
+    namesToCopy,
+    config,
+    configDir,
+    registry,
+    animatedNames: animated ? requestedNames : [],
+  });
+  console.log("Done.");
+  printAdoptionHints(namesToCopy, registry, config, configDir);
+}
+
+async function vendorComponents({
+  namesToCopy,
+  config,
+  configDir,
+  registry,
+  animatedNames = [],
+  hooks = [],
+  log = console.log,
+}) {
   await copyVendorLicense(configDir);
-  await ensureUtilsFile(config, configDir, packageRoot);
+  await ensureUtilsFile(config, configDir, packageRoot, log);
   await copyDesignSystemFiles(namesToCopy, config, configDir, packageRoot);
 
-  const allHooks = new Set();
+  const allHooks = new Set(hooks);
   for (const name of namesToCopy) {
-    console.log(`Adding ${name}…`);
-    if (animated && requestedNames.includes(name)) {
-      console.log(`Including animated entry for ${name}…`);
+    log(`Adding ${name}…`);
+    if (animatedNames.includes(name)) {
+      log(`Including animated entry for ${name}…`);
     }
     const uh = await copyUiComponent(
       name,
@@ -1578,12 +1607,9 @@ async function cmdAdd(names, cwd, options = {}) {
   ]);
 
   for (const h of finalHooks) {
-    console.log(`Adding hook ${h}…`);
+    log(`Adding hook ${h}…`);
     await copyHookFolder(h, config, configDir, packageRoot);
   }
-
-  console.log("Done.");
-  printAdoptionHints(namesToCopy, registry, config, configDir);
 }
 
 async function cmdTheme(hex, options, cwd) {
@@ -1639,6 +1665,8 @@ async function main() {
       selector: { type: "string" },
       dark: { type: "string" },
       animated: { type: "boolean" },
+      vendor: { type: "boolean" },
+      "dry-run": { type: "boolean" },
       json: { type: "boolean" },
     },
   });
@@ -1714,6 +1742,52 @@ async function main() {
       process.exitCode = 1;
       return;
     }
+    if (rest[0] === "recipe") {
+      const name = rest[1]?.toLowerCase();
+      if (rest.length !== 2 || !Object.hasOwn(recipes, name) || values.animated)
+        throw new Error(
+          "Usage: zentauri-ui add recipe <name> [--vendor] [--dry-run]. See zentauri-ui list for recipe names.",
+        );
+      const recipe = recipes[name];
+      const path = await findComponentsJson(cwd);
+      if (!path && values.vendor)
+        throw new Error("Run zentauri-ui init before using --vendor.");
+      const root = path ? dirname(path) : cwd;
+      const config = path
+        ? JSON.parse(await readFile(path, "utf8"))
+        : defaultConfig();
+      validateConfig(config);
+      const deps = [...CORE_PEERS, ...(recipe.peerDependencies ?? [])];
+      if (!values.vendor) deps.push("@zentauri-ui/zentauri-components");
+      await installRecipe({
+        name,
+        recipe,
+        root,
+        config,
+        vendor: values.vendor,
+        dryRun: values["dry-run"],
+        missing: getMissingDependencies(root, deps),
+        walkFiles,
+        async stage(temp) {
+          const registry = loadRegistry();
+          const components = expandComponentDependencies(
+            recipe.componentDependencies,
+            registry,
+          );
+          await vendorComponents({
+            namesToCopy: components,
+            config,
+            configDir: temp,
+            registry,
+            hooks: recipe.hookDependencies,
+            log: () => {},
+          });
+        },
+      });
+      return;
+    }
+    if (values.vendor || values["dry-run"])
+      throw new Error("--vendor and --dry-run require add recipe.");
     await cmdAdd(rest, cwd, { animated: values.animated });
     return;
   }
