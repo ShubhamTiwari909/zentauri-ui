@@ -349,6 +349,19 @@ describe("zentauri-ui CLI", () => {
     expect(entries.length).toBeGreaterThan(0);
 
     const registry = loadRegistry();
+    for (const [query, expected] of Object.entries({
+      switch: "toggle",
+      "data grid": "data-table",
+      "layout grid": "grid",
+      breadcrumbs: "breadcrumb",
+      autocomplete: "combobox",
+      textarea: "inputs",
+      "multi select": "combobox",
+      "date range": "date-picker",
+      sheet: "drawer",
+    })) {
+      expect(searchEntries(query, registry)[0]?.name, query).toBe(expected);
+    }
     for (const { title, slug } of entries) {
       const results = searchEntries(title, registry);
       expect(results[0], title).toMatchObject({
