@@ -1,6 +1,24 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "account-recovery": {
+    description:
+      "Walk through a password reset, handle an expired link and confirm a replacement password.",
+    tasks: [
+      "account recovery",
+      "forgot password",
+      "reset password",
+      "expired reset link",
+    ],
+    componentDependencies: ["buttons", "inputs"],
+    hookDependencies: [],
+    peerDependencies: [],
+    docsPath: "/preview/recipes/account-recovery",
+    code: readFileSync(
+      new URL("../cli/recipes/account-recovery.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "onboarding-wizard": {
     description:
       "Set up a profile and workspace in three steps with inline validation and a final review.",

@@ -61,6 +61,7 @@ export const sidebarRecipeGroup: SidebarNavGroup = {
   showCount: false,
   items: [
     { title: "API Explorer", href: "/preview/recipes/api-explorer" },
+    { title: "Account Recovery", href: "/preview/recipes/account-recovery" },
     { title: "Agent Workspace", href: "/preview/recipes/agent-workspace" },
     {
       title: "Analytics Dashboard",
