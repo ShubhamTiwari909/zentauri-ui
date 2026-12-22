@@ -36,6 +36,9 @@ const navKeywords: Record<string, readonly string[]> = {
   "/preview/components/filter-builder": [
     "advanced search",
     "nested filters",
+    "number range",
+    "date filters",
+    "empty values",
     "AND OR rules",
   ],
   "/preview/recipes/issue-triage": [

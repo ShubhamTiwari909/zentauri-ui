@@ -13,6 +13,8 @@ import {
   maxFilterNodes,
   maxGroupChildren,
   operatorsFor,
+  ruleError,
+  unary,
 } from "./filters";
 import type { FilterBuilderProps, FilterGroup, FilterRule } from "./types";
 import { filterBuilderVariants } from "./variants";
@@ -21,6 +23,13 @@ const operatorLabels = {
   equals: "Is",
   "not-equals": "Is not",
   contains: "Contains",
+  "less-than": "Less than",
+  "greater-than": "Greater than",
+  before: "Before",
+  after: "After",
+  between: "Between",
+  "is-empty": "Is empty",
+  "is-not-empty": "Is not empty",
 };
 
 function FilterSelect({
@@ -155,6 +164,9 @@ export function FilterBuilder({
             );
           ruleNumber += 1;
           const field = fields.find((entry) => entry.id === node.field);
+          const error = field && ruleError(node, field);
+          const errorId = labelId + "-error-" + node.id;
+          const range = node.operator === "between";
           return (
             <div
               key={node.id}
@@ -171,6 +183,7 @@ export function FilterBuilder({
                     field: event.target.value,
                     operator: "equals",
                     value: "",
+                    valueTo: undefined,
                   })
                 }
               >
@@ -195,7 +208,13 @@ export function FilterBuilder({
                     operatorsFor(field).find(
                       (option) => option === event.target.value,
                     );
-                  if (operator) replace({ ...node, operator });
+                  if (operator)
+                    replace({
+                      ...node,
+                      operator,
+                      value: unary(operator) ? "" : node.value,
+                      valueTo: operator === "between" ? "" : undefined,
+                    });
                 }}
               >
                 {field &&
@@ -205,7 +224,9 @@ export function FilterBuilder({
                     </option>
                   ))}
               </FilterSelect>
-              {field?.options ? (
+              {unary(node.operator) ? (
+                <span className="hidden sm:block" />
+              ) : field?.options ? (
                 <FilterSelect
                   aria-label="Value"
                   value={node.value}
@@ -221,23 +242,51 @@ export function FilterBuilder({
                   ))}
                 </FilterSelect>
               ) : (
-                <input
-                  aria-label="Value"
-                  className={zuiFilterBuilderControl}
-                  disabled={!field}
-                  placeholder="Enter a value"
-                  value={node.value}
-                  maxLength={200}
-                  onChange={(event) =>
-                    replace({ ...node, value: event.target.value })
-                  }
-                />
+                <div className="min-w-0 space-y-1">
+                  {(["value", "valueTo"] as const)
+                    .slice(0, range ? 2 : 1)
+                    .map((key) => (
+                      <input
+                        key={key}
+                        type={field?.type ?? "text"}
+                        step={field?.type === "number" ? "any" : undefined}
+                        aria-label={
+                          range
+                            ? key === "value"
+                              ? "Lower bound"
+                              : "Upper bound"
+                            : "Value"
+                        }
+                        aria-invalid={!!error}
+                        aria-describedby={error ? errorId : undefined}
+                        className={zuiFilterBuilderControl}
+                        disabled={!field}
+                        placeholder={
+                          range
+                            ? key === "value"
+                              ? "From"
+                              : "To"
+                            : "Enter a value"
+                        }
+                        value={node[key] ?? ""}
+                        maxLength={200}
+                        onChange={(event) =>
+                          replace({ ...node, [key]: event.target.value })
+                        }
+                      />
+                    ))}
+                  {error && (
+                    <p className="text-xs" id={errorId} role="alert">
+                      {error}
+                    </p>
+                  )}
+                </div>
               )}
               <Button
                 type="button"
                 size="sm"
                 appearance="ghost"
-                className="justify-self-start"
+                className="self-start justify-self-start"
                 onClick={removeNode}
               >
                 Remove rule

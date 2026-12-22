@@ -21,6 +21,13 @@ export default defineConfig({
     // hooks in those workspace files share the renderer's dispatcher.
     dedupe: ["react", "react-dom"],
     alias: [
+      {
+        find: "@zentauri-ui/zentauri-components/ui/filter-builder/filters",
+        replacement: path.resolve(
+          repoRoot,
+          "packages/components/src/ui/filter-builder/filters.ts",
+        ),
+      },
       { find: /^react$/, replacement: require.resolve("react") },
       {
         find: /^react\/jsx-runtime$/,

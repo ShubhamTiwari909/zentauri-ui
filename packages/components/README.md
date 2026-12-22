@@ -36,11 +36,11 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | Metric     | Result           |
 | ---------- | ---------------- |
 | Test files | 224 passed (224)   |
-| Tests      | 2326 passed (2326) |
+| Tests      | 2330 passed (2330) |
 
 | Area                           | Test files | Tests |
 | ------------------------------ | ---------- | ----- |
-| Components and UI utilities    | 155        | 1789  |
+| Components and UI utilities    | 155        | 1793  |
 | Standalone animations          | 2          | 49    |
 | React hooks                    | 59         | 305   |
 | Design system facade           | 1          | 28    |
@@ -159,6 +159,7 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/ui/code-diff/code-diff.test.tsx`                                   |     7 |
 | `src/ui/drawer/drawer.test.tsx`                                         |     7 |
 | `src/ui/electric-border/geometry.test.ts`                               |     7 |
+| `src/ui/filter-builder/filter-builder.test.tsx`                         |     7 |
 | `src/ui/kbd/kbd.test.tsx`                                               |     7 |
 | `src/ui/neural-graph/neural-graph.test.tsx`                             |     7 |
 | `src/ui/typography/typography.test.tsx`                                 |     7 |
@@ -217,7 +218,6 @@ Generated from the component package Vitest JSON report via `pnpm --filter @zent
 | `src/hooks/useIsMounted/useIsMounted.test.ts`                           |     3 |
 | `src/hooks/usePrevious/usePrevious.test.ts`                             |     3 |
 | `src/hooks/useSessionStorage/useSessionStorage.test.ts`                 |     3 |
-| `src/ui/filter-builder/filter-builder.test.tsx`                         |     3 |
 | `src/ui/sidebar/sidebar.test.tsx`                                       |     3 |
 | `src/ui/story-viewer/story-viewer.test.tsx`                             |     3 |
 | `src/ui/tool-run-card/tool-run-card.test.tsx`                           |     3 |
@@ -410,6 +410,21 @@ Pass a stable `getRowId` for server-side selection. Selection callbacks receive
 IDs across pages and row objects for the loaded page. Select-all and bulk actions
 apply to that page only. Use controlled `selectedRowIds` to clear selection when
 your filters change. See the [working API example](https://zentauri-ui.vercel.app/preview/components/data-table#server-side).
+
+### Typed Filter Builder
+
+Add `type: "number"` or `type: "date"` to a field and pass the same field list
+to `matchesFilter(group, readField, fields)`. Existing text and option fields
+still work with the two-argument call. Use `between` with string bounds
+`value` and `valueTo` for an inclusive range. Numeric zero is a value.
+Calendar dates are real `YYYY-MM-DD` days. Convert timestamps in your chosen
+timezone before comparing them. Use `is-empty` or `is-not-empty` with
+`value: ""` to check for null, undefined or blank strings.
+
+Validate saved views and incoming requests with `parseFilterGroup(json, fields)`.
+It returns null for unsupported operators, invalid dates and incomplete or reversed
+ranges. Read these helpers from `@zentauri-ui/zentauri-components/ui/filter-builder/filters`
+in server code. See the [local and server example](https://zentauri-ui.vercel.app/preview/components/filter-builder).
 
 ## Typography
 
@@ -1132,7 +1147,7 @@ From this package directory in the monorepo:
 
 - `pnpm build` (or `npm run build`) — production bundle via `tsup` (Rollup treeshake + `scripts/prepend-use-client.mjs` via `onSuccess` so each UI entry under `dist/ui/`, animation entry under `dist/animations/`, chart entry under `dist/charts/`, and `dist/ui/<name>/animated.*` starts with `"use client"` where needed)
 - `pnpm dev` — `tsup` watch mode (same `onSuccess` hook after each rebuild)
-- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2326 test cases in total
+- `pnpm test` / `pnpm test:watch` — **Vitest** and **Testing Library** unit tests // currently covered 2330 test cases in total
 - `pnpm test:a11y` — focused accessibility coverage for package-level UI primitives and compound components: **axe-core** audits for every interactive component plus **keyboard-interaction** tests (focus order, arrow-key nav, Home/End, Escape/Enter) for the compound components
 - `pnpm check:tokens` — enforce the `--zui-*` token contract across design-system, variant, and local custom-property usage without generating a large checked-in token catalog
 - **`pnpm run generate:registry`** — runs `scripts/generate-registry.mjs`, which reads **`uiComponentNames`**, **`uiAnimatedComponentNames`**, **`animationEntryNames`**, **`chartEntryNames`**, and **`hooksEntryNames`** from `tsup.config.ts`, applies fixed **`nameAliases`**, scans each component/chart source to build **`peerHints`**, and writes **`cli/registry.json`** (`components` + `animations` + `hooks` + `peerHints`). Run this after adding or renaming UI, animation, chart, or hook entries so the CLI stays in sync (the script prints counts).
