@@ -76,6 +76,7 @@ export const sidebarRecipeGroup: SidebarNavGroup = {
     { title: "Login and OTP", href: "/preview/recipes/login-otp" },
     { title: "Onboarding Wizard", href: "/preview/recipes/onboarding-wizard" },
     { title: "Saved Views", href: "/preview/recipes/saved-views" },
+    { title: "Support Assistant", href: "/preview/recipes/support-assistant" },
     {
       title: "Workspace Settings",
       href: "/preview/recipes/workspace-settings",

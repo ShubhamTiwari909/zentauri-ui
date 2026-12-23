@@ -22,6 +22,12 @@ export type SiteSearchEntryRecord = {
 const HOOK_SLUG_PREFIX = "/preview/hooks/";
 
 const navKeywords: Record<string, readonly string[]> = {
+  "/preview/recipes/support-assistant": [
+    "support assistant",
+    "AI response tools",
+    "chat with citations",
+    "stream replies with feedback",
+  ],
   "/preview/recipes/account-recovery": [
     "account recovery",
     "forgot password",
