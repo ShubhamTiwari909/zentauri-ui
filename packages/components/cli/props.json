@@ -26806,6 +26806,117 @@
         }
       ]
     },
+    "response-actions": {
+      "slug": "response-actions",
+      "subcomponents": [
+        {
+          "name": "static:ResponseActions",
+          "displayName": "ResponseActions",
+          "propsType": "ResponseActionsProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "feedback",
+              "type": "ResponseFeedback | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Controlled rating for this response.",
+              "deprecated": false
+            },
+            {
+              "name": "onCopy",
+              "type": "((text: string) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Called after the clipboard write succeeds.",
+              "deprecated": false
+            },
+            {
+              "name": "onFeedbackChange",
+              "type": "((value: ResponseFeedback) => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Enable rating buttons. Selecting the same rating again emits null.",
+              "deprecated": false
+            },
+            {
+              "name": "onRetry",
+              "type": "(() => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Ask the application to generate a replacement response.",
+              "deprecated": false
+            },
+            {
+              "name": "onStop",
+              "type": "(() => void) | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Ask the application to cancel the active request.",
+              "deprecated": false
+            },
+            {
+              "name": "streaming",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "While true, only Stop is available.",
+              "deprecated": false
+            },
+            {
+              "name": "text",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Plain text for the clipboard. Omit to hide Copy.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "rich-text-field": {
       "slug": "rich-text-field",
       "subcomponents": [

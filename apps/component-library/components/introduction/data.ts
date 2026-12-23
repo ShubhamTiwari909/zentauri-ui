@@ -2,6 +2,13 @@ import { ComponentHighlight } from "./types";
 
 export const componentsData: ComponentHighlight[] = [
   {
+    id: "response-actions",
+    name: "Response Actions",
+    description:
+      "Copy an assistant reply, retry generation, stop a stream or rate an answer.",
+    href: "/preview/components/response-actions",
+  },
+  {
     id: "validation-summary",
     name: "Validation Summary",
     description:

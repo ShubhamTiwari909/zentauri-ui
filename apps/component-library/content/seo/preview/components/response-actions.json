@@ -1,0 +1,52 @@
+{
+  "category": "Developer tools",
+  "title": "Response Actions for React",
+  "description": "Copy an assistant reply, retry generation, stop a stream or rate an answer.",
+  "keywords": [
+    "response actions",
+    "copy AI reply",
+    "retry generation",
+    "stop streaming",
+    "rate an answer",
+    "thumbs up feedback"
+  ],
+  "og": {
+    "title": "Response Actions for React",
+    "description": "Copy an assistant reply, retry generation, stop a stream or rate an answer.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Response Actions for React",
+    "description": "Copy an assistant reply, retry generation, stop a stream or rate an answer.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/response-actions",
+  "headings": {
+    "h1": "Response Actions",
+    "h2": [
+      "Connect a request",
+      "Keep feedback per reply",
+      "Common use cases",
+      "FAQ"
+    ]
+  },
+  "intro": "Copy an assistant reply, retry generation, stop a stream or rate an answer.",
+  "useCases": ["Rate a support answer.", "Cancel a long document summary."],
+  "faqs": [
+    {
+      "question": "Does this component send ratings?",
+      "answer": "No. Your application owns feedback storage and network requests. Omit callbacks to hide their actions."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Connect a request",
+      "body": "Supply onRetry to start a new attempt. While streaming is true, only Stop appears if onStop is provided. Cancel the request in your handler and update streaming when the request ends."
+    },
+    {
+      "heading": "Keep feedback per reply",
+      "body": "Pass feedback and onFeedbackChange together. The callback receives helpful, unhelpful or null. Clear the rating when replacing an answer. Pass plain text for copying even if the visible answer contains rich content."
+    },
+    { "heading": "Common use cases", "body": "" }
+  ]
+}

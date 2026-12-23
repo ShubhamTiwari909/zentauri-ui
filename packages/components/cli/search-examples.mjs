@@ -3,6 +3,26 @@ import { catalogSearchExamples } from "./catalog-search-examples.mjs";
 // Each entry describes a specific capability and shows the public package API.
 export const searchExamples = {
   ...catalogSearchExamples,
+  "response-actions": {
+    tasks: [
+      "response actions",
+      "copy AI reply",
+      "retry generation",
+      "stop streaming",
+      "rate an answer",
+      "thumbs up feedback",
+    ],
+    description:
+      "Copy an assistant reply, retry generation, stop a stream or rate an answer.",
+    code: `"use client";
+import { useState } from "react";
+import { ResponseActions, type ResponseFeedback } from "@zentauri-ui/zentauri-components/ui/response-actions";
+
+export default function Reply() {
+  const [rating, setRating] = useState<ResponseFeedback>(null);
+  return <ResponseActions text="The export is ready." feedback={rating} onFeedbackChange={setRating} />;
+}`,
+  },
   "validation-summary": {
     tasks: [
       "validation summary",
