@@ -9,6 +9,13 @@ export const componentsData: ComponentHighlight[] = [
     href: "/preview/components/response-actions",
   },
   {
+    id: "streaming-response",
+    name: "Streaming Response",
+    description:
+      "Render partial assistant replies as formatted text with numbered citations or switch to the original plain text.",
+    href: "/preview/components/streaming-response",
+  },
+  {
     id: "validation-summary",
     name: "Validation Summary",
     description:

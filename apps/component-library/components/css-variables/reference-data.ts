@@ -224,6 +224,10 @@ export const cssVariableReferences = {
     "response-actions",
     "Customize action text, hover backgrounds, selected ratings and clipboard errors.",
   ),
+  "streaming-response": referenceFromDesignSystem(
+    "streaming-response",
+    "Style response text, inline code and code blocks.",
+  ),
   "validation-summary": referenceFromDesignSystem(
     "validation-summary",
     "Customize the error panel, text and focus ring.",
