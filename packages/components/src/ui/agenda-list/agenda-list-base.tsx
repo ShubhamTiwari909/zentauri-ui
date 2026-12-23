@@ -88,7 +88,9 @@ export function AgendaListBase({
                           dateTime={new Date(end).toISOString()}
                         >
                           to {endDay !== date && endDay + " "}
-                          {formatClock(end)}
+                          <span className="inline-block">
+                            {formatClock(end)}
+                          </span>
                         </time>
                       </div>
                       <div className="min-w-0 space-y-1">

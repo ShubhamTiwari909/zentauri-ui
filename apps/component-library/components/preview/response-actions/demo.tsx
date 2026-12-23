@@ -25,9 +25,9 @@ export function ResponseActionsDemo() {
     return () => clearInterval(timer);
   }, [streaming]);
   return (
-    <div className="space-y-4 text-slate-900 dark:text-slate-100">
+    <div className="space-y-3 text-slate-900 dark:text-slate-100">
       <p className="text-sm font-semibold">How do I export a report?</p>
-      <p className="min-h-14 text-sm leading-6">{text}</p>
+      <p className="min-h-6 text-sm leading-6">{text}</p>
       <ResponseActions
         text={text}
         streaming={streaming}
