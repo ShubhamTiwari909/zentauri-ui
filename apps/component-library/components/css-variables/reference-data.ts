@@ -228,6 +228,10 @@ export const cssVariableReferences = {
     "streaming-response",
     "Style response text, inline code and code blocks.",
   ),
+  "date-time-picker": referenceFromDesignSystem(
+    "date-time-picker",
+    "Customize the control surface, borders, text and validation color.",
+  ),
   "validation-summary": referenceFromDesignSystem(
     "validation-summary",
     "Customize the error panel, text and focus ring.",

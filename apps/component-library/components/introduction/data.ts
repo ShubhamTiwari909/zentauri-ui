@@ -16,6 +16,13 @@ export const componentsData: ComponentHighlight[] = [
     href: "/preview/components/streaming-response",
   },
   {
+    id: "date-time-picker",
+    name: "Date Time Picker",
+    description:
+      "Choose a local date, time and named time zone, then resolve the selection to a UTC instant.",
+    href: "/preview/components/date-time-picker",
+  },
+  {
     id: "validation-summary",
     name: "Validation Summary",
     description:

@@ -39,6 +39,25 @@ export default function Answer() {
   return <StreamingResponse text="Read **the guide** [[docs]]" sources={[{id: "docs", title: "Guide", href: "/guide"}]} />;
 }`,
   },
+  "date-time-picker": {
+    tasks: [
+      "date time picker",
+      "datetime local",
+      "schedule in a time zone",
+      "daylight saving time",
+      "zoned date time",
+    ],
+    description:
+      "Choose a local date, time and named time zone, then resolve the selection to a UTC instant.",
+    code: `"use client";
+import { useState } from "react";
+import { DateTimePicker, type DateTimeValue } from "@zentauri-ui/zentauri-components/ui/date-time-picker";
+
+export default function Meeting() {
+  const [value, setValue] = useState<DateTimeValue>({ local: "2027-04-10T09:30", timeZone: "Europe/London" });
+  return <DateTimePicker value={value} onValueChange={setValue} />;
+}`,
+  },
   "validation-summary": {
     tasks: [
       "validation summary",

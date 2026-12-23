@@ -13138,6 +13138,92 @@
         }
       ]
     },
+    "date-time-picker": {
+      "slug": "date-time-picker",
+      "subcomponents": [
+        {
+          "name": "static:DateTimePicker",
+          "displayName": "DateTimePicker",
+          "propsType": "DateTimePickerProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "onValueChange",
+              "type": "(value: DateTimeValue, resolution: DateTimeResolution) => void",
+              "required": true,
+              "group": "controlled",
+              "description": "Receives edits including invalid and incomplete selections.",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "DateTimeValue",
+              "required": true,
+              "group": "controlled",
+              "description": "Controlled wall time, zone and optional overlap choice.",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "required",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "timeZones",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Zone choices. The current value is always included.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLFieldSetElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "decrypted-text": {
       "slug": "decrypted-text",
       "subcomponents": [
