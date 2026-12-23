@@ -110,9 +110,11 @@ export function AvailabilityPickerBase({
                       <span className="inline-block">
                         {formatClock(slot.start)}
                       </span>{" "}
-                      <span className="inline-block">
+                      <span className="block @min-[16rem]/slot:inline-block">
                         – {endDate !== date && endDate + " "}
-                        {formatClock(slot.end)}
+                        <span className="inline-block">
+                          {formatClock(slot.end)}
+                        </span>
                       </span>
                     </span>
                     {slot.label && <span className="block">{slot.label}</span>}

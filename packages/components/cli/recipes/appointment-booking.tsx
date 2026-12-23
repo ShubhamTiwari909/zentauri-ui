@@ -59,7 +59,7 @@ export default function AppointmentBooking() {
     setMessage("Consultation cancelled. The slot is open again.");
   }
   return (
-    <div className="space-y-6 text-slate-900 dark:text-slate-100">
+    <div className="@container space-y-6 text-slate-900 dark:text-slate-100">
       <div className="space-y-3">
         <p className="text-sm">
           30-minute consultations · April 12–13, 2027. Bookings last until you
@@ -99,14 +99,20 @@ export default function AppointmentBooking() {
             Selected · {display.format(choice.start)} ({from.timeZone})
           </p>
         )}
-        <Button type="button" disabled={!choice} onClick={book}>
+        <Button
+          className="w-full @min-[24rem]:w-auto"
+          type="button"
+          disabled={!choice}
+          onClick={book}
+        >
           Book consultation
         </Button>
-        <p role="status" className="text-sm">
+        <p role="status" className="text-sm empty:mt-0">
           {message}
         </p>
       </div>
       <AgendaList
+        className="border-t border-slate-300 pt-5 dark:border-slate-700"
         label="My bookings"
         timeZone={from.timeZone}
         emptyState="No consultations booked yet."

@@ -30,8 +30,8 @@ export function StreamingResponseDemo() {
     return () => clearInterval(timer);
   }, [streaming]);
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
+    <div className="@container space-y-4 text-slate-900 dark:text-slate-100">
+      <div className="grid gap-2 @min-[15rem]:flex @min-[15rem]:flex-wrap">
         <Button type="button" disabled={streaming} onClick={() => setLength(0)}>
           Replay stream
         </Button>

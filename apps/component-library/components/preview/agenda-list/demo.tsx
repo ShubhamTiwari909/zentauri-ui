@@ -31,8 +31,8 @@ export function AgendaListDemo() {
   const [zone, setZone] = useState("UTC");
   const [later, setLater] = useState(false);
   return (
-    <div className="space-y-4 text-slate-900 dark:text-slate-100">
-      <div className="flex flex-wrap gap-2">
+    <div className="@container space-y-4 text-slate-900 dark:text-slate-100">
+      <div className="grid grid-cols-2 gap-2 @min-[17rem]:flex @min-[17rem]:flex-wrap">
         {["UTC", "Asia/Tokyo"].map((id) => (
           <Button
             key={id}
@@ -49,6 +49,7 @@ export function AgendaListDemo() {
           type="button"
           size="sm"
           appearance="outline"
+          className="col-span-2"
           onClick={() => setLater(!later)}
         >
           {later ? "Reset clock" : "Advance one hour"}

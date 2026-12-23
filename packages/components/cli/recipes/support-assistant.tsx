@@ -131,11 +131,11 @@ export default function SupportAssistant() {
     ];
   });
   return (
-    <div className="min-w-0 space-y-4 text-slate-900 dark:text-slate-100">
+    <div className="@container min-w-0 space-y-4 text-slate-900 dark:text-slate-100">
       <p className="text-sm">
         Local answers about uploads and filters. Messages stay in this tab.
       </p>
-      <div className="flex flex-wrap gap-2">
+      <div className="grid gap-2 @min-[26rem]:flex @min-[26rem]:flex-wrap">
         {["How do I upload files?", "How do I filter a range?"].map(
           (question) => (
             <Button
