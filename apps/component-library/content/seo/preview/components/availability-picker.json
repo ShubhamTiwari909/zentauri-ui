@@ -1,0 +1,49 @@
+{
+  "category": "Forms",
+  "title": "Availability Picker for React",
+  "description": "Choose one appointment slot from a list grouped by local day, with unavailable times clearly marked.",
+  "keywords": [
+    "availability picker",
+    "choose a time slot",
+    "appointment slots",
+    "booking availability",
+    "schedule a meeting"
+  ],
+  "og": {
+    "title": "Availability Picker for React",
+    "description": "Choose one appointment slot from a list grouped by local day, with unavailable times clearly marked.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Availability Picker for React",
+    "description": "Choose one appointment slot from a list grouped by local day, with unavailable times clearly marked.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/availability-picker",
+  "headings": {
+    "h1": "Availability Picker",
+    "h2": ["Supply slots", "Refresh availability", "Common use cases", "FAQ"]
+  },
+  "intro": "Choose one appointment slot from a list grouped by local day, with unavailable times clearly marked.",
+  "useCases": [
+    "Choose a consultation time.",
+    "Schedule a technical interview across time zones."
+  ],
+  "faqs": [
+    {
+      "question": "Does this calculate open hours?",
+      "answer": "The application supplies available times and owns conflicts, working hours and reservations. The picker displays those slots in the requested zone."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Supply slots",
+      "body": "Give each slot a stable ID, start and end in Unix milliseconds, and an optional label. Slots are sorted by start and grouped by the start date in timeZone. The displayed offsets distinguish repeated hours."
+    },
+    {
+      "heading": "Refresh availability",
+      "body": "Disabled slots remain visible. If a selected slot disappears or becomes unavailable, the picker announces the change and excludes that ID from form submission. Pass name to submit the selected ID. Recheck availability on the server before confirming."
+    },
+    { "heading": "Common use cases", "body": "" }
+  ]
+}

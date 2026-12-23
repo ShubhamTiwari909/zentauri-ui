@@ -23,6 +23,13 @@ export const componentsData: ComponentHighlight[] = [
     href: "/preview/components/date-time-picker",
   },
   {
+    id: "availability-picker",
+    name: "Availability Picker",
+    description:
+      "Choose one appointment slot from a list grouped by local day, with unavailable times clearly marked.",
+    href: "/preview/components/availability-picker",
+  },
+  {
     id: "validation-summary",
     name: "Validation Summary",
     description:
