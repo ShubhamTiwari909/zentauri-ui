@@ -1,5 +1,39 @@
 # @zentauri-ui/zentauri-components Changelog
 
+## 3.5.0
+
+### Minor Changes
+
+- 7444b3f: Add the Account Recovery recipe to the CLI and interactive docs. Walk through a password reset, handle an expired link and confirm a replacement password.
+- 9b6f326: Add Agenda List to the component package, CLI and interactive docs. Show scheduled events in chronological order with local day headings, overnight end dates and optional actions.
+- 1b14c15: Add the Analytics Dashboard recipe to the CLI and interactive docs. Explore daily revenue, average order value and sortable orders with one shared date range.
+
+  Initialize responsive charts with the measured frame size to prevent invalid dimensions on first render.
+
+- 074e993: Add the API Explorer recipe to the CLI and interactive docs. Inspect HTTP requests, response headers, status codes and timing using local job fixtures.
+- 1972bde: Add the Appointment Booking recipe to the CLI and interactive docs. Find a consultation across time zones, reserve a slot and manage your bookings in a local agenda.
+- e14c90c: Add Availability Picker to the component package, CLI and interactive docs. Choose one appointment slot from a list grouped by local day, with unavailable times clearly marked.
+- 13f4507: Add Date Time Picker to the component package, CLI and interactive docs. Choose a local date, time and named time zone, then resolve the selection to a UTC instant.
+- 20b0a3f: Install editable TSX with `zentauri-ui add recipe <name>`. Preview files with `--dry-run` or copy dependencies with `--vendor`. Existing edits are protected.
+- 92c42e0: Add the Live Job Monitor recipe to the CLI and interactive docs. Track catalog indexing with progress updates, searchable worker logs and a retry action.
+- d619a31: Add the Login and OTP recipe to the CLI and interactive docs. Try passwordless sign-in with an email address and a six-digit demo code.
+- f761af6: Add the Onboarding Wizard recipe to the CLI and interactive docs. Set up a profile and workspace in three steps with inline validation and a final review.
+- d6e584f: Add Release Beacon, a responsive deployment confirmation with an optional animated entry, emerald, blue, violet, and slate appearances, light and dark tokens, and CLI vendoring support.
+- ea7b9e8: Add Response Actions to the component package, CLI and interactive docs. Copy an assistant reply, retry generation, stop a stream or rate an answer.
+- d10b5ba: Control DataTable search, sorting, page and page size with a server-side query. Supply one page and the matching total, retain selected IDs across pages and apply bulk actions to the loaded page.
+- 8f6a787: Add Streaming Response to the component package, CLI and interactive docs. Render partial assistant replies as formatted text with numbered citations or switch to the original plain text.
+- 8cc2aa4: Add the Support Assistant recipe to the CLI and interactive docs. Compose a support chat with streamed replies, numbered sources, plain text and per-answer feedback.
+- b371559: Add numeric comparisons, calendar dates, inclusive ranges and empty checks to Filter Builder. Pass the field definitions as the third argument to `matchesFilter` for typed evaluation. Existing text and choice filters remain compatible.
+- 847c36b: Add Upload Queue with bounded concurrency, per-file progress, cancellation, retry, size and type constraints, and an app-owned transfer callback. Explore folder navigation and queued uploads in the File Manager recipe.
+- 3094a0e: Add Validation Summary with linked field errors, form-wide messages and opt-in focus on failed submissions.
+- 7fae80b: Add the Workspace Settings recipe to the CLI and interactive docs. Autosave a workspace name and weekly digest preference, preview viewer access and confirm a reset.
+
+### Patch Changes
+
+- 1ca6888: Keep Filter Builder dropdown arrows centered alongside range inputs and validation messages. Stack controls in narrow filter groups to keep labels readable.
+- 681521c: Balance response actions on narrow screens, align availability slots across dates, and keep agenda times with their offsets. Improve responsive layouts in the support assistant and appointment booking recipes.
+- 5045ac2: Find Toggle, Breadcrumb, Data Table and Combobox by searching for switch, breadcrumbs, data grid and autocomplete in the CLI.
+
 ## 3.4.0
 
 ### Minor Changes
