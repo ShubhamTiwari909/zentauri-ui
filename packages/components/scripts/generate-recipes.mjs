@@ -1,6 +1,30 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "appointment-booking": {
+    description:
+      "Find a consultation across time zones, reserve a slot and manage your bookings in a local agenda.",
+    tasks: [
+      "appointment booking",
+      "meeting scheduler",
+      "book a consultation",
+      "schedule an interview",
+      "reserve a time slot",
+    ],
+    componentDependencies: [
+      "date-time-picker",
+      "availability-picker",
+      "agenda-list",
+      "buttons",
+    ],
+    hookDependencies: [],
+    peerDependencies: [],
+    docsPath: "/preview/recipes/appointment-booking",
+    code: readFileSync(
+      new URL("../cli/recipes/appointment-booking.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "support-assistant": {
     description:
       "Compose a support chat with streamed replies, numbered sources, plain text and per-answer feedback.",
