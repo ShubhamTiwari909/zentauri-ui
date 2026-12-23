@@ -67,6 +67,13 @@ const navKeywords: Record<string, readonly string[]> = {
     "plain text fallback",
     "render assistant messages",
   ],
+  "/preview/components/date-time-picker": [
+    "date time picker",
+    "datetime local",
+    "schedule in a time zone",
+    "daylight saving time",
+    "zoned date time",
+  ],
   "/preview/components/validation-summary": [
     "validation summary",
     "form errors",

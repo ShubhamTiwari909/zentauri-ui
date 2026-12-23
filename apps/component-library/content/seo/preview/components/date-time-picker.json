@@ -1,0 +1,54 @@
+{
+  "category": "Forms",
+  "title": "Date Time Picker for React",
+  "description": "Choose a local date, time and named time zone, then resolve the selection to a UTC instant.",
+  "keywords": [
+    "date time picker",
+    "datetime local",
+    "schedule in a time zone",
+    "daylight saving time",
+    "zoned date time"
+  ],
+  "og": {
+    "title": "Date Time Picker for React",
+    "description": "Choose a local date, time and named time zone, then resolve the selection to a UTC instant.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Date Time Picker for React",
+    "description": "Choose a local date, time and named time zone, then resolve the selection to a UTC instant.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/date-time-picker",
+  "headings": {
+    "h1": "Date Time Picker",
+    "h2": [
+      "Store a UTC instant",
+      "Handle clock changes",
+      "Common use cases",
+      "FAQ"
+    ]
+  },
+  "intro": "Choose a local date, time and named time zone, then resolve the selection to a UTC instant.",
+  "useCases": [
+    "Schedule interviews across offices.",
+    "Choose a maintenance window."
+  ],
+  "faqs": [
+    {
+      "question": "Which time zones are available?",
+      "answer": "The picker includes common zones plus the current selection. Pass timeZones to supply your own list of IANA names."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Store a UTC instant",
+      "body": "Pass local in YYYY-MM-DDTHH:mm format and a named timeZone. The second onValueChange argument contains status, candidate instants and the resolved instant. Store instant only when status is valid. Supply name to include it in form data."
+    },
+    {
+      "heading": "Handle clock changes",
+      "body": "A gap is a time the clock skips. Choose another time. An ambiguous time occurs twice and requires an earlier or later occurrence. Changing the local time or zone clears this choice. Use resolveDateTime(value) to check an existing selection."
+    },
+    { "heading": "Common use cases", "body": "" }
+  ]
+}

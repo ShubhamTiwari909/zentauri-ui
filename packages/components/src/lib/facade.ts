@@ -116,6 +116,7 @@ const componentSlugs = [
   "upload-queue",
   "response-actions",
   "streaming-response",
+  "date-time-picker",
   "validation-summary",
   "inputs",
   "kbd",

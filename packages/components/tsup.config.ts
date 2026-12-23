@@ -44,6 +44,7 @@ const uiComponentNames = [
   "upload-queue",
   "response-actions",
   "streaming-response",
+  "date-time-picker",
   "validation-summary",
   "gauge",
   "grid",

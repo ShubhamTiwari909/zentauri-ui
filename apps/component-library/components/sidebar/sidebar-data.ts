@@ -690,6 +690,10 @@ export const sidebarComponentGroups: SidebarNavGroup[] = sortSidebarItems([
         title: "Streaming Response",
         href: "/preview/components/streaming-response",
       },
+      {
+        title: "Date Time Picker",
+        href: "/preview/components/date-time-picker",
+      },
       { title: "Upload Queue", href: "/preview/components/upload-queue" },
       {
         title: "Visual Preset Picker",
