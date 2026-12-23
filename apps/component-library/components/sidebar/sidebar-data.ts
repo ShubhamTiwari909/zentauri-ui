@@ -698,6 +698,7 @@ export const sidebarComponentGroups: SidebarNavGroup[] = sortSidebarItems([
         title: "Availability Picker",
         href: "/preview/components/availability-picker",
       },
+      { title: "Agenda List", href: "/preview/components/agenda-list" },
       { title: "Upload Queue", href: "/preview/components/upload-queue" },
       {
         title: "Visual Preset Picker",

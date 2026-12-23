@@ -740,6 +740,99 @@
         }
       ]
     },
+    "agenda-list": {
+      "slug": "agenda-list",
+      "subcomponents": [
+        {
+          "name": "static:AgendaList",
+          "displayName": "AgendaList",
+          "propsType": "AgendaListProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "emptyState",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "events",
+              "type": "readonly AgendaEvent[]",
+              "required": true,
+              "group": "behavior",
+              "description": "Events are sorted by start time. Invalid or nonpositive intervals are omitted.",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "locale",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "now",
+              "type": "number | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Reference instant in Unix milliseconds. Omit to disable in-progress markers.",
+              "deprecated": false
+            },
+            {
+              "name": "timeZone",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "IANA time zone for grouping and display. Defaults to UTC.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "alert": {
       "slug": "alert",
       "subcomponents": [

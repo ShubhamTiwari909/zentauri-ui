@@ -55,6 +55,7 @@ import responseActions from "@/content/seo/preview/components/response-actions.j
 import streamingResponse from "@/content/seo/preview/components/streaming-response.json";
 import dateTimePicker from "@/content/seo/preview/components/date-time-picker.json";
 import availabilityPicker from "@/content/seo/preview/components/availability-picker.json";
+import agendaList from "@/content/seo/preview/components/agenda-list.json";
 import validationSummary from "@/content/seo/preview/components/validation-summary.json";
 import uploadQueue from "@/content/seo/preview/components/upload-queue.json";
 import gauge from "@/content/seo/preview/components/gauge.json";
@@ -202,6 +203,7 @@ const previewSeoRegistry = {
   "streaming-response": streamingResponse as PreviewSeoDocument,
   "date-time-picker": dateTimePicker as PreviewSeoDocument,
   "availability-picker": availabilityPicker as PreviewSeoDocument,
+  "agenda-list": agendaList as PreviewSeoDocument,
   "validation-summary": validationSummary as PreviewSeoDocument,
   "upload-queue": uploadQueue as PreviewSeoDocument,
   gauge: gauge as PreviewSeoDocument,
