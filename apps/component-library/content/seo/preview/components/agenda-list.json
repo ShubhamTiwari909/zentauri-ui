@@ -1,0 +1,54 @@
+{
+  "category": "Data display",
+  "title": "Agenda List for React",
+  "description": "Show scheduled events in chronological order with local day headings, overnight end dates and optional actions.",
+  "keywords": [
+    "agenda list",
+    "daily schedule",
+    "upcoming meetings",
+    "list appointments",
+    "event agenda"
+  ],
+  "og": {
+    "title": "Agenda List for React",
+    "description": "Show scheduled events in chronological order with local day headings, overnight end dates and optional actions.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Agenda List for React",
+    "description": "Show scheduled events in chronological order with local day headings, overnight end dates and optional actions.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/agenda-list",
+  "headings": {
+    "h1": "Agenda List",
+    "h2": [
+      "Group events by day",
+      "Highlight current events",
+      "Common use cases",
+      "FAQ"
+    ]
+  },
+  "intro": "Show scheduled events in chronological order with local day headings, overnight end dates and optional actions.",
+  "useCases": [
+    "Review upcoming interviews.",
+    "Follow a deployment across midnight."
+  ],
+  "faqs": [
+    {
+      "question": "Does the list generate recurring meetings?",
+      "answer": "Supply each occurrence as a separate event. The component sorts the supplied events and leaves recurrence and persistence to the application."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Group events by day",
+      "body": "Provide a stable id, title, start and end in Unix milliseconds. Events appear under their local start date. A meeting that crosses midnight displays the full end date. Use description and actions for additional details and controls."
+    },
+    {
+      "heading": "Highlight current events",
+      "body": "Pass now as a timestamp and update it from your application clock. Events are current from the start up to, but excluding, the end. Concurrent events may all be in progress."
+    },
+    { "heading": "Common use cases", "body": "" }
+  ]
+}

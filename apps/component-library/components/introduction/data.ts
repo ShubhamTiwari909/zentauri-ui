@@ -30,6 +30,13 @@ export const componentsData: ComponentHighlight[] = [
     href: "/preview/components/availability-picker",
   },
   {
+    id: "agenda-list",
+    name: "Agenda List",
+    description:
+      "Show scheduled events in chronological order with local day headings, overnight end dates and optional actions.",
+    href: "/preview/components/agenda-list",
+  },
+  {
     id: "validation-summary",
     name: "Validation Summary",
     description:

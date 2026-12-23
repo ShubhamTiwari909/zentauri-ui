@@ -78,6 +78,23 @@ export default function Slots() {
   return <AvailabilityPicker slots={[{ id: "intro", start, end: start + 1800000 }]} value={value} onValueChange={setValue} />;
 }`,
   },
+  "agenda-list": {
+    tasks: [
+      "agenda list",
+      "daily schedule",
+      "upcoming meetings",
+      "list appointments",
+      "event agenda",
+    ],
+    description:
+      "Show scheduled events in chronological order with local day headings, overnight end dates and optional actions.",
+    code: `import { AgendaList } from "@zentauri-ui/zentauri-components/ui/agenda-list";
+
+export default function Appointments() {
+  const start = Date.parse("2027-04-12T23:30:00Z");
+  return <AgendaList events={[{ id: "intro", title: "Design review", start, end: start + 3600000 }]} />;
+}`,
+  },
   "validation-summary": {
     tasks: [
       "validation summary",

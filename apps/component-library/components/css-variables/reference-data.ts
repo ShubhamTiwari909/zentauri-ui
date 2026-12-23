@@ -236,6 +236,10 @@ export const cssVariableReferences = {
     "availability-picker",
     "Style slot borders, selection backgrounds, labels and radio indicators.",
   ),
+  "agenda-list": referenceFromDesignSystem(
+    "agenda-list",
+    "Style date headings, event borders and the active event highlight.",
+  ),
   "validation-summary": referenceFromDesignSystem(
     "validation-summary",
     "Customize the error panel, text and focus ring.",

@@ -4,6 +4,7 @@
   "uiComponents": [
     "accordion",
     "activity-feed",
+    "agenda-list",
     "alert",
     "animated-number",
     "api-endpoint-card",
@@ -211,6 +212,7 @@
   "components": [
     "accordion",
     "activity-feed",
+    "agenda-list",
     "alert",
     "animated-number",
     "animations/auto-height-collapse",

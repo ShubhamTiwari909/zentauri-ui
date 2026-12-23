@@ -46,6 +46,7 @@ const uiComponentNames = [
   "streaming-response",
   "date-time-picker",
   "availability-picker",
+  "agenda-list",
   "validation-summary",
   "gauge",
   "grid",

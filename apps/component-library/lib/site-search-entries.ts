@@ -81,6 +81,13 @@ const navKeywords: Record<string, readonly string[]> = {
     "booking availability",
     "schedule a meeting",
   ],
+  "/preview/components/agenda-list": [
+    "agenda list",
+    "daily schedule",
+    "upcoming meetings",
+    "list appointments",
+    "event agenda",
+  ],
   "/preview/components/validation-summary": [
     "validation summary",
     "form errors",
