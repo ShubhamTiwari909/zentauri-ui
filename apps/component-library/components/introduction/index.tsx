@@ -12,6 +12,8 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "Support Assistant":
+    "Compose a support chat with streamed replies, numbered sources, plain text and per-answer feedback.",
   "Account Recovery":
     "Walk through a password reset, handle an expired link and confirm a replacement password.",
   "Onboarding Wizard":

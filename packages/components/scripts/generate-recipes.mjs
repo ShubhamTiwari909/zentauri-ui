@@ -1,6 +1,30 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const recipes = {
+  "support-assistant": {
+    description:
+      "Compose a support chat with streamed replies, numbered sources, plain text and per-answer feedback.",
+    tasks: [
+      "support assistant",
+      "AI response tools",
+      "chat with citations",
+      "stream replies with feedback",
+    ],
+    componentDependencies: [
+      "buttons",
+      "conversation-thread",
+      "prompt-composer",
+      "streaming-response",
+      "response-actions",
+    ],
+    hookDependencies: [],
+    peerDependencies: ["react-icons"],
+    docsPath: "/preview/recipes/support-assistant",
+    code: readFileSync(
+      new URL("../cli/recipes/support-assistant.tsx", import.meta.url),
+      "utf8",
+    ),
+  },
   "account-recovery": {
     description:
       "Walk through a password reset, handle an expired link and confirm a replacement password.",
