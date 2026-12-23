@@ -61,6 +61,9 @@ export function AvailabilityPickerBase({
   } catch {
     return <p role="alert">Check the time zone and locale.</p>;
   }
+  // ICU versions differ on whether the zero offset is GMT or GMT+0.
+  const formatClock = (instant: number) =>
+    clock.format(instant).replace(/GMT[+-]0(?![\d:])/g, "GMT");
   const groups = groupSlots(slots, day);
   const options = Array.from(groups.values()).flat();
   const stale =
@@ -105,11 +108,11 @@ export function AvailabilityPickerBase({
                     <span className="sr-only">{date} </span>
                     <span className="block font-medium">
                       <span className="inline-block">
-                        {clock.format(slot.start)}
+                        {formatClock(slot.start)}
                       </span>{" "}
                       <span className="inline-block">
                         – {endDate !== date && endDate + " "}
-                        {clock.format(slot.end)}
+                        {formatClock(slot.end)}
                       </span>
                     </span>
                     {slot.label && <span className="block">{slot.label}</span>}

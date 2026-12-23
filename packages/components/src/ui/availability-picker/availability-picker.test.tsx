@@ -37,6 +37,7 @@ it("keeps the selected ID through a zone change and excludes unavailable slots f
   );
   const { rerender, container } = render(view("UTC"));
   expect(screen.getByRole("radio")).toHaveAccessibleName(/Sunday, November 7/);
+  expect(screen.getByRole("radio")).toHaveAccessibleName(/5:00 AM GMT –/);
   rerender(view("America/Los_Angeles"));
   expect(screen.getByRole("radio")).toHaveAccessibleName(
     /Saturday, November 6/,
