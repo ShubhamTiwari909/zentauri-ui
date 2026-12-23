@@ -67,6 +67,10 @@ export const sidebarRecipeGroup: SidebarNavGroup = {
       title: "Analytics Dashboard",
       href: "/preview/recipes/analytics-dashboard",
     },
+    {
+      title: "Appointment Booking",
+      href: "/preview/recipes/appointment-booking",
+    },
     { title: "File Manager", href: "/preview/recipes/file-manager" },
     { title: "Filter Bar", href: "/preview/recipes/filter-bar" },
     { title: "Gallery Lightbox", href: "/preview/recipes/gallery-lightbox" },

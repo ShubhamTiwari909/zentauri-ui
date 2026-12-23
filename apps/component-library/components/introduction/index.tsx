@@ -12,6 +12,8 @@ import {
 } from "@/components/sidebar/sidebar-data";
 
 const recipeDescriptions = {
+  "Appointment Booking":
+    "Find a consultation across time zones, reserve a slot and manage your bookings in a local agenda.",
   "Support Assistant":
     "Compose a support chat with streamed replies, numbered sources, plain text and per-answer feedback.",
   "Account Recovery":
