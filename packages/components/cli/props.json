@@ -32367,6 +32367,94 @@
         }
       ]
     },
+    "streaming-response": {
+      "slug": "streaming-response",
+      "subcomponents": [
+        {
+          "name": "static:StreamingResponse",
+          "displayName": "StreamingResponse",
+          "propsType": "StreamingResponseProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "format",
+              "type": "'plain' | 'rich' | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Render literal text or the supported formatting and citation syntax.",
+              "deprecated": false
+            },
+            {
+              "name": "sources",
+              "type": "readonly SourceCitationItem[] | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Match [[id]] markers to sources with HTTP(S), root-relative or fragment links.",
+              "deprecated": false
+            },
+            {
+              "name": "sourcesLabel",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Accessible name and visible heading of the referenced sources.",
+              "deprecated": false
+            },
+            {
+              "name": "streaming",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "Marks the content busy and suppresses announcements of partial chunks.",
+              "deprecated": false
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "group": "behavior",
+              "description": "Accumulated response, including the current partial chunk.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLDivElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "sunset-scroll": {
       "slug": "sunset-scroll",
       "subcomponents": [

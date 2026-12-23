@@ -1,0 +1,54 @@
+{
+  "category": "Developer tools",
+  "title": "Streaming Response for React",
+  "description": "Render partial assistant replies as formatted text with numbered citations or switch to the original plain text.",
+  "keywords": [
+    "streaming response",
+    "stream rich text",
+    "AI answer citations",
+    "plain text fallback",
+    "render assistant messages"
+  ],
+  "og": {
+    "title": "Streaming Response for React",
+    "description": "Render partial assistant replies as formatted text with numbered citations or switch to the original plain text.",
+    "type": "website"
+  },
+  "twitter": {
+    "title": "Streaming Response for React",
+    "description": "Render partial assistant replies as formatted text with numbered citations or switch to the original plain text.",
+    "card": "summary_large_image"
+  },
+  "canonicalPath": "/preview/components/streaming-response",
+  "headings": {
+    "h1": "Streaming Response",
+    "h2": [
+      "Render partial text",
+      "Connect citations",
+      "Common use cases",
+      "FAQ"
+    ]
+  },
+  "intro": "Render partial assistant replies as formatted text with numbered citations or switch to the original plain text.",
+  "useCases": [
+    "Stream a support answer.",
+    "Cite a document in a research summary."
+  ],
+  "faqs": [
+    {
+      "question": "What if a citation is incomplete?",
+      "answer": "An incomplete or unknown marker remains text. As more text or sources arrive the component resolves matching references."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Render partial text",
+      "body": "Update text with the full reply so far. Set streaming while new chunks arrive. Rich mode supports paragraphs, **bold**, inline code in backticks, dash lists and fenced code blocks. It does not parse HTML or full Markdown. Use format=\"plain\" for literal output."
+    },
+    {
+      "heading": "Connect citations",
+      "body": "Use [[id]] outside code or emphasis. IDs support letters, digits, hyphens, underscores and periods. Supply matching sources with HTTP, HTTPS, root-relative or fragment links. References are numbered in order of first use and repeated citations share a number."
+    },
+    { "heading": "Common use cases", "body": "" }
+  ]
+}

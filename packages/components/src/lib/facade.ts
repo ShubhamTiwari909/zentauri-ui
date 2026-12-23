@@ -115,6 +115,7 @@ const componentSlugs = [
   "file-upload",
   "upload-queue",
   "response-actions",
+  "streaming-response",
   "validation-summary",
   "inputs",
   "kbd",

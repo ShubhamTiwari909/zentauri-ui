@@ -36,6 +36,7 @@ export * from "./empty-state";
 export * from "./file-upload";
 export * from "./upload-queue";
 export * from "./response-actions";
+export * from "./streaming-response";
 export * from "./validation-summary";
 export * from "./gauge";
 export * from "./glass-card";

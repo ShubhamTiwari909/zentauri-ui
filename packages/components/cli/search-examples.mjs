@@ -23,6 +23,22 @@ export default function Reply() {
   return <ResponseActions text="The export is ready." feedback={rating} onFeedbackChange={setRating} />;
 }`,
   },
+  "streaming-response": {
+    tasks: [
+      "streaming response",
+      "stream rich text",
+      "AI answer citations",
+      "plain text fallback",
+      "render assistant messages",
+    ],
+    description:
+      "Render partial assistant replies as formatted text with numbered citations or switch to the original plain text.",
+    code: `import { StreamingResponse } from "@zentauri-ui/zentauri-components/ui/streaming-response";
+
+export default function Answer() {
+  return <StreamingResponse text="Read **the guide** [[docs]]" sources={[{id: "docs", title: "Guide", href: "/guide"}]} />;
+}`,
+  },
   "validation-summary": {
     tasks: [
       "validation summary",

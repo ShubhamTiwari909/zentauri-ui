@@ -110,6 +110,7 @@
     "speech-synthesizer",
     "split-button",
     "story-viewer",
+    "streaming-response",
     "sunset-scroll",
     "swipe-actions",
     "table",
@@ -370,6 +371,7 @@
     "spinner",
     "split-button",
     "story-viewer",
+    "streaming-response",
     "sunset-scroll",
     "swipe-actions",
     "table",
@@ -555,6 +557,9 @@
     "split-button": [
       "buttons",
       "dropdown"
+    ],
+    "streaming-response": [
+      "source-citation"
     ],
     "toggle-group": [
       "toolbar"

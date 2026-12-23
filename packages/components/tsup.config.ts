@@ -43,6 +43,7 @@ const uiComponentNames = [
   "file-upload",
   "upload-queue",
   "response-actions",
+  "streaming-response",
   "validation-summary",
   "gauge",
   "grid",

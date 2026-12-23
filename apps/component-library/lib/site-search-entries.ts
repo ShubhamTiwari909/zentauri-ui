@@ -54,6 +54,13 @@ const navKeywords: Record<string, readonly string[]> = {
     "rate an answer",
     "thumbs up feedback",
   ],
+  "/preview/components/streaming-response": [
+    "streaming response",
+    "stream rich text",
+    "AI answer citations",
+    "plain text fallback",
+    "render assistant messages",
+  ],
   "/preview/components/validation-summary": [
     "validation summary",
     "form errors",
