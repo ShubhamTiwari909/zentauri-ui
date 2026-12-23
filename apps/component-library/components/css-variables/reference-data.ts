@@ -232,6 +232,10 @@ export const cssVariableReferences = {
     "date-time-picker",
     "Customize the control surface, borders, text and validation color.",
   ),
+  "availability-picker": referenceFromDesignSystem(
+    "availability-picker",
+    "Style slot borders, selection backgrounds, labels and radio indicators.",
+  ),
   "validation-summary": referenceFromDesignSystem(
     "validation-summary",
     "Customize the error panel, text and focus ring.",

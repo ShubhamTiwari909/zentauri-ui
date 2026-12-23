@@ -58,6 +58,26 @@ export default function Meeting() {
   return <DateTimePicker value={value} onValueChange={setValue} />;
 }`,
   },
+  "availability-picker": {
+    tasks: [
+      "availability picker",
+      "choose a time slot",
+      "appointment slots",
+      "booking availability",
+      "schedule a meeting",
+    ],
+    description:
+      "Choose one appointment slot from a list grouped by local day, with unavailable times clearly marked.",
+    code: `"use client";
+import { useState } from "react";
+import { AvailabilityPicker } from "@zentauri-ui/zentauri-components/ui/availability-picker";
+
+export default function Slots() {
+  const [value, setValue] = useState<string | null>(null);
+  const start = Date.parse("2027-04-12T10:00:00Z");
+  return <AvailabilityPicker slots={[{ id: "intro", start, end: start + 1800000 }]} value={value} onValueChange={setValue} />;
+}`,
+  },
   "validation-summary": {
     tasks: [
       "validation summary",

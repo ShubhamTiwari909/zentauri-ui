@@ -2094,6 +2094,114 @@
         }
       ]
     },
+    "availability-picker": {
+      "slug": "availability-picker",
+      "subcomponents": [
+        {
+          "name": "static:AvailabilityPicker",
+          "displayName": "AvailabilityPicker",
+          "propsType": "AvailabilityPickerProps",
+          "source": "static",
+          "props": [
+            {
+              "name": "onValueChange",
+              "type": "(id: string, slot: AvailabilitySlot) => void",
+              "required": true,
+              "group": "controlled",
+              "description": "Called with the selected ID and original slot.",
+              "deprecated": false
+            },
+            {
+              "name": "value",
+              "type": "string | null",
+              "required": true,
+              "group": "controlled",
+              "description": "Selected slot ID. Pass null for no selection.",
+              "deprecated": false
+            },
+            {
+              "name": "emptyState",
+              "type": "ReactNode",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "label",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "locale",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "required",
+              "type": "boolean | undefined",
+              "required": false,
+              "group": "behavior",
+              "deprecated": false
+            },
+            {
+              "name": "slots",
+              "type": "readonly AvailabilitySlot[]",
+              "required": true,
+              "group": "behavior",
+              "description": "Slots may arrive in any order. Nonpositive or invalid intervals are ignored.",
+              "deprecated": false
+            },
+            {
+              "name": "timeZone",
+              "type": "string | undefined",
+              "required": false,
+              "group": "behavior",
+              "description": "IANA zone used for both grouping and display. Defaults to UTC.",
+              "deprecated": false
+            },
+            {
+              "name": "className",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "id",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "onClick",
+              "type": "MouseEventHandler<HTMLFieldSetElement> | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            },
+            {
+              "name": "title",
+              "type": "string | undefined",
+              "required": false,
+              "group": "dom",
+              "deprecated": false
+            }
+          ]
+        }
+      ]
+    },
     "avatar": {
       "slug": "avatar",
       "subcomponents": [

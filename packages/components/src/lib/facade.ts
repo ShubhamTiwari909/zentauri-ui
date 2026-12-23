@@ -117,6 +117,7 @@ const componentSlugs = [
   "response-actions",
   "streaming-response",
   "date-time-picker",
+  "availability-picker",
   "validation-summary",
   "inputs",
   "kbd",

@@ -38,6 +38,7 @@ export * from "./upload-queue";
 export * from "./response-actions";
 export * from "./streaming-response";
 export * from "./date-time-picker";
+export * from "./availability-picker";
 export * from "./validation-summary";
 export * from "./gauge";
 export * from "./glass-card";

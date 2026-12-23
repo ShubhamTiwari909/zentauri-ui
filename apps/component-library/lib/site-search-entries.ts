@@ -74,6 +74,13 @@ const navKeywords: Record<string, readonly string[]> = {
     "daylight saving time",
     "zoned date time",
   ],
+  "/preview/components/availability-picker": [
+    "availability picker",
+    "choose a time slot",
+    "appointment slots",
+    "booking availability",
+    "schedule a meeting",
+  ],
   "/preview/components/validation-summary": [
     "validation summary",
     "form errors",
