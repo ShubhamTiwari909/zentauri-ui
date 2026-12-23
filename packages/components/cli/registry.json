@@ -91,6 +91,7 @@
     "release-beacon",
     "request-timeline-viewer",
     "resizable-panels",
+    "response-actions",
     "rich-text-field",
     "scroll-area",
     "scroll-expand",
@@ -349,6 +350,7 @@
     "release-beacon",
     "request-timeline-viewer",
     "resizable-panels",
+    "response-actions",
     "rich-text-field",
     "scroll-area",
     "scroll-expand",
@@ -701,6 +703,9 @@
     ],
     "request-timeline-viewer": [
       "framer-motion"
+    ],
+    "response-actions": [
+      "react-icons"
     ],
     "rich-text-field": [
       "react-icons",

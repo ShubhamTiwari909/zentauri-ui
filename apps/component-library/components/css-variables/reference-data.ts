@@ -220,6 +220,10 @@ export const cssVariableReferences = {
   "dynamic-stepper": dynamicStepperCssVariables,
   "empty-state": emptyStateCssVariables,
   "file-upload": fileUploadCssVariables,
+  "response-actions": referenceFromDesignSystem(
+    "response-actions",
+    "Customize action text, hover backgrounds, selected ratings and clipboard errors.",
+  ),
   "validation-summary": referenceFromDesignSystem(
     "validation-summary",
     "Customize the error panel, text and focus ring.",

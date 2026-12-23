@@ -46,6 +46,14 @@ const navKeywords: Record<string, readonly string[]> = {
     "debug API responses",
     "http status codes",
   ],
+  "/preview/components/response-actions": [
+    "response actions",
+    "copy AI reply",
+    "retry generation",
+    "stop streaming",
+    "rate an answer",
+    "thumbs up feedback",
+  ],
   "/preview/components/validation-summary": [
     "validation summary",
     "form errors",
